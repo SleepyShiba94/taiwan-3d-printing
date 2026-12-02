@@ -95,6 +95,7 @@ const websiteJsonLd = {
 
   <section class="section"><div class="container">
     <div class="section-head"><div><p class="eyebrow">同重量比較</p><h2>最新價格快照</h2></div><a href={href('/prices/')}>查看價格表</a></div>
+    <p class="meta">價格與 NCC 新機型每週自動更新：<a href={href('/updates/')}>看最近更新</a>，或用 RSS 閱讀器<a href={href('/feed.xml')}>訂閱</a>。</p>
     {latestPrices.length ? <div class="card-grid compact-grid">{latestPrices.map((price) => <article class="card">
       <p class="meta">{price.data.captured_at.toLocaleDateString('zh-TW')} · {price.data.seller}</p>
       <h3><a href={price.data.url}>{price.data.product}</a></h3>

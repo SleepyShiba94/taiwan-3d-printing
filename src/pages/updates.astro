@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import EmptyState from '../components/EmptyState.astro';
+import { loadUpdates } from '../lib/updates-data';
+import { kindLabels } from '../lib/updates';
+import { href } from '../lib/url';
+
+const items = (await loadUpdates()).slice(0, 80);
+const today = new Date();
+const upcoming = (await getCollection('events'))
+  .filter((e) => e.data.start && (e.data.end ?? e.data.start).getTime() >= today.getTime() - 86_400_000)
+  .sort((a, b) => a.data.start!.getTime() - b.data.start!.getTime())
+  .slice(0, 6);
+const kinds = Object.entries(kindLabels);
+---
+
+<Base title="最近更新：價格變動、新機型與社群經驗" description="台灣 3D 列印資訊網的資料更新紀錄：線材價格變動、新增價格來源、NCC 新審驗的印表機型號與新收錄的社群使用經驗，可用 RSS／Atom 訂閱。" canonicalPath="/updates/">
+  <div class="container page-shell">
+    <header class="page-head"><p class="eyebrow">每週自動更新</p><h1>最近更新</h1><p class="lead">價格每週擷取、NCC 審驗清單每週比對；這裡列出有變化的項目。用 RSS 閱讀器訂閱 <a href={href('/feed.xml')}>Atom feed</a>，就不必每週回來檢查。</p></header>
+
+    {upcoming.length > 0 && <section class="section" aria-labelledby="upcoming-title">
+      <h2 id="upcoming-title">近期活動</h2>
+      <ul class="plain-list">{upcoming.map((e) => <li><strong>{e.data.start!.toLocaleDateString('zh-TW')}{e.data.end && e.data.end.getTime() !== e.data.start!.getTime() && `–${e.data.end.toLocaleDateString('zh-TW')}`}</strong>　<a href={e.data.url} rel="noopener noreferrer">{e.data.name}</a>（{e.data.city}）</li>)}</ul>
+      <p><a href={href('/events/')}>看全部活動</a></p>
+    </section>}
+
+    <section class="section" aria-labelledby="changes-title">
+      <h2 id="changes-title">資料變動</h2>
+      <p class="meta">分類：{kinds.map(([k, label], i) => <>{i > 0 && '、'}{label}（{items.filter((x) => x.kind === k).length}）</>)}</p>
+      {items.length ? <ol class="update-list">{items.map((i) => <li class="card update">
+        <p class="meta"><span class="tag">{kindLabels[i.kind]}</span> {i.date.toLocaleDateString('zh-TW')}</p>
+        <h3>{i.path ? <a href={href(i.path)}>{i.title}</a> : i.title}</h3>
+        <p>{i.summary}{i.url && <> <a href={i.url} rel="noopener noreferrer">原始頁面</a></>}</p>
+      </li>)}</ol> : <EmptyState title="目前沒有更新紀錄" />}
+    </section>
+  </div>
+</Base>

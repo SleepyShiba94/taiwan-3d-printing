@@ -37,6 +37,7 @@ const navItems = [
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href={href('/favicon.svg')} />
     <link rel="sitemap" href={href('/sitemap-index.xml')} />
+    <link rel="alternate" type="application/atom+xml" title="台灣 3D 列印資訊網 — 最近更新" href={href('/feed.xml')} />
     <meta property="og:locale" content="zh_TW" />
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={siteName} />
@@ -81,6 +82,8 @@ const navItems = [
           <p class="meta">用來源、證據等級與查證日期，整理台灣 FDM 3D 列印資訊。</p>
         </div>
         <nav class="footer-links" aria-label="頁尾導覽">
+          <a href={href('/updates/')}>最近更新</a>
+          <a href={href('/feed.xml')}>RSS／Atom 訂閱</a>
           <a href={href('/about/')}>資料方法與免責聲明</a>
           <a href="https://github.com/SleepyShiba94/taiwan-3d-printing/issues/new/choose" rel="noopener noreferrer">錯誤回報</a>
         </nav>

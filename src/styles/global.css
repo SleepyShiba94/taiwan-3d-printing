@@ -312,3 +312,7 @@ th { background: var(--surface-soft); font-size: .9rem; }
 .result-list dd { margin: 0; text-align: right; }
 .result-total { padding-top: .4rem; border-top: 1px solid var(--border); font-size: 1.1rem; font-weight: 800; }
 .material-table th[scope="row"] { text-align: left; }
+
+/* Updates */
+.update-list { list-style: none; padding: 0; display: grid; gap: .75rem; }
+.update h3 { font-size: 1.02rem; margin: .25rem 0; overflow-wrap: anywhere; }
