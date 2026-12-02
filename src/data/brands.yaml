@@ -711,10 +711,15 @@
       accessed: '2026-12-02'
     note: 官方條款同時列出深圳 ELEGOO 實體。
   parent:
-    value: null
-    evidence: unknown
-    sources: []
-    note: 官方頁列關係公司，但沒有持股／最終所有權說明。
+    value: 未查到控股母公司；2025 年 11 月獲大疆創新（DJI）策略投資，持股比例未揭露
+    evidence: verified
+    sources:
+    - url: https://eu.36kr.com/zh/p/3562896588242051
+      title: 智能派獲大疆投資的更多細節：三年內年營收要超50億｜36氪首發
+      accessed: '2026-12-02'
+      publisher: 36氪
+      quote: 深圳市智能派科技有限公司（英文名：ELEGOO，以下简称“智能派”）近日宣布完成新一轮数亿人民币战略融资，本轮投资方为大疆创新（DJI）
+    note: 依具名記者的 36氪 報導。策略投資不等於控股；本站未查到持股比例或最終控制人。報導也指出 ELEGOO 的中國公司為深圳市智能派科技有限公司。
   manufacturing:
     value: null
     evidence: unknown
@@ -1333,10 +1338,15 @@
       title: Anycubic Store — Terms of Service
       accessed: '2026-12-02'
   parent:
-    value: null
-    evidence: unknown
-    sources: []
-    note: 官方條款未明述最終母公司／所有權。
+    value: 未查到控股母公司；2026 年 6 月 B 輪融資由國泰海通、達晨領投
+    evidence: verified
+    sources:
+    - url: https://eu.36kr.com/en/newsflashes/3857128736379910
+      title: Anycubic completed hundreds of millions of yuan in Series B financing
+      accessed: '2026-12-02'
+      publisher: 36Kr
+      quote: This round of financing is jointly led by Cathay Haitong and Dachen
+    note: 依 36Kr 報導。創投投資不等於控股；本站未查到持股比例或最終控制人。
   manufacturing:
     value: null
     evidence: unknown
@@ -1388,10 +1398,16 @@
     sources: []
     note: 官方頁未明述母公司或最終所有權。
   manufacturing:
-    value: null
-    evidence: unknown
-    sources: []
-    note: 官方商品分類未說明線材製造國或工廠。
+    value:
+    - CN
+    evidence: claim
+    sources:
+    - url: https://pub-mediabox-storage.rxweb-prd.com/exhibitor/document/exh-6836f275-9af1-44bf-8cec-28ff6d8dcdaa/f93e4c9f-5f71-42c4-800c-952b839ea527.pdf
+      title: 2025 R3D Product Catalog（Formnext 展商文件）
+      accessed: '2026-12-02'
+      publisher: R3D
+      quote: Factory-Fanchang Economic Development Zone, Wuhu City, Anhui Province, China
+    note: 品牌型錄自述工廠位於中國安徽蕪湖繁昌經濟開發區；未查到獨立認證。營運法律主體仍未查到可靠資料。
   hq_country:
     value: null
     evidence: unknown
@@ -1566,7 +1582,12 @@
     - url: https://proto-pasta.com/pages/general-faq
       title: Protopasta — General FAQ
       accessed: '2026-12-02'
-    note: 廠商自述所有產品由 Protoplant 在美國華盛頓州溫哥華製造。
+    - url: https://proto-pasta.com/pages/carbon-fiber-pla
+      title: Protopasta Carbon Fiber PLA
+      accessed: '2026-12-02'
+      publisher: Protopasta
+      quote: Protopasta Carbon Fiber PLA is made from NatureWorks 4043D PLA Resin
+    note: 廠商自述所有產品由 Protoplant 在美國華盛頓州溫哥華製造。 原料：官方稱碳纖維 PLA 使用 NatureWorks 4043D PLA 樹脂（僅此品項）。
   hq_country:
     value: US
     evidence: claim

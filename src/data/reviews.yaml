@@ -1,5 +1,6 @@
 # Community reports (evidence: community). One item per post; summaries in our own words. No usernames.
 # Source: research/A4_community_reviews.yaml, URLs and brand mentions re-checked by Tech Lead 2026-12-02.
+# Batch 2 (research/A5, Codex R5b): quotes and titles machine-checked 2026-12-02; diman.tw item dropped (article body not readable).
 - id: spidermaker-petg-pliers
   brand_id: spidermaker
   product: PETG
@@ -118,4 +119,57 @@
   - strength
   - value
   summary: 單層航模測試中 PLA+ 品質佳但層黏稍弱；PLA-ST 強硬卻偏重，PolyAir 品質接近且略輕。
+  accessed: '2026-12-02'
+- id: qts-high-temp-pla-demo
+  brand_id: qts
+  product: 高溫 PLA
+  url: https://www.youtube.com/watch?v=HYWRv7oSyN0
+  title: 到底誰最耐熱？！實測一般PLA與高溫PLA線材差異 - QTS品測科技
+  platform: YouTube
+  posted: '2023-05-18'
+  author_type: vendor
+  sentiment: positive
+  aspects:
+  - print-quality
+  summary: 廠商比較一般與高溫 PLA，回報高溫款沿用一般參數、不易翹曲，熱處理後耐熱提升。
+  accessed: '2026-12-02'
+- id: prusament-diameter-qr
+  brand_id: prusament
+  product: null
+  url: https://marsdiy.blogspot.com/2022/05/3d_27.html
+  title: 3D列印的尺寸一直不精準? 你該注意線材直徑公差的影響
+  platform: blog
+  posted: '2022-05-27'
+  author_type: individual
+  sentiment: positive
+  aspects:
+  - diameter
+  - consistency
+  summary: 作者掃描線軸 QR 資料，該捲直徑上下限為 ±0.009 mm，認為整捲品管嚴謹。
+  accessed: '2026-12-02'
+- id: prusament-petg-tension-gauge
+  brand_id: prusament
+  product: Prusament PETG
+  url: https://marsdiy.blogspot.com/2021/07/3d.html
+  title: 3D印表機的皮帶張力計
+  platform: blog
+  posted: '2021-07-05'
+  author_type: individual
+  sentiment: positive
+  aspects:
+  - consistency
+  - diameter
+  summary: 作者以 Prusament PETG 製作皮帶張力計，稱讚線材品質穩定及每捲可查製程數據。
+  accessed: '2026-12-02'
+- id: kexcelled-pla-kaohsiung-class
+  brand_id: kexcelled
+  product: PLA
+  url: https://3dplearning.blogspot.com/2016/03/3d313-14.html
+  title: 課程活動_3D列印體驗與創作@高雄科工館3/13-14
+  platform: blog
+  posted: '2016-03-18'
+  author_type: individual
+  sentiment: positive
+  aspects: []
+  summary: 高雄科工館課程使用 Kexcelled PLA；作者只簡短回報「還不錯用」，未提供更多細節。
   accessed: '2026-12-02'

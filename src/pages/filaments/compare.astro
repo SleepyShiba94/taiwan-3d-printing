@@ -11,6 +11,7 @@ import { href } from '../../lib/url';
 const evidenceLabel = { verified: '已查證', claim: '廠商宣稱', community: '社群回報', unknown: '未查到' } as const;
 const brands = await getCollection('brands');
 const latest = latestPricePerSource(await getCollection('prices')).map((p) => p.data);
+const reviews = await getCollection('reviews');
 
 const rows = brands.map((brand) => {
   const d = brand.data;
@@ -32,6 +33,7 @@ const rows = brands.map((brand) => {
     capital: reg ? capitalSummary(reg) : null,
     factory: reg ? factorySummary(reg) : null,
     minKg: prices.length ? Math.min(...prices) : null,
+    reviewCount: reviews.filter((r) => r.data.brand_id === brand.id).length,
   };
 }).sort((a, b) => (a.segment === b.segment ? a.name.localeCompare(b.name, 'en') : a.segment === 'tw-company' ? -1 : 1));
 
@@ -53,7 +55,7 @@ const twCount = rows.filter((r) => r.segment === 'tw-company').length;
     <p class="meta">共 {rows.length} 個品牌，其中 {twCount} 個由台灣公司營運。</p>
     <div class="table-wrap">
       <table class="responsive-table compare-table" aria-label="線材品牌比較表">
-        <thead><tr><th scope="col">品牌</th><th scope="col">營運公司</th><th scope="col">母公司／所有權</th><th scope="col">陸資／僑外資紀錄</th><th scope="col">登記工廠</th><th scope="col">製造地</th><th scope="col">PLA 最低 NT$/kg</th></tr></thead>
+        <thead><tr><th scope="col">品牌</th><th scope="col">營運公司</th><th scope="col">母公司／所有權</th><th scope="col">陸資／僑外資紀錄</th><th scope="col">登記工廠</th><th scope="col">製造地</th><th scope="col">PLA 最低 NT$/kg</th><th scope="col">社群經驗</th></tr></thead>
         <tbody>
           {rows.map((r) => <tr>
             <th scope="row" data-label="品牌"><a href={href(`/filaments/${r.id}/`)}>{r.name}</a>{r.nameZh && <span class="muted-inline">{r.nameZh}</span>}<span class="tag">{r.segment === 'tw-company' ? '台灣公司' : '國際'}</span></th>
@@ -63,6 +65,7 @@ const twCount = rows.filter((r) => r.segment === 'tw-company').length;
             <td data-label="登記工廠">{r.factory ? <span class:list={['flag', `flag-${r.factory.tone}`]}>{r.factory.label}</span> : <span class="muted-inline">{r.segment === 'tw-company' ? '未取得統一編號，無法比對' : '非台灣登記公司'}</span>}</td>
             <td data-label="製造地"><span>{r.made}</span><span class={`badge badge-${r.madeEvidence}`}>{evidenceLabel[r.madeEvidence]}</span></td>
             <td data-label="PLA 最低 NT$/kg">{r.minKg !== null ? <a href={href('/prices/#material-pla')}>NT$ {r.minKg.toLocaleString('zh-TW')}</a> : <span class="muted-inline">尚無 PLA 快照</span>}</td>
+            <td data-label="社群經驗">{r.reviewCount ? <a href={href(`/filaments/${r.id}/#reviews-title`)}>{r.reviewCount} 篇</a> : <span class="muted-inline">尚未收錄</span>}</td>
           </tr>)}
         </tbody>
       </table>

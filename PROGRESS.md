@@ -33,7 +33,7 @@ no og:image, no PR CI, and outdated SUNLU/JAYO/Creality ownership.
 | 1.5 | Prices 5 → 16 weekly sources, 11 brands; `/prices/` grouped by material | Claude | ✅ |
 | 1.6 | NCC approvals per printer model (applicant + manufacturer), weekly — `scripts/fetch-ncc.mjs` | Claude | ✅ |
 | 1.7 | Security/SEO/maintenance: http(s)-only URLs, CSP + referrer meta, og:image, Dependabot (TS majors ignored), PR CI, retrying fetch, per-dataset fallback for CI-blocked gov hosts | Claude | ✅ |
-| 1.8 | R3b (more brands' ownership/origin) and R5b (more community reports) | Codex | ⏳ running |
+| 1.8 | R3b (13 more brands' ownership/origin) and R5b (more community reports) | Codex + Claude | ✅ merged after machine quote check |
 
 ## Log
 - 2026-12-02 — Codex configured model `gpt-6.2-astra` unavailable on account; using `gpt-5.6-sol`.
@@ -59,6 +59,10 @@ no og:image, no PR CI, and outdated SUNLU/JAYO/Creality ownership.
 - 2026-12-02 — Dependabot PR #2 (TypeScript 7) failed CI: peer conflict with @astrojs/check → closed; TS majors ignored.
 - 2026-12-02 — NCC dataset 5996: 80 approvals across 7 printer brands. Bambu/Creality/Snapmaker/QIDI filed by their Chinese parents; ELEGOO by Taiwan importer 通星科技 until 2024, then a Shenzhen company; XYZprinting manufacturer = Cal-Comp (Thailand).
 - 2026-12-02 — 印匠の糸 still not linked to a 統一編號: the operator footer gives "DMP Electronics INC." and an address matching 瞻營全電子 (23274902), but no source names both; findbiz is Cloudflare-challenged. Address match alone is not evidence.
+
+- 2026-12-02 19:30 — R3b verified: 23/33 quotes exact (big improvement over R3 after the prompt demanded verbatim quotes). Merged: ELEGOO = 深圳市智能派科技 with a 2025 DJI strategic investment (36Kr), Anycubic Series B led by 國泰海通/達晨 (36Kr), R3D factory claim (Wuhu), Protopasta CF PLA resin = NatureWorks 4043D. Not merged: Flashforge BSE filing (TLS failure), Spectrum parent (aggregator, 429), Kingroon (withdrawn trademark only), colorFabb (support site 403), eSUN CQM (404).
+- 2026-12-02 — R5b: 5 reports, all quotes/titles matched; 4 merged (QTS vendor video, 2× Prusament blog, Kexcelled 2016 class); diman.tw dropped (article body not readable to verify the summary). 12 reports / 9 brands total. Most priority brands have no qualifying public Taiwanese report yet (see research/A5_notes.md).
+- 2026-12-02 — Compare table: community-report count column; desktop min-width so brand names no longer wrap mid-word.
 
 ## Live
 - Site: https://sleepyshiba94.github.io/taiwan-3d-printing/
