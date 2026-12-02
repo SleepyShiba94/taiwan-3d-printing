@@ -15,8 +15,25 @@ Tech Lead: Claude · Implementation agent: Codex CLI (gpt-5.6-sol) · Started 20
 | 4 | Convert research → validated YAML data | Claude (Codex quota out) | ✅ done — 26 brands, 12 printer brands, 28 vendors, 21 makerspaces, 17 courses, 7 events, 10 communities |
 | 4b | UI/UX polish, homepage, 4 guides (research/prompts/U1_ui_guides.md) | Codex, reviewed by Claude | ✅ done |
 | 5 | Automation: courses API, price fetcher, audit + registry check | Claude | ✅ done (12 gov courses, 5/5 prices live) |
-| 6 | Tests, a11y/SEO/Lighthouse review | Codex + Claude | ⬜ |
-| 7 | Deploy to GitHub Pages | Claude | ⬜ |
+| 6 | Tests, a11y/SEO/Lighthouse review | Codex + Claude | ✅ done (V1.0) |
+| 7 | Deploy to GitHub Pages | Claude | ✅ done — V1.0 live |
+
+## V1.1 (2026-12-02) — data depth
+
+Independent review of V1.0 found: thin price data (5 snapshots), no ownership/capital data beyond self-declared company
+names, zero community reports, printers had no product-level facts, `javascript:` URLs passed the schema, no CSP,
+no og:image, no PR CI, and outdated SUNLU/JAYO/Creality ownership.
+
+| # | Item | Owner | Status |
+|---|---|---|---|
+| 1.1 | Government registry enrichment for every Taiwan company (GCIS company + legal-entity directors with share %, 陸資名錄, 僑外資清冊, 登記工廠 incl. same-address factories) — `scripts/fetch-registry.mjs`, weekly | Claude | ✅ |
+| 1.2 | `/filaments/compare/` — one table: company, ownership, PRC/foreign records, factories, origin evidence, PLA NT$/kg | Claude | ✅ |
+| 1.3 | Ownership/origin research R3 (Codex, partial) → every quote machine-matched against the downloaded source; SUNLU/JAYO (SZSE filing), Creality (HKEX prospectus), Bambu HQ, Polymaker SDS, Overture merged | Codex + Claude | ✅ |
+| 1.4 | Community reports R5 (Codex) → 8 re-checked items; brand pages show 社群使用經驗 + PTT/YouTube search links (no PTT scraping: robots disallows AI agents) | Codex + Claude | ✅ |
+| 1.5 | Prices 5 → 16 weekly sources, 11 brands; `/prices/` grouped by material | Claude | ✅ |
+| 1.6 | NCC approvals per printer model (applicant + manufacturer), weekly — `scripts/fetch-ncc.mjs` | Claude | ✅ |
+| 1.7 | Security/SEO/maintenance: http(s)-only URLs, CSP + referrer meta, og:image, Dependabot (TS majors ignored), PR CI, retrying fetch, per-dataset fallback for CI-blocked gov hosts | Claude | ✅ |
+| 1.8 | R3b (more brands' ownership/origin) and R5b (more community reports) | Codex | ⏳ running |
 
 ## Log
 - 2026-12-02 — Codex configured model `gpt-6.2-astra` unavailable on account; using `gpt-5.6-sol`.
@@ -35,11 +52,21 @@ Tech Lead: Claude · Implementation agent: Codex CLI (gpt-5.6-sol) · Started 20
   - Correction: QTS homepage does state 「從原料到生產，我們堅持台灣製造」 → manufacturing back to `claim` (earlier downgrade only looked at the PLA page).
   - Held back: 明燿線材 (tw-3dp.com HTTP 520). 印匠の糸 company kept as `claim` (footer shows only English name; no source maps it to a 統一編號).
 
+- 2026-12-02 15:20 — V1.1 batch 1 deployed (registry, compare table, reviews, security/SEO).
+- 2026-12-02 — Verification of R3 (Codex): all 37 quotes re-fetched; 6 OK, 5 partial, 21 missing/garbled, 5 unreachable. Merged only what matched verbatim. Codex errors caught: SUNLU controller name mis-transcribed and 70.00% was of shares not votes; eSUN CQM PDF still 404; colorFabb support page 403 → not cited.
+- 2026-12-02 — Key verified findings: SpiderMaker 100% held by 新光合成纖維 (GCIS directors); QTS has a 29.1% corporate shareholder; QTS, Phrozen, Pancolour appear in the 僑外資/陸資 register; none of 13 Taiwan companies in the 陸資名錄 (data to 2026-09); only Phrozen (1) and Pancolour (3) own registered factories. SUNLU and JAYO are both brands of 安徽三綠科技; Creality's issuer is 深圳市創想三維 (controlling group ~69.2% votes).
+- 2026-12-02 — CI finding: ida.gov.tw and moea.gov.tw return 403 to GitHub runners (OK from Taiwan, any UA). Not bypassed: those lists keep their last data and their own date; GCIS still refreshes weekly. Refresh lists locally (`npm run data:registry`) quarterly.
+- 2026-12-02 — Dependabot PR #2 (TypeScript 7) failed CI: peer conflict with @astrojs/check → closed; TS majors ignored.
+- 2026-12-02 — NCC dataset 5996: 80 approvals across 7 printer brands. Bambu/Creality/Snapmaker/QIDI filed by their Chinese parents; ELEGOO by Taiwan importer 通星科技 until 2024, then a Shenzhen company; XYZprinting manufacturer = Cal-Comp (Thailand).
+- 2026-12-02 — 印匠の糸 still not linked to a 統一編號: the operator footer gives "DMP Electronics INC." and an address matching 瞻營全電子 (23274902), but no source names both; findbiz is Cloudflare-challenged. Address match alone is not evidence.
+
 ## Live
 - Site: https://sleepyshiba94.github.io/taiwan-3d-printing/
 - Audit issue: https://github.com/SleepyShiba94/taiwan-3d-printing/issues/1
 
 ## Backlog (by user value)
-1. More price sources: need pages that state net weight + machine-readable price. Candidates checked and skipped for now: Bambu PLA on 3DMart (no net weight on page), Color Matrix PLA-U, BotFeeder Neo PLA on 3DMart (weight not confirmed).
+1. More price sources: need pages that state net weight + machine-readable price. Skipped: Bambu PLA on 3DMart (no net weight on page), infinity3dp (prices hidden), BotFeeder Neo PLA (weight not confirmed).
 2. Re-check 明燿線材 when tw-3dp.com is reachable; Pancolour/3DPW origin via a fixed product page.
 3. Work through audit issue #1 monthly (youtube/geeetech failures are likely bot-blocking; verify by hand).
+4. Quarterly: run `npm run data:registry` from a Taiwan connection (factory + PRC lists are blocked from CI).
+5. Product-level component sourcing beyond NCC (e.g. hotend/board suppliers) has no reliable public source yet — keep `unknown`.
