@@ -232,6 +232,38 @@ const prices = defineCollection({
   }),
 });
 
+// Common hardware/consumables: what to look for (each tip sourced) — listings live in part-listings.yaml.
+const parts = defineCollection({
+  loader: file('src/data/parts.yaml'),
+  schema: z.object({
+    id,
+    name: z.string().min(1),
+    group: z.enum(['fastener', 'magnet', 'motion', 'hotend', 'bed', 'adhesive', 'storage']),
+    use: z.string().min(1),
+    tips: z.array(z.object({ text: z.string().min(1), sources: z.array(Source).min(1) })),
+    order: z.number().int(),
+  }),
+});
+
+// Dated price snapshots of specific Taiwan listings. Origin only when the page states it (廠商宣稱).
+const partListings = defineCollection({
+  loader: file('src/data/part-listings.yaml'),
+  schema: z.object({
+    id,
+    item: id,
+    seller: z.string().min(1),
+    url,
+    title: z.string().min(1),
+    spec: z.string().min(1),
+    pack_qty: z.number().positive(),
+    pack_unit: z.enum(['pcs', 'm', 'g', 'ml', 'set']),
+    price_twd: z.number().positive(),
+    brand: z.string().min(1).nullable(),
+    origin_quote: z.string().min(1).nullable(),
+    captured_at: date,
+  }),
+});
+
 // Individual community reports, each linked to the exact post. Never aggregated into ratings.
 const reviews = defineCollection({
   loader: file('src/data/reviews.yaml'),
@@ -253,6 +285,8 @@ const reviews = defineCollection({
 
 export const collections = {
   brands,
+  parts,
+  part_listings: partListings,
   reviews,
   printer_brands: printerBrands,
   vendors,

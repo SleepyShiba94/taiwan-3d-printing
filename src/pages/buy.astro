@@ -19,7 +19,7 @@ const crossBorderSources = [
 ---
 
 <Base title="3D 列印零件、耗材與設備採購" description="按品類與縣市查找台灣 3D 列印線材、零件、電子、五金、烘乾設備、列印機與維修商家。" canonicalPath="/buy/">
-  <div class="container page-shell"><header class="page-head"><p class="eyebrow">採購目錄</p><h1>零件、耗材與設備去哪裡買</h1><p class="lead">依品類與縣市縮小清單；實體門市、維修與代理資訊都只按來源能證明的程度呈現。</p></header>
+  <div class="container page-shell"><header class="page-head"><p class="eyebrow">採購目錄</p><h1>零件、耗材與設備去哪裡買</h1><p class="lead">依品類與縣市縮小清單；實體門市、維修與代理資訊都只按來源能證明的程度呈現。想比較熱熔螺母、磁鐵、噴頭等單品規格與單價，請看<a href={href('/parts/')}>零件與耗材</a>。</p></header>
   {vendors.length ? <FilterBar filters={[{ name: 'kind', label: '供應品類', control: 'chips', options: kindOptions }, { name: 'city', label: '縣市', options: cities.map((city) => ({ value: city, label: city })) }]} searchLabel="搜尋店家、商品或備註">
     <div class="card-grid vendor-grid">{vendors.map((vendor) => <article class="card" data-filter-card data-kind={vendor.data.kinds.join(',')} data-city={vendor.data.city ?? ''}>
       <div class="card-topline"><span class:list={['badge', vendor.data.physical_store ? 'badge-verified' : 'badge-unknown']}>{vendor.data.physical_store ? '有實體門市' : '未標示實體門市'}</span><span class="meta">{vendor.data.city ?? '線上通路'}</span></div>

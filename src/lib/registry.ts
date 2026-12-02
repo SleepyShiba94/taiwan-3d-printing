@@ -28,7 +28,7 @@ const company = z.object({
 
 const isoDay = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 // Each list carries its own `accessed`: a list whose host refused the weekly job keeps its last successful date.
-const dataset = z.object({ url: z.url(), title: z.string(), publisher: z.string(), accessed: isoDay.optional() }).passthrough();
+const dataset = z.looseObject({ url: z.url(), title: z.string(), publisher: z.string(), accessed: isoDay.optional() });
 
 const registrySchema = z.object({
   accessed: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),

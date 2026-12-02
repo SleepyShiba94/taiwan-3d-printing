@@ -17,7 +17,7 @@ const canonical = canonicalPath ? new URL(href(canonicalPath), Astro.site) : new
 const buildDate = new Intl.DateTimeFormat('zh-TW', { dateStyle: 'long', timeZone: 'Asia/Taipei' }).format(new Date());
 const navItems = [
   ['首頁', '/'], ['線材品牌', '/filaments/'], ['價格', '/prices/'], ['工具', '/tools/'], ['印表機與保固', '/printers/'],
-  ['零件採購', '/buy/'], ['學習資源', '/learn/'], ['自造空間', '/makerspaces/'], ['活動展覽', '/events/'],
+  ['零件耗材', '/parts/'], ['店家目錄', '/buy/'], ['學習資源', '/learn/'], ['自造空間', '/makerspaces/'], ['活動展覽', '/events/'],
   ['社群', '/community/'], ['指南', '/guides/'],
 ];
 ---

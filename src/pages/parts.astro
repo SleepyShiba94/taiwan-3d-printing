@@ -1,0 +1,58 @@
+---
+// Hardware & consumables: sourced buying tips plus dated Taiwan listings with per-unit prices.
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import SourceList from '../components/SourceList.astro';
+import EmptyState from '../components/EmptyState.astro';
+import { href } from '../lib/url';
+
+const [parts, listings] = await Promise.all([getCollection('parts'), getCollection('part_listings')]);
+const groupLabels: Record<string, string> = {
+  fastener: '螺絲與熱熔螺母', magnet: '磁鐵', motion: '傳動零件', hotend: '噴頭與送料', bed: '列印平台', adhesive: '黏著劑', storage: '防潮收納',
+};
+const unitLabels: Record<string, string> = { pcs: '個', m: '公尺', g: '公克', ml: '毫升', set: '組' };
+const sortedParts = parts.sort((a, b) => a.data.order - b.data.order);
+const listingsFor = (item: string) => listings
+  .filter((l) => l.data.item === item)
+  .sort((a, b) => a.data.price_twd / a.data.pack_qty - b.data.price_twd / b.data.pack_qty);
+const unitPrice = (price: number, qty: number) => {
+  const v = price / qty;
+  return `NT$ ${v.toLocaleString('zh-TW', { maximumFractionDigits: v < 10 ? 2 : 0 })}`;
+};
+const sellers = new Set(listings.map((l) => l.data.seller)).size;
+const latest = listings.map((l) => l.data.captured_at.getTime()).sort().at(-1);
+---
+
+<Base title="3D 列印零件與耗材採購：熱熔螺母、磁鐵、螺絲、噴頭、PEI 板" description="台灣買得到的 3D 列印常用零件與耗材：熱熔銅螺母、釹鐵硼磁鐵、M3 螺絲、608ZZ 軸承、噴頭、鐵氟龍管、PEI 彈簧鋼板、黏著劑與乾燥劑。附選購規格重點、台灣賣場日期化價格與單價換算。" canonicalPath="/parts/">
+  <div class="container page-shell">
+    <header class="page-head"><p class="eyebrow">零件與耗材</p><h1>常用零件與耗材採購</h1><p class="lead">設計功能件、維修或升級時最常需要的小東西：該看哪些規格、在台灣哪裡買得到、換算下來每個多少錢。</p></header>
+    <aside class="notice prose-compact"><strong>怎麼讀這頁？</strong><p>價格是特定日期的人工查價快照，以「單價」排序方便比較不同包裝；不是推薦或即時報價。產地只在賣場頁面自己寫明時才列出，並標示為「廠商宣稱」。購買前請回賣場確認規格、價格與運費。{latest && <>最近查價：{new Date(latest).toLocaleDateString('zh-TW')}。</>}</p></aside>
+
+    {sortedParts.length ? <>
+      <nav class="jump-nav" aria-label="零件分類"><p class="meta">共 {sortedParts.length} 類零件、{listings.length} 筆賣場、{sellers} 家賣家。跳到：{sortedParts.map((p, i) => <>{i > 0 && '、'}<a href={`#${p.id}`}>{p.data.name}</a></>)}</p></nav>
+      {sortedParts.map((part) => {
+        const rows = listingsFor(part.id);
+        return <section class="section anchor-section part" id={part.id} aria-labelledby={`${part.id}-title`}>
+          <p class="eyebrow">{groupLabels[part.data.group]}</p>
+          <h2 id={`${part.id}-title`}>{part.data.name}</h2>
+          <p>{part.data.use}</p>
+          {part.data.tips.length > 0 && <div class="inset"><h3>選購重點</h3><ul>{part.data.tips.map((t) => <li>{t.text}<SourceList sources={t.sources} collapsed summary="來源" /></li>)}</ul></div>}
+          {rows.length ? <div class="table-wrap"><table class="responsive-table parts-table"><thead><tr><th scope="col">商品</th><th scope="col">規格／包裝</th><th scope="col">價格</th><th scope="col">單價</th><th scope="col">賣家</th><th scope="col">產地（廠商宣稱）</th><th scope="col">查價日期</th></tr></thead><tbody>{rows.map((l) => <tr>
+            <td data-label="商品"><a href={l.data.url} rel="noopener noreferrer">{l.data.title}</a>{l.data.brand && <small class="meta"> · {l.data.brand}</small>}</td>
+            <td data-label="規格／包裝">{l.data.spec}（{l.data.pack_qty.toLocaleString('zh-TW')} {unitLabels[l.data.pack_unit]}）</td>
+            <td data-label="價格">NT$ {l.data.price_twd.toLocaleString('zh-TW')}</td>
+            <td data-label="單價"><strong>{unitPrice(l.data.price_twd, l.data.pack_qty)}</strong>／{unitLabels[l.data.pack_unit]}</td>
+            <td data-label="賣家">{l.data.seller}</td>
+            <td data-label="產地（廠商宣稱）">{l.data.origin_quote ? <span title="賣場頁面原文">「{l.data.origin_quote}」</span> : <span class="muted-inline">未標示</span>}</td>
+            <td data-label="查價日期">{l.data.captured_at.toLocaleDateString('zh-TW')}</td>
+          </tr>)}</tbody></table></div> : <p class="muted-inline">目前沒有可核對價格的台灣賣場資料。</p>}
+        </section>;
+      })}
+    </> : <EmptyState title="零件資料整理中" />}
+
+    <section class="section" aria-labelledby="where-title">
+      <h2 id="where-title">還找不到？</h2>
+      <p>可以到<a href={href('/buy/')}>店家目錄</a>依品類與縣市找台灣的 3D 列印、電子與五金店家，或到<a href={href('/makerspaces/')}>自造空間</a>詢問在地工具與材料。</p>
+    </section>
+  </div>
+</Base>

@@ -1,0 +1,201 @@
+- id: mastech-pla-plus-pro-basic-1kg
+  brand_id: mastech
+  product: Mastech 達億 PLA+ PRO BASIC 1.75mm 1kg
+  material: PLA
+  weight_g: 1000
+  seller: 達億3D列印官方商店
+  url: https://mastech3d.shopstore.tw/item/69546807637a7e048
+  method: html-pattern
+  pattern: 'id="special_price"[^>]*>\s*([\d,]+)'
+  weight_quote: '每卷重量 1kg'
+  extracted_price: 588
+  accessed: '2026-12-02'
+
+- id: ping-super-pla-1kg
+  brand_id: ping
+  product: PING Super PLA 1.75mm 1kg
+  material: PLA
+  weight_g: 1000
+  seller: PING 3D PRINTER 官方商店
+  url: https://ping3dp.waca.ec/product/detail/1564661/PING-Super-PLA-Filament-1kg
+  method: json-ld
+  weight_quote: '線徑／重量 1.75 mm／1 kg'
+  extracted_price: 850
+  accessed: '2026-12-02'
+
+- id: spidermaker-high-gloss-pla-black-1kg
+  brand_id: spidermaker
+  product: SpiderMaker 高光 PLA 2.0 隕鐵黑 1.75mm 1kg
+  material: PLA
+  weight_g: 1000
+  seller: SpiderMaker 官方商店
+  url: https://www.3dspidermaker.com/zh-hant/products/high-gloss-pla-filament-meteorite-black-v2-1
+  method: json-ld
+  weight_quote: '線材淨重 1kg'
+  extracted_price: 690
+  accessed: '2026-12-02'
+
+- id: spidermaker-petg-black-1kg
+  brand_id: spidermaker
+  product: SpiderMaker PETG 碳黑 1.75mm 1kg
+  material: PETG
+  weight_g: 1000
+  seller: SpiderMaker 官方商店
+  url: https://www.3dspidermaker.com/zh-hant/products/petg-black
+  method: json-ld
+  weight_quote: '線材淨重 1kg'
+  extracted_price: 590
+  accessed: '2026-12-02'
+
+- id: spidermaker-tpe-black-500g
+  brand_id: spidermaker
+  product: SpiderMaker SpiderFlex TPE 碳黑 1.75mm 500g
+  material: TPE
+  weight_g: 500
+  seller: SpiderMaker 官方商店
+  url: https://www.3dspidermaker.com/zh-hant/products/spiderflex-tpe-3dp-filament-coal-black
+  method: json-ld
+  weight_quote: '[重量] 500g'
+  extracted_price: 890
+  accessed: '2026-12-02'
+
+- id: botfeeder-neo-pla-3dmart
+  brand_id: botfeeder
+  product: BotFeeder neo-PLA 1.75mm 1kg
+  material: PLA
+  weight_g: 1000
+  seller: 3DMart 三帝瑪
+  url: https://3dmart.com.tw/products/botfeeder-neo-pla-series-175
+  data_url: https://3dmart.com.tw/products/botfeeder-neo-pla-series-175.json
+  method: shopify
+  weight_quote: '1.75mm 淨重 1 kg'
+  extracted_price: 400
+  accessed: '2026-12-02'
+
+- id: bambu-pla-basic-spool-3dmart
+  brand_id: bambu-lab
+  product: Bambu Lab PLA Basic 1.75mm 1kg（有料盤）
+  material: PLA
+  weight_g: 1000
+  seller: 3DMart 三帝瑪
+  url: https://3dmart.com.tw/products/bambu-lab-pla-filament-series
+  data_url: https://3dmart.com.tw/products/bambu-lab-pla-filament-series.json
+  method: shopify
+  variant: 有料盤
+  weight_quote: '線材淨重 1 公斤'
+  extracted_price: 450
+  accessed: '2026-12-02'
+
+- id: bambu-pla-matte-3dmart
+  brand_id: bambu-lab
+  product: Bambu Lab PLA Matte 1.75mm 1kg（有捲軸）
+  material: PLA
+  weight_g: 1000
+  seller: 3DMart 三帝瑪
+  url: https://3dmart.com.tw/products/bambu-lab-pla-matte-filament-series
+  data_url: https://3dmart.com.tw/products/bambu-lab-pla-matte-filament-series.json
+  method: shopify
+  weight_quote: '線材淨重 1 公斤'
+  extracted_price: 450
+  accessed: '2026-12-02'
+
+- id: bambu-pla-glow-3dpbase
+  brand_id: bambu-lab
+  product: Bambu Lab PLA Glow 夜光 1.75mm 1kg
+  material: PLA
+  weight_g: 1000
+  seller: 3D 列印基地站
+  url: https://www.3dpbase.com/shop/bambu-pla-glow/
+  data_url: https://www.3dpbase.com/wp-json/wc/store/v1/products/10162
+  method: woocommerce
+  weight_quote: '💡商品重量:1kg(淨重)'
+  extracted_price: 600
+  accessed: '2026-12-02'
+
+- id: colorfabb-woodfill-600g-3dmart
+  brand_id: colorfabb
+  product: ColorFabb WoodFill Fine 精緻仿木 2.85mm 600g
+  material: PLA/PHA
+  weight_g: 600
+  seller: 3DMart 三帝瑪
+  url: https://3dmart.com.tw/products/colorfabb-woodfill
+  data_url: https://3dmart.com.tw/products/colorfabb-woodfill.json
+  method: shopify
+  weight_quote: '淨重 Net Weight 0.6KG'
+  extracted_price: 2080
+  accessed: '2026-12-02'
+
+- id: colorfabb-corkfill-650g-3dmart
+  brand_id: colorfabb
+  product: ColorFabb Corkfill 軟木色 2.85mm 650g
+  material: PLA
+  weight_g: 650
+  seller: 3DMart 三帝瑪
+  url: https://3dmart.com.tw/products/colorfabb-corkfill
+  data_url: https://3dmart.com.tw/products/colorfabb-corkfill.json
+  method: shopify
+  weight_quote: '淨重 Net Weight 650g'
+  extracted_price: 1850
+  accessed: '2026-12-02'
+
+- id: prusament-pla-1kg-realfun
+  brand_id: prusament
+  product: Prusament PLA 1kg
+  material: PLA
+  weight_g: 1000
+  seller: 睿坊國際 RealFun
+  url: https://realfun3d.com/product/%e3%80%90prusa-fdm%e3%80%91prusament-pla%ef%bc%8c1kg/
+  data_url: https://realfun3d.com/wp-json/wc/store/v1/products/3509
+  method: woocommerce
+  weight_quote: '【Prusa FDM】Prusament PLA，1KG'
+  extracted_price: 1500
+  accessed: '2026-12-02'
+
+- id: prusament-asa-850g-realfun
+  brand_id: prusament
+  product: Prusament ASA 850g
+  material: ASA
+  weight_g: 850
+  seller: 睿坊國際 RealFun
+  url: https://realfun3d.com/product/%e3%80%90prusa-fdm%e3%80%91prusament-asa%ef%bc%8c850g/
+  data_url: https://realfun3d.com/wp-json/wc/store/v1/products/3614
+  method: woocommerce
+  weight_quote: '【Prusa FDM】Prusament ASA，850g'
+  extracted_price: 1500
+  accessed: '2026-12-02'
+
+- id: raise3d-premium-pla-1kg-kiden
+  brand_id: raise3d
+  product: Raise3D Premium 高級 PLA 1kg
+  material: PLA
+  weight_g: 1000
+  seller: 起點設計 KIDEN DESIGN
+  url: https://shop.kidendesign.com/products/raise3d-premium-pla
+  method: json-ld
+  weight_quote: '重量: 1,000g'
+  extracted_price: 990
+  accessed: '2026-12-02'
+
+- id: sunlu-pla-1kg-ruten-fulai
+  brand_id: sunlu
+  product: SUNLU PLA 1.75mm 1kg（透明色）
+  material: PLA
+  weight_g: 1000
+  seller: 福來商行（露天市集）
+  url: https://www.ruten.com.tw/item/22507739094075/
+  method: json-ld
+  weight_quote: 'PLA/1KG/透明色'
+  extracted_price: 680
+  accessed: '2026-12-02'
+
+- id: kexcelled-petg-1kg-ruten-3dex
+  brand_id: kexcelled
+  product: Kexcelled PETG 1.75mm 1kg
+  material: PETG
+  weight_g: 1000
+  seller: 3DEX 三德列印（露天市集）
+  url: https://www.ruten.com.tw/item/21632270583009/
+  method: json-ld
+  weight_quote: 'PETG 1.75mm 1KG'
+  extracted_price: 700
+  accessed: '2026-12-02'
