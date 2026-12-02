@@ -107,10 +107,15 @@
     sources: []
     note: 官方商店與登記資料沒有明述母公司或最終所有權。
   manufacturing:
-    value: null
-    evidence: unknown
-    sources: []
-    note: 研究初稿曾記為「廠商宣稱台灣生產」，但總編輯複查 PLA 商品頁時只看到頁尾「Designed in Taiwan」（設計地，不是製造地），未找到「台灣製造」字樣，因此改列為未查到。
+    value:
+    - TW
+    evidence: claim
+    sources:
+    - url: https://shop.qts.tw/
+      title: QTS 品測科技官方商店首頁
+      accessed: '2026-12-02'
+      quote: 從原料到生產，我們堅持台灣製造，嚴格把關每一個環節
+    note: 品牌首頁的整體自述（涵蓋樹脂與線材）；PLA 商品頁頁尾只寫「Designed in Taiwan」。尚未找到獨立的產地驗證。
   hq_country:
     value: TW
     evidence: verified
@@ -1622,4 +1627,555 @@
       title: 露天市集 — TPU 耗材搜尋結果（含 KINGROON）
       accessed: '2026-12-02'
     note: 平台或零售刊登只代表調查日買得到，不代表原廠授權。
+  last_verified: '2026-12-02'
+- id: botfeeder
+  name: BotFeeder
+  website: https://www.botfeeder.com.tw/
+  segment: tw-company
+  summary: 桃園龜山的領先顏料色母廠股份有限公司的自創線材品牌，官網強調耗材、捲軸到包裝都在台灣生產。
+  company:
+    value:
+      legal_name: 領先顏料色母廠股份有限公司
+      registry_id: '12273672'
+      location: 桃園市龜山區
+    evidence: verified
+    sources:
+    - url: https://data.gcis.nat.gov.tw/od/data/api/5F64D864-61CB-4D0D-8AD9-492047CC1EA6?$format=json&$filter=Business_Accounting_NO%20eq%2012273672&$skip=0&$top=1
+      title: 經濟部商工行政資料開放平臺 — 公司登記基本資料（領先顏料色母廠股份有限公司，統一編號 12273672）
+      accessed: '2026-12-02'
+      publisher: 經濟部商業發展署
+      quote: 領先顏料色母廠股份有限公司｜核准設立
+    - url: https://www.botfeeder.com.tw/
+      title: BotFeeder 官方網站
+      accessed: '2026-12-02'
+      quote: 總公司 領先顏料色母廠股份有限公司 33353桃園市龜山區振興路1100號
+  parent:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 官方頁未明述母公司或最終所有權。
+  manufacturing:
+    value:
+    - TW
+    evidence: claim
+    sources:
+    - url: https://www.botfeeder.com.tw/
+      title: BotFeeder 官方網站
+      accessed: '2026-12-02'
+      quote: 所有產品從耗材、捲軸、真空袋、紙箱皆為台灣生產製造
+    note: 廠商自述，尚未找到獨立的產地驗證。
+  hq_country:
+    value: TW
+    evidence: verified
+    sources:
+    - url: https://data.gcis.nat.gov.tw/od/data/api/5F64D864-61CB-4D0D-8AD9-492047CC1EA6?$format=json&$filter=Business_Accounting_NO%20eq%2012273672&$skip=0&$top=1
+      title: 經濟部商工行政資料開放平臺 — 公司登記基本資料（領先顏料色母廠股份有限公司，統一編號 12273672）
+      accessed: '2026-12-02'
+      publisher: 經濟部商業發展署
+      quote: 領先顏料色母廠股份有限公司｜核准設立
+  materials:
+    value:
+    - PLA
+    - PETG
+    - ABS
+    - TPU
+    evidence: claim
+    sources:
+    - url: https://www.botfeeder.com.tw/
+      title: BotFeeder 官方網站
+      accessed: '2026-12-02'
+    note: 官網另列夜光、反光、抗靜電等特殊線材；柔性線材以 TPU 歸類。
+  tw_channels:
+  - name: BotFeeder 官方網站
+    url: https://www.botfeeder.com.tw/
+    kind: official-store
+    sources:
+    - url: https://www.botfeeder.com.tw/
+      title: BotFeeder 官方網站
+      accessed: '2026-12-02'
+  - name: 3DMart 三帝瑪
+    url: https://3dmart.com.tw/products/botfeeder-neo-pla-series-175
+    kind: retailer
+    sources:
+    - url: https://3dmart.com.tw/products/botfeeder-neo-pla-series-175
+      title: BotFeeder Neo PLA 系列 1.75mm－3DMart
+      accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: colormatrix
+  name: Color Matrix
+  name_zh: 彩家科技
+  website: https://www.colormatrix3d.tw/
+  segment: tw-company
+  summary: 臺中的彩家科技有限公司經營的線材品牌，也販售列印機維修零件；官網稱堅持「安全、環保、台灣製造」。
+  company:
+    value:
+      legal_name: 彩家科技有限公司
+      registry_id: '54882748'
+      location: 臺中市北區
+    evidence: verified
+    sources:
+    - url: https://data.gcis.nat.gov.tw/od/data/api/5F64D864-61CB-4D0D-8AD9-492047CC1EA6?$format=json&$filter=Business_Accounting_NO%20eq%2054882748&$skip=0&$top=1
+      title: 經濟部商工行政資料開放平臺 — 公司登記基本資料（彩家科技有限公司，統一編號 54882748）
+      accessed: '2026-12-02'
+      publisher: 經濟部商業發展署
+      quote: 彩家科技有限公司｜核准設立
+    - url: https://www.colormatrix3d.tw/
+      title: Color Matrix 彩家科技官方網站
+      accessed: '2026-12-02'
+  parent:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 官方頁未明述母公司或最終所有權。
+  manufacturing:
+    value:
+    - TW
+    evidence: claim
+    sources:
+    - url: https://www.colormatrix3d.tw/
+      title: Color Matrix 彩家科技官方網站
+      accessed: '2026-12-02'
+      quote: 從原料的挑選、生產的過程、到最後包裝的方式,我們都堅持「安全、環保、台灣製造」
+    note: 廠商自述，尚未找到獨立的產地驗證。
+  hq_country:
+    value: TW
+    evidence: verified
+    sources:
+    - url: https://data.gcis.nat.gov.tw/od/data/api/5F64D864-61CB-4D0D-8AD9-492047CC1EA6?$format=json&$filter=Business_Accounting_NO%20eq%2054882748&$skip=0&$top=1
+      title: 經濟部商工行政資料開放平臺 — 公司登記基本資料（彩家科技有限公司，統一編號 54882748）
+      accessed: '2026-12-02'
+      publisher: 經濟部商業發展署
+      quote: 彩家科技有限公司｜核准設立
+  materials:
+    value:
+    - PLA
+    - PETG
+    - PET
+    - TPE
+    evidence: claim
+    sources:
+    - url: https://www.colormatrix3d.tw/collections/%E7%B7%9A%E6%9D%90
+      title: 線材－Color Matrix 彩家科技
+      accessed: '2026-12-02'
+  tw_channels:
+  - name: Color Matrix 官方網店
+    url: https://www.colormatrix3d.tw/collections/%E7%B7%9A%E6%9D%90
+    kind: official-store
+    sources:
+    - url: https://www.colormatrix3d.tw/collections/%E7%B7%9A%E6%9D%90
+      title: 線材－Color Matrix 彩家科技
+      accessed: '2026-12-02'
+  notes: 登記地為臺中市北區；官網列出的銷售據點在西屯與豐原。
+  last_verified: '2026-12-02'
+- id: ping
+  name: PING
+  website: https://ping3dp.waca.ec/
+  segment: tw-company
+  summary: 臺中外埔的聯造實業有限公司經營的 3D 列印商店與線材品牌，販售 Super PLA、HF-PLA、PETG、TPE、PVA 等。
+  company:
+    value:
+      legal_name: 聯造實業有限公司
+      registry_id: '24827240'
+      location: 臺中市外埔區
+    evidence: verified
+    sources:
+    - url: https://data.gcis.nat.gov.tw/od/data/api/5F64D864-61CB-4D0D-8AD9-492047CC1EA6?$format=json&$filter=Business_Accounting_NO%20eq%2024827240&$skip=0&$top=1
+      title: 經濟部商工行政資料開放平臺 — 公司登記基本資料（聯造實業有限公司，統一編號 24827240）
+      accessed: '2026-12-02'
+      publisher: 經濟部商業發展署
+      quote: 聯造實業有限公司｜核准設立
+    - url: https://ping3dp.waca.ec/product/detail/1564661
+      title: PING Super PLA 1kg－PING 官方商店
+      accessed: '2026-12-02'
+      quote: 聯造實業有限公司 統一編號 24827240
+  parent:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 官方頁未明述母公司或最終所有權。
+  manufacturing:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 官方線材分類與 Super PLA 商品頁未見線材產地；商店的「台灣製造」分類指的是列印機，不能套用到線材。
+  hq_country:
+    value: TW
+    evidence: verified
+    sources:
+    - url: https://data.gcis.nat.gov.tw/od/data/api/5F64D864-61CB-4D0D-8AD9-492047CC1EA6?$format=json&$filter=Business_Accounting_NO%20eq%2024827240&$skip=0&$top=1
+      title: 經濟部商工行政資料開放平臺 — 公司登記基本資料（聯造實業有限公司，統一編號 24827240）
+      accessed: '2026-12-02'
+      publisher: 經濟部商業發展署
+      quote: 聯造實業有限公司｜核准設立
+  materials:
+    value:
+    - PLA
+    - PETG
+    - TPE
+    - PVA
+    evidence: claim
+    sources:
+    - url: https://ping3dp.waca.ec/category/139107
+      title: PING 3D 列印線材分類
+      accessed: '2026-12-02'
+  tw_channels:
+  - name: PING 官方商店
+    url: https://ping3dp.waca.ec/category/139107
+    kind: official-store
+    sources:
+    - url: https://ping3dp.waca.ec/category/139107
+      title: PING 3D 列印線材分類
+      accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: mastech
+  name: Mastech
+  name_zh: 達億
+  website: https://www.mastech3d.com/
+  segment: tw-company
+  summary: 新北市的達億新創有限公司（達億 3D 列印）除代理設備外，也販售自有的 PLA+ PRO 系列線材。
+  company:
+    value:
+      legal_name: 達億新創有限公司
+      registry_id: '54288043'
+      location: 新北市中和區
+    evidence: verified
+    sources:
+    - url: https://data.gcis.nat.gov.tw/od/data/api/5F64D864-61CB-4D0D-8AD9-492047CC1EA6?$format=json&$filter=Business_Accounting_NO%20eq%2054288043&$skip=0&$top=1
+      title: 經濟部商工行政資料開放平臺 — 公司登記基本資料（達億新創有限公司，統一編號 54288043）
+      accessed: '2026-12-02'
+      publisher: 經濟部商業發展署
+      quote: 達億新創有限公司｜核准設立
+    - url: https://www.mastech3d.com/about
+      title: 關於達億－Mastech 達億 3D 列印
+      accessed: '2026-12-02'
+      quote: 達億3D列印（Mastech，達億新創有限公司）
+  parent:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 官方頁未明述母公司或最終所有權。
+  manufacturing:
+    value: null
+    evidence: unknown
+    sources: []
+    note: PLA+ PRO 商品頁未列產地；「台灣在地出貨」是出貨地，不是製造地。
+  hq_country:
+    value: TW
+    evidence: verified
+    sources:
+    - url: https://data.gcis.nat.gov.tw/od/data/api/5F64D864-61CB-4D0D-8AD9-492047CC1EA6?$format=json&$filter=Business_Accounting_NO%20eq%2054288043&$skip=0&$top=1
+      title: 經濟部商工行政資料開放平臺 — 公司登記基本資料（達億新創有限公司，統一編號 54288043）
+      accessed: '2026-12-02'
+      publisher: 經濟部商業發展署
+      quote: 達億新創有限公司｜核准設立
+  materials:
+    value:
+    - PLA
+    evidence: claim
+    sources:
+    - url: https://www.mastech3d.com/3d-printing-filament
+      title: 3D 列印線材－Mastech 達億 3D 列印
+      accessed: '2026-12-02'
+      quote: 達億販售自有的 PLA+ PRO 系列
+    note: 自有線材為 PLA+ PRO 系列（Basic、Matte、Silk）。
+  tw_channels:
+  - name: 達億官方網站
+    url: https://www.mastech3d.com/3d-printing-filament
+    kind: official-store
+    sources:
+    - url: https://www.mastech3d.com/3d-printing-filament
+      title: 3D 列印線材－Mastech 達億 3D 列印
+      accessed: '2026-12-02'
+      quote: 達億販售自有的 PLA+ PRO 系列
+  notes: 商工登記地址在中和區；官網介紹寫位於新北市三重。
+  last_verified: '2026-12-02'
+- id: phrozen
+  name: Phrozen
+  name_zh: 普羅森
+  website: https://phrozen3d.com.tw/
+  segment: tw-company
+  summary: 新竹的普羅森科技股份有限公司以光固化列印機聞名，也推出 FDM 列印機與 PLA、ASA 線材。
+  company:
+    value:
+      legal_name: 普羅森科技股份有限公司
+      registry_id: '45102571'
+      location: 新竹市香山區
+    evidence: verified
+    sources:
+    - url: https://data.gcis.nat.gov.tw/od/data/api/5F64D864-61CB-4D0D-8AD9-492047CC1EA6?$format=json&$filter=Business_Accounting_NO%20eq%2045102571&$skip=0&$top=1
+      title: 經濟部商工行政資料開放平臺 — 公司登記基本資料（普羅森科技股份有限公司，統一編號 45102571）
+      accessed: '2026-12-02'
+      publisher: 經濟部商業發展署
+      quote: 普羅森科技股份有限公司｜核准設立
+    - url: https://phrozen3d.com.tw/products/fdm-filament-standard-pla-tough
+      title: Phrozen 韌性 PLA 3D 列印線材－普羅森科技
+      accessed: '2026-12-02'
+  parent:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 官方頁未明述母公司或最終所有權。
+  manufacturing:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 官方線材分類與 PLA 商品頁未列產地；公司有工廠登記也不能證明線材在該廠生產。
+  hq_country:
+    value: TW
+    evidence: verified
+    sources:
+    - url: https://data.gcis.nat.gov.tw/od/data/api/5F64D864-61CB-4D0D-8AD9-492047CC1EA6?$format=json&$filter=Business_Accounting_NO%20eq%2045102571&$skip=0&$top=1
+      title: 經濟部商工行政資料開放平臺 — 公司登記基本資料（普羅森科技股份有限公司，統一編號 45102571）
+      accessed: '2026-12-02'
+      publisher: 經濟部商業發展署
+      quote: 普羅森科技股份有限公司｜核准設立
+  materials:
+    value:
+    - PLA
+    - ASA
+    evidence: claim
+    sources:
+    - url: https://phrozen3d.com.tw/collections/filaments
+      title: FDM 3D 列印線材－Phrozen
+      accessed: '2026-12-02'
+    note: 含高速 PLA、絲綢 PLA、韌性 PLA。
+  tw_channels:
+  - name: Phrozen 官方網站
+    url: https://phrozen3d.com.tw/collections/filaments
+    kind: official-store
+    sources:
+    - url: https://phrozen3d.com.tw/collections/filaments
+      title: FDM 3D 列印線材－Phrozen
+      accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: pancolour
+  name: Pancolour
+  name_zh: 磐采
+  website: https://pancolourink.com/
+  segment: tw-company
+  summary: 桃園龜山的磐采股份有限公司經營的線材品牌，產品含 PLA、PETG 與碳纖 PETG，主要在官方蝦皮商城販售。
+  company:
+    value:
+      legal_name: 磐采股份有限公司
+      registry_id: '16705686'
+      location: 桃園市龜山區
+    evidence: verified
+    sources:
+    - url: https://data.gcis.nat.gov.tw/od/data/api/5F64D864-61CB-4D0D-8AD9-492047CC1EA6?$format=json&$filter=Business_Accounting_NO%20eq%2016705686&$skip=0&$top=1
+      title: 經濟部商工行政資料開放平臺 — 公司登記基本資料（磐采股份有限公司，統一編號 16705686）
+      accessed: '2026-12-02'
+      publisher: 經濟部商業發展署
+      quote: 磐采股份有限公司｜核准設立
+    - url: https://pancolourink.com/
+      title: Pancolour 磐采官方網站
+      accessed: '2026-12-02'
+      quote: 'Tax ID No.: 16705686'
+  parent:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 官方頁未明述母公司或最終所有權。
+  manufacturing:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 研究代理人回報官方蝦皮商城寫有「台灣製造」，但該頁無法以自動方式開啟複核，暫列未查到。
+  hq_country:
+    value: TW
+    evidence: verified
+    sources:
+    - url: https://data.gcis.nat.gov.tw/od/data/api/5F64D864-61CB-4D0D-8AD9-492047CC1EA6?$format=json&$filter=Business_Accounting_NO%20eq%2016705686&$skip=0&$top=1
+      title: 經濟部商工行政資料開放平臺 — 公司登記基本資料（磐采股份有限公司，統一編號 16705686）
+      accessed: '2026-12-02'
+      publisher: 經濟部商業發展署
+      quote: 磐采股份有限公司｜核准設立
+  materials:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 產品清單在蝦皮商城，本站無法自動複核，暫不列出。
+  tw_channels: []
+  last_verified: '2026-12-02'
+- id: yinjiang
+  name: 印匠の糸
+  website: https://www.86duino.com/?lang=zh&page_id=12278
+  segment: tw-company
+  summary: 86Duino 系列旗下的 PLA 線材，官網稱全程台灣生產、原料採用 NatureWorks 4032D。
+  company:
+    value:
+      legal_name: DMP Electronics INC.
+      location: 新北市（官網英文地址：New Taipei Industrial Park）
+    evidence: claim
+    sources:
+    - url: https://www.86duino.com/?lang=zh&page_id=12278
+      title: 印匠の糸－86Duino
+      accessed: '2026-12-02'
+      quote: Wugong 5th Rd., New Taipei Industrial Park,New Taipei City 248020,Taiwan … DMP Electronics INC.
+    note: 官網頁尾只列英文公司名；本站未找到能直接對應中文登記名稱與統一編號的官方來源，因此不列統一編號。
+  parent:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 官方頁未明述母公司或最終所有權。
+  manufacturing:
+    value:
+    - TW
+    evidence: claim
+    sources:
+    - url: https://www.86duino.com/?lang=zh&page_id=12278
+      title: 印匠の糸－86Duino
+      accessed: '2026-12-02'
+      quote: 印匠の糸全程台灣生產製造，原料採用美國NatureWorks 4032D
+    note: 廠商自述，尚未找到獨立的產地驗證。
+  hq_country:
+    value: TW
+    evidence: claim
+    sources:
+    - url: https://www.86duino.com/?lang=zh&page_id=12278
+      title: 印匠の糸－86Duino
+      accessed: '2026-12-02'
+    note: 依官網頁尾的台灣地址。
+  materials:
+    value:
+    - PLA
+    evidence: claim
+    sources:
+    - url: https://www.86duino.com/?lang=zh&page_id=12278
+      title: 印匠の糸－86Duino
+      accessed: '2026-12-02'
+  tw_channels:
+  - name: ONION3D
+    url: https://www.onion3d.com/products/%E5%8D%B0%E5%8C%A0%E7%B3%BBpla1-75mm-3d%E5%88%97%E5%8D%B0%E7%B7%9A%E6%9D%90%E5%9F%BA%E6%9C%AC%E8%89%B2-1kg-%E5%8F%B0%E7%81%A3%E8%A3%BD%E9%80%A0-3d%E8%80%97%E6%9D%90-pla%E7%B7%9A%E6%9D%90
+    kind: retailer
+    sources:
+    - url: https://www.onion3d.com/products/%E5%8D%B0%E5%8C%A0%E7%B3%BBpla1-75mm-3d%E5%88%97%E5%8D%B0%E7%B7%9A%E6%9D%90%E5%9F%BA%E6%9C%AC%E8%89%B2-1kg-%E5%8F%B0%E7%81%A3%E8%A3%BD%E9%80%A0-3d%E8%80%97%E6%9D%90-pla%E7%B7%9A%E6%9D%90
+      title: 印匠系 PLA 基本色 1kg－ONION3D
+      accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: iwintech
+  name: IWin Tech
+  name_zh: 艾瑩科技
+  website: https://iwintech-ddm.com/
+  segment: tw-company
+  summary: 桃園的艾瑩科技有限公司販售自有標示的 PETG 與 PA12 線材，商品頁稱台灣生產製造。
+  company:
+    value:
+      legal_name: 艾瑩科技有限公司
+      registry_id: '54056579'
+      location: 桃園市桃園區
+    evidence: verified
+    sources:
+    - url: https://data.gcis.nat.gov.tw/od/data/api/5F64D864-61CB-4D0D-8AD9-492047CC1EA6?$format=json&$filter=Business_Accounting_NO%20eq%2054056579&$skip=0&$top=1
+      title: 經濟部商工行政資料開放平臺 — 公司登記基本資料（艾瑩科技有限公司，統一編號 54056579）
+      accessed: '2026-12-02'
+      publisher: 經濟部商業發展署
+      quote: 艾瑩科技有限公司｜核准設立
+    - url: https://iwintech-ddm.com/
+      title: IWin Tech 艾瑩科技官方網站
+      accessed: '2026-12-02'
+  parent:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 官方頁未明述母公司或最終所有權。
+  manufacturing:
+    value:
+    - TW
+    evidence: claim
+    sources:
+    - url: https://iwintech-ddm.com/product/%E9%AB%98%E9%9F%8C%E6%80%A7%E3%80%81%E9%AB%98%E5%BC%B7%E5%BA%A6%E3%80%81%E8%80%90%E6%BA%AB%E6%80%A7%E8%89%AF%E5%A5%BD-petg-3d%E5%88%97%E5%8D%B0%E7%B7%9A%E6%9D%901-75mm-1kg/
+      title: PETG 3D 列印線材 1.75mm 1kg－艾瑩科技
+      accessed: '2026-12-02'
+      quote: 100%台灣生產製造
+    note: 出自 PETG 商品頁的廠商自述。
+  hq_country:
+    value: TW
+    evidence: verified
+    sources:
+    - url: https://data.gcis.nat.gov.tw/od/data/api/5F64D864-61CB-4D0D-8AD9-492047CC1EA6?$format=json&$filter=Business_Accounting_NO%20eq%2054056579&$skip=0&$top=1
+      title: 經濟部商工行政資料開放平臺 — 公司登記基本資料（艾瑩科技有限公司，統一編號 54056579）
+      accessed: '2026-12-02'
+      publisher: 經濟部商業發展署
+      quote: 艾瑩科技有限公司｜核准設立
+  materials:
+    value:
+    - PETG
+    - PA
+    evidence: claim
+    sources:
+    - url: https://iwintech-ddm.com/product/%E9%AB%98%E9%9F%8C%E6%80%A7%E3%80%81%E9%AB%98%E5%BC%B7%E5%BA%A6%E3%80%81%E8%80%90%E6%BA%AB%E6%80%A7%E8%89%AF%E5%A5%BD-petg-3d%E5%88%97%E5%8D%B0%E7%B7%9A%E6%9D%901-75mm-1kg/
+      title: PETG 3D 列印線材 1.75mm 1kg－艾瑩科技
+      accessed: '2026-12-02'
+    - url: https://iwintech-ddm.com/product/%E8%BC%95%E9%87%8F%E5%8C%96%E5%B0%BC%E9%BE%8Dpa12-3d%E5%88%97%E5%8D%B0%E7%B7%9A%E6%9D%901-75mm-500g-%E5%8E%9F%E8%89%B2%E9%80%8F%E6%98%8E/
+      title: PA12 3D 列印線材 1.75mm 500g－艾瑩科技
+      accessed: '2026-12-02'
+  tw_channels:
+  - name: 艾瑩科技官方網店
+    url: https://iwintech-ddm.com/product/%E9%AB%98%E9%9F%8C%E6%80%A7%E3%80%81%E9%AB%98%E5%BC%B7%E5%BA%A6%E3%80%81%E8%80%90%E6%BA%AB%E6%80%A7%E8%89%AF%E5%A5%BD-petg-3d%E5%88%97%E5%8D%B0%E7%B7%9A%E6%9D%901-75mm-1kg/
+    kind: official-store
+    sources:
+    - url: https://iwintech-ddm.com/product/%E9%AB%98%E9%9F%8C%E6%80%A7%E3%80%81%E9%AB%98%E5%BC%B7%E5%BA%A6%E3%80%81%E8%80%90%E6%BA%AB%E6%80%A7%E8%89%AF%E5%A5%BD-petg-3d%E5%88%97%E5%8D%B0%E7%B7%9A%E6%9D%901-75mm-1kg/
+      title: PETG 3D 列印線材 1.75mm 1kg－艾瑩科技
+      accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: 3dpw
+  name: 3DPW
+  name_zh: 祥貿科技
+  website: https://www.3dprow.com/
+  segment: tw-company
+  summary: 新北市的祥貿科技企業有限公司（3D Pro. Works）販售列印零件，以及自有標示的 PLA、ABS 線材。
+  company:
+    value:
+      legal_name: 祥貿科技企業有限公司
+      registry_id: '54731947'
+      location: 新北市永和區
+    evidence: verified
+    sources:
+    - url: https://data.gcis.nat.gov.tw/od/data/api/5F64D864-61CB-4D0D-8AD9-492047CC1EA6?$format=json&$filter=Business_Accounting_NO%20eq%2054731947&$skip=0&$top=1
+      title: 經濟部商工行政資料開放平臺 — 公司登記基本資料（祥貿科技企業有限公司，統一編號 54731947）
+      accessed: '2026-12-02'
+      publisher: 經濟部商業發展署
+      quote: 祥貿科技企業有限公司｜核准設立
+    - url: https://www.3dprow.com/pages/privacy
+      title: 隱私政策－3DPW 祥貿科技
+      accessed: '2026-12-02'
+      quote: '54731947'
+  parent:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 官方頁未明述母公司或最終所有權。
+  manufacturing:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 研究代理人只在蝦皮搜尋結果看到「台灣製造」商品標題，不是可固定引用的商品頁，暫列未查到。
+  hq_country:
+    value: TW
+    evidence: verified
+    sources:
+    - url: https://data.gcis.nat.gov.tw/od/data/api/5F64D864-61CB-4D0D-8AD9-492047CC1EA6?$format=json&$filter=Business_Accounting_NO%20eq%2054731947&$skip=0&$top=1
+      title: 經濟部商工行政資料開放平臺 — 公司登記基本資料（祥貿科技企業有限公司，統一編號 54731947）
+      accessed: '2026-12-02'
+      publisher: 經濟部商業發展署
+      quote: 祥貿科技企業有限公司｜核准設立
+  materials:
+    value:
+    - PLA
+    - ABS
+    evidence: claim
+    sources:
+    - url: https://www.3dprow.com/pages/about-us
+      title: 關於 3DPW 祥貿科技
+      accessed: '2026-12-02'
+      quote: 3DPW是3D Pro. Works之縮寫
+  tw_channels:
+  - name: 3DPW 官方網店
+    url: https://www.3dprow.com/
+    kind: official-store
+    sources:
+    - url: https://www.3dprow.com/pages/about-us
+      title: 關於 3DPW 祥貿科技
+      accessed: '2026-12-02'
+      quote: 3DPW是3D Pro. Works之縮寫
   last_verified: '2026-12-02'
