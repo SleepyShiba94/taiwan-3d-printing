@@ -16,6 +16,7 @@
     "data:courses": "node scripts/fetch-courses.mjs",
     "data:prices": "node scripts/fetch-prices.mjs",
     "data:registry": "node scripts/fetch-registry.mjs",
+    "data:ncc": "node scripts/fetch-ncc.mjs",
     "data:audit": "node scripts/audit.mjs",
     "test:scripts": "vitest run tests/scripts"
   },

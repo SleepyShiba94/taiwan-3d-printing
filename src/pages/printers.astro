@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import EmptyState from '../components/EmptyState.astro';
 import EvidenceBadge from '../components/EvidenceBadge.astro';
+import NccPanel from '../components/NccPanel.astro';
 import SourceList from '../components/SourceList.astro';
 import { channelKinds } from '../lib/labels';
 
@@ -14,7 +15,7 @@ const checklistSources = [
 ];
 ---
 
-<Base title="印表機通路、維修與保固" description="查找 3D 印表機品牌在台灣的銷售通路、維修與保固說明，分辨原廠名單與店家自稱代理。" canonicalPath="/printers/">
+<Base title="印表機通路、維修、保固與 NCC 審驗" description="查找 3D 印表機品牌在台灣的銷售通路、維修與保固說明，分辨原廠名單與店家自稱代理，並列出 NCC 審驗合格型號的申請廠商與製造廠商。" canonicalPath="/printers/">
   <div class="container page-shell"><header class="page-head"><p class="eyebrow">通路與售後</p><h1>印表機通路、維修與保固</h1><p class="lead">有販售不代表取得授權；在原廠經銷名單上，也不必然等於原廠授權維修中心。</p></header>
   {brands.length ? <div class="stack-list">{brands.map((brand) => <article class="card printer-card">
     <div class="section-head"><h2><a href={brand.data.website}>{brand.data.name}</a></h2>{brand.data.official_support_url && <a class="button secondary compact" href={brand.data.official_support_url}>原廠支援</a>}</div>
@@ -26,6 +27,7 @@ const checklistSources = [
       <section class="inset"><h3>維修服務</h3><p>{brand.data.service.value ?? '未查到可靠資料'}</p><EvidenceBadge evidence={brand.data.service.evidence} sources={brand.data.service.sources} note={brand.data.service.note} /></section>
       <section class="inset"><h3>保固</h3><p>{brand.data.warranty.value ?? '未查到可靠資料'}</p><EvidenceBadge evidence={brand.data.warranty.evidence} sources={brand.data.warranty.sources} note={brand.data.warranty.note} /></section>
     </div>
+    <NccPanel brandId={brand.id} brandName={brand.data.name} />
   </article>)}</div> : <EmptyState title="印表機通路與保固資料正在查證" />}
 
   <section class="section prose"><h2>送修前檢查清單</h2><ol class="checklist">

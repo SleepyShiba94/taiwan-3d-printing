@@ -45,6 +45,9 @@
       accessed: '2026-12-02'
     note: 這是台灣店家的條款，不等於原廠全球政策；實際以購買憑證與受理結果為準。
   last_verified: '2026-12-02'
+  ncc_brands:
+  - bambulab
+  - Bambu Lab
 - id: prusa
   name: Prusa Research
   website: https://www.prusa3d.com/
@@ -86,6 +89,9 @@
       accessed: '2026-12-02'
     note: 不能概括成所有 Prusa 機型的原廠政策。
   last_verified: '2026-12-02'
+  ncc_brands:
+  - Prusa
+  - Prusa Research
 - id: creality
   name: Creality（創想三維）
   website: https://www.creality.com/
@@ -120,6 +126,9 @@
     sources: []
     note: 未查到台灣專屬的原廠保固資料。
   last_verified: '2026-12-02'
+  ncc_brands:
+  - CREALITY
+  - CREALITY創想三維
 - id: anycubic
   name: Anycubic
   website: https://www.anycubic.com/
@@ -146,6 +155,8 @@
     sources: []
     note: 未查到台灣專屬保固資料。
   last_verified: '2026-12-02'
+  ncc_brands:
+  - Anycubic
 - id: elegoo
   name: ELEGOO
   website: https://www.elegoo.com/
@@ -173,6 +184,9 @@
     sources: []
     note: 原廠經銷頁未列台灣專屬保固期限，購買前請向經銷商按機型確認。
   last_verified: '2026-12-02'
+  ncc_brands:
+  - ELEGOO
+  - 智能派科技 elegoo
 - id: flashforge
   name: Flashforge（閃鑄）
   website: https://www.flashforge.com/
@@ -200,6 +214,8 @@
     sources: []
     note: 原廠頁未刊出台灣專屬保固期限。
   last_verified: '2026-12-02'
+  ncc_brands:
+  - Flashforge
 - id: sovol
   name: Sovol
   website: https://www.sovol3d.com/
@@ -227,6 +243,8 @@
       accessed: '2026-12-02'
     note: 這是退貨政策，不是保固期限；跨境退貨成本須依實際出貨地確認。
   last_verified: '2026-12-02'
+  ncc_brands:
+  - Sovol
 - id: qidi
   name: QIDI
   website: https://qidi3d.com/
@@ -254,6 +272,8 @@
       accessed: '2026-12-02'
     note: 向非明確授權的賣家購買前，請先確認是否符合保固範圍。
   last_verified: '2026-12-02'
+  ncc_brands:
+  - QIDI
 - id: snapmaker
   name: Snapmaker
   website: https://www.snapmaker.com/
@@ -301,6 +321,8 @@
     sources: []
     note: 台灣經銷商的保固與物流費用不能由原廠配送頁推定。
   last_verified: '2026-12-02'
+  ncc_brands:
+  - Snapmaker
 - id: xyzprinting
   name: XYZprinting（三緯）
   website: https://www.xyzprinting.com/zh-TW/
@@ -320,6 +342,8 @@
     sources: []
     note: 舊保固文件不能證明現行政策。
   last_verified: '2026-12-02'
+  ncc_brands:
+  - XYZprinting
 - id: raise3d
   name: Raise3D
   website: https://www.raise3d.com/
@@ -345,6 +369,8 @@
     sources: []
     note: 未由 Raise3D 官方經銷頁取得台灣專屬保固期限。
   last_verified: '2026-12-02'
+  ncc_brands:
+  - Raise3D
 - id: ultimaker
   name: UltiMaker
   website: https://ultimaker.com/
@@ -373,3 +399,6 @@
       accessed: '2026-12-02'
     note: 台灣店家條款，不等同全球所有通路的原廠保固。
   last_verified: '2026-12-02'
+  ncc_brands:
+  - Ultimaker
+  - UltiMaker

@@ -1,0 +1,39 @@
+---
+// NCC approvals of radio-equipped models for one printer brand (generated weekly by scripts/fetch-ncc.mjs).
+import EvidenceBadge from './EvidenceBadge.astro';
+import { ncc, nccFor, tally } from '../lib/ncc';
+
+interface Props { brandId: string; brandName: string }
+const { brandId, brandName } = Astro.props;
+const rows = nccFor(brandId);
+const applicants = tally(rows.map((r) => r.applicant));
+const makers = tally(rows.map((r) => r.manufacturer));
+const source = {
+  url: ncc.dataset.url,
+  title: `${ncc.dataset.title}（篩選廠牌：${brandName}）`,
+  publisher: ncc.dataset.publisher,
+  accessed: new Date(ncc.accessed),
+};
+const note = '申請廠商是向 NCC 申請審驗、負責在台合規的公司，可能是原廠、台灣進口商或代理商，不等於製造商，也不代表授權經銷或維修。製造廠商欄由申請者填報，近年多數紀錄未填。清單只涵蓋具 Wi-Fi、藍牙等無線功能的型號；同一型號可能有多筆。';
+---
+
+<section class="inset ncc-panel">
+  <h3>NCC 審驗合格型號（具無線功能）</h3>
+  {rows.length ? <>
+    <p>共 {rows.length} 筆。申請廠商：{applicants.map((a, i) => <>{i > 0 && '、'}{a.value}（{a.count} 筆）</>)}。{makers.length ? <>有填報製造廠商者：{makers.map((m, i) => <>{i > 0 && '、'}{m.value}（{m.count} 筆）</>)}。</> : '所有紀錄均未填報製造廠商。'}</p>
+    <details><summary>查看 {rows.length} 筆型號</summary>
+      <div class="table-wrap"><table class="responsive-table ncc-table">
+        <thead><tr><th scope="col">型號</th><th scope="col">設備名稱</th><th scope="col">申請廠商</th><th scope="col">製造廠商</th><th scope="col">審驗日期</th><th scope="col">認證號碼</th></tr></thead>
+        <tbody>{rows.map((r) => <tr>
+          <td data-label="型號">{r.model ?? '未列'}</td>
+          <td data-label="設備名稱">{r.device ?? '未列'}</td>
+          <td data-label="申請廠商">{r.applicant ?? '未列'}</td>
+          <td data-label="製造廠商">{r.manufacturer ?? <span class="muted-inline">未填報</span>}</td>
+          <td data-label="審驗日期">{r.approved ?? '未列'}</td>
+          <td data-label="認證號碼">{r.certificate ?? '未列'}{!r.valid && <small class="table-note">已失效</small>}</td>
+        </tr>)}</tbody>
+      </table></div>
+    </details>
+  </> : <p>NCC 清單中查無此廠牌的紀錄。可能是在台販售的型號沒有無線功能、以其他廠牌名稱申請，或尚未審驗；不能據此判斷是否合法販售。</p>}
+  <EvidenceBadge evidence="verified" sources={[source]} note={note} />
+</section>

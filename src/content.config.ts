@@ -62,6 +62,8 @@ const printerBrands = defineCollection({
     service: Fact(z.string().min(1)),
     warranty: Fact(z.string().min(1)),
     last_verified: date,
+    // Exact brand labels as written in the NCC approval list (scripts/fetch-ncc.mjs).
+    ncc_brands: z.array(z.string().min(1)).optional(),
   }),
 });
 

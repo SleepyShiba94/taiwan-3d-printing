@@ -927,12 +927,18 @@
   company:
     value:
       legal_name: Overture 3D Technologies LLC
-      location: 法定註冊地未於來源列出
+      location: 10777 Westheimer Rd Ste 159, Houston, Texas, 美國（官方網站所列公司地址）
     evidence: verified
     sources:
     - url: https://wiki.overture3d.com/pla_sds.pdf
       title: Overture — PLA Safety Data Sheet（PDF）
       accessed: '2026-12-02'
+    - url: https://overture3d.com/pages/contact-us
+      title: Overture 3D — Contact Us
+      accessed: '2026-12-02'
+      publisher: Overture 3D
+      quote: Overture 3D Technologies LLC, 10777 Westheimer Rd Ste 159 Houston,Texas,77042,United States
+    note: 官方網站列出的公司名稱與地址；未查到州政府公司登記，因此註冊州未知。
   parent:
     value: null
     evidence: unknown
@@ -944,10 +950,15 @@
     sources: []
     note: SDS 只提供公司身分與安全資料，未列實際製造國或工廠。
   hq_country:
-    value: null
-    evidence: unknown
-    sources: []
-    note: 官方來源未清楚列出公司所在地。
+    value: US
+    evidence: verified
+    sources:
+    - url: https://overture3d.com/pages/contact-us
+      title: Overture 3D — Contact Us
+      accessed: '2026-12-02'
+      publisher: Overture 3D
+      quote: Overture 3D Technologies LLC, 10777 Westheimer Rd Ste 159 Houston,Texas,77042,United States
+    note: 依官方網站所列公司地址；這是營運地址，不代表線材製造地或最終所有權。
   materials:
     value:
     - PLA

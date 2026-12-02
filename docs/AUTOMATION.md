@@ -5,7 +5,7 @@
 | 工作 | 檔案 | 排程 | 做什麼 |
 |---|---|---|---|
 | 部署 | `.github/workflows/deploy.yml` | push 到 `main`、手動、或由每週更新觸發 | 單元測試 → 建置（Zod schema 驗證所有資料）→ 站內連結檢查 → 發佈到 GitHub Pages |
-| 每週資料更新 | `.github/workflows/data-update.yml` | 每週一 10:00（台北） | 抓政府課程、抓價格、抓政府登記資料 → 建置驗證 → 有變動就 commit → 觸發部署 |
+| 每週資料更新 | `.github/workflows/data-update.yml` | 每週一 10:00（台北） | 抓政府課程、抓價格、抓政府登記資料、抓 NCC 審驗清單 → 建置驗證 → 有變動就 commit → 觸發部署 |
 | PR 檢查 | `.github/workflows/ci.yml` | 每個 pull request（含 Dependabot） | `npm run verify`（型別檢查、建置、站內連結、測試），不部署 |
 | 每月資料健檢 | `.github/workflows/data-audit.yml` | 每月 1 日 | 檢查所有來源網址、以統一編號核對台灣公司登記狀態、列出超過 180 天未重新查證的資料 → 更新 issue「資料健檢報告」 |
 
@@ -70,3 +70,11 @@ npm.cmd --cache .npm-cache exec --yes --package=node@22.23.4 -- node "C:\Program
 ## Dependabot
 
 `.github/dependabot.yml` 每月開一次合併的 npm 與 GitHub Actions 更新 PR，由 `ci.yml` 自動檢查。檢查通過再合併。
+
+## NCC 審驗合格型號（`npm run data:ncc`）
+
+- 來源：[電信設備審驗合格清單](https://data.gov.tw/dataset/5996)（國家通訊傳播委員會，約 11 萬筆，CSV 約 22 MB）。每次先查 dataset API 取得最新下載網址。
+- 以 `printer-brands.yaml` 的 `ncc_brands`（NCC 清單上的廠牌寫法）**完全比對**廠牌欄，不做模糊比對，避免把公司名稱含「創想」的手機商誤配。新增品牌或發現新寫法時，在 `ncc_brands` 補上即可。
+- 輸出 `src/data/generated/ncc.json`：型號、設備名稱、申請廠商、製造廠商（未填報則為 null）、審驗日期、認證號碼、是否有效。印表機頁的「NCC 審驗合格型號」區塊由此產生。
+- 解讀限制寫在頁面上：申請廠商不等於製造商或授權通路；製造廠商多數未填；只涵蓋具無線功能的型號。
+- 下載失敗時保留上一份檔案（不改日期），只在完全沒有舊檔時以非 0 結束。
