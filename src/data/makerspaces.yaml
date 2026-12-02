@@ -46,23 +46,18 @@
 - id: wda-north-maker
   name: 北分署物聯網創客基地
   city: 新北市
-  address: 新北市五股區五工五路 47 號 7 樓
-  access: certification
+  address: 新北市五股區五工五路 47 號
+  access: contact
   public_use:
-    value: 依申請書辦理空間與機台使用，設備含 Prusa MK4 等 FDM 機；須先申請，不是隨到隨印。
+    value: 基地提供設備支援、創業輔導與資源整合；報導中的創業者曾使用基地的 3D 列印機與雷射雕刻機打樣。使用資格與申請方式請洽基地。
     evidence: verified
     sources:
-    - url: https://ws.wda.gov.tw/Download.ashx?n=6ZmE5Lu2MV%2FlibXlrqLln7rlnLDnqbrplpPkvb%2FnlKjnlLPoq4vmm7gucGRm&u=LzAwMS9VcGxvYWQvMC9yZWxmaWxlLzkxMjcvNDE1LzZiY2VlYjFhLThhZDktNDM3NS05ZGU5LWM2YTIxM2I3Nzk5ZC5wZGY%3D%3D
-      title: 勞動力發展署北分署 — 創客基地空間使用申請書（PDF）
+    - url: https://www.1111.com.tw/news/jobns/159076
+      title: 1111 人力銀行新聞 — 北分署創客基地供三大核心一站式服務 助青年創業
       accessed: '2026-12-02'
-  fees:
-    value: 場地使用免費；耗材由使用者自備或依基地規定。
-    evidence: verified
-    sources:
-    - url: https://ws.wda.gov.tw/Download.ashx?n=6ZmE5Lu2MV%2FlibXlrqLln7rlnLDnqbrplpPkvb%2FnlKjnlLPoq4vmm7gucGRm&u=LzAwMS9VcGxvYWQvMC9yZWxmaWxlLzkxMjcvNDE1LzZiY2VlYjFhLThhZDktNDM3NS05ZGU5LWM2YTIxM2I3Nzk5ZC5wZGY%3D%3D
-      title: 勞動力發展署北分署 — 創客基地空間使用申請書（PDF）
-      accessed: '2026-12-02'
-  url: https://ws.wda.gov.tw/Download.ashx?n=6ZmE5Lu2MV%2FlibXlrqLln7rlnLDnqbrplpPkvb%2FnlKjnlLPoq4vmm7gucGRm&u=LzAwMS9VcGxvYWQvMC9yZWxmaWxlLzkxMjcvNDE1LzZiY2VlYjFhLThhZDktNDM3NS05ZGU5LWM2YTIxM2I3Nzk5ZC5wZGY%3D%3D
+      quote: 運用3D列印機和雷射雕刻機進行設計產品
+    note: 研究時引用的空間使用申請書連結已失效（404），因此不再列出收費資訊。
+  url: https://www.1111.com.tw/news/jobns/159076
   last_verified: '2026-12-02'
 - id: ntpc-wugu-innovation
   name: 新北市五股社會創新基地（創客空間）

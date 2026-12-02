@@ -117,40 +117,6 @@
     title: 勞動力發展署 — 115年度產業人才投資計畫政策性產業課程明細目錄（PDF）
     accessed: '2026-12-02'
   last_verified: '2026-12-02'
-- id: pidc-genai-3dprint-01
-  name: 生成式AI與影像判讀輔助之3D列印機器實作班第01期
-  provider: 財團法人塑膠工業技術發展中心
-  kind: government
-  city: 臺南市
-  start: '2026-08-15'
-  end: '2026-09-19'
-  hours: 36
-  fee_twd: 11870
-  status: ended
-  notes: 產業人才投資方案；作為費用參考。
-  url: https://ws.wda.gov.tw/Download.ashx?n=MTE15bm05bqm55Si5qWt5Lq65omN5oqV6LOH6KiI55Wr5pS%2F562W5oCn55Si5qWt6Kqy56iL5qC45a6a5piO57Sw6KGoLeWNl%2BWIhue9si5wZGY%3D%3D&u=LzAwMS9VcGxvYWQvMzExL3JlbGZpbGUvOTMzOC8xOTAxNTYvMTNjZjk1NDAtZTEyNS00YjBiLTkyMWQtOGE4MTc5N2M1YWJhLnBkZg%3D%3D
-  sources:
-  - url: https://ws.wda.gov.tw/Download.ashx?n=MTE15bm05bqm55Si5qWt5Lq65omN5oqV6LOH6KiI55Wr5pS%2F562W5oCn55Si5qWt6Kqy56iL5qC45a6a5piO57Sw6KGoLeWNl%2BWIhue9si5wZGY%3D%3D&u=LzAwMS9VcGxvYWQvMzExL3JlbGZpbGUvOTMzOC8xOTAxNTYvMTNjZjk1NDAtZTEyNS00YjBiLTkyMWQtOGE4MTc5N2M1YWJhLnBkZg%3D%3D
-    title: 勞動力發展署雲嘉南分署 — 115年度產業人才投資計畫政策性產業課程明細目錄（PDF）
-    accessed: '2026-12-02'
-  last_verified: '2026-12-02'
-- id: pidc-webcam-3dscan-01
-  name: Webcam×GAI影像式3D掃描與模型重建實務班第01期
-  provider: 財團法人塑膠工業技術發展中心
-  kind: government
-  city: 臺南市
-  start: '2026-08-16'
-  end: '2026-09-20'
-  hours: 36
-  fee_twd: 12000
-  status: ended
-  notes: 內容偏 3D 掃描與模型重建；產業人才投資方案。
-  url: https://ws.wda.gov.tw/Download.ashx?n=MTE15bm05bqm55Si5qWt5Lq65omN5oqV6LOH6KiI55Wr5pS%2F562W5oCn55Si5qWt6Kqy56iL5qC45a6a5piO57Sw6KGoLeWNl%2BWIhue9si5wZGY%3D%3D&u=LzAwMS9VcGxvYWQvMzExL3JlbGZpbGUvOTMzOC8xOTAxNTYvMTNjZjk1NDAtZTEyNS00YjBiLTkyMWQtOGE4MTc5N2M1YWJhLnBkZg%3D%3D
-  sources:
-  - url: https://ws.wda.gov.tw/Download.ashx?n=MTE15bm05bqm55Si5qWt5Lq65omN5oqV6LOH6KiI55Wr5pS%2F562W5oCn55Si5qWt6Kqy56iL5qC45a6a5piO57Sw6KGoLeWNl%2BWIhue9si5wZGY%3D%3D&u=LzAwMS9VcGxvYWQvMzExL3JlbGZpbGUvOTMzOC8xOTAxNTYvMTNjZjk1NDAtZTEyNS00YjBiLTkyMWQtOGE4MTc5N2M1YWJhLnBkZg%3D%3D
-    title: 勞動力發展署雲嘉南分署 — 115年度產業人才投資計畫政策性產業課程明細目錄（PDF）
-    accessed: '2026-12-02'
-  last_verified: '2026-12-02'
 - id: cycu-solidworks-3dprint-03
   name: SolidWorks AI輔助繪圖與3D列印建模班第03期
   provider: 中原大學推廣教育處
