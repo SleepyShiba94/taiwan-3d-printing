@@ -64,6 +64,7 @@ npm.cmd --cache .npm-cache exec --yes --package=node@22.23.4 -- node "C:\Program
 - 來源：經濟部商工行政資料開放平臺（公司基本資料、董監事資料）、[陸資來臺投資事業名錄](https://data.gov.tw/dataset/18431)、[僑外資、陸資來臺投資國內事業清冊](https://data.gov.tw/dataset/7075)、[登記工廠名錄](https://data.gov.tw/dataset/6569)（ZIP，約 10 萬筆）。data.gov.tw 的下載網址會隨每次更新改變，腳本每次先查 dataset API 取得最新網址。
 - **隱私**：董監事只保留由法人指派者（法人名稱、職稱、持股），不儲存任何個人姓名；工廠資料不保留負責人姓名。
 - 地址比對保留巷、弄、之號，避免把隔壁門牌誤判為同址。
+- **已知限制**：登記工廠名錄所在的 ida.gov.tw 會對 GitHub Actions 的海外 IP 回應 403（2026-12-02 測得；台灣網路正常）。此時腳本保留上次的工廠比對結果與其原本的比對日期（`datasets.factories.accessed`，頁面會顯示），其他三項來源照常更新。若要更新工廠資料，請在台灣網路環境本機執行 `npm run data:registry` 後 commit。用 `REGISTRY_SKIP_FACTORIES=1` 可測試此路徑。
 - 輸出 `src/data/generated/registry.json`，建置時以 Zod 驗證；任何資料集下載失敗或筆數異常偏少時以非 0 結束，不覆寫既有檔案。
 
 ## Dependabot

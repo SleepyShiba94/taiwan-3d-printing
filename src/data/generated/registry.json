@@ -11,7 +11,8 @@
       "title": "登記工廠名錄（工廠登記狀態為生產中）",
       "publisher": "經濟部產業發展署",
       "version": "11510",
-      "rows": 101527
+      "rows": 101527,
+      "accessed": "2026-12-02"
     },
     "prc": {
       "url": "https://data.gov.tw/dataset/18431",

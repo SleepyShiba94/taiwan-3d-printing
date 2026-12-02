@@ -32,7 +32,7 @@ const registrySchema = z.object({
   accessed: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   datasets: z.object({
     gcis: dataset,
-    factories: dataset.extend({ version: z.string(), rows: z.number() }),
+    factories: dataset.extend({ version: z.string(), rows: z.number(), accessed: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional() }),
     prc: dataset.extend({ coverage_until: z.string().nullable(), modified: z.string().nullable() }),
     foreign: dataset.extend({ modified: z.string().nullable() }),
   }),

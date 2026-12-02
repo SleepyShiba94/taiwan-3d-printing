@@ -8,6 +8,9 @@ const { company: c } = Astro.props;
 const d = registry.datasets;
 const accessed = new Date(registry.accessed);
 const src = (ds: { url: string; title: string; publisher: string }, quote?: string) => ({ url: ds.url, title: ds.title, publisher: ds.publisher, accessed, ...(quote ? { quote } : {}) });
+// The factory list can lag behind the other sources (its host refuses CI runners), so it carries its own date.
+const factoriesAccessedText = d.factories.accessed ?? registry.accessed;
+const factorySource = { ...src(d.factories), accessed: new Date(factoriesAccessedText) };
 const gcisSource = {
   url: `https://data.gcis.nat.gov.tw/od/data/api/5F64D864-61CB-4D0D-8AD9-492047CC1EA6?$format=json&$filter=Business_Accounting_NO%20eq%20${c.registry_id}&$skip=0&$top=1`,
   title: `經濟部商工行政資料開放平臺 — 公司登記基本資料（統一編號 ${c.registry_id}）`, publisher: d.gcis.publisher, accessed,
@@ -54,13 +57,13 @@ const twd = (n: number) => `NT$ ${n.toLocaleString('zh-TW')}`;
       {c.factories.length
         ? <ul class="plain-list">{c.factories.map((f) => <li>{factoryText(f)}</li>)}</ul>
         : <p>查無以此統一編號登記、狀態為「生產中」的工廠。</p>}
-      <EvidenceBadge evidence="verified" sources={[src(d.factories), FACTORY_THRESHOLD_SOURCE]}
-        note={`登記工廠名錄版本 ${d.factories.version}。廠房未達 150 平方公尺且設備電力未達 75 千瓦的一般製造場所不屬法定「工廠」，委託其他公司代工也不會出現在品牌公司名下；因此「查無登記工廠」不能推論產品不是在台灣製造。`} />
+      <EvidenceBadge evidence="verified" sources={[factorySource, FACTORY_THRESHOLD_SOURCE]}
+        note={`登記工廠名錄版本 ${d.factories.version}，比對日期 ${factoriesAccessedText}。廠房未達 150 平方公尺且設備電力未達 75 千瓦的一般製造場所不屬法定「工廠」，委託其他公司代工也不會出現在品牌公司名下；因此「查無登記工廠」不能推論產品不是在台灣製造。`} />
     </dd></div>
 
     {c.same_address_factories.length > 0 && <div class="fact-row"><dt>同一登記地址的其他公司工廠</dt><dd>
       <ul class="plain-list">{c.same_address_factories.map((f) => <li>{factoryText(f)}</li>)}</ul>
-      <EvidenceBadge evidence="verified" sources={[src(d.factories)]} note="只表示地址相同（同棟或同園區常有多家公司）。本站沒有證據顯示這些工廠與此品牌有代工或持股關係，請勿據此推論。" />
+      <EvidenceBadge evidence="verified" sources={[factorySource]} note="只表示地址相同（同棟或同園區常有多家公司）。本站沒有證據顯示這些工廠與此品牌有代工或持股關係，請勿據此推論。" />
     </dd></div>}
   </dl>
 </section>
