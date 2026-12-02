@@ -6,7 +6,7 @@
 |---|---|---|---|
 | 部署 | `.github/workflows/deploy.yml` | push 到 `main`、手動、或由每週更新觸發 | 單元測試 → 建置（Zod schema 驗證所有資料）→ 站內連結檢查 → 發佈到 GitHub Pages |
 | 每週資料更新 | `.github/workflows/data-update.yml` | 每週一 10:00（台北） | 抓政府課程、抓價格 → 建置驗證 → 有變動就 commit → 觸發部署 |
-| 每月資料健檢 | `.github/workflows/data-audit.yml` | 每月 1 日 | 檢查所有來源網址、列出超過 180 天未重新查證的資料 → 更新 issue「資料健檢報告」 |
+| 每月資料健檢 | `.github/workflows/data-audit.yml` | 每月 1 日 | 檢查所有來源網址、以統一編號核對台灣公司登記狀態、列出超過 180 天未重新查證的資料 → 更新 issue「資料健檢報告」 |
 
 ## 政府課程（`npm run data:courses`）
 
@@ -39,6 +39,7 @@
 ## 資料健檢（`npm run data:audit -- --out report.md`）
 
 - 收集所有資料檔裡的 `url`／`website` 欄位，HEAD（必要時 GET）檢查，4 個並行、15 秒逾時。
+- 對資料中所有 8 碼統一編號呼叫經濟部商工行政資料開放平臺 API（GET；HEAD 會回 406），狀態不是「核准設立」或公司名稱與資料不符時列為異常。
 - 403／429 列為「拒絕自動存取」：不代表連結失效，需人工開啟確認。
 - 報告只提醒、不讓 CI 失敗。處理方式：開啟來源 → 更新或移除資料 → 把 `last_verified` 改成重新查證的日期。
 
@@ -51,3 +52,7 @@ npm.cmd --cache .npm-cache exec --yes --package=node@22.23.4 -- node "C:\Program
 ```
 
 資料腳本本身只用 Node 內建功能，Node 22 任一版本都能執行。
+
+## 新增價格來源的條件
+
+商品頁必須明確寫出線材淨重（例如 1kg）。只有運送重量（如 Shopify `grams`）時不加入，避免用推測的重量換算每公斤價格。
