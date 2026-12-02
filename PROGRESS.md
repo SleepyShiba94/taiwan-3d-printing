@@ -9,11 +9,11 @@ Tech Lead: Claude · Implementation agent: Codex CLI (gpt-5.6-sol) · Started 20
 | 1a | Research: filament brands & origins (26 brands) | Codex | ✅ done — Tech Lead spot-check 9/10 confirmed; QTS origin claim downgraded |
 | 1b | Research: courses, makerspaces, events, communities, repair | Codex | ✅ done |
 | 1c | Research: distributors, parts vendors, regulations | Codex | ✅ done — fix: Prusa also lists RealFun |
-| 1d | Research round 2: more Taiwanese brands, 產地 labels (research/prompts/R2_tw_brands.md) | Codex | ⬜ re-run after quota reset |
+| 1d | Research round 2: more Taiwanese brands (research/A2_more_tw_brands.md) | Codex, verified by Claude | ✅ done — 9 brands merged (35 total) |
 | 2 | Architecture & spec | Claude | ✅ done (docs/SPEC.md) |
 | 3 | Scaffold site, schemas, layouts, pages | Codex | ✅ done |
 | 4 | Convert research → validated YAML data | Claude (Codex quota out) | ✅ done — 26 brands, 12 printer brands, 28 vendors, 21 makerspaces, 17 courses, 7 events, 10 communities |
-| 4b | UI/UX polish, homepage, 4 guides (prompt: research/prompts/D1_data_ui.md, needs trimming to UI+guides only) | Codex | ⬜ next, after quota reset |
+| 4b | UI/UX polish, homepage, 4 guides (research/prompts/U1_ui_guides.md) | Codex, reviewed by Claude | ✅ done |
 | 5 | Automation: courses API, price fetcher, audit + registry check | Claude | ✅ done (12 gov courses, 5/5 prices live) |
 | 6 | Tests, a11y/SEO/Lighthouse review | Codex + Claude | ⬜ |
 | 7 | Deploy to GitHub Pages | Claude | ⬜ |
@@ -27,8 +27,19 @@ Tech Lead: Claude · Implementation agent: Codex CLI (gpt-5.6-sol) · Started 20
 - 2026-12-02 — Corrections from verification: ONION3D price is NT$600 (research said 480); eSUN ISO PDF now 404 → origin unknown; QTS origin → unknown.
 - 2026-12-02 — "Mobile overflow" was a headless-Chrome screenshot artifact (min window 526px), not a site bug. Use the iframe harness for mobile screenshots.
 
-## Next steps
-1. Codex: UI/UX pass (homepage with real data, filters for new schema, brand page channels/prices, makerspace access badges, course status sections) + 4 guides. Remove the D1 data/schema parts (already done).
-2. Codex: R2 research (more Taiwanese brands, 產地 labels); Tech Lead verifies with GCIS API before merging.
-3. Visual review at 390px + 1280px; Lighthouse check.
-4. Deploy: `gh repo create SleepyShiba94/taiwan-3d-printing --public`, push, enable Pages (build_type=workflow), run data-update once.
+- 2026-12-02 14:15 — Repo created (public): https://github.com/SleepyShiba94/taiwan-3d-printing ; Pages enabled (workflow). First deploy green. Actions bumped to Node-24 majors.
+- 2026-12-02 — data-update run: 12 gov courses, 5/5 prices OK. data-audit run: issue #1 opened (278 URLs; 5/5 company registrations OK).
+- 2026-12-02 — Audit follow-up: North-branch makerspace re-sourced (old PDF 404); 2 courses dropped (only source 404).
+- 2026-12-02 — U1 (Codex) UI pass + 4 guides merged. Review fixes: `<filter-bar>` was display:inline (stray box); origin guide QTS wording.
+- 2026-12-02 — R2 merged after verification: BotFeeder, Color Matrix, PING, Mastech, Phrozen, Pancolour, 印匠の糸, IWin Tech, 3DPW. All 統一編號 checked via GCIS; quotes re-read.
+  - Correction: QTS homepage does state 「從原料到生產，我們堅持台灣製造」 → manufacturing back to `claim` (earlier downgrade only looked at the PLA page).
+  - Held back: 明燿線材 (tw-3dp.com HTTP 520). 印匠の糸 company kept as `claim` (footer shows only English name; no source maps it to a 統一編號).
+
+## Live
+- Site: https://sleepyshiba94.github.io/taiwan-3d-printing/
+- Audit issue: https://github.com/SleepyShiba94/taiwan-3d-printing/issues/1
+
+## Backlog (by user value)
+1. More price sources: need pages that state net weight + machine-readable price. Candidates checked and skipped for now: Bambu PLA on 3DMart (no net weight on page), Color Matrix PLA-U, BotFeeder Neo PLA on 3DMart (weight not confirmed).
+2. Re-check 明燿線材 when tw-3dp.com is reachable; Pancolour/3DPW origin via a fixed product page.
+3. Work through audit issue #1 monthly (youtube/geeetech failures are likely bot-blocking; verify by hand).
