@@ -30,6 +30,72 @@
       "status": "ok",
       "price_twd": 600,
       "detail": "shopify"
+    },
+    {
+      "id": "polymaker-panchroma-pla-3dmart",
+      "status": "ok",
+      "price_twd": 380,
+      "detail": "shopify"
+    },
+    {
+      "id": "polymaker-polylite-asa-3dmart",
+      "status": "ok",
+      "price_twd": 600,
+      "detail": "shopify"
+    },
+    {
+      "id": "bambu-petg-white-3dmart",
+      "status": "ok",
+      "price_twd": 350,
+      "detail": "shopify"
+    },
+    {
+      "id": "phrozen-hs-pla-4x1kg",
+      "status": "ok",
+      "price_twd": 1320,
+      "detail": "shopify"
+    },
+    {
+      "id": "colormatrix-pla-u-spool-1kg",
+      "status": "ok",
+      "price_twd": 600,
+      "detail": "shopify"
+    },
+    {
+      "id": "colormatrix-pla-u-refill-1kg",
+      "status": "ok",
+      "price_twd": 500,
+      "detail": "shopify"
+    },
+    {
+      "id": "iwintech-pla-1kg",
+      "status": "ok",
+      "price_twd": 550,
+      "detail": "woocommerce"
+    },
+    {
+      "id": "iwintech-petg-1kg",
+      "status": "ok",
+      "price_twd": 800,
+      "detail": "woocommerce"
+    },
+    {
+      "id": "yinjiang-pla-1kg-onion3d",
+      "status": "ok",
+      "price_twd": 800,
+      "detail": "variant「一般」"
+    },
+    {
+      "id": "esun-pla-basic-qts",
+      "status": "ok",
+      "price_twd": 280,
+      "detail": "offer"
+    },
+    {
+      "id": "esun-petg-qts",
+      "status": "ok",
+      "price_twd": 370,
+      "detail": "offer"
     }
   ]
 }

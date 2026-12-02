@@ -8,6 +8,13 @@ import { href } from '../lib/url';
 const [records, brands] = await Promise.all([getCollection('prices'), getCollection('brands')]);
 const brandMap = new Map(brands.map((brand) => [brand.id, brand.data.name]));
 const prices = latestPricePerSource(records).sort((a, b) => pricePerKg(a.data.price_twd, a.data.weight_g) - pricePerKg(b.data.price_twd, b.data.weight_g));
+// Compare like with like: one table per material, PLA and PETG first (the most common), then the rest alphabetically.
+const materialOrder = ['PLA', 'PETG'];
+const materials = [...new Set(prices.map((p) => p.data.material))].sort((a, b) => {
+  const ia = materialOrder.indexOf(a); const ib = materialOrder.indexOf(b);
+  return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b, 'en');
+});
+const brandCount = new Set(prices.map((p) => p.data.brand_id)).size;
 const methodLabel = (method: string) => method === 'manual' ? '人工' : '自動擷取';
 const changeLabel = (price: typeof prices[number]) => {
   const previous = previousPrice(price, records);
@@ -22,7 +29,11 @@ const changeLabel = (price: typeof prices[number]) => {
   <div class="container page-shell">
     <header class="page-head"><p class="eyebrow">日期化價格</p><h1>線材價格快照</h1><p class="lead">每個商品只顯示最新一筆紀錄，並以 NT$/kg 排序；日期與前次變化能幫助你判斷資料是否仍有參考價值。</p></header>
     <aside class="notice prose-compact"><strong>怎麼讀這張表？</strong><p>這些是特定日期的價格快照，不是即時報價或購買推薦。系統每週嘗試自動更新；擷取失敗時不會拿舊值補成新日期。購買前仍應回賣家頁確認價格、規格、運費與庫存。<a href={href('/about/#prices')}>了解價格資料方法</a>。</p></aside>
-    {prices.length ? <div class="table-wrap"><table class="responsive-table price-table"><thead><tr><th>商品</th><th>品牌</th><th>賣家</th><th>價格</th><th>NT$/kg</th><th>快照日期</th><th>取得方式</th></tr></thead><tbody>{prices.map((price) => <tr>
+    {prices.length ? <>
+      <p class="meta">共 {prices.length} 筆商品、{brandCount} 個品牌；依材料分表，各表內以 NT$/kg 由低到高排序。跳到：{materials.map((m, i) => <>{i > 0 && '、'}<a href={`#material-${m.toLowerCase()}`}>{m}</a></>)}</p>
+      {materials.map((material) => <section class="section" aria-labelledby={`material-${material.toLowerCase()}`}>
+        <h2 id={`material-${material.toLowerCase()}`}>{material}</h2>
+        <div class="table-wrap"><table class="responsive-table price-table"><thead><tr><th scope="col">商品</th><th scope="col">品牌</th><th scope="col">賣家</th><th scope="col">價格</th><th scope="col">NT$/kg</th><th scope="col">快照日期</th><th scope="col">取得方式</th></tr></thead><tbody>{prices.filter((p) => p.data.material === material).map((price) => <tr>
       <td data-label="商品"><a href={price.data.url}>{price.data.product}</a></td>
       <td data-label="品牌"><a href={href(`/filaments/${price.data.brand_id}/`)}>{brandMap.get(price.data.brand_id) ?? price.data.brand_id}</a></td>
       <td data-label="賣家">{price.data.seller}</td>
@@ -30,6 +41,8 @@ const changeLabel = (price: typeof prices[number]) => {
       <td data-label="NT$/kg"><strong>NT$ {pricePerKg(price.data.price_twd, price.data.weight_g).toLocaleString('zh-TW')}</strong><small class="table-note">{changeLabel(price)}</small></td>
       <td data-label="快照日期">{price.data.captured_at.toLocaleDateString('zh-TW')}</td>
       <td data-label="取得方式">{methodLabel(price.data.method)}</td>
-    </tr>)}</tbody></table></div> : <EmptyState title="尚無通過驗證的價格快照" />}
+    </tr>)}</tbody></table></div>
+      </section>)}
+    </> : <EmptyState title="尚無通過驗證的價格快照" />}
   </div>
 </Base>

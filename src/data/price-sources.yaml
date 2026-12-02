@@ -49,3 +49,102 @@
   url: https://3dmart.com.tw/products/polymaker-polylite-pla-pro-series
   data_url: https://3dmart.com.tw/products/polymaker-polylite-pla-pro-series.json
   method: shopify
+# Added 2026-12-02 (V1.1). Each page's description states the net weight (checked by Tech Lead on that date).
+- id: polymaker-panchroma-pla-3dmart
+  brand_id: polymaker
+  product: Polymaker Panchroma PLA 1.75mm 1kg
+  material: PLA
+  weight_g: 1000
+  seller: 3DMart 三帝瑪
+  url: https://3dmart.com.tw/products/panchroma-pla-series
+  data_url: https://3dmart.com.tw/products/panchroma-pla-series.json
+  method: shopify
+- id: polymaker-polylite-asa-3dmart
+  brand_id: polymaker
+  product: Polymaker PolyLite ASA 1.75mm 1kg
+  material: ASA
+  weight_g: 1000
+  seller: 3DMart 三帝瑪
+  url: https://3dmart.com.tw/products/polymaker-polylite-asa-series
+  data_url: https://3dmart.com.tw/products/polymaker-polylite-asa-series.json
+  method: shopify
+- id: bambu-petg-white-3dmart
+  brand_id: bambu-lab
+  product: Bambu Lab PETG 白色 1kg
+  material: PETG
+  weight_g: 1000
+  seller: 3DMart 三帝瑪
+  url: https://3dmart.com.tw/products/bambu-lab-petg-filament-series
+  data_url: https://3dmart.com.tw/products/bambu-lab-petg-filament-series.json
+  method: shopify
+  variant: PETG - 白色
+- id: phrozen-hs-pla-4x1kg
+  brand_id: phrozen
+  product: Phrozen 高速 PLA 四色組合（4 捲 × 1kg）
+  material: PLA
+  weight_g: 4000
+  seller: Phrozen 台灣官方商店
+  url: https://phrozen3d.com.tw/products/high-speed-pla-black-pla-white-blue-red-bundle
+  data_url: https://phrozen3d.com.tw/products/high-speed-pla-black-pla-white-blue-red-bundle.json
+  method: shopify
+- id: colormatrix-pla-u-spool-1kg
+  brand_id: colormatrix
+  product: 彩家 PLA-U 標準版（含線盤）1.75mm 1kg
+  material: PLA
+  weight_g: 1000
+  seller: 彩家 ColorMatrix 官方商店
+  url: https://www.colormatrix3d.tw/products/pla-u%E6%A8%99%E6%BA%96%E7%89%88
+  data_url: https://www.colormatrix3d.tw/products/pla-u%E6%A8%99%E6%BA%96%E7%89%88.json
+  method: shopify
+- id: colormatrix-pla-u-refill-1kg
+  brand_id: colormatrix
+  product: 彩家 PLA-U 補充包（不含線盤）1.75mm 1kg
+  material: PLA
+  weight_g: 1000
+  seller: 彩家 ColorMatrix 官方商店
+  url: https://www.colormatrix3d.tw/products/pla-u%E8%A3%9C%E5%85%85%E5%8C%85
+  data_url: https://www.colormatrix3d.tw/products/pla-u%E8%A3%9C%E5%85%85%E5%8C%85.json
+  method: shopify
+- id: iwintech-pla-1kg
+  brand_id: iwintech
+  product: 艾瑩 高韌性 PLA 1.75mm 1kg
+  material: PLA
+  weight_g: 1000
+  seller: 艾瑩科技官方網站
+  url: https://iwintech-ddm.com/product/%e9%ab%98%e9%9f%8c%e6%80%a7pla-3d%e5%88%97%e5%8d%b0%e7%b7%9a%e6%9d%901-75mm-1kg/
+  data_url: https://iwintech-ddm.com/wp-json/wc/store/v1/products/6712
+  method: woocommerce
+- id: iwintech-petg-1kg
+  brand_id: iwintech
+  product: 艾瑩 高韌性 PETG 1.75mm 1kg
+  material: PETG
+  weight_g: 1000
+  seller: 艾瑩科技官方網站
+  url: https://iwintech-ddm.com/product/%e9%ab%98%e9%9f%8c%e6%80%a7%e3%80%81%e9%ab%98%e5%bc%b7%e5%ba%a6%e3%80%81%e8%80%90%e6%ba%ab%e6%80%a7%e8%89%af%e5%a5%bd-petg-3d%e5%88%97%e5%8d%b0%e7%b7%9a%e6%9d%901-75mm-1kg/
+  data_url: https://iwintech-ddm.com/wp-json/wc/store/v1/products/6708
+  method: woocommerce
+- id: yinjiang-pla-1kg-onion3d
+  brand_id: yinjiang
+  product: 印匠の糸 PLA 基本色 1.75mm 1kg（一般）
+  material: PLA
+  weight_g: 1000
+  seller: ONION3D 官方商店
+  url: https://www.onion3d.com/products/%E5%8D%B0%E5%8C%A0%E7%B3%BBpla1-75mm-3d%E5%88%97%E5%8D%B0%E7%B7%9A%E6%9D%90%E5%9F%BA%E6%9C%AC%E8%89%B2-1kg-%E5%8F%B0%E7%81%A3%E8%A3%BD%E9%80%A0-3d%E8%80%97%E6%9D%90-pla%E7%B7%9A%E6%9D%90
+  method: json-ld
+  variant: 一般
+- id: esun-pla-basic-qts
+  brand_id: esun
+  product: eSUN PLA Basic 1.75mm 1kg
+  material: PLA
+  weight_g: 1000
+  seller: QTS 品測科技官方商城
+  url: https://shop.qts.tw/zh-hant/products/esun-pla-basic-filament
+  method: json-ld
+- id: esun-petg-qts
+  brand_id: esun
+  product: eSUN PETG 1.75mm 1kg
+  material: PETG
+  weight_g: 1000
+  seller: QTS 品測科技官方商城
+  url: https://shop.qts.tw/zh-hant/products/esun-petg-filament-1
+  method: json-ld
