@@ -148,3 +148,110 @@
   seller: QTS 品測科技官方商城
   url: https://shop.qts.tw/zh-hant/products/esun-petg-filament-1
   method: json-ld
+
+# Batch 3 (V1.2, 2026-12-03): research/A6_price_sources.yaml, each re-extracted with the production extractor
+# and weight text matched verbatim on the page (scripts/dev/verify-price-candidates.mjs).
+# Dropped: PING Super PLA (ping3dp.waca.ec started returning HTTP 403 to our bot; not bypassed).
+- id: mastech-pla-plus-pro-basic-1kg
+  brand_id: mastech
+  product: Mastech 達億 PLA+ PRO BASIC 1.75mm 1kg
+  material: PLA
+  weight_g: 1000
+  seller: 達億3D列印官方商店
+  url: 'https://mastech3d.shopstore.tw/item/69546807637a7e048'
+  method: html-pattern
+  pattern: 'id="special_price"[^>]*>\s*([\d,]+)'
+
+- id: spidermaker-high-gloss-pla-black-1kg
+  brand_id: spidermaker
+  product: SpiderMaker 高光 PLA 2.0 隕鐵黑 1.75mm 1kg
+  material: PLA
+  weight_g: 1000
+  seller: SpiderMaker 官方商店
+  url: 'https://www.3dspidermaker.com/zh-hant/products/high-gloss-pla-filament-meteorite-black-v2-1'
+  method: json-ld
+
+- id: spidermaker-petg-black-1kg
+  brand_id: spidermaker
+  product: SpiderMaker PETG 碳黑 1.75mm 1kg
+  material: PETG
+  weight_g: 1000
+  seller: SpiderMaker 官方商店
+  url: 'https://www.3dspidermaker.com/zh-hant/products/petg-black'
+  method: json-ld
+
+- id: spidermaker-tpe-black-500g
+  brand_id: spidermaker
+  product: SpiderMaker SpiderFlex TPE 碳黑 1.75mm 500g
+  material: TPE
+  weight_g: 500
+  seller: SpiderMaker 官方商店
+  url: 'https://www.3dspidermaker.com/zh-hant/products/spiderflex-tpe-3dp-filament-coal-black'
+  method: json-ld
+
+- id: botfeeder-neo-pla-3dmart
+  brand_id: botfeeder
+  product: BotFeeder neo-PLA 1.75mm 1kg
+  material: PLA
+  weight_g: 1000
+  seller: 3DMart 三帝瑪
+  url: 'https://3dmart.com.tw/products/botfeeder-neo-pla-series-175'
+  method: shopify
+  data_url: 'https://3dmart.com.tw/products/botfeeder-neo-pla-series-175.json'
+
+- id: bambu-pla-glow-3dpbase
+  brand_id: bambu-lab
+  product: Bambu Lab PLA Glow 夜光 1.75mm 1kg
+  material: PLA
+  weight_g: 1000
+  seller: 3D 列印基地站
+  url: 'https://www.3dpbase.com/shop/bambu-pla-glow/'
+  method: woocommerce
+  data_url: 'https://www.3dpbase.com/wp-json/wc/store/v1/products/10162'
+
+- id: prusament-pla-1kg-realfun
+  brand_id: prusament
+  product: Prusament PLA 1kg
+  material: PLA
+  weight_g: 1000
+  seller: 睿坊國際 RealFun
+  url: 'https://realfun3d.com/product/%e3%80%90prusa-fdm%e3%80%91prusament-pla%ef%bc%8c1kg/'
+  method: woocommerce
+  data_url: 'https://realfun3d.com/wp-json/wc/store/v1/products/3509'
+
+- id: prusament-asa-850g-realfun
+  brand_id: prusament
+  product: Prusament ASA 850g
+  material: ASA
+  weight_g: 850
+  seller: 睿坊國際 RealFun
+  url: 'https://realfun3d.com/product/%e3%80%90prusa-fdm%e3%80%91prusament-asa%ef%bc%8c850g/'
+  method: woocommerce
+  data_url: 'https://realfun3d.com/wp-json/wc/store/v1/products/3614'
+
+- id: raise3d-premium-pla-1kg-kiden
+  brand_id: raise3d
+  product: Raise3D Premium 高級 PLA 1kg
+  material: PLA
+  weight_g: 1000
+  seller: 起點設計 KIDEN DESIGN
+  url: 'https://shop.kidendesign.com/products/raise3d-premium-pla'
+  method: json-ld
+
+- id: sunlu-pla-1kg-ruten-fulai
+  brand_id: sunlu
+  product: SUNLU PLA 1.75mm 1kg（透明色）
+  material: PLA
+  weight_g: 1000
+  seller: 福來商行（露天市集）
+  url: 'https://www.ruten.com.tw/item/22507739094075/'
+  method: json-ld
+
+- id: kexcelled-petg-1kg-ruten-3dex
+  brand_id: kexcelled
+  product: Kexcelled PETG 1.75mm 1kg
+  material: PETG
+  weight_g: 1000
+  seller: 3DEX 三德列印（露天市集）
+  url: 'https://www.ruten.com.tw/item/21632270583009/'
+  method: json-ld

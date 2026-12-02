@@ -1,5 +1,5 @@
 {
-  "run_date": "2026-12-02",
+  "run_date": "2026-12-03",
   "results": [
     {
       "id": "qts-pla-1kg",
@@ -95,6 +95,77 @@
       "id": "esun-petg-qts",
       "status": "ok",
       "price_twd": 370,
+      "detail": "offer"
+    },
+    {
+      "id": "mastech-pla-plus-pro-basic-1kg",
+      "status": "ok",
+      "price_twd": 588,
+      "detail": "html-pattern"
+    },
+    {
+      "id": "ping-super-pla-1kg",
+      "status": "failed",
+      "reason": "HTTP 403"
+    },
+    {
+      "id": "spidermaker-high-gloss-pla-black-1kg",
+      "status": "ok",
+      "price_twd": 690,
+      "detail": "offer"
+    },
+    {
+      "id": "spidermaker-petg-black-1kg",
+      "status": "ok",
+      "price_twd": 590,
+      "detail": "offer"
+    },
+    {
+      "id": "spidermaker-tpe-black-500g",
+      "status": "ok",
+      "price_twd": 890,
+      "detail": "offer"
+    },
+    {
+      "id": "botfeeder-neo-pla-3dmart",
+      "status": "ok",
+      "price_twd": 400,
+      "detail": "shopify"
+    },
+    {
+      "id": "bambu-pla-glow-3dpbase",
+      "status": "ok",
+      "price_twd": 600,
+      "detail": "woocommerce"
+    },
+    {
+      "id": "prusament-pla-1kg-realfun",
+      "status": "ok",
+      "price_twd": 1500,
+      "detail": "woocommerce"
+    },
+    {
+      "id": "prusament-asa-850g-realfun",
+      "status": "ok",
+      "price_twd": 1500,
+      "detail": "woocommerce"
+    },
+    {
+      "id": "raise3d-premium-pla-1kg-kiden",
+      "status": "ok",
+      "price_twd": 990,
+      "detail": "offer"
+    },
+    {
+      "id": "sunlu-pla-1kg-ruten-fulai",
+      "status": "ok",
+      "price_twd": 680,
+      "detail": "offer"
+    },
+    {
+      "id": "kexcelled-petg-1kg-ruten-3dex",
+      "status": "ok",
+      "price_twd": 700,
       "detail": "offer"
     }
   ]

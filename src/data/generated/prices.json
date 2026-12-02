@@ -38,6 +38,44 @@
     }
   },
   {
+    "id": "bambu-pla-glow-3dpbase-20261203",
+    "source_id": "bambu-pla-glow-3dpbase",
+    "brand_id": "bambu-lab",
+    "product": "Bambu Lab PLA Glow 夜光 1.75mm 1kg",
+    "material": "PLA",
+    "weight_g": 1000,
+    "seller": "3D 列印基地站",
+    "price_twd": 600,
+    "currency": "TWD",
+    "url": "https://www.3dpbase.com/shop/bambu-pla-glow/",
+    "captured_at": "2026-12-03",
+    "method": "woocommerce",
+    "source": {
+      "url": "https://www.3dpbase.com/shop/bambu-pla-glow/",
+      "title": "3D 列印基地站｜Bambu Lab PLA Glow 夜光 1.75mm 1kg",
+      "accessed": "2026-12-03"
+    }
+  },
+  {
+    "id": "botfeeder-neo-pla-3dmart-20261203",
+    "source_id": "botfeeder-neo-pla-3dmart",
+    "brand_id": "botfeeder",
+    "product": "BotFeeder neo-PLA 1.75mm 1kg",
+    "material": "PLA",
+    "weight_g": 1000,
+    "seller": "3DMart 三帝瑪",
+    "price_twd": 400,
+    "currency": "TWD",
+    "url": "https://3dmart.com.tw/products/botfeeder-neo-pla-series-175",
+    "captured_at": "2026-12-03",
+    "method": "shopify",
+    "source": {
+      "url": "https://3dmart.com.tw/products/botfeeder-neo-pla-series-175",
+      "title": "3DMart 三帝瑪｜BotFeeder neo-PLA 1.75mm 1kg",
+      "accessed": "2026-12-03"
+    }
+  },
+  {
     "id": "colormatrix-pla-u-refill-1kg-20261202",
     "source_id": "colormatrix-pla-u-refill-1kg",
     "brand_id": "colormatrix",
@@ -171,6 +209,44 @@
     }
   },
   {
+    "id": "kexcelled-petg-1kg-ruten-3dex-20261203",
+    "source_id": "kexcelled-petg-1kg-ruten-3dex",
+    "brand_id": "kexcelled",
+    "product": "Kexcelled PETG 1.75mm 1kg",
+    "material": "PETG",
+    "weight_g": 1000,
+    "seller": "3DEX 三德列印（露天市集）",
+    "price_twd": 700,
+    "currency": "TWD",
+    "url": "https://www.ruten.com.tw/item/21632270583009/",
+    "captured_at": "2026-12-03",
+    "method": "json-ld",
+    "source": {
+      "url": "https://www.ruten.com.tw/item/21632270583009/",
+      "title": "3DEX 三德列印（露天市集）｜Kexcelled PETG 1.75mm 1kg",
+      "accessed": "2026-12-03"
+    }
+  },
+  {
+    "id": "mastech-pla-plus-pro-basic-1kg-20261203",
+    "source_id": "mastech-pla-plus-pro-basic-1kg",
+    "brand_id": "mastech",
+    "product": "Mastech 達億 PLA+ PRO BASIC 1.75mm 1kg",
+    "material": "PLA",
+    "weight_g": 1000,
+    "seller": "達億3D列印官方商店",
+    "price_twd": 588,
+    "currency": "TWD",
+    "url": "https://mastech3d.shopstore.tw/item/69546807637a7e048",
+    "captured_at": "2026-12-03",
+    "method": "html-pattern",
+    "source": {
+      "url": "https://mastech3d.shopstore.tw/item/69546807637a7e048",
+      "title": "達億3D列印官方商店｜Mastech 達億 PLA+ PRO BASIC 1.75mm 1kg",
+      "accessed": "2026-12-03"
+    }
+  },
+  {
     "id": "onion3d-p-pla-1kg-20261202",
     "source_id": "onion3d-p-pla-1kg",
     "brand_id": "onion3d",
@@ -266,6 +342,44 @@
     }
   },
   {
+    "id": "prusament-asa-850g-realfun-20261203",
+    "source_id": "prusament-asa-850g-realfun",
+    "brand_id": "prusament",
+    "product": "Prusament ASA 850g",
+    "material": "ASA",
+    "weight_g": 850,
+    "seller": "睿坊國際 RealFun",
+    "price_twd": 1500,
+    "currency": "TWD",
+    "url": "https://realfun3d.com/product/%e3%80%90prusa-fdm%e3%80%91prusament-asa%ef%bc%8c850g/",
+    "captured_at": "2026-12-03",
+    "method": "woocommerce",
+    "source": {
+      "url": "https://realfun3d.com/product/%e3%80%90prusa-fdm%e3%80%91prusament-asa%ef%bc%8c850g/",
+      "title": "睿坊國際 RealFun｜Prusament ASA 850g",
+      "accessed": "2026-12-03"
+    }
+  },
+  {
+    "id": "prusament-pla-1kg-realfun-20261203",
+    "source_id": "prusament-pla-1kg-realfun",
+    "brand_id": "prusament",
+    "product": "Prusament PLA 1kg",
+    "material": "PLA",
+    "weight_g": 1000,
+    "seller": "睿坊國際 RealFun",
+    "price_twd": 1500,
+    "currency": "TWD",
+    "url": "https://realfun3d.com/product/%e3%80%90prusa-fdm%e3%80%91prusament-pla%ef%bc%8c1kg/",
+    "captured_at": "2026-12-03",
+    "method": "woocommerce",
+    "source": {
+      "url": "https://realfun3d.com/product/%e3%80%90prusa-fdm%e3%80%91prusament-pla%ef%bc%8c1kg/",
+      "title": "睿坊國際 RealFun｜Prusament PLA 1kg",
+      "accessed": "2026-12-03"
+    }
+  },
+  {
     "id": "qts-pla-1kg-20261202",
     "source_id": "qts-pla-1kg",
     "brand_id": "qts",
@@ -282,6 +396,101 @@
       "url": "https://shop.qts.tw/products/qts-pla-175mm-3d-printing-filament",
       "title": "QTS 品測科技官方商城｜QTS 標準 PLA 線材 1.75mm 1kg",
       "accessed": "2026-12-02"
+    }
+  },
+  {
+    "id": "raise3d-premium-pla-1kg-kiden-20261203",
+    "source_id": "raise3d-premium-pla-1kg-kiden",
+    "brand_id": "raise3d",
+    "product": "Raise3D Premium 高級 PLA 1kg",
+    "material": "PLA",
+    "weight_g": 1000,
+    "seller": "起點設計 KIDEN DESIGN",
+    "price_twd": 990,
+    "currency": "TWD",
+    "url": "https://shop.kidendesign.com/products/raise3d-premium-pla",
+    "captured_at": "2026-12-03",
+    "method": "json-ld",
+    "source": {
+      "url": "https://shop.kidendesign.com/products/raise3d-premium-pla",
+      "title": "起點設計 KIDEN DESIGN｜Raise3D Premium 高級 PLA 1kg",
+      "accessed": "2026-12-03"
+    }
+  },
+  {
+    "id": "spidermaker-high-gloss-pla-black-1kg-20261203",
+    "source_id": "spidermaker-high-gloss-pla-black-1kg",
+    "brand_id": "spidermaker",
+    "product": "SpiderMaker 高光 PLA 2.0 隕鐵黑 1.75mm 1kg",
+    "material": "PLA",
+    "weight_g": 1000,
+    "seller": "SpiderMaker 官方商店",
+    "price_twd": 690,
+    "currency": "TWD",
+    "url": "https://www.3dspidermaker.com/zh-hant/products/high-gloss-pla-filament-meteorite-black-v2-1",
+    "captured_at": "2026-12-03",
+    "method": "json-ld",
+    "source": {
+      "url": "https://www.3dspidermaker.com/zh-hant/products/high-gloss-pla-filament-meteorite-black-v2-1",
+      "title": "SpiderMaker 官方商店｜SpiderMaker 高光 PLA 2.0 隕鐵黑 1.75mm 1kg",
+      "accessed": "2026-12-03"
+    }
+  },
+  {
+    "id": "spidermaker-petg-black-1kg-20261203",
+    "source_id": "spidermaker-petg-black-1kg",
+    "brand_id": "spidermaker",
+    "product": "SpiderMaker PETG 碳黑 1.75mm 1kg",
+    "material": "PETG",
+    "weight_g": 1000,
+    "seller": "SpiderMaker 官方商店",
+    "price_twd": 590,
+    "currency": "TWD",
+    "url": "https://www.3dspidermaker.com/zh-hant/products/petg-black",
+    "captured_at": "2026-12-03",
+    "method": "json-ld",
+    "source": {
+      "url": "https://www.3dspidermaker.com/zh-hant/products/petg-black",
+      "title": "SpiderMaker 官方商店｜SpiderMaker PETG 碳黑 1.75mm 1kg",
+      "accessed": "2026-12-03"
+    }
+  },
+  {
+    "id": "spidermaker-tpe-black-500g-20261203",
+    "source_id": "spidermaker-tpe-black-500g",
+    "brand_id": "spidermaker",
+    "product": "SpiderMaker SpiderFlex TPE 碳黑 1.75mm 500g",
+    "material": "TPE",
+    "weight_g": 500,
+    "seller": "SpiderMaker 官方商店",
+    "price_twd": 890,
+    "currency": "TWD",
+    "url": "https://www.3dspidermaker.com/zh-hant/products/spiderflex-tpe-3dp-filament-coal-black",
+    "captured_at": "2026-12-03",
+    "method": "json-ld",
+    "source": {
+      "url": "https://www.3dspidermaker.com/zh-hant/products/spiderflex-tpe-3dp-filament-coal-black",
+      "title": "SpiderMaker 官方商店｜SpiderMaker SpiderFlex TPE 碳黑 1.75mm 500g",
+      "accessed": "2026-12-03"
+    }
+  },
+  {
+    "id": "sunlu-pla-1kg-ruten-fulai-20261203",
+    "source_id": "sunlu-pla-1kg-ruten-fulai",
+    "brand_id": "sunlu",
+    "product": "SUNLU PLA 1.75mm 1kg（透明色）",
+    "material": "PLA",
+    "weight_g": 1000,
+    "seller": "福來商行（露天市集）",
+    "price_twd": 680,
+    "currency": "TWD",
+    "url": "https://www.ruten.com.tw/item/22507739094075/",
+    "captured_at": "2026-12-03",
+    "method": "json-ld",
+    "source": {
+      "url": "https://www.ruten.com.tw/item/22507739094075/",
+      "title": "福來商行（露天市集）｜SUNLU PLA 1.75mm 1kg（透明色）",
+      "accessed": "2026-12-03"
     }
   },
   {

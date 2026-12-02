@@ -32,9 +32,21 @@ async function allowed(url) {
   return robotsAllows(robotsCache.get(u.origin), u.pathname + u.search);
 }
 
+// Politeness: several sources share a shop (e.g. Shopify stores rate-limit bursts with HTTP 429),
+// so space requests to the same host by at least HOST_GAP_MS.
+const HOST_GAP_MS = Number(process.env.PRICE_HOST_GAP_MS ?? 8000);
+const lastHit = new Map();
+async function politeWait(url) {
+  const host = new URL(url).host;
+  const wait = (lastHit.get(host) ?? 0) + HOST_GAP_MS - Date.now();
+  if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+  lastHit.set(host, Date.now());
+}
+
 async function fetchPrice(src) {
   const target = src.data_url ?? src.url;
   if (!(await allowed(target))) throw new Error('disallowed by robots.txt');
+  await politeWait(target);
   const res = await getText(target);
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   switch (src.method) {
