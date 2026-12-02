@@ -27,10 +27,19 @@
       publisher: 經濟部
     note: 登記地址在平鎮區，與品牌自述的生產基地地區一致；公司登記地址本身不能證明產品產地。
   parent:
-    value: null
-    evidence: unknown
-    sources: []
-    note: 官方頁只說明營運法人，未找到直接陳述母公司或最終所有權的來源。
+    value: 新光合成纖維股份有限公司
+    evidence: verified
+    sources:
+    - url: https://data.gcis.nat.gov.tw/od/data/api/4E5F7653-1B91-4DDC-99D5-468530FAE396?$format=json&$filter=Business_Accounting_NO%20eq%2090671140&$skip=0&$top=50
+      title: 經濟部商工行政資料開放平臺 — 公司登記董監事資料（新光幼獅股份有限公司，統一編號 90671140）
+      accessed: '2026-12-02'
+      publisher: 經濟部商業發展署
+    - url: https://data.gcis.nat.gov.tw/od/data/api/5F64D864-61CB-4D0D-8AD9-492047CC1EA6?$format=json&$filter=Business_Accounting_NO%20eq%2090671140&$skip=0&$top=1
+      title: 經濟部商工行政資料開放平臺 — 公司登記基本資料（新光幼獅股份有限公司，統一編號 90671140）
+      accessed: '2026-12-02'
+      publisher: 經濟部商業發展署
+      quote: 實收資本額 1,110,000,000 元；已發行股份 111,000,000 股
+    note: 公司登記顯示董事長由新光合成纖維股份有限公司指派，登記持股 111,000,000 股，等於登記的已發行股份總數（100%）。
   manufacturing:
     value:
     - TW
@@ -102,10 +111,19 @@
       accessed: '2026-12-02'
       publisher: 經濟部
   parent:
-    value: null
-    evidence: unknown
-    sources: []
-    note: 官方商店與登記資料沒有明述母公司或最終所有權。
+    value: 未查到母公司；法人股東：尹諾士國際股份有限公司（約 29.1%）
+    evidence: verified
+    sources:
+    - url: https://data.gcis.nat.gov.tw/od/data/api/4E5F7653-1B91-4DDC-99D5-468530FAE396?$format=json&$filter=Business_Accounting_NO%20eq%2024365232&$skip=0&$top=50
+      title: 經濟部商工行政資料開放平臺 — 公司登記董監事資料（品測科技股份有限公司，統一編號 24365232）
+      accessed: '2026-12-02'
+      publisher: 經濟部商業發展署
+    - url: https://data.gcis.nat.gov.tw/od/data/api/5F64D864-61CB-4D0D-8AD9-492047CC1EA6?$format=json&$filter=Business_Accounting_NO%20eq%2024365232&$skip=0&$top=1
+      title: 經濟部商工行政資料開放平臺 — 公司登記基本資料（品測科技股份有限公司，統一編號 24365232）
+      accessed: '2026-12-02'
+      publisher: 經濟部商業發展署
+      quote: 已發行股份 1,800,000 股
+    note: 公司登記顯示監察人由尹諾士國際股份有限公司指派，登記持股 524,000 股，約占已發行股份 29.1%，未過半。其他非董監事股東不會出現在登記資料中。
   manufacturing:
     value:
     - TW

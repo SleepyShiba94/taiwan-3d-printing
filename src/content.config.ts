@@ -5,7 +5,8 @@ import { Evidence, Fact, Source } from './lib/evidence';
 
 const id = z.string().min(1).regex(/^[a-z0-9][a-z0-9-]*$/);
 const date = z.coerce.date();
-const url = z.url();
+// Only http(s) links: rejects javascript:, data: and other schemes that could run code from a bad data edit.
+const url = z.url({ protocol: /^https?$/ });
 const cities = z.enum([
   '基隆市', '臺北市', '新北市', '桃園市', '新竹市', '新竹縣', '苗栗縣',
   '臺中市', '彰化縣', '南投縣', '雲林縣', '嘉義市', '嘉義縣', '臺南市',
@@ -229,8 +230,28 @@ const prices = defineCollection({
   }),
 });
 
+// Individual community reports, each linked to the exact post. Never aggregated into ratings.
+const reviews = defineCollection({
+  loader: file('src/data/reviews.yaml'),
+  schema: z.object({
+    id,
+    brand_id: id,
+    product: z.string().min(1).nullable().optional(),
+    url,
+    title: z.string().min(1),
+    platform: z.enum(['PTT', 'Mobile01', 'blog', 'YouTube', 'other']),
+    posted: date.optional(),
+    author_type: z.enum(['individual', 'vendor', 'sponsored', 'unknown']),
+    sentiment: z.enum(['positive', 'mixed', 'negative', 'question']),
+    aspects: z.array(z.enum(['print-quality', 'consistency', 'diameter', 'moisture', 'smell', 'spool', 'color', 'strength', 'value', 'support', 'availability'])),
+    summary: z.string().min(1).max(120),
+    accessed: date,
+  }),
+});
+
 export const collections = {
   brands,
+  reviews,
   printer_brands: printerBrands,
   vendors,
   makerspaces,

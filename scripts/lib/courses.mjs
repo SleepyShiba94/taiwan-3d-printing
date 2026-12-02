@@ -42,8 +42,8 @@ export function parseDate(raw) {
   return iso;
 }
 
-/** Minimal RFC 4180 CSV parser (quoted fields, escaped quotes, CRLF). Returns array of objects. */
-export function parseCsv(text) {
+/** Minimal RFC 4180 CSV parser (quoted fields, escaped quotes, CRLF). Returns array of string arrays. */
+export function parseCsvRows(text) {
   const rows = [];
   let row = [];
   let field = '';
@@ -67,7 +67,12 @@ export function parseCsv(text) {
   }
   row.push(field);
   if (row.some((f) => f !== '')) rows.push(row);
-  const [header, ...body] = rows;
+  return rows;
+}
+
+/** Parses CSV with a header row into an array of objects keyed by trimmed header names. */
+export function parseCsv(text) {
+  const [header, ...body] = parseCsvRows(text);
   if (!header) return [];
   return body.map((r) => Object.fromEntries(header.map((h, i) => [h.trim(), (r[i] ?? '').trim()])));
 }

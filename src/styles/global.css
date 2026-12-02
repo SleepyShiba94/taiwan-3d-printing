@@ -264,3 +264,27 @@ th { background: var(--surface-soft); font-size: .9rem; }
   }
   .field select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23b4c5c7' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); }
 }
+
+/* Registry panel & plain lists */
+.plain-list { margin: 0 0 .4rem; padding-left: 1.1rem; }
+.plain-list li { margin-bottom: .25rem; overflow-wrap: anywhere; }
+.registry-panel .subsection-head p { color: var(--muted, inherit); }
+
+/* Comparison table */
+.compare-table th[scope="row"] { text-align: left; font-weight: 800; }
+.compare-table td, .compare-table th[scope="row"] { vertical-align: top; }
+.compare-table td > span, .compare-table th[scope="row"] > * { display: block; }
+.compare-table .badge { margin-top: .3rem; white-space: nowrap; }
+.compare-table .tag { width: fit-content; margin-top: .3rem; }
+.muted-inline { color: var(--muted); font-size: .88rem; font-weight: 400; }
+.flag { display: inline-block; padding: .15rem .55rem; border-radius: .4rem; font-size: .85rem; font-weight: 700; border: 1px solid var(--border); }
+.flag-prc { color: var(--claim); background: var(--claim-bg); }
+.flag-foreign { color: var(--community); background: var(--community-bg); }
+.flag-none, .flag-unknown { color: var(--unknown); background: var(--unknown-bg); }
+.flag-yes { color: var(--verified); background: var(--verified-bg); }
+@media (max-width: 40rem) { .compare-table th[scope="row"] { display: block; padding: .25rem 0 .5rem; font-size: 1.1rem; border-bottom: 1px solid var(--border); } }
+
+/* Community reviews */
+.review-list { list-style: none; padding: 0; display: grid; gap: .9rem; }
+.review h3 { font-size: 1.05rem; margin: .2rem 0 .4rem; overflow-wrap: anywhere; }
+.review-tags { display: flex; flex-wrap: wrap; gap: .35rem; margin: .5rem 0 .2rem; }

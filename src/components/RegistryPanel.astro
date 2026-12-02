@@ -1,0 +1,66 @@
+---
+// Government registry facts for a Taiwan company, generated weekly by scripts/fetch-registry.mjs.
+import EvidenceBadge from './EvidenceBadge.astro';
+import { FACTORY_THRESHOLD_SOURCE, registry, type RegistryCompany, type RegistryFactory } from '../lib/registry';
+
+interface Props { company: RegistryCompany }
+const { company: c } = Astro.props;
+const d = registry.datasets;
+const accessed = new Date(registry.accessed);
+const src = (ds: { url: string; title: string; publisher: string }, quote?: string) => ({ url: ds.url, title: ds.title, publisher: ds.publisher, accessed, ...(quote ? { quote } : {}) });
+const gcisSource = {
+  url: `https://data.gcis.nat.gov.tw/od/data/api/5F64D864-61CB-4D0D-8AD9-492047CC1EA6?$format=json&$filter=Business_Accounting_NO%20eq%20${c.registry_id}&$skip=0&$top=1`,
+  title: `經濟部商工行政資料開放平臺 — 公司登記基本資料（統一編號 ${c.registry_id}）`, publisher: d.gcis.publisher, accessed,
+};
+const directorsSource = {
+  url: `https://data.gcis.nat.gov.tw/od/data/api/4E5F7653-1B91-4DDC-99D5-468530FAE396?$format=json&$filter=Business_Accounting_NO%20eq%20${c.registry_id}&$skip=0&$top=50`,
+  title: `經濟部商工行政資料開放平臺 — 公司登記董監事資料（統一編號 ${c.registry_id}）`, publisher: d.gcis.publisher, accessed,
+};
+const factoryText = (f: RegistryFactory) => `${f.name}（${f.district ?? '地區未列'}）：${f.products.map((p) => p.replace(/^\d+/, '')).join('、') || '主要產品未列'}`;
+const twd = (n: number) => `NT$ ${n.toLocaleString('zh-TW')}`;
+---
+
+<section class="section registry-panel" aria-labelledby={`registry-${c.registry_id}`}>
+  <div class="subsection-head">
+    <h2 id={`registry-${c.registry_id}`}>政府登記資料（自動查核）</h2>
+    <p>依統一編號 {c.registry_id} 比對經濟部公開資料，每週自動更新；最後比對：{registry.accessed}。只列法人資料，不列個人姓名。</p>
+  </div>
+  <dl class="fact-list">
+    <div class="fact-row"><dt>公司登記</dt><dd>
+      <p>{c.name ?? '查無資料'}｜{c.status ?? '狀態不明'}{c.setup_date && `｜設立 ${c.setup_date}`}{c.paid_in_capital_twd ? `｜實收資本額 ${twd(c.paid_in_capital_twd)}` : ''}{c.district && `｜${c.district}`}</p>
+      <EvidenceBadge evidence="verified" sources={[gcisSource]} />
+    </dd></div>
+
+    <div class="fact-row"><dt>法人董監事（代表法人股東）</dt><dd>
+      {c.corporate_directors.length
+        ? <ul class="plain-list">{c.corporate_directors.map((x) => <li>{x.position}：由「{x.entity}」指派{x.shares ? `（登記持股 ${x.shares.toLocaleString('zh-TW')} 股${x.share_pct !== null ? `，約占已發行股份 ${x.share_pct}%` : ''}）` : ''}</li>)}</ul>
+        : <p>登記的 {c.directors_total} 位董監事中，沒有由法人指派者。</p>}
+      <EvidenceBadge evidence="verified" sources={[directorsSource]} note="董監事若由公司法人指派，代表該法人是股東。比例以登記持股除以登記的已發行股份總數計算；董監事以外的股東不會出現在這份資料，因此不等於完整股東名冊。" />
+    </dd></div>
+
+    <div class="fact-row"><dt>陸資來臺投資事業名錄</dt><dd>
+      {c.prc_investment.length
+        ? <ul class="plain-list">{c.prc_investment.map((x) => <li><strong>列名</strong>：{x.approved} 核准，陸資投資人「{x.investor}」，{x.type}，{x.industry}</li>)}</ul>
+        : <p>未列名（名錄資料至 {d.prc.coverage_until ?? '最新一期'}）。</p>}
+      <EvidenceBadge evidence="verified" sources={[src(d.prc)]} note="名錄只收錄經濟部核准的陸資投資案。未列名表示查無核准紀錄，不代表本站確認該公司完全沒有陸資。" />
+    </dd></div>
+
+    <div class="fact-row"><dt>僑外資、陸資投資清冊</dt><dd>
+      <p>{c.foreign_investment_approved ? <><strong>列名</strong>：最早核准日期 {c.foreign_investment_approved}。清冊未區分僑資、外資或陸資；若為陸資，通常也會出現在上方陸資名錄。</> : '未列名。'}</p>
+      <EvidenceBadge evidence="verified" sources={[src(d.foreign)]} />
+    </dd></div>
+
+    <div class="fact-row"><dt>名下登記工廠</dt><dd>
+      {c.factories.length
+        ? <ul class="plain-list">{c.factories.map((f) => <li>{factoryText(f)}</li>)}</ul>
+        : <p>查無以此統一編號登記、狀態為「生產中」的工廠。</p>}
+      <EvidenceBadge evidence="verified" sources={[src(d.factories), FACTORY_THRESHOLD_SOURCE]}
+        note={`登記工廠名錄版本 ${d.factories.version}。廠房未達 150 平方公尺且設備電力未達 75 千瓦的一般製造場所不屬法定「工廠」，委託其他公司代工也不會出現在品牌公司名下；因此「查無登記工廠」不能推論產品不是在台灣製造。`} />
+    </dd></div>
+
+    {c.same_address_factories.length > 0 && <div class="fact-row"><dt>同一登記地址的其他公司工廠</dt><dd>
+      <ul class="plain-list">{c.same_address_factories.map((f) => <li>{factoryText(f)}</li>)}</ul>
+      <EvidenceBadge evidence="verified" sources={[src(d.factories)]} note="只表示地址相同（同棟或同園區常有多家公司）。本站沒有證據顯示這些工廠與此品牌有代工或持股關係，請勿據此推論。" />
+    </dd></div>}
+  </dl>
+</section>

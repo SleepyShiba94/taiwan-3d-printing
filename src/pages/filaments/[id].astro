@@ -4,8 +4,10 @@ import Base from '../../layouts/Base.astro';
 import FactRow from '../../components/FactRow.astro';
 import EmptyState from '../../components/EmptyState.astro';
 import SourceList from '../../components/SourceList.astro';
+import RegistryPanel from '../../components/RegistryPanel.astro';
+import { registryFor } from '../../lib/registry';
 import { pricePerKg } from '../../lib/catalog';
-import { channelKinds, countryName, countryNames } from '../../lib/labels';
+import { channelKinds, communitySearchLinks, countryName, countryNames, reviewAspects, reviewAuthorTypes, reviewSentiments } from '../../lib/labels';
 import { href } from '../../lib/url';
 
 export async function getStaticPaths() {
@@ -18,6 +20,10 @@ const prices = (await getCollection('prices'))
   .filter((price) => price.data.brand_id === brand.id)
   .sort((a, b) => b.data.captured_at.getTime() - a.data.captured_at.getTime());
 const company = brand.data.company.value;
+const registryRecord = registryFor(company?.registry_id);
+const reviews = (await getCollection('reviews'))
+  .filter((r) => r.data.brand_id === brand.id)
+  .sort((a, b) => (b.data.posted?.getTime() ?? 0) - (a.data.posted?.getTime() ?? 0));
 const title = `${brand.data.name}${brand.data.name_zh ? `（${brand.data.name_zh}）` : ''}`;
 const groupedChannels = Object.entries(channelKinds).map(([kind, info]) => ({
   kind: kind as keyof typeof channelKinds, info, channels: brand.data.tw_channels.filter((channel) => channel.kind === kind),
@@ -43,6 +49,8 @@ const datasetJsonLd = {
       <FactRow label="材料" fact={brand.data.materials} display={brand.data.materials.value?.join('、')} />
     </dl></section>
 
+    {registryRecord && <RegistryPanel company={registryRecord} />}
+
     <section class="section"><h2>台灣購買管道</h2>{groupedChannels.length ? <div class="channel-groups">{groupedChannels.map((group) => <section class="channel-group">
       <div class="subsection-head"><h3>{group.info.label}</h3><p>{group.info.explanation}</p></div>
       <div class="card-grid">{group.channels.map((channel) => <article class="card"><h4><a href={channel.url}>{channel.name}</a></h4>{channel.note && <p>{channel.note}</p>}<SourceList sources={channel.sources} collapsed /></article>)}</div>
@@ -53,6 +61,23 @@ const datasetJsonLd = {
       <td data-label="價格">NT$ {price.data.price_twd.toLocaleString('zh-TW')}</td><td data-label="NT$/kg">NT$ {pricePerKg(price.data.price_twd, price.data.weight_g).toLocaleString('zh-TW')}</td>
       <td data-label="快照日期">{price.data.captured_at.toLocaleDateString('zh-TW')}</td>
     </tr>)}</tbody></table></div> : <EmptyState title="尚無價格快照" />}</section>
+    <section class="section" aria-labelledby="reviews-title">
+      <div class="subsection-head"><h2 id="reviews-title">社群使用經驗</h2>
+        <p>逐篇連到原文，摘要由本站改寫。這些是個人在特定機器、設定與環境下的經驗，不是品質評分，也不代表本站推薦。</p></div>
+      {reviews.length ? <ul class="review-list">{reviews.map((r) => {
+        const who = reviewAuthorTypes[r.data.author_type];
+        return <li class="card review">
+          <p class="meta">{r.data.platform}{r.data.posted && `・${r.data.posted.toLocaleDateString('zh-TW')}`}{r.data.product && `・${r.data.product}`}</p>
+          <h3><a href={r.data.url} rel="noopener noreferrer">{r.data.title}</a></h3>
+          <p>{r.data.summary}</p>
+          <p class="review-tags"><span class="badge badge-community">社群回報</span><span class="tag">{reviewSentiments[r.data.sentiment]}</span><span class="tag">{who.label}</span>{r.data.aspects.map((a) => <span class="tag">{reviewAspects[a]}</span>)}</p>
+          {who.note && <p class="muted-inline">{who.note}</p>}
+          <p class="muted-inline">查閱日期：{r.data.accessed.toLocaleDateString('zh-TW')}</p>
+        </li>;
+      })}</ul> : <p>本站尚未整理到可逐篇查證的台灣公開使用心得。</p>}
+      <p>自己查更多討論：{communitySearchLinks(brand.data.name).map((l, i) => <>{i > 0 && '、'}<a href={l.url} rel="noopener noreferrer">{l.label}</a></>)}（外部搜尋結果，本站未審閱內容）。</p>
+    </section>
+
     <p class="correction-link"><a href={correctionUrl} rel="noopener noreferrer">回報錯誤</a></p>
   </div>
 </Base>

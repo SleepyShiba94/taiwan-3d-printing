@@ -1,0 +1,15 @@
+Follow AGENTS.md strictly. Write ONLY research/A3_ownership_origin.md. Do not edit any other file.
+
+Goal: deepen CORPORATE OWNERSHIP, CAPITAL ORIGIN and ACTUAL MANUFACTURING LOCATION for the brands below, using only authoritative sources. Read src/data/brands.yaml and src/data/printer-brands.yaml first to see what we already have; your job is to ADD depth or CORRECT errors, not repeat.
+
+Brands (filament, international): bambu-lab, polymaker, esun, sunlu, elegoo, creality, prusament, overture, jayo, kexcelled, colorfabb, fiberlogy, eryone, geeetech, anycubic, r3d, flashforge, raise3d, protopasta, spectrum, kingroon.
+Printer brands: bambu-lab, prusa, creality, anycubic, elegoo, flashforge, sovol, qidi, snapmaker, xyzprinting, raise3d, ultimaker.
+
+For EACH brand, find (only what a source states — never infer from price, packaging, Alibaba listings, product photos, or "sounds Chinese"):
+1. Operating legal entity(ies) and registration jurisdiction (e.g. 深圳市拓竹科技有限公司 / Shenzhen; ANYCUBIC TECHNOLOGY HK LIMITED / Hong Kong). Prefer: official registries (UK Companies House, Czech justice.cz, Dutch KvK, Polish KRS, US SEC/state registries, HK ICRIS summaries cited by press), stock exchange filings (HKEX prospectus / annual reports, e.g. Creality's HKEX listing documents), the company's own legal pages (terms, imprint, privacy policy naming the entity + address).
+2. Ultimate parent / major shareholders / notable investors, ONLY as stated by filings or reputable press with named sources (e.g. Reuters, Bloomberg, Caixin, 36Kr citing filings, TechCrunch). Mark evidence: filings/registries = verified; reputable press = verified (name the outlet); company marketing = claim.
+3. Mainland China / Hong Kong capital involvement: state explicitly ONLY when a source supports it (e.g. "registered in Shenzhen per HKEX prospectus", "investor X led Series B per Reuters"). If the brand is non-Chinese, check whether any source documents Chinese ownership or acquisition (e.g. acquisitions of Western brands by Chinese groups) — report only sourced facts. If nothing found: unknown.
+4. Manufacturing locations: factory locations stated in filings, ISO certificate scopes from certification bodies, official "about/factory" pages, or "Made in X" text on official product/spec pages. Quote verbatim (<=150 chars). Distinguish HQ vs factory vs contract manufacturing.
+5. Raw material / component sourcing statements (filament: resin supplier e.g. NatureWorks Ingeo 4043D/4032D, TotalEnergies Corbion; printers: in-house vs third-party key components) ONLY if officially stated.
+
+Output per brand: a table with fields above, each with evidence level (verified/claim/community/unknown), and a numbered source list: URL, title, publisher, accessed: 2026-12-02, verbatim quote (<=150 chars). Flag explicitly any place where our current data (brands.yaml / printer-brands.yaml) looks WRONG, with the evidence. End with "Not found" list. Quality over quantity: an honest unknown beats a weak source. Do not cite pages you could not open.

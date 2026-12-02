@@ -31,6 +31,9 @@ jobs:
       - name: Fetch prices
         run: npm run data:prices
         continue-on-error: true
+      - name: Fetch government registry facts
+        run: npm run data:registry
+        continue-on-error: true
       - name: Validate (schemas + build)
         run: npm run build
       - name: Commit changes

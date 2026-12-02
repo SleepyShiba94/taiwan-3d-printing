@@ -1,0 +1,372 @@
+{
+  "accessed": "2026-12-02",
+  "datasets": {
+    "gcis": {
+      "url": "https://data.gcis.nat.gov.tw/od/rule",
+      "title": "經濟部商工行政資料開放平臺（公司登記基本資料、董監事資料）",
+      "publisher": "經濟部商業發展署"
+    },
+    "factories": {
+      "url": "https://data.gov.tw/dataset/6569",
+      "title": "登記工廠名錄（工廠登記狀態為生產中）",
+      "publisher": "經濟部產業發展署",
+      "version": "11510",
+      "rows": 101527
+    },
+    "prc": {
+      "url": "https://data.gov.tw/dataset/18431",
+      "title": "陸資來臺投資事業名錄",
+      "publisher": "經濟部",
+      "coverage_until": "2026-09",
+      "modified": "2025-06-16 11:03:04"
+    },
+    "foreign": {
+      "url": "https://data.gov.tw/dataset/7075",
+      "title": "僑外資、陸資來臺投資國內事業清冊",
+      "publisher": "經濟部",
+      "modified": "2025-12-12 15:58:54"
+    }
+  },
+  "companies": {
+    "12273672": {
+      "registry_id": "12273672",
+      "name": "領先顏料色母廠股份有限公司",
+      "status": "核准設立",
+      "setup_date": "1980-04-11",
+      "paid_in_capital_twd": 5000000,
+      "district": "桃園市龜山區",
+      "issued_shares": 500000,
+      "corporate_directors": [],
+      "directors_total": 5,
+      "factories": [],
+      "same_address_factories": [],
+      "prc_investment": [],
+      "foreign_investment_approved": null,
+      "used_by": [
+        "brands.yaml#botfeeder"
+      ]
+    },
+    "16705686": {
+      "registry_id": "16705686",
+      "name": "磐采股份有限公司",
+      "status": "核准設立",
+      "setup_date": "1998-12-01",
+      "paid_in_capital_twd": 321334940,
+      "district": "桃園市龜山區",
+      "issued_shares": 32133494,
+      "corporate_directors": [],
+      "directors_total": 7,
+      "factories": [
+        {
+          "name": "磐采股份有限公司二廠",
+          "registration_no": "99707762",
+          "district": "桃園市龜山區",
+          "industries": [
+            "19其他化學製品製造業"
+          ],
+          "products": [
+            "192塗料",
+            "染料及顏料"
+          ]
+        },
+        {
+          "name": "磐采股份有限公司振興廠",
+          "registration_no": "68003355",
+          "district": "桃園市龜山區",
+          "industries": [
+            "19其他化學製品製造業",
+            "26電子零組件製造業"
+          ],
+          "products": [
+            "192塗料",
+            "染料及顏料",
+            "199未分類其他化學製品",
+            "269其他電子零組件"
+          ]
+        },
+        {
+          "name": "磐采股份有限公司龜山廠",
+          "registration_no": "99622394",
+          "district": "桃園市龜山區",
+          "industries": [
+            "19其他化學製品製造業"
+          ],
+          "products": [
+            "192塗料",
+            "染料及顏料"
+          ]
+        }
+      ],
+      "same_address_factories": [],
+      "prc_investment": [],
+      "foreign_investment_approved": "2007-08-07",
+      "used_by": [
+        "brands.yaml#pancolour"
+      ]
+    },
+    "24365232": {
+      "registry_id": "24365232",
+      "name": "品測科技股份有限公司",
+      "status": "核准設立",
+      "setup_date": "2009-03-06",
+      "paid_in_capital_twd": 18000000,
+      "district": "新竹縣竹北市",
+      "issued_shares": 1800000,
+      "corporate_directors": [
+        {
+          "position": "監察人",
+          "entity": "尹諾士國際股份有限公司",
+          "shares": 524000,
+          "share_pct": 29.1
+        }
+      ],
+      "directors_total": 2,
+      "factories": [],
+      "same_address_factories": [],
+      "prc_investment": [],
+      "foreign_investment_approved": "2009-07-02",
+      "used_by": [
+        "brands.yaml#qts"
+      ]
+    },
+    "24827240": {
+      "registry_id": "24827240",
+      "name": "聯造實業有限公司",
+      "status": "核准設立",
+      "setup_date": "2014-12-18",
+      "paid_in_capital_twd": 0,
+      "district": "臺中市外埔區",
+      "issued_shares": null,
+      "corporate_directors": [],
+      "directors_total": 1,
+      "factories": [],
+      "same_address_factories": [],
+      "prc_investment": [],
+      "foreign_investment_approved": null,
+      "used_by": [
+        "brands.yaml#ping"
+      ]
+    },
+    "42616507": {
+      "registry_id": "42616507",
+      "name": "初品股份有限公司",
+      "status": "核准設立",
+      "setup_date": "2015-07-02",
+      "paid_in_capital_twd": 2100000,
+      "district": "臺北市中山區",
+      "issued_shares": 210000,
+      "corporate_directors": [],
+      "directors_total": 2,
+      "factories": [],
+      "same_address_factories": [],
+      "prc_investment": [],
+      "foreign_investment_approved": null,
+      "used_by": [
+        "brands.yaml#atom"
+      ]
+    },
+    "45102571": {
+      "registry_id": "45102571",
+      "name": "普羅森科技股份有限公司",
+      "status": "核准設立",
+      "setup_date": "2016-05-02",
+      "paid_in_capital_twd": 254873120,
+      "district": "新竹市香山區",
+      "issued_shares": 25487312,
+      "corporate_directors": [],
+      "directors_total": 7,
+      "factories": [
+        {
+          "name": "普羅森科技股份有限公司",
+          "registration_no": "18000412",
+          "district": "新竹市香山區",
+          "industries": [
+            "29機械設備製造業"
+          ],
+          "products": [
+            "293通用機械設備"
+          ]
+        }
+      ],
+      "same_address_factories": [
+        {
+          "name": "金葉生技股份有限公司第二廠",
+          "registration_no": "18000165",
+          "district": "新竹市香山區",
+          "industries": [
+            "08食品製造業",
+            "09飲料製造業"
+          ],
+          "products": [
+            "089其他食品",
+            "091酒精飲料"
+          ]
+        }
+      ],
+      "prc_investment": [],
+      "foreign_investment_approved": "2022-01-19",
+      "used_by": [
+        "brands.yaml#phrozen"
+      ]
+    },
+    "54056579": {
+      "registry_id": "54056579",
+      "name": "艾瑩科技有限公司",
+      "status": "核准設立",
+      "setup_date": "2013-04-30",
+      "paid_in_capital_twd": 0,
+      "district": "桃園市桃園區",
+      "issued_shares": null,
+      "corporate_directors": [],
+      "directors_total": 1,
+      "factories": [],
+      "same_address_factories": [],
+      "prc_investment": [],
+      "foreign_investment_approved": null,
+      "used_by": [
+        "brands.yaml#iwintech"
+      ]
+    },
+    "54288043": {
+      "registry_id": "54288043",
+      "name": "達億新創有限公司",
+      "status": "核准設立",
+      "setup_date": "2013-08-01",
+      "paid_in_capital_twd": 0,
+      "district": "新北市中和區",
+      "issued_shares": null,
+      "corporate_directors": [],
+      "directors_total": 1,
+      "factories": [],
+      "same_address_factories": [],
+      "prc_investment": [],
+      "foreign_investment_approved": null,
+      "used_by": [
+        "brands.yaml#mastech"
+      ]
+    },
+    "54731947": {
+      "registry_id": "54731947",
+      "name": "祥貿科技企業有限公司",
+      "status": "核准設立",
+      "setup_date": "2014-07-07",
+      "paid_in_capital_twd": 0,
+      "district": "新北市永和區",
+      "issued_shares": null,
+      "corporate_directors": [],
+      "directors_total": 1,
+      "factories": [],
+      "same_address_factories": [],
+      "prc_investment": [],
+      "foreign_investment_approved": null,
+      "used_by": [
+        "brands.yaml#3dpw"
+      ]
+    },
+    "54882748": {
+      "registry_id": "54882748",
+      "name": "彩家科技有限公司",
+      "status": "核准設立",
+      "setup_date": "2015-04-16",
+      "paid_in_capital_twd": 0,
+      "district": "臺中市北區",
+      "issued_shares": null,
+      "corporate_directors": [],
+      "directors_total": 1,
+      "factories": [],
+      "same_address_factories": [],
+      "prc_investment": [],
+      "foreign_investment_approved": null,
+      "used_by": [
+        "brands.yaml#colormatrix"
+      ]
+    },
+    "82825831": {
+      "registry_id": "82825831",
+      "name": "攝技家科技有限公司",
+      "status": "核准設立",
+      "setup_date": "2019-03-15",
+      "paid_in_capital_twd": 0,
+      "district": "臺中市西屯區",
+      "issued_shares": null,
+      "corporate_directors": [],
+      "directors_total": 1,
+      "factories": [],
+      "same_address_factories": [],
+      "prc_investment": [],
+      "foreign_investment_approved": null,
+      "used_by": [
+        "brands.yaml#onion3d"
+      ]
+    },
+    "90671140": {
+      "registry_id": "90671140",
+      "name": "新光幼獅股份有限公司",
+      "status": "核准設立",
+      "setup_date": "2022-03-04",
+      "paid_in_capital_twd": 1110000000,
+      "district": "桃園市平鎮區",
+      "issued_shares": 111000000,
+      "corporate_directors": [
+        {
+          "position": "董事長",
+          "entity": "新光合成纖維股份有限公司",
+          "shares": 111000000,
+          "share_pct": 100
+        }
+      ],
+      "directors_total": 1,
+      "factories": [],
+      "same_address_factories": [
+        {
+          "name": "新光合成纖維股份有限公司中壢廠",
+          "registration_no": "99623862",
+          "district": "桃園市平鎮區",
+          "industries": [
+            "11紡織業",
+            "18化學材料及肥料製造業"
+          ],
+          "products": [
+            "115紡織品",
+            "185人造纖維",
+            "184塑膠及合成橡膠原料"
+          ]
+        },
+        {
+          "name": "邦新工業股份有限公司中壢廠",
+          "registration_no": "99687226",
+          "district": "桃園市平鎮區",
+          "industries": [
+            "18化學材料及肥料製造業"
+          ],
+          "products": [
+            "185人造纖維"
+          ]
+        }
+      ],
+      "prc_investment": [],
+      "foreign_investment_approved": null,
+      "used_by": [
+        "brands.yaml#spidermaker"
+      ]
+    },
+    "96779225": {
+      "registry_id": "96779225",
+      "name": "增財丸有限公司",
+      "status": "核准設立",
+      "setup_date": "2024-05-17",
+      "paid_in_capital_twd": 0,
+      "district": "彰化縣員林市",
+      "issued_shares": null,
+      "corporate_directors": [],
+      "directors_total": 1,
+      "factories": [],
+      "same_address_factories": [],
+      "prc_investment": [],
+      "foreign_investment_approved": null,
+      "used_by": [
+        "brands.yaml#dayli"
+      ]
+    }
+  }
+}

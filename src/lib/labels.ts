@@ -45,3 +45,31 @@ export function countryNames(codes: string[] | null | undefined): string {
   return codes?.map(countryName).join('、') || '未查到可靠資料';
 }
 
+
+export const reviewAuthorTypes = {
+  individual: { label: '個人使用者', note: '' },
+  vendor: { label: '賣家／品牌發布', note: '由販售者發布，有利益關係，不是獨立評測。' },
+  sponsored: { label: '試用品／合作', note: '作者揭露取得免費試料或合作，請留意立場。' },
+  unknown: { label: '身分不明', note: '' },
+} as const;
+
+export const reviewSentiments = {
+  positive: '整體正面',
+  mixed: '有好有壞',
+  negative: '整體負面',
+  question: '提問與回覆',
+} as const;
+
+export const reviewAspects = {
+  'print-quality': '列印品質', consistency: '品質穩定度', diameter: '線徑', moisture: '受潮', smell: '氣味',
+  spool: '線盤／繞線', color: '顏色', strength: '強度', value: '價格', support: '售後', availability: '供貨',
+} as const;
+
+/** Community search entry points: links only (reference use), we do not scrape or summarise these sites. */
+export function communitySearchLinks(name: string) {
+  const q = encodeURIComponent(name);
+  return [
+    { label: 'PTT Printer3D 板搜尋', url: `https://www.ptt.cc/bbs/Printer3D/search?q=${q}` },
+    { label: 'YouTube 搜尋（線材）', url: `https://www.youtube.com/results?search_query=${encodeURIComponent(`${name} 線材`)}` },
+  ];
+}

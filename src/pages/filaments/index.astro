@@ -27,7 +27,7 @@ const itemList = {
   <script slot="jsonld" type="application/ld+json" set:html={JSON.stringify(itemList)} />
   <div class="container page-shell">
     <header class="page-head"><p class="eyebrow">品牌透明度</p><h1>線材品牌與產地查證</h1><p class="lead">公司登記地、品牌背景與實際製造地是不同問題；沒有可引用資料時，我們明確標示未知。</p></header>
-    <aside class="notice">「台灣公司品牌」不等於「台灣製造」。兩者的判定與證據差異，請見<a href={href('/about/#origin')}>公司與產地方法說明</a>。</aside>
+    <aside class="notice">「台灣公司品牌」不等於「台灣製造」。兩者的判定與證據差異，請見<a href={href('/about/#origin')}>公司與產地方法說明</a>。想一次比較所有品牌的公司、所有權、陸資紀錄與產地？請看<a href={href('/filaments/compare/')}>線材品牌比較表</a>。</aside>
     {brands.length ? <FilterBar filters={filters} searchLabel="搜尋品牌或摘要">
       <div class="card-grid brand-grid">{brands.map((brand) => {
         const originTokens = [brand.data.manufacturing.evidence === 'unknown' ? 'unknown' : 'has-data'];

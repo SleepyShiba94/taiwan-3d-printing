@@ -1,0 +1,142 @@
+- id: spidermaker-petg-pliers
+  brand_id: spidermaker
+  product: PETG
+  url: https://mesak.tw/hardware/3dp/10827/why-3d-printer
+  title: "[心得] 一般人的3D列印"
+  platform: blog
+  posted: "2020-04-03"
+  author_type: sponsored
+  sentiment: mixed
+  aspects:
+    - strength
+    - print-quality
+  summary: "免費試料做尖嘴鉗測試：反覆彎折較未具名 PLA 耐用，但夾手指時仍提前斷裂。"
+  accessed: "2026-12-02"
+
+- id: spidermaker-pacf-p90
+  brand_id: spidermaker
+  product: PA-CF
+  url: https://www.youtube.com/watch?v=Wy4FXIetLw0
+  title: "SpiderMaker 碳纖尼龍 PA-CF 製作P90 Airsoft 超輕量化上機匣"
+  platform: YouTube
+  posted: "2023-05-18"
+  author_type: individual
+  sentiment: mixed
+  aspects:
+    - print-quality
+    - moisture
+    - strength
+  summary: "成品表面能遮層紋、手感偏軟韌；牽絲與吸濕是主要困擾，建議近端擠出並持續烘料。"
+  accessed: "2026-12-02"
+
+- id: botfeeder-pla-face-shield-master
+  brand_id: botfeeder
+  product: 透白 PLA
+  url: https://3dmart.com.tw/blogs/news/3dmart-two-step-3d-mask-made-by-ultimaker-formbox
+  title: "〖3D列印應用〗FormBox面罩兩步驟，3秒速成免組裝！"
+  platform: blog
+  posted: "2020-05-08"
+  author_type: vendor
+  sentiment: positive
+  aspects:
+    - print-quality
+  summary: "台灣經銷商以透白 PLA 列印面罩母模，後續成功用真空成型反覆製作面罩。"
+  accessed: "2026-12-02"
+
+- id: colormatrix-pla-pen-workshop
+  brand_id: colormatrix
+  product: PLA
+  url: https://v6ken1231.pixnet.net/blog/posts/17331922024
+  title: "《ColorMatrix》彩家3D列印觀光工廠，玩樂親子手作活動，另有印輕食堂享受美式輕食｜台中大雅"
+  platform: blog
+  posted: "2021-04-30"
+  author_type: individual
+  sentiment: mixed
+  aspects:
+    - print-quality
+    - smell
+    - color
+  summary: "親子工作坊以 PLA 做 3D 筆創作，作者覺得成品平滑、環境無臭味；手抖留下的料鬚需修剪。"
+  accessed: "2026-12-02"
+
+- id: phrozen-pla-moisture-spool
+  brand_id: phrozen
+  product: PLA
+  url: https://shuwn.dev/2025/04/06/phrozen_pla_%E4%BD%BF%E7%94%A8%E5%BF%83%E5%BE%97%EF%BC%9A%E4%B8%80%E6%AC%BE%E3%80%8C%E6%AD%A3%E5%9C%A8%E9%80%B2%E6%AD%A5%E4%B8%AD%E7%9A%84%E9%81%B8%E6%93%87%E3%80%8D/
+  title: "Phrozen PLA 使用心得：一款「正在進步中的選擇」"
+  platform: blog
+  posted: "2025-04-06"
+  author_type: individual
+  sentiment: mixed
+  aspects:
+    - spool
+    - moisture
+    - consistency
+    - print-quality
+    - support
+    - value
+  summary: "收尾繞線較亂且第三天受潮後斷、卡線；重烘即改善，多次烘乾後成品仍穩定，售後回應積極。"
+  accessed: "2026-12-02"
+
+- id: polymaker-multi-material-vendor-test
+  brand_id: polymaker
+  product: PolyLite PLA、PolySmooth、PolyFlex、PolyWood、PolyLite PETG
+  url: https://www.infinity3dp.com/news/press02/
+  title: "〖機台性能VS. 線材表現〗INFINITY3DP｜Polymaker"
+  platform: blog
+  posted: "2020-06-22"
+  author_type: vendor
+  sentiment: positive
+  aspects:
+    - print-quality
+    - consistency
+    - color
+    - strength
+  summary: "台灣機台商合作測試多款線材，回報 PLA 長印無堵頭、PETG 僅輕微牽絲；屬合作推薦內容。"
+  accessed: "2026-12-02"
+
+- id: esun-lwpla-comparison
+  brand_id: esun
+  product: LW-PLA
+  url: https://infinityhobby.blogspot.com/2021/06/long-ezpla.html
+  title: "LONG-EZ開始用輕量PLA列印"
+  platform: blog
+  posted: "2021-06-03"
+  author_type: individual
+  sentiment: negative
+  aspects:
+    - print-quality
+    - strength
+  summary: "同設定比較時，eSUN 較輕但更軟，斜面下垂與焦痕較明顯，手撕強度不如 colorFabb。"
+  accessed: "2026-12-02"
+
+- id: colorfabb-lwpla-comparison
+  brand_id: colorfabb
+  product: LW-PLA
+  url: https://infinityhobby.blogspot.com/2021/06/long-ezpla.html
+  title: "LONG-EZ開始用輕量PLA列印"
+  platform: blog
+  posted: "2021-06-03"
+  author_type: individual
+  sentiment: positive
+  aspects:
+    - print-quality
+    - strength
+  summary: "同設定重印遙控飛機零件，作者認為成形較 eSUN 穩定，手撕測試也明顯較難破壞。"
+  accessed: "2026-12-02"
+
+- id: esun-rc-aircraft-materials
+  brand_id: esun
+  product: PLA+、PLA-ST、PolyAir
+  url: https://infinityhobby.blogspot.com/2021/07/blog-post.html
+  title: "幾種常見材料針對遙控飛機單層列印結果"
+  platform: blog
+  posted: "2021-07-08"
+  author_type: individual
+  sentiment: mixed
+  aspects:
+    - print-quality
+    - strength
+    - value
+  summary: "單層航模測試中 PLA+ 品質佳但層黏稍弱；PLA-ST 強硬卻偏重，PolyAir 品質接近且略輕。"
+  accessed: "2026-12-02"

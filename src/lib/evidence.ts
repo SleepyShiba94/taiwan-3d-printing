@@ -1,7 +1,7 @@
 import { z } from 'astro/zod';
 
 export const Source = z.object({
-  url: z.url(),
+  url: z.url({ protocol: /^https?$/ }),
   title: z.string().min(1),
   accessed: z.coerce.date(),
   publisher: z.string().min(1).optional(),

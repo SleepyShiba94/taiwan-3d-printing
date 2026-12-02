@@ -23,4 +23,8 @@ describe('Fact schema', () => {
     expect(TextFact.safeParse({ value: '內容', evidence: 'guess', sources: [source] }).success).toBe(false);
     expect(TextFact.safeParse({ value: '內容', evidence: 'verified', sources: [{ ...source, url: 'not-a-url' }] }).success).toBe(false);
   });
+
+  it.each(['javascript:alert(1)', 'data:text/html,<script>alert(1)</script>', 'ftp://example.com/x'])('rejects non-http source URL %s', (url) => {
+    expect(TextFact.safeParse({ value: '內容', evidence: 'verified', sources: [{ ...source, url }] }).success).toBe(false);
+  });
 });
