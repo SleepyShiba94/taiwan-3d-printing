@@ -5,6 +5,8 @@ export const Source = z.object({
   title: z.string().min(1),
   accessed: z.coerce.date(),
   publisher: z.string().min(1).optional(),
+  /** Short verbatim excerpt from the source that supports the claim. */
+  quote: z.string().min(1).max(300).optional(),
 });
 
 export const Evidence = z.enum(['verified', 'claim', 'community', 'unknown']);

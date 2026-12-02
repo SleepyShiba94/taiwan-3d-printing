@@ -7,17 +7,17 @@ import EvidenceBadge from '../../components/EvidenceBadge.astro';
 import { href } from '../../lib/url';
 
 const brands = (await getCollection('brands')).sort((a, b) => a.data.name.localeCompare(b.data.name));
-const materials = [...new Set(brands.flatMap((brand) => brand.data.materials))].sort();
+const materials = [...new Set(brands.flatMap((brand) => brand.data.materials.value ?? []))].sort();
 const filters = [
   { name: 'segment', label: '品牌分類', options: [
-    { value: 'tw-made', label: '台灣製造' }, { value: 'tw-brand', label: '台灣品牌' }, { value: 'international', label: '國際品牌' },
+    { value: 'tw-company', label: '台灣公司品牌' }, { value: 'international', label: '國際品牌' },
   ] },
   { name: 'material', label: '線材材質', options: materials.map((material) => ({ value: material, label: material })) },
   { name: 'origin', label: '製造地證據', options: [
     { value: 'verified', label: '已查證' }, { value: 'claim', label: '廠商宣稱' }, { value: 'community', label: '社群回報' }, { value: 'unknown', label: '未查到可靠資料' },
   ] },
 ];
-const segmentLabel = { 'tw-made': '台灣製造', 'tw-brand': '台灣品牌', international: '國際品牌' } as const;
+const segmentLabel = { 'tw-company': '台灣公司品牌', international: '國際品牌' } as const;
 const itemList = {
   '@context': 'https://schema.org', '@type': 'ItemList', name: '線材品牌目錄',
   itemListElement: brands.map((brand, index) => ({ '@type': 'ListItem', position: index + 1, name: brand.data.name, url: new URL(href(`/filaments/${brand.id}/`), Astro.site).href })),
@@ -32,12 +32,12 @@ const itemList = {
       <FilterBar filters={filters} searchLabel="搜尋品牌或摘要">
         <div class="card-grid">
           {brands.map((brand) => (
-            <article class="card" data-filter-card data-segment={brand.data.segment} data-material={brand.data.materials.join(',')} data-origin={brand.data.manufacturing.evidence}>
+            <article class="card" data-filter-card data-segment={brand.data.segment} data-material={(brand.data.materials.value ?? []).join(',')} data-origin={brand.data.manufacturing.evidence}>
               <p class="meta">{segmentLabel[brand.data.segment]}</p>
               <h2><a href={href(`/filaments/${brand.id}/`)}>{brand.data.name_zh ?? brand.data.name}</a></h2>
               <p>{brand.data.summary}</p>
               <EvidenceBadge evidence={brand.data.manufacturing.evidence} sources={brand.data.manufacturing.sources} note={brand.data.manufacturing.note} />
-              <ul class="tag-list">{brand.data.materials.map((material) => <li class="tag">{material}</li>)}</ul>
+              <ul class="tag-list">{(brand.data.materials.value ?? []).map((material) => <li class="tag">{material}</li>)}</ul>
             </article>
           ))}
         </div>

@@ -12,6 +12,19 @@ const cities = z.enum([
   '高雄市', '屏東縣', '宜蘭縣', '花蓮縣', '臺東縣', '澎湖縣', '金門縣', '連江縣',
 ]);
 
+const channel = z.object({
+  name: z.string().min(1),
+  url,
+  /**
+   * official-store: the brand's own store. brand-listed-reseller: listed on the brand's own reseller page.
+   * seller-claimed-agent: the seller says it is an agent/authorized, not confirmed by the brand.
+   * retailer / platform: simply sells the product.
+   */
+  kind: z.enum(['official-store', 'brand-listed-reseller', 'seller-claimed-agent', 'retailer', 'platform']),
+  note: z.string().min(1).optional(),
+  sources: z.array(Source).min(1),
+});
+
 const brands = defineCollection({
   loader: file('src/data/brands.yaml'),
   schema: z.object({
@@ -19,7 +32,8 @@ const brands = defineCollection({
     name: z.string().min(1),
     name_zh: z.string().min(1).optional(),
     website: url,
-    segment: z.enum(['tw-made', 'tw-brand', 'international']),
+    /** tw-company: operated by a Taiwan-registered company (registry or the company's own legal page). */
+    segment: z.enum(['tw-company', 'international']),
     summary: z.string().min(1),
     company: Fact(z.object({
       legal_name: z.string().min(1),
@@ -29,12 +43,9 @@ const brands = defineCollection({
     parent: Fact(z.string().min(1)),
     manufacturing: Fact(z.array(z.string().length(2).toUpperCase())),
     hq_country: Fact(z.string().length(2).toUpperCase()),
-    materials: z.array(z.string().min(1)),
-    tw_channels: z.array(z.object({
-      name: z.string().min(1),
-      url,
-      kind: z.enum(['official', 'authorized', 'retailer', 'platform']),
-    })),
+    materials: Fact(z.array(z.string().min(1))),
+    tw_channels: z.array(channel),
+    notes: z.string().min(1).optional(),
     last_verified: date,
   }),
 });
@@ -45,11 +56,8 @@ const printerBrands = defineCollection({
     id,
     name: z.string().min(1),
     website: url,
-    tw_distributors: z.array(z.object({
-      name: z.string().min(1),
-      url,
-      authorized: Fact(z.boolean()),
-    })),
+    tw_channels: z.array(channel),
+    official_support_url: url.optional(),
     service: Fact(z.string().min(1)),
     warranty: Fact(z.string().min(1)),
     last_verified: date,
@@ -63,8 +71,10 @@ const vendors = defineCollection({
       id,
       name: z.string().min(1),
       url,
-      kinds: z.array(z.enum(['filament', 'parts', 'electronics', 'extrusion', 'hardware', 'printers'])),
+      kinds: z.array(z.enum(['filament', 'parts', 'electronics', 'extrusion', 'hardware', 'printers', 'repair', 'dryer'])).min(1),
       city: cities.optional(),
+      address: z.string().min(1).optional(),
+      repair_claim: z.string().min(1).optional(),
       physical_store: z.boolean(),
       notes: z.string(),
       evidence: Evidence,
@@ -84,6 +94,8 @@ const makerspaces = defineCollection({
     name: z.string().min(1),
     city: cities,
     address: z.string().min(1),
+    /** bookable: public can book machine time; certification: after training; workshops: classes/events only; restricted: mainly students/teachers. */
+    access: z.enum(['bookable', 'certification', 'workshops', 'restricted']),
     public_use: Fact(z.string().min(1)),
     fees: Fact(z.string().min(1)).optional(),
     url,
@@ -97,8 +109,14 @@ const courses = defineCollection({
     id,
     name: z.string().min(1),
     provider: z.string().min(1),
-    kind: z.enum(['university', 'community-college', 'private', 'online']),
+    kind: z.enum(['government', 'university', 'community-college', 'private', 'online']),
     city: z.union([cities, z.literal('online')]),
+    start: date.optional(),
+    end: date.optional(),
+    hours: z.number().positive().optional(),
+    fee_twd: z.number().nonnegative().optional(),
+    status: z.enum(['open', 'upcoming', 'ended', 'cancelled', 'unknown']).default('unknown'),
+    notes: z.string().min(1).optional(),
     url,
     sources: z.array(Source).min(1),
     last_verified: date,
@@ -116,6 +134,8 @@ const events = defineCollection({
     typical_month: z.number().int().min(1).max(12).optional(),
     venue: z.string().min(1),
     city: cities,
+    relevance: z.enum(['core', 'related']),
+    notes: z.string().min(1).optional(),
     url,
     sources: z.array(Source).min(1),
     last_verified: date,
@@ -130,6 +150,8 @@ const communities = defineCollection({
     platform: z.string().min(1),
     url,
     focus: z.string().min(1),
+    /** vendor-run channels are 'claim'. */
+    evidence: z.enum(['community', 'claim']),
     sources: z.array(Source).min(1),
     last_verified: date,
   }),
@@ -155,6 +177,10 @@ const priceSources = defineCollection({
     weight_g: z.number().positive(),
     seller: z.string().min(1),
     url,
+    method: z.enum(['json-ld', 'shopify', 'woocommerce', 'html-pattern']),
+    data_url: url.optional(),
+    variant: z.string().min(1).optional(),
+    pattern: z.string().min(1).optional(),
   }),
 });
 
@@ -164,9 +190,17 @@ const generatedCourses = defineCollection({
     id,
     name: z.string().min(1),
     provider: z.string().min(1),
-    city: z.union([cities, z.literal('線上')]),
-    start: date.optional(),
-    end: date.optional(),
+    program: z.enum(['產業人才投資方案', '分署自辦在職訓練']),
+    city: z.union([cities, z.literal('線上'), z.literal('其他')]),
+    course_code: z.string().min(1),
+    hours: z.number().nonnegative(),
+    /** Full training fee per person (before subsidy). */
+    fee_twd: z.number().nonnegative(),
+    /** Amount the student pays (branch-run courses publish this split). */
+    student_fee_twd: z.number().nonnegative().optional(),
+    start: date,
+    end: date,
+    topic: z.enum(['printing', 'modeling', 'scanning']),
     url,
     source: Source,
   }),
@@ -181,10 +215,12 @@ const prices = defineCollection({
     material: z.string().min(1),
     weight_g: z.number().positive(),
     seller: z.string().min(1),
+    source_id: id,
     price_twd: z.number().nonnegative(),
     currency: z.literal('TWD'),
     url,
     captured_at: date,
+    method: z.enum(['json-ld', 'shopify', 'woocommerce', 'html-pattern', 'manual']),
     source: Source,
   }),
 });

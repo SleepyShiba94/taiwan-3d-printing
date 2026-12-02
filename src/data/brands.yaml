@@ -1,1 +1,1625 @@
-[]
+# Filament brands. Evidence rules: AGENTS.md. Source of truth after initial import: edit this file.
+- id: spidermaker
+  name: SpiderMaker
+  name_zh: 3D 蜘蛛
+  website: https://www.3dspidermaker.com/
+  segment: tw-company
+  summary: 由台灣公司新光幼獅股份有限公司營運的線材品牌，產品線涵蓋 PLA、PETG、TPE 等。品牌自述研發與生產基地位於桃園平鎮。
+  company:
+    value:
+      legal_name: 新光幼獅股份有限公司
+      registry_id: '90671140'
+      location: 桃園市平鎮區
+    evidence: verified
+    sources:
+    - url: https://data.gcis.nat.gov.tw/od/data/api/5F64D864-61CB-4D0D-8AD9-492047CC1EA6?$format=json&$filter=Business_Accounting_NO%20eq%2090671140&$skip=0&$top=1
+      title: 經濟部商工行政資料開放平臺 — 公司登記基本資料（新光幼獅股份有限公司，統一編號 90671140）
+      accessed: '2026-12-02'
+      publisher: 經濟部商業發展署
+      quote: 新光幼獅股份有限公司｜核准設立
+    - url: https://www.3dspidermaker.com/about/terms
+      title: SpiderMaker — 服務條款
+      accessed: '2026-12-02'
+      quote: 本網站由新光幼獅股份有限公司營運
+    - url: https://findbiz.nat.gov.tw/fts/company/90671140
+      title: 經濟部商工登記公示資料查詢 — 新光幼獅股份有限公司（90671140）
+      accessed: '2026-12-02'
+      publisher: 經濟部
+    note: 登記地址在平鎮區，與品牌自述的生產基地地區一致；公司登記地址本身不能證明產品產地。
+  parent:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 官方頁只說明營運法人，未找到直接陳述母公司或最終所有權的來源。
+  manufacturing:
+    value:
+    - TW
+    evidence: claim
+    sources:
+    - url: https://www.3dspidermaker.com/
+      title: SpiderMaker — 3D 列印線材與光固化樹脂｜台灣研發製造
+      accessed: '2026-12-02'
+      quote: 研發與生產基地位於桃園平鎮
+    note: 廠商自述在桃園平鎮研發與生產，尚未找到獨立的產地驗證。
+  hq_country:
+    value: TW
+    evidence: verified
+    sources:
+    - url: https://data.gcis.nat.gov.tw/od/data/api/5F64D864-61CB-4D0D-8AD9-492047CC1EA6?$format=json&$filter=Business_Accounting_NO%20eq%2090671140&$skip=0&$top=1
+      title: 經濟部商工行政資料開放平臺 — 公司登記基本資料（新光幼獅股份有限公司，統一編號 90671140）
+      accessed: '2026-12-02'
+      publisher: 經濟部商業發展署
+      quote: 新光幼獅股份有限公司｜核准設立
+  materials:
+    value:
+    - PLA
+    - PETG
+    - TPE
+    - PC
+    evidence: claim
+    sources:
+    - url: https://www.3dspidermaker.com/
+      title: SpiderMaker — 3D 列印線材與光固化樹脂｜台灣研發製造
+      accessed: '2026-12-02'
+    note: PC 為 PC alloy 系列。
+  tw_channels:
+  - name: SpiderMaker 官方網站
+    url: https://www.3dspidermaker.com/
+    kind: official-store
+    sources:
+    - url: https://www.3dspidermaker.com/
+      title: SpiderMaker — 3D 列印線材與光固化樹脂｜台灣研發製造
+      accessed: '2026-12-02'
+  - name: Infinity3DP
+    url: https://www.infinity3dp.com/product/spidermaker-%E6%B6%88%E5%85%89pla/
+    kind: retailer
+    sources:
+    - url: https://www.infinity3dp.com/product/spidermaker-%E6%B6%88%E5%85%89pla/
+      title: Infinity3DP — SpiderMaker 消光 PLA 商品頁
+      accessed: '2026-12-02'
+    note: 平台或零售刊登只代表調查日買得到，不代表原廠授權。
+  last_verified: '2026-12-02'
+- id: qts
+  name: QTS
+  name_zh: 品測科技
+  website: https://shop.qts.tw/
+  segment: tw-company
+  summary: 由新竹竹北的品測科技股份有限公司經營，自有 QTS 線材涵蓋 PLA 到 PEEK 等工程材料，同時代理販售其他品牌。
+  company:
+    value:
+      legal_name: 品測科技股份有限公司
+      registry_id: '24365232'
+      location: 新竹縣竹北市
+    evidence: verified
+    sources:
+    - url: https://data.gcis.nat.gov.tw/od/data/api/5F64D864-61CB-4D0D-8AD9-492047CC1EA6?$format=json&$filter=Business_Accounting_NO%20eq%2024365232&$skip=0&$top=1
+      title: 經濟部商工行政資料開放平臺 — 公司登記基本資料（品測科技股份有限公司，統一編號 24365232）
+      accessed: '2026-12-02'
+      publisher: 經濟部商業發展署
+      quote: 品測科技股份有限公司｜核准設立
+    - url: https://findbiz.nat.gov.tw/fts/company/24365232
+      title: 經濟部商工登記公示資料查詢 — 品測科技股份有限公司（24365232）
+      accessed: '2026-12-02'
+      publisher: 經濟部
+  parent:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 官方商店與登記資料沒有明述母公司或最終所有權。
+  manufacturing:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 研究初稿曾記為「廠商宣稱台灣生產」，但總編輯複查 PLA 商品頁時只看到頁尾「Designed in Taiwan」（設計地，不是製造地），未找到「台灣製造」字樣，因此改列為未查到。
+  hq_country:
+    value: TW
+    evidence: verified
+    sources:
+    - url: https://data.gcis.nat.gov.tw/od/data/api/5F64D864-61CB-4D0D-8AD9-492047CC1EA6?$format=json&$filter=Business_Accounting_NO%20eq%2024365232&$skip=0&$top=1
+      title: 經濟部商工行政資料開放平臺 — 公司登記基本資料（品測科技股份有限公司，統一編號 24365232）
+      accessed: '2026-12-02'
+      publisher: 經濟部商業發展署
+      quote: 品測科技股份有限公司｜核准設立
+  materials:
+    value:
+    - PLA
+    - PETG
+    - ABS
+    - ASA
+    - TPU
+    - PC
+    - PA
+    - PP
+    - CF
+    - GF
+    - PEEK
+    evidence: claim
+    sources:
+    - url: https://shop.qts.tw/categories/qts-3d-printing-filament
+      title: QTS 品測科技 — QTS 3D 列印線材
+      accessed: '2026-12-02'
+  tw_channels:
+  - name: QTS 官方商城
+    url: https://shop.qts.tw/
+    kind: official-store
+    sources:
+    - url: https://shop.qts.tw/categories/qts-3d-printing-filament
+      title: QTS 品測科技 — QTS 3D 列印線材
+      accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: atom
+  name: ATOM
+  website: https://www.atom3dp.com/
+  segment: tw-company
+  summary: 台灣 3D 列印機品牌 ATOM 的原廠 PLA 線材，由台北的初品股份有限公司經營，並在代印服務頁標示 ATOM PLA 為 Made in Taiwan。
+  company:
+    value:
+      legal_name: 初品股份有限公司
+      registry_id: '42616507'
+      location: 臺北市中山區
+    evidence: verified
+    sources:
+    - url: https://data.gcis.nat.gov.tw/od/data/api/5F64D864-61CB-4D0D-8AD9-492047CC1EA6?$format=json&$filter=Business_Accounting_NO%20eq%2042616507&$skip=0&$top=1
+      title: 經濟部商工行政資料開放平臺 — 公司登記基本資料（初品股份有限公司，統一編號 42616507）
+      accessed: '2026-12-02'
+      publisher: 經濟部商業發展署
+      quote: 初品股份有限公司｜核准設立
+    - url: https://www.atom3dp.com/privacy
+      title: ATOM — 隱私權政策
+      accessed: '2026-12-02'
+    - url: https://findit.sme.gov.tw/tw/Startup/OGlIbkhSVk11VVdrQ2N6S2puWTlhQT09/Basic
+      title: 經濟部中小及新創企業署 — 初品股份有限公司基本資料
+      accessed: '2026-12-02'
+      publisher: 經濟部中小及新創企業署
+  parent:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 未找到官方或政府來源明述母公司／最終所有權。
+  manufacturing:
+    value:
+    - TW
+    evidence: claim
+    sources:
+    - url: https://www.atom3dp.com/fdm%E4%BB%A3%E5%8D%B0
+      title: ATOM — FDM 代印服務
+      accessed: '2026-12-02'
+      quote: Made in Taiwan
+    note: 廠商在代印服務頁標示 ATOM PLA 為 Made in Taiwan，尚未找到獨立的產地驗證。
+  hq_country:
+    value: TW
+    evidence: verified
+    sources:
+    - url: https://data.gcis.nat.gov.tw/od/data/api/5F64D864-61CB-4D0D-8AD9-492047CC1EA6?$format=json&$filter=Business_Accounting_NO%20eq%2042616507&$skip=0&$top=1
+      title: 經濟部商工行政資料開放平臺 — 公司登記基本資料（初品股份有限公司，統一編號 42616507）
+      accessed: '2026-12-02'
+      publisher: 經濟部商業發展署
+      quote: 初品股份有限公司｜核准設立
+  materials:
+    value:
+    - PLA
+    - 酒精可溶支撐材
+    evidence: claim
+    sources:
+    - url: https://www.atom3dp.com/fdm-%E5%88%97%E5%8D%B0%E7%B7%9A%E6%9D%90
+      title: ATOM — FDM 列印線材
+      accessed: '2026-12-02'
+    note: 官方線材頁另售其他廠牌材料，不計入 ATOM 自有線材。
+  tw_channels:
+  - name: ATOM 官方商城
+    url: https://store.atom3dp.com/product/68
+    kind: official-store
+    sources:
+    - url: https://store.atom3dp.com/product/68
+      title: ATOM 官方商城 — ATOM 原廠 PLA 線材 1 kg
+      accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: onion3d
+  name: ONION3D
+  website: https://www.onion3d.com/
+  segment: tw-company
+  summary: 由攝技家科技有限公司經營的線材品牌與商店，PLA 商品頁標示「100% 台灣製造」，商店也販售 Bambu Lab 等其他品牌。
+  company:
+    value:
+      legal_name: 攝技家科技有限公司
+      registry_id: '82825831'
+      location: 臺中市西屯區
+    evidence: verified
+    sources:
+    - url: https://data.gcis.nat.gov.tw/od/data/api/5F64D864-61CB-4D0D-8AD9-492047CC1EA6?$format=json&$filter=Business_Accounting_NO%20eq%2082825831&$skip=0&$top=1
+      title: 經濟部商工行政資料開放平臺 — 公司登記基本資料（攝技家科技有限公司，統一編號 82825831）
+      accessed: '2026-12-02'
+      publisher: 經濟部商業發展署
+      quote: 攝技家科技有限公司｜核准設立
+    - url: https://www.onion3d.com/legal/terms-of-service
+      title: ONION3D — 服務條款
+      accessed: '2026-12-02'
+      quote: 由攝技家科技有限公司 統編：82825831
+  parent:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 官方法律頁未明述母公司或股權所有人。
+  manufacturing:
+    value:
+    - TW
+    evidence: claim
+    sources:
+    - url: https://www.onion3d.com/products/onion3d-pla-3d%E5%88%97%E5%8D%B0%E8%80%97%E6%9D%90-%E4%B8%80%E8%88%AC%E8%89%B2-100-%E5%8F%B0%E7%81%A3%E8%A3%BD%E9%80%A0-3d%E5%88%97%E5%8D%B0%E7%B7%9A%E6%9D%90-3d%E5%8D%B0%E8%A1%A8%E6%A9%9F%E7%B7%9A%E6%9D%90-3d%E8%80%97%E6%9D%90
+      title: ONION3D — PLA 一般色商品頁
+      accessed: '2026-12-02'
+      quote: 100% 台灣製造
+    note: 廠商在商品頁宣稱「100% 台灣製造」，尚未找到獨立的產地驗證。
+  hq_country:
+    value: TW
+    evidence: verified
+    sources:
+    - url: https://data.gcis.nat.gov.tw/od/data/api/5F64D864-61CB-4D0D-8AD9-492047CC1EA6?$format=json&$filter=Business_Accounting_NO%20eq%2082825831&$skip=0&$top=1
+      title: 經濟部商工行政資料開放平臺 — 公司登記基本資料（攝技家科技有限公司，統一編號 82825831）
+      accessed: '2026-12-02'
+      publisher: 經濟部商業發展署
+      quote: 攝技家科技有限公司｜核准設立
+  materials:
+    value:
+    - PLA
+    - ABS
+    evidence: claim
+    sources:
+    - url: https://www.onion3d.com/products/onion3d-p%E7%B3%BB%E5%88%97-pla%E7%B7%9A%E6%9D%90-%E5%BD%A9%E8%89%B2-1kg-1-75mm-pla-3d%E5%88%97%E5%8D%B0%E8%80%97%E6%9D%90-3d%E5%88%97%E5%8D%B0%E7%B7%9A%E6%9D%90
+      title: ONION3D — P 系列彩色 PLA 1 kg 商品頁
+      accessed: '2026-12-02'
+    - url: https://www.onion3d.com/collections/%E6%9A%91%E5%81%87%E5%A4%A7%E5%84%AA%E6%83%A0-%E8%B6%85%E6%AE%BA%E6%8A%98%E6%89%A3
+      title: ONION3D — 線材商品集合
+      accessed: '2026-12-02'
+  tw_channels:
+  - name: ONION3D 官方商店
+    url: https://www.onion3d.com/
+    kind: official-store
+    sources:
+    - url: https://www.onion3d.com/products/onion3d-pla-3d%E5%88%97%E5%8D%B0%E8%80%97%E6%9D%90-%E4%B8%80%E8%88%AC%E8%89%B2-100-%E5%8F%B0%E7%81%A3%E8%A3%BD%E9%80%A0-3d%E5%88%97%E5%8D%B0%E7%B7%9A%E6%9D%90-3d%E5%8D%B0%E8%A1%A8%E6%A9%9F%E7%B7%9A%E6%9D%90-3d%E8%80%97%E6%9D%90
+      title: ONION3D — PLA 一般色商品頁
+      accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: dayli
+  name: DAYLI
+  name_zh: 大力 3D
+  website: https://dayli3d.com/
+  segment: tw-company
+  summary: 彰化的增財丸有限公司經營的線材品牌，官方頁自述成立於彰化，主打台灣製造的 PLA、PETG 與 ABS 線材。
+  company:
+    value:
+      legal_name: 增財丸有限公司
+      registry_id: '96779225'
+      location: 彰化縣員林市
+    evidence: verified
+    sources:
+    - url: https://data.gcis.nat.gov.tw/od/data/api/5F64D864-61CB-4D0D-8AD9-492047CC1EA6?$format=json&$filter=Business_Accounting_NO%20eq%2096779225&$skip=0&$top=1
+      title: 經濟部商工行政資料開放平臺 — 公司登記基本資料（增財丸有限公司，統一編號 96779225）
+      accessed: '2026-12-02'
+      publisher: 經濟部商業發展署
+      quote: 增財丸有限公司｜核准設立
+    - url: https://dayli3d.com/about-us/
+      title: DAYLI — 關於我們
+      accessed: '2026-12-02'
+      quote: 增財丸有限公司 統一編號:96779225
+  parent:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 官方頁未明述母公司或最終所有權。
+  manufacturing:
+    value:
+    - TW
+    evidence: claim
+    sources:
+    - url: https://dayli3d.com/about-us/
+      title: DAYLI — 關於我們
+      accessed: '2026-12-02'
+      quote: 增財丸有限公司 正式在彰化成立，為市場帶來台灣製造的高品質3D列印線材
+    note: 廠商自述提供台灣製造的線材，尚未找到獨立的產地驗證。
+  hq_country:
+    value: TW
+    evidence: verified
+    sources:
+    - url: https://data.gcis.nat.gov.tw/od/data/api/5F64D864-61CB-4D0D-8AD9-492047CC1EA6?$format=json&$filter=Business_Accounting_NO%20eq%2096779225&$skip=0&$top=1
+      title: 經濟部商工行政資料開放平臺 — 公司登記基本資料（增財丸有限公司，統一編號 96779225）
+      accessed: '2026-12-02'
+      publisher: 經濟部商業發展署
+      quote: 增財丸有限公司｜核准設立
+  materials:
+    value:
+    - PLA
+    - PETG
+    - ABS
+    evidence: claim
+    sources:
+    - url: https://dayli3d.com/shop/
+      title: DAYLI — 線上商店
+      accessed: '2026-12-02'
+  tw_channels:
+  - name: DAYLI 官方商店
+    url: https://dayli3d.com/shop/
+    kind: official-store
+    sources:
+    - url: https://dayli3d.com/shop/
+      title: DAYLI — 線上商店
+      accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: bambu-lab
+  name: Bambu Lab
+  name_zh: 拓竹
+  website: https://bambulab.com/
+  segment: international
+  summary: 列印機品牌 Bambu Lab 的原廠線材，材料種類多。官方條款列出中國大陸以外的締約方 BAMBULAB LIMITED，以及深圳、上海的關係企業。
+  company:
+    value:
+      legal_name: BAMBULAB LIMITED
+      location: 法定註冊地址未於來源列出
+    evidence: verified
+    sources:
+    - url: https://cdn1.bambulab.com/warranty/en/Bambu%20Lab%20Laser%20Module%20Terms%20of%20Use.pdf
+      title: Bambu Lab — Laser Module Terms of Use（PDF）
+      accessed: '2026-12-02'
+    note: 官方條款對中國大陸以外地區列 BAMBULAB LIMITED 為締約方，並另列深圳拓竹科技、上海輪廓科技等關係企業。
+  parent:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 條款列出關係企業，但未明述最終母公司或股權所有權，不由公司名稱推定。
+  manufacturing:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 官方線材指南與條款均未說明特定線材的實際製造國或工廠。
+  hq_country:
+    value: null
+    evidence: unknown
+    sources:
+    - url: https://wiki.bambulab.com/en/about-us
+      title: Bambu Lab Wiki — About us
+      accessed: '2026-12-02'
+      quote: we have three sites located at Shenzhen and Shanghai in China and Austin, Texas of U.S.
+    note: 官方 Wiki 表示據點位於中國深圳、上海與美國德州奧斯汀，但未指明哪一處為總部。
+  materials:
+    value:
+    - PLA
+    - PETG
+    - ABS
+    - ASA
+    - PC
+    - TPU
+    - PA
+    - PET
+    - PPA
+    - PPS
+    - CF
+    evidence: claim
+    sources:
+    - url: https://cdn1.bambulab.com/filament/filament-guide/bcv8wbl4hj/filament-guide-en.pdf
+      title: Bambu Lab — Filament Guide（PDF）
+      accessed: '2026-12-02'
+  tw_channels:
+  - name: Bambu Lab 官方商店（全球）
+    url: https://store.bambulab.com
+    kind: official-store
+    sources:
+    - url: https://forum.bambulab.com/t/psa-impersonation-scams-alert/181260
+      title: 'Bambu Lab Forum — PSA: Impersonation Scams Alert'
+      accessed: '2026-12-02'
+    note: 官方防詐公告指定的全球官方商店。
+  - name: 3DMart 三帝瑪
+    url: https://3dmart.com.tw/collections/bambu-lab-3d-printer
+    kind: seller-claimed-agent
+    sources:
+    - url: https://3dmart.com.tw/collections/bambu-lab-3d-printer
+      title: Bambu Lab 台灣代理｜拓竹科技 3D 列印機｜三帝瑪
+      accessed: '2026-12-02'
+    note: 店家自稱「Bambu Lab 台灣代理」；未能由原廠經銷商頁面確認。
+  - name: 蘊創設計
+    url: https://yuncreate.com.tw/products/
+    kind: retailer
+    sources:
+    - url: https://yuncreate.com.tw/products/
+      title: 蘊創設計（芸創）— 3D 列印商品目錄
+      accessed: '2026-12-02'
+    note: 平台或零售刊登只代表調查日買得到，不代表原廠授權。
+  - name: ONION3D
+    url: https://www.onion3d.com/collections/all
+    kind: retailer
+    sources:
+    - url: https://www.onion3d.com/collections/all
+      title: ONION3D — 全部商品（含 Bambu Lab）
+      accessed: '2026-12-02'
+    note: 平台或零售刊登只代表調查日買得到，不代表原廠授權。
+  last_verified: '2026-12-02'
+- id: polymaker
+  name: Polymaker
+  website: https://polymaker.com/
+  segment: international
+  summary: 線材專業品牌，官方介紹列出中國常熟的總部與生產據點，以及美國休士頓據點；台灣可在多家通路買到。
+  company:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 官方 About 頁未清楚列出締約法律實體全名與法定註冊地。
+  parent:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 未找到官方頁明述母公司或最終所有權。
+  manufacturing:
+    value:
+    - CN
+    - US
+    evidence: claim
+    sources:
+    - url: https://polymaker.com/about-polymaker/
+      title: Polymaker — About Polymaker
+      accessed: '2026-12-02'
+    note: 廠商自述在中國常熟與美國休士頓設有生產據點；在台販售的特定線軸出自哪一廠未知。
+  hq_country:
+    value: CN
+    evidence: claim
+    sources:
+    - url: https://polymaker.com/about-polymaker/
+      title: Polymaker — About Polymaker
+      accessed: '2026-12-02'
+    note: 官方 About 頁稱總部在常熟。
+  materials:
+    value:
+    - PLA
+    - PETG
+    - ABS
+    - ASA
+    - TPU
+    - PC
+    - PA
+    - CF
+    - GF
+    evidence: claim
+    sources:
+    - url: https://wiki.polymaker.com/the-basics/introduction-to-3d-printing/find-your-filament
+      title: Polymaker Wiki — Find Your Filament
+      accessed: '2026-12-02'
+  tw_channels:
+  - name: 3DMart 三帝瑪
+    url: https://3dmart.com.tw/products/polymaker-polylite-pla-pro-series
+    kind: retailer
+    sources:
+    - url: https://3dmart.com.tw/products/polymaker-polylite-pla-pro-series
+      title: 3DMart — Polymaker Polylite PLA Pro 系列 1.75mm
+      accessed: '2026-12-02'
+      quote: 1.75 mm / 1kg
+    note: 平台或零售刊登只代表調查日買得到，不代表原廠授權。
+  - name: 蘊創設計
+    url: https://yuncreate.com.tw/products/
+    kind: retailer
+    sources:
+    - url: https://yuncreate.com.tw/products/
+      title: 蘊創設計（芸創）— 3D 列印商品目錄
+      accessed: '2026-12-02'
+    note: 平台或零售刊登只代表調查日買得到，不代表原廠授權。
+  - name: momo 購物網
+    url: https://www.momoshop.com.tw/TP/TP0003324/goodsDetail/TP00033240000069
+    kind: platform
+    sources:
+    - url: https://www.momoshop.com.tw/TP/TP0003324/goodsDetail/TP00033240000069
+      title: momo 購物網 — Polymaker PolyLite PLA Pro 1,000 g
+      accessed: '2026-12-02'
+    note: 平台或零售刊登只代表調查日買得到，不代表原廠授權。
+  last_verified: '2026-12-02'
+- id: esun
+  name: eSUN
+  name_zh: 易生
+  website: https://www.esun3d.com/
+  segment: international
+  summary: 深圳光華偉業（eSUN）的線材品牌，材料種類齊全；台灣有店家自稱為其授權通路。
+  company:
+    value:
+      legal_name: Shenzhen Esun Industrial Co., Ltd.（深圳光華偉業股份有限公司）
+      location: 中國深圳
+    evidence: verified
+    sources:
+    - url: https://www.esun3d.com/about-us/
+      title: eSUN — About Us
+      accessed: '2026-12-02'
+  parent:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 官方 About 與證書沒有明述更上層母公司／最終所有權。
+  manufacturing:
+    value: null
+    evidence: unknown
+    sources:
+    - url: https://www.esun3d.com/about-us/
+      title: eSUN — About Us
+      accessed: '2026-12-02'
+    note: 研究初稿引用一份 ISO 證書 PDF（列湖北孝感生產據點），但 2026-12-02 複查時該檔案已回應 404，無法重新核對；eSUN 另自述有越南工廠。在取得可重新查證的來源前列為未查到。
+  hq_country:
+    value: CN
+    evidence: verified
+    sources:
+    - url: https://www.esun3d.com/about-us/
+      title: eSUN — About Us
+      accessed: '2026-12-02'
+  materials:
+    value:
+    - PLA
+    - PETG
+    - ABS
+    - ASA
+    - TPU
+    - PA
+    - PC
+    - PVA
+    - CF
+    - GF
+    evidence: claim
+    sources:
+    - url: https://www.esun3d.com/about-us/
+      title: eSUN — About Us
+      accessed: '2026-12-02'
+  tw_channels:
+  - name: QTS 品測科技
+    url: https://shop.qts.tw/zh-hant/categories/esun-3d-printing-materials
+    kind: seller-claimed-agent
+    sources:
+    - url: https://shop.qts.tw/zh-hant/categories/esun-3d-printing-materials
+      title: QTS — eSUN 3D 列印材料
+      accessed: '2026-12-02'
+    note: QTS 自稱為 eSUN 台灣正式授權通路；未由 eSUN 官方經銷名單交叉確認。
+  - name: iCShop
+    url: https://www.icshop.com.tw/categories/3d-printers
+    kind: retailer
+    sources:
+    - url: https://www.icshop.com.tw/categories/3d-printers
+      title: iCShop — 3D 列印機／eSUN PLA 1 kg
+      accessed: '2026-12-02'
+      quote: eSUN 易生 PLA 3D 列印線材 1.75mm 1kg
+    note: 平台或零售刊登只代表調查日買得到，不代表原廠授權。
+  last_verified: '2026-12-02'
+- id: sunlu
+  name: SUNLU
+  website: https://www.sunlu.com/
+  segment: international
+  summary: 官方頁列珠海三綠實業（Zhuhai Sunlu Industrial）為製造商，並自述在中國安徽、廣東及越南設有生產基地。
+  company:
+    value:
+      legal_name: Zhuhai Sunlu Industrial Co., Ltd.
+      location: 中國珠海
+    evidence: verified
+    sources:
+    - url: https://store.sunlu.com/pages/dropshipping-service
+      title: SUNLU Store — Dropshipping Service／公司資訊
+      accessed: '2026-12-02'
+    note: 網站頁尾另列 SUNLU INTERNATIONAL (HONG KONG) HOLDINGS LIMITED；兩者持股關係未說明。
+  parent:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 官方頁同時出現珠海與香港實體，但未說明持股關係，不由公司名稱推定母子公司。
+  manufacturing:
+    value:
+    - CN
+    - VN
+    evidence: claim
+    sources:
+    - url: https://www.sunlu.com/about-us
+      title: SUNLU — About Us
+      accessed: '2026-12-02'
+    note: 廠商自述在中國安徽、廣東有生產基地，並於 2024 年啟用越南工廠；特定線軸產地未標明。
+  hq_country:
+    value: CN
+    evidence: claim
+    sources:
+    - url: https://store.sunlu.com/pages/dropshipping-service
+      title: SUNLU Store — Dropshipping Service／公司資訊
+      accessed: '2026-12-02'
+  materials:
+    value:
+    - PLA
+    - PETG
+    - ABS
+    - ASA
+    - TPU
+    - PA
+    - CF
+    evidence: claim
+    sources:
+    - url: https://www.sunlu.com/about-us
+      title: SUNLU — About Us
+      accessed: '2026-12-02'
+    - url: https://store.sunlu.com/pages/dropshipping-service
+      title: SUNLU Store — Dropshipping Service／公司資訊
+      accessed: '2026-12-02'
+  tw_channels:
+  - name: 露天市集
+    url: https://www.ruten.com.tw/search/sunlu/
+    kind: platform
+    sources:
+    - url: https://www.ruten.com.tw/search/sunlu/
+      title: 露天市集 — SUNLU 搜尋結果
+      accessed: '2026-12-02'
+    note: 平台或零售刊登只代表調查日買得到，不代表原廠授權。
+  last_verified: '2026-12-02'
+- id: elegoo
+  name: ELEGOO
+  website: https://www.elegoo.com/
+  segment: international
+  summary: 列印機品牌 ELEGOO 的線材。官方條款對台灣等地區列香港公司為賣方；原廠授權經銷頁列出台灣的通星科技為獨家經銷商。
+  company:
+    value:
+      legal_name: HongKong Aileku Technology Limited
+      location: 香港（完整地址未列）
+    evidence: verified
+    sources:
+    - url: https://www.elegoo.com/policies/terms-of-service
+      title: ELEGOO — Terms of Service
+      accessed: '2026-12-02'
+    note: 官方條款同時列出深圳 ELEGOO 實體。
+  parent:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 官方頁列關係公司，但沒有持股／最終所有權說明。
+  manufacturing:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 官方文章把深圳 ELEGOO 列為 SDS 製造商資訊，但沒有明說線材實際生產國或工廠。
+  hq_country:
+    value: HK
+    evidence: verified
+    sources:
+    - url: https://www.elegoo.com/policies/terms-of-service
+      title: ELEGOO — Terms of Service
+      accessed: '2026-12-02'
+    note: 依台灣適用的賣方法律實體。
+  materials:
+    value:
+    - PLA
+    - PETG
+    evidence: claim
+    sources:
+    - url: https://us.elegoo.com/blogs/learn/is-elegoo-filament-good
+      title: ELEGOO — Is ELEGOO Filament Good?
+      accessed: '2026-12-02'
+  tw_channels:
+  - name: 3D 列印基地（通星科技）
+    url: https://www.3dpbase.com
+    kind: brand-listed-reseller
+    sources:
+    - url: https://www.elegoo.com/pages/authorized-resellers
+      title: ELEGOO — Authorized Resellers
+      accessed: '2026-12-02'
+      quote: 通星科技股份有限公司 (Exclusive Reseller)
+    note: ELEGOO 官方授權經銷頁標示為台灣 Exclusive Reseller。
+  - name: 露天市集
+    url: https://www.ruten.com.tw/item/22640783352574/
+    kind: platform
+    sources:
+    - url: https://www.ruten.com.tw/item/22640783352574/
+      title: 露天市集 — ELEGOO PLA 1 kg 商品頁
+      accessed: '2026-12-02'
+    note: 平台或零售刊登只代表調查日買得到，不代表原廠授權。
+  last_verified: '2026-12-02'
+- id: creality
+  name: Creality
+  name_zh: 創想三維
+  website: https://www.creality.com/
+  segment: international
+  summary: 列印機品牌 Creality 的線材。官方條款列香港公司為締約方；官方稱在深圳、武漢、惠州有工廠，但未說明是否生產線材。
+  company:
+    value:
+      legal_name: Creality 3D (HK) Technology Limited
+      location: 香港尖沙咀漆咸道南 87–105 號百利商業中心 1307 室
+    evidence: verified
+    sources:
+    - url: https://store.creality.com/pages/terms-conditions
+      title: Creality Store — Terms & Conditions
+      accessed: '2026-12-02'
+  parent:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 官方 About 與條款未明述最終母公司／所有權。
+  manufacturing:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 官方稱在深圳、武漢、惠州有工廠，但沒有明確綁定線材生產，也未標示在台商品的產地。
+  hq_country:
+    value: HK
+    evidence: verified
+    sources:
+    - url: https://store.creality.com/pages/terms-conditions
+      title: Creality Store — Terms & Conditions
+      accessed: '2026-12-02'
+    note: 依條款所列締約法律實體。
+  materials:
+    value:
+    - PLA
+    - PETG
+    - TPU
+    - ABS
+    - ASA
+    - PC
+    - PPA
+    - CF
+    evidence: claim
+    sources:
+    - url: https://store.creality.com/eu/collections/materials
+      title: Creality Store — Materials
+      accessed: '2026-12-02'
+  tw_channels:
+  - name: 羽耀科技 FEASUN
+    url: https://www.feasun3d.com/authorized-distributor/
+    kind: seller-claimed-agent
+    sources:
+    - url: https://www.feasun3d.com/authorized-distributor/
+      title: 羽耀科技 FEASUN — 原廠代理／認證經銷商
+      accessed: '2026-12-02'
+    note: 店家自稱原廠代理／認證經銷商；本次未能在 Creality 官方經銷商查詢頁確認台灣名單。
+  - name: 露天市集
+    url: https://www.ruten.com.tw/item/22446199036680/
+    kind: platform
+    sources:
+    - url: https://www.ruten.com.tw/item/22446199036680/
+      title: 露天市集 — Creality Hyper PLA 1 kg 商品頁
+      accessed: '2026-12-02'
+    note: 平台或零售刊登只代表調查日買得到，不代表原廠授權。
+  last_verified: '2026-12-02'
+- id: prusament
+  name: Prusament
+  website: https://www.prusa3d.com/
+  segment: international
+  summary: 捷克 Prusa Research 的線材品牌，由關係企業 Prusa Polymers 生產；官方商品頁宣稱在捷克與美國製造。
+  company:
+    value:
+      legal_name: Prusa Research a.s.
+      registry_id: 06649114（捷克）
+      location: 捷克布拉格
+    evidence: verified
+    sources:
+    - url: https://www.prusa3d.com/page/general-terms-and-conditions_231226/
+      title: Prusa Research — General Terms and Conditions
+      accessed: '2026-12-02'
+    - url: https://blog.prusa3d.com/wp-content/uploads/2022/06/MSDS_PA11CFB-cs.pdf
+      title: Prusa Polymers — Prusament PA11 Carbon Fiber Black SDS（PDF）
+      accessed: '2026-12-02'
+    note: 線材 SDS 另列製造商 Prusa Polymers a.s.（06593615，布拉格）。
+  parent:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 來源顯示兩個實體，但未直接說明持股或最終所有權。
+  manufacturing:
+    value:
+    - CZ
+    - US
+    evidence: claim
+    sources:
+    - url: https://www.prusa3d.com/product/prusament-petg-prusa-pro-green-1kg/
+      title: Prusa Research — Prusament PETG Prusa Pro Green 1 kg
+      accessed: '2026-12-02'
+    note: 官方商品頁宣稱在捷克與美國 Delaware 製造；在台可購線軸出自哪一廠未知。
+  hq_country:
+    value: CZ
+    evidence: verified
+    sources:
+    - url: https://www.prusa3d.com/page/general-terms-and-conditions_231226/
+      title: Prusa Research — General Terms and Conditions
+      accessed: '2026-12-02'
+  materials:
+    value:
+    - PLA
+    - PETG
+    - ASA
+    - PC
+    - PA
+    - CF
+    evidence: claim
+    sources:
+    - url: https://blog.prusa3d.com/wp-content/uploads/2022/06/MSDS_PA11CFB-cs.pdf
+      title: Prusa Polymers — Prusament PA11 Carbon Fiber Black SDS（PDF）
+      accessed: '2026-12-02'
+    - url: https://www.prusa3d.com/product/prusament-petg-prusa-pro-green-1kg/
+      title: Prusa Research — Prusament PETG Prusa Pro Green 1 kg
+      accessed: '2026-12-02'
+  tw_channels:
+  - name: 3DMart 三帝瑪
+    url: https://3dmart.com.tw
+    kind: brand-listed-reseller
+    sources:
+    - url: https://www.prusa3d.com/resellers/
+      title: Prusa Research — Official Resellers
+      accessed: '2026-12-02'
+      quote: 3DMart / taiwan / baosheng rd., no. 1, 9f-5, 234605 new taipei
+    note: Prusa 官方經銷商名單列出（新北）；是否備有 Prusament 線材請向店家確認。
+  - name: 睿坊國際 RealFun
+    url: https://www.prusa3d.com/resellers/
+    kind: brand-listed-reseller
+    sources:
+    - url: https://www.prusa3d.com/resellers/
+      title: Prusa Research — Official Resellers
+      accessed: '2026-12-02'
+      quote: RealFun Co., Ltd. (睿坊國際有限公司) / taiwan / 2nd floor, no. 335, ruiguang rd., neihu district, taipei city
+    note: Prusa 官方經銷商名單列出（臺北內湖）；名單未附網站，連結為官方名單頁。
+  last_verified: '2026-12-02'
+- id: overture
+  name: Overture
+  website: https://overture3d.com/
+  segment: international
+  summary: 國際線材品牌，官方 SDS 列 Overture 3D Technologies LLC 為供應商；本次未找到穩定的台灣購買通路。
+  company:
+    value:
+      legal_name: Overture 3D Technologies LLC
+      location: 法定註冊地未於來源列出
+    evidence: verified
+    sources:
+    - url: https://wiki.overture3d.com/pla_sds.pdf
+      title: Overture — PLA Safety Data Sheet（PDF）
+      accessed: '2026-12-02'
+  parent:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 官方 About、條款與 SDS 未明述母公司／最終所有權。
+  manufacturing:
+    value: null
+    evidence: unknown
+    sources: []
+    note: SDS 只提供公司身分與安全資料，未列實際製造國或工廠。
+  hq_country:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 官方來源未清楚列出公司所在地。
+  materials:
+    value:
+    - PLA
+    - PETG
+    - ABS
+    - ASA
+    - TPU
+    evidence: claim
+    sources:
+    - url: https://overture3d.com/en-eu/pages/about-us
+      title: Overture — About Us
+      accessed: '2026-12-02'
+  tw_channels: []
+  last_verified: '2026-12-02'
+- id: jayo
+  name: JAYO
+  website: https://jayo3d.com/
+  segment: international
+  summary: 官方聯絡頁列香港公司 JAYO INTERNATIONAL HOLDING；品牌自述在中國珠海研發、生產與銷售。
+  company:
+    value:
+      legal_name: JAYO INTERNATIONAL HOLDING COMPANY LIMITED
+      location: 香港荃灣新界廣場
+    evidence: verified
+    sources:
+    - url: https://jayo3d.com/policies/contact-information
+      title: JAYO — Contact Information
+      accessed: '2026-12-02'
+  parent:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 同一官方頁也列出 SUNLU 的香港公司，但沒有說明兩者的股權或品牌關係，因此不推定 JAYO 為 SUNLU 子品牌。
+  manufacturing:
+    value:
+    - CN
+    evidence: claim
+    sources:
+    - url: https://store.jayo3d.com/pages/about-jayo-new
+      title: JAYO — About JAYO
+      accessed: '2026-12-02'
+    note: 廠商自述在中國珠海研發、生產與銷售。
+  hq_country:
+    value: HK
+    evidence: verified
+    sources:
+    - url: https://jayo3d.com/policies/contact-information
+      title: JAYO — Contact Information
+      accessed: '2026-12-02'
+    note: 依聯絡頁所列法律實體；品牌營運自述在珠海。
+  materials:
+    value:
+    - PLA
+    - PETG
+    - TPU
+    evidence: claim
+    sources:
+    - url: https://store.jayo3d.com/pages/about-jayo-new
+      title: JAYO — About JAYO
+      accessed: '2026-12-02'
+  tw_channels:
+  - name: 露天市集
+    url: https://www.ruten.com.tw/search/pla%2B%E7%B7%9A%E6%9D%90/?cateid=00090013
+    kind: platform
+    sources:
+    - url: https://www.ruten.com.tw/search/pla%2B%E7%B7%9A%E6%9D%90/?cateid=00090013
+      title: 露天市集 — PLA+ 線材搜尋結果（含 JAYO）
+      accessed: '2026-12-02'
+    note: 平台或零售刊登只代表調查日買得到，不代表原廠授權。
+  last_verified: '2026-12-02'
+- id: kexcelled
+  name: Kexcelled
+  website: https://kexcelled3d.com/
+  segment: international
+  summary: 官方頁列中國蘇州總部與南通生產基地，並自述 2025 年設立泰國工廠。
+  company:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 官方頁列多個據點，但未清楚指出締約法律實體及法定註冊地。
+  parent:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 未找到官方頁明述母公司或最終所有權。
+  manufacturing:
+    value:
+    - CN
+    - TH
+    evidence: claim
+    sources:
+    - url: https://kexcelled3d.com/pages/about-us
+      title: Kexcelled — About Us
+      accessed: '2026-12-02'
+    - url: https://kexcelled3d.com/pages/contact
+      title: Kexcelled — Contact
+      accessed: '2026-12-02'
+    note: 廠商自述在中國南通有生產基地，並於 2025 年設立泰國工廠；在台商品出自哪一廠未知。
+  hq_country:
+    value: CN
+    evidence: claim
+    sources:
+    - url: https://kexcelled3d.com/pages/about-us
+      title: Kexcelled — About Us
+      accessed: '2026-12-02'
+    note: 官方頁稱總部在蘇州。
+  materials:
+    value:
+    - PLA
+    - PETG
+    - ABS
+    - ASA
+    - TPU
+    - PA
+    - CF
+    - GF
+    evidence: claim
+    sources:
+    - url: https://kexcelled3d.com/collections/filaments
+      title: Kexcelled — Filaments
+      accessed: '2026-12-02'
+  tw_channels:
+  - name: 露天市集
+    url: https://www.ruten.com.tw/item/21632270583009/
+    kind: platform
+    sources:
+    - url: https://www.ruten.com.tw/item/21632270583009/
+      title: 露天市集 — Kexcelled PETG 1 kg 商品頁
+      accessed: '2026-12-02'
+    note: 平台或零售刊登只代表調查日買得到，不代表原廠授權。
+  last_verified: '2026-12-02'
+- id: colorfabb
+  name: colorFabb
+  website: https://colorfabb.com/
+  segment: international
+  summary: 荷蘭 colorFabb B.V. 的線材品牌，以填充與特殊材料著稱；條款未說明線材的實際製造地。
+  company:
+    value:
+      legal_name: colorFabb B.V.
+      registry_id: 53498607（荷蘭商會）
+      location: Bremweg 7, 5951 DK Belfeld, 荷蘭
+    evidence: verified
+    sources:
+    - url: https://colorfabb.com/terms-conditions
+      title: colorFabb — Terms & Conditions
+      accessed: '2026-12-02'
+  parent:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 官方條款沒有明述母公司或最終所有權。
+  manufacturing:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 條款將 colorFabb B.V. 列為產品製造者，但沒有明說線材實際製造地；不由公司地址推定。
+  hq_country:
+    value: NL
+    evidence: verified
+    sources:
+    - url: https://colorfabb.com/terms-conditions
+      title: colorFabb — Terms & Conditions
+      accessed: '2026-12-02'
+  materials:
+    value:
+    - PLA
+    - PETG
+    - ASA
+    - TPU
+    - PA
+    - CF
+    evidence: claim
+    sources:
+    - url: https://colorfabb.com/filaments/materials
+      title: colorFabb — Filament Materials
+      accessed: '2026-12-02'
+  tw_channels:
+  - name: 露天市集
+    url: https://www.ruten.com.tw/item/21506438241129/
+    kind: platform
+    sources:
+    - url: https://www.ruten.com.tw/item/21506438241129/
+      title: 露天市集 — colorFabb 線材商品頁
+      accessed: '2026-12-02'
+    note: 平台或零售刊登只代表調查日買得到，不代表原廠授權。
+  last_verified: '2026-12-02'
+- id: fiberlogy
+  name: Fiberlogy
+  website: https://fiberlogy.com/en/
+  segment: international
+  summary: 波蘭 Fiberlab S.A. 的線材品牌，自述為鄰近克拉科夫的歐洲製造商；本次未找到台灣通路。
+  company:
+    value:
+      legal_name: Fiberlab S.A.
+      registry_id: KRS 0000533098
+      location: Brzezie 387, 32-014 Brzezie, 波蘭
+    evidence: verified
+    sources:
+    - url: https://fiberlogy.com/en/terms-and-conditions/
+      title: Fiberlogy — Terms and Conditions
+      accessed: '2026-12-02'
+  parent:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 官方法律頁未明述母公司或最終所有權。
+  manufacturing:
+    value:
+    - PL
+    evidence: claim
+    sources:
+    - url: https://fiberlogy.com/en/about-us/?baner_home=quality_en
+      title: Fiberlogy — About Us
+      accessed: '2026-12-02'
+    note: 廠商自述為位於波蘭的製造商。
+  hq_country:
+    value: PL
+    evidence: verified
+    sources:
+    - url: https://fiberlogy.com/en/terms-and-conditions/
+      title: Fiberlogy — Terms and Conditions
+      accessed: '2026-12-02'
+  materials:
+    value:
+    - PLA
+    - PETG
+    - ABS
+    - ASA
+    - TPU
+    - PA
+    - PP
+    - PC
+    - CF
+    evidence: claim
+    sources:
+    - url: https://fiberlogy.com/en/
+      title: Fiberlogy — Official Website
+      accessed: '2026-12-02'
+  tw_channels: []
+  last_verified: '2026-12-02'
+- id: eryone
+  name: ERYONE
+  website: https://www.eryone.com/
+  segment: international
+  summary: 官方頁列深圳 Eryone Technology 為公司，產品含 PLA、PETG、TPU 等；未說明線材工廠位置。
+  company:
+    value:
+      legal_name: Shenzhen Eryone Technology Co., Ltd.
+      location: 中國深圳市寶安區
+    evidence: verified
+    sources:
+    - url: https://www.eryone.com/about-us/
+      title: ERYONE — About Us
+      accessed: '2026-12-02'
+    - url: https://es.eryone3d.com/pages/about-eryone
+      title: ERYONE — About ERYONE（regional official site）
+      accessed: '2026-12-02'
+  parent:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 官方頁未明述母公司或最終所有權。
+  manufacturing:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 官方稱從事研發、生產與銷售，但未說明線材工廠所在地；不由公司地址推定。
+  hq_country:
+    value: CN
+    evidence: verified
+    sources:
+    - url: https://es.eryone3d.com/pages/about-eryone
+      title: ERYONE — About ERYONE（regional official site）
+      accessed: '2026-12-02'
+  materials:
+    value:
+    - PLA
+    - ABS
+    - PETG
+    - TPU
+    - PA
+    evidence: claim
+    sources:
+    - url: https://www.eryone.com/about-us/
+      title: ERYONE — About Us
+      accessed: '2026-12-02'
+    - url: https://es.eryone3d.com/pages/about-eryone
+      title: ERYONE — About ERYONE（regional official site）
+      accessed: '2026-12-02'
+  tw_channels:
+  - name: 露天市集
+    url: https://www.ruten.com.tw/search/tpu%2B3d%E5%88%97%E5%8D%B0/?cateid=0009
+    kind: platform
+    sources:
+    - url: https://www.ruten.com.tw/search/tpu%2B3d%E5%88%97%E5%8D%B0/?cateid=0009
+      title: 露天市集 — TPU 3D 列印搜尋結果（含 ERYONE）
+      accessed: '2026-12-02'
+    note: 平台或零售刊登只代表調查日買得到，不代表原廠授權。
+  last_verified: '2026-12-02'
+- id: geeetech
+  name: GEEETECH
+  website: https://www.geeetech.com/
+  segment: international
+  summary: 列印機與線材品牌，官方聯絡頁列香港公司與深圳辦公公司；未說明線材實際製造地。
+  company:
+    value:
+      legal_name: HK GETECH CO., LIMITED
+      location: 香港九龍灣宏開道 16 號德福大廈 803 室
+    evidence: verified
+    sources:
+    - url: https://www.geeetech.net/contactus.html
+      title: GEEETECH — Contact Us
+      accessed: '2026-12-02'
+    note: 另列中國辦公公司 Shenzhen Getech Technology Co., Ltd.。
+  parent:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 官方頁列兩個實體，未提供持股／最終所有權說明。
+  manufacturing:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 官方自稱研發與製造列印機及材料，但沒有明列線材的製造國或工廠。
+  hq_country:
+    value: HK
+    evidence: verified
+    sources:
+    - url: https://www.geeetech.net/contactus.html
+      title: GEEETECH — Contact Us
+      accessed: '2026-12-02'
+  materials:
+    value:
+    - PLA
+    - PETG
+    - ABS
+    - TPU
+    evidence: claim
+    sources:
+    - url: https://www.geeetech.com/pages/about-us
+      title: GEEETECH — About Us
+      accessed: '2026-12-02'
+  tw_channels:
+  - name: 露天市集
+    url: https://www.ruten.com.tw/search/3d%E6%89%93%E5%8D%B0%E6%A9%9F/?cateid=0011
+    kind: platform
+    sources:
+    - url: https://www.ruten.com.tw/search/3d%E6%89%93%E5%8D%B0%E6%A9%9F/?cateid=0011
+      title: 露天市集 — 3D 打印機搜尋結果（含 GEEETECH PLA）
+      accessed: '2026-12-02'
+    note: 平台或零售刊登只代表調查日買得到，不代表原廠授權。
+  last_verified: '2026-12-02'
+- id: anycubic
+  name: Anycubic
+  name_zh: 縱維立方
+  website: https://www.anycubic.com/
+  segment: international
+  summary: 列印機品牌 Anycubic 的線材。國際商城條款列香港公司為締約方；未說明線材實際製造地。
+  company:
+    value:
+      legal_name: ANYCUBIC TECHNOLOGY HK LIMITED
+      registry_id: 79121295（香港）
+      location: ROOM A10, 19/F, YHC TOWER, NO.1 SHEUNG YUET ROAD, KOWLOON BAY, HONG KONG
+    evidence: verified
+    sources:
+    - url: https://store.anycubic.com/policies/terms-of-service
+      title: Anycubic Store — Terms of Service
+      accessed: '2026-12-02'
+  parent:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 官方條款未明述最終母公司／所有權。
+  manufacturing:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 官方線材分類與條款未說明線材實際製造國或工廠。
+  hq_country:
+    value: HK
+    evidence: verified
+    sources:
+    - url: https://store.anycubic.com/policies/terms-of-service
+      title: Anycubic Store — Terms of Service
+      accessed: '2026-12-02'
+    note: 依條款所列締約法律實體。
+  materials:
+    value:
+    - PLA
+    - PETG
+    - ABS
+    - ASA
+    - TPU
+    evidence: claim
+    sources:
+    - url: https://eu.anycubic.com/collections/filaments
+      title: Anycubic EU — Filaments
+      accessed: '2026-12-02'
+  tw_channels:
+  - name: 露天市集
+    url: https://www.ruten.com.tw/search/anycubic/
+    kind: platform
+    sources:
+    - url: https://www.ruten.com.tw/search/anycubic/
+      title: 露天市集 — Anycubic 搜尋結果
+      accessed: '2026-12-02'
+    note: 平台或零售刊登只代表調查日買得到，不代表原廠授權。
+  last_verified: '2026-12-02'
+- id: r3d
+  name: R3D
+  website: https://r3dprint.com/
+  segment: international
+  summary: 國際線材品牌，產品含 PLA、PETG、TPU 等；官方頁未列營運公司與製造地。
+  company:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 可開啟的官方頁未列出營運法律實體與註冊地。
+  parent:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 官方頁未明述母公司或最終所有權。
+  manufacturing:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 官方商品分類未說明線材製造國或工廠。
+  hq_country:
+    value: null
+    evidence: unknown
+    sources: []
+  materials:
+    value:
+    - PLA
+    - PETG
+    - TPU
+    - PEBA
+    - ABS
+    - ASA
+    evidence: claim
+    sources:
+    - url: https://r3dprint.com/collections/all-filaments
+      title: R3D — All Filaments
+      accessed: '2026-12-02'
+  tw_channels:
+  - name: 蝦皮購物
+    url: https://shopee.tw/list/3D%E5%88%97%E5%8D%B0%E6%A9%9F%E6%9D%90%E6%96%99
+    kind: platform
+    sources:
+    - url: https://shopee.tw/list/3D%E5%88%97%E5%8D%B0%E6%A9%9F%E6%9D%90%E6%96%99
+      title: 蝦皮購物台灣 — 3D 列印機材料搜尋結果（含 R3D）
+      accessed: '2026-12-02'
+    note: 平台或零售刊登只代表調查日買得到，不代表原廠授權。
+  last_verified: '2026-12-02'
+- id: flashforge
+  name: Flashforge
+  name_zh: 閃鑄
+  website: https://www.flashforge.com/
+  segment: international
+  summary: 列印機品牌 Flashforge 的線材，官方頁列浙江閃鑄三維為公司；原廠經銷頁列出台灣經銷商。
+  company:
+    value:
+      legal_name: Zhejiang Flashforge 3D Technology Co., Ltd.
+      location: 法定註冊地址未於來源列出
+    evidence: verified
+    sources:
+    - url: https://www.flashforge.com/pages/about-us
+      title: Flashforge — About Us
+      accessed: '2026-12-02'
+  parent:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 官方頁未明述母公司或最終所有權。
+  manufacturing:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 企業頁稱公司為設備與材料製造商，但沒有明列線材工廠位置。
+  hq_country:
+    value: CN
+    evidence: claim
+    sources:
+    - url: https://www.flashforge.com/pages/about-us
+      title: Flashforge — About Us
+      accessed: '2026-12-02'
+    note: 依官方頁所列公司名稱中的中國浙江實體。
+  materials:
+    value:
+    - PLA
+    - PETG
+    - ASA
+    evidence: claim
+    sources:
+    - url: https://eu.flashforge.com/en-eu/collections/filament
+      title: Flashforge EU — Filament
+      accessed: '2026-12-02'
+  tw_channels:
+  - name: 立體智動精密機器（Solid Smart Precision Machinery）
+    url: https://www.flashforge.com/pages/distributor/
+    kind: brand-listed-reseller
+    sources:
+    - url: https://www.flashforge.com/pages/distributor/
+      title: Flashforge — Distributor
+      accessed: '2026-12-02'
+      quote: Solid Smart Precision Machinery Co., Ltd. / Taiwan(China)
+    note: Flashforge 官方經銷頁列出；名單未附網站，連結為官方名單頁。是否販售線材請向經銷商確認。
+  last_verified: '2026-12-02'
+- id: raise3d
+  name: Raise3D
+  website: https://www.raise3d.com/
+  segment: international
+  summary: 工業級列印機品牌 Raise3D 的線材。官方銷售條款說明 Raise 3D Technologies 與上海復志屬共同所有權集團。
+  company:
+    value:
+      legal_name: Raise 3D Technologies, Inc.
+      location: 法定註冊地址未於來源列出
+    evidence: verified
+    sources:
+    - url: https://www.raise3d.com/legal/terms-of-use/
+      title: Raise3D — Terms of Use
+      accessed: '2026-12-02'
+    note: 中國保固文件另列 Shanghai Fusion Intelligence Co., Ltd.。
+  parent:
+    value: Raise 3D Technologies, Inc. 與 Shanghai Fusion Tech Co., Ltd. 屬共同所有權集團
+    evidence: verified
+    sources:
+    - url: https://www.raise3d.com/legal/sales-terms-and-order-specifications-agreement/
+      title: Raise3D — Sales Terms and Order Specifications Agreement
+      accessed: '2026-12-02'
+    note: 官方銷售條款明述；最終母公司或實益所有人未說明。
+  manufacturing:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 官方材料頁未標示各線材的實際製造國或工廠。
+  hq_country:
+    value: null
+    evidence: unknown
+    sources: []
+  materials:
+    value:
+    - PLA
+    - ASA
+    - TPU
+    - PETG
+    - ABS
+    - CF
+    evidence: claim
+    sources:
+    - url: https://raise3d.com/materials/
+      title: Raise3D — Materials
+      accessed: '2026-12-02'
+  tw_channels:
+  - name: 起點設計 KIDEN DESIGN
+    url: https://shop.kidendesign.com
+    kind: brand-listed-reseller
+    sources:
+    - url: https://www.raise3d.com/reseller/
+      title: Raise3D — Resellers
+      accessed: '2026-12-02'
+    note: Raise3D 官方經銷商頁列出（臺北、臺中）。
+  - name: 蘊創設計
+    url: https://yuncreate.com.tw/products/
+    kind: retailer
+    sources:
+    - url: https://yuncreate.com.tw/products/
+      title: 蘊創設計（芸創）— 3D 列印商品目錄
+      accessed: '2026-12-02'
+    note: 平台或零售刊登只代表調查日買得到，不代表原廠授權。
+  last_verified: '2026-12-02'
+- id: protopasta
+  name: Protopasta
+  website: https://proto-pasta.com/
+  segment: international
+  summary: 美國 Protoplant 的特殊線材品牌（碳纖、金屬粉、導電等），官方 FAQ 稱所有產品在美國華盛頓州溫哥華製造。
+  company:
+    value:
+      legal_name: Protoplant, Inc.
+      location: 美國華盛頓州溫哥華（營運地；法定註冊地未列）
+    evidence: verified
+    sources:
+    - url: https://proto-pasta.com/
+      title: Protopasta — Official Website
+      accessed: '2026-12-02'
+    - url: https://proto-pasta.com/pages/general-faq
+      title: Protopasta — General FAQ
+      accessed: '2026-12-02'
+  parent:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 官方頁未明述母公司或最終所有權。
+  manufacturing:
+    value:
+    - US
+    evidence: claim
+    sources:
+    - url: https://proto-pasta.com/pages/general-faq
+      title: Protopasta — General FAQ
+      accessed: '2026-12-02'
+    note: 廠商自述所有產品由 Protoplant 在美國華盛頓州溫哥華製造。
+  hq_country:
+    value: US
+    evidence: claim
+    sources:
+    - url: https://proto-pasta.com/pages/general-faq
+      title: Protopasta — General FAQ
+      accessed: '2026-12-02'
+  materials:
+    value:
+    - PLA
+    - PETG
+    - PCTG
+    - CF
+    - GF
+    evidence: claim
+    sources:
+    - url: https://proto-pasta.com/
+      title: Protopasta — Official Website
+      accessed: '2026-12-02'
+    note: 另有木粉、金屬粉與導電填充系列。
+  tw_channels:
+  - name: 露天市集
+    url: https://www.ruten.com.tw/item/21915803460841/
+    kind: platform
+    sources:
+    - url: https://www.ruten.com.tw/item/21915803460841/
+      title: 露天市集 — Protopasta 鋼粉填充 PLA 商品頁
+      accessed: '2026-12-02'
+    note: 平台或零售刊登只代表調查日買得到，不代表原廠授權。
+  last_verified: '2026-12-02'
+- id: spectrum
+  name: Spectrum Filaments
+  website: https://spectrumfilaments.com/en/
+  segment: international
+  summary: 波蘭 Spectrum Group 的線材品牌，自述為波蘭線材製造商；本次未找到台灣通路。
+  company:
+    value:
+      legal_name: Spectrum Group Sp. z o.o.
+      registry_id: KRS 0000560153
+      location: Parkowa 85, 05-806 Pęcice, 波蘭
+    evidence: verified
+    sources:
+    - url: https://spectrumfilaments.com/en/privacy-policy/
+      title: Spectrum Filaments — Privacy Policy
+      accessed: '2026-12-02'
+    - url: https://spectrumfilaments.com/en/
+      title: Spectrum Filaments — Official Website
+      accessed: '2026-12-02'
+  parent:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 官方公司資料未明述上層母公司或最終所有權。
+  manufacturing:
+    value:
+    - PL
+    evidence: claim
+    sources:
+    - url: https://spectrumfilaments.com/en/
+      title: Spectrum Filaments — Official Website
+      accessed: '2026-12-02'
+    note: 廠商自述為波蘭線材製造商。
+  hq_country:
+    value: PL
+    evidence: verified
+    sources:
+    - url: https://spectrumfilaments.com/en/privacy-policy/
+      title: Spectrum Filaments — Privacy Policy
+      accessed: '2026-12-02'
+  materials:
+    value:
+    - PLA
+    - ABS
+    - ASA
+    - HIPS
+    - PETG
+    - PCTG
+    - PET
+    - TPU
+    - PA
+    - PP
+    - PC
+    evidence: claim
+    sources:
+    - url: https://spectrumfilaments.com/en/download/
+      title: Spectrum Filaments — Download／material documents
+      accessed: '2026-12-02'
+  tw_channels: []
+  last_verified: '2026-12-02'
+- id: kingroon
+  name: KINGROON
+  website: https://kingroon.com/
+  segment: international
+  summary: 列印機與線材品牌，官方頁自述產品出自中國惠州的工業園；兩個官方頁的公司名稱不一致。
+  company:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 兩個官方頁分別使用 Shenzhen Kingroon 3D Technology Co., Ltd. 與 SHENZHEN KINGROON TECH CO LIMITED，無法判定正式法律名稱。
+  parent:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 官方頁未明述母公司或最終所有權。
+  manufacturing:
+    value:
+    - CN
+    evidence: claim
+    sources:
+    - url: https://en.kingroon.com/
+      title: KINGROON — Official Website
+      accessed: '2026-12-02'
+    - url: https://kingroon.com/pages/about-kingroon-3d
+      title: KINGROON — About KINGROON 3D
+      accessed: '2026-12-02'
+    note: 廠商自述在惠州生產；兩頁所述工廠面積不一致，因此只保留產地陳述。
+  hq_country:
+    value: CN
+    evidence: claim
+    sources:
+    - url: https://kingroon.com/pages/about-kingroon-3d
+      title: KINGROON — About KINGROON 3D
+      accessed: '2026-12-02'
+  materials:
+    value:
+    - PLA
+    - PETG
+    - ABS
+    - TPU
+    evidence: claim
+    sources:
+    - url: https://en.kingroon.com/
+      title: KINGROON — Official Website
+      accessed: '2026-12-02'
+  tw_channels:
+  - name: 露天市集
+    url: https://www.ruten.com.tw/search/3d%20tpu%E8%80%97%E6%9D%90/?cateid=00090014
+    kind: platform
+    sources:
+    - url: https://www.ruten.com.tw/search/3d%20tpu%E8%80%97%E6%9D%90/?cateid=00090014
+      title: 露天市集 — TPU 耗材搜尋結果（含 KINGROON）
+      accessed: '2026-12-02'
+    note: 平台或零售刊登只代表調查日買得到，不代表原廠授權。
+  last_verified: '2026-12-02'

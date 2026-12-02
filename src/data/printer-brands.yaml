@@ -1,1 +1,375 @@
-[]
+# FDM printer brands: Taiwan sales channels, service and warranty. Evidence rules: AGENTS.md.
+- id: bambu-lab
+  name: Bambu Lab（拓竹）
+  website: https://bambulab.com/
+  official_support_url: https://wiki.bambulab.com/
+  tw_channels:
+  - name: Bambu Lab 官方商店（全球）
+    url: https://store.bambulab.com
+    kind: official-store
+    sources:
+    - url: https://forum.bambulab.com/t/psa-impersonation-scams-alert/181260
+      title: 'Bambu Lab Forum — PSA: Impersonation Scams Alert'
+      accessed: '2026-12-02'
+    note: 官方防詐公告指定的官方商店，並要求消費者以官方 dealer 頁查核經銷商。
+  - name: 3DMart 三帝瑪
+    url: https://3dmart.com.tw/collections/bambu-lab-3d-printer
+    kind: seller-claimed-agent
+    sources:
+    - url: https://3dmart.com.tw/collections/bambu-lab-3d-printer
+      title: Bambu Lab 台灣代理｜拓竹科技 3D 列印機｜三帝瑪
+      accessed: '2026-12-02'
+    note: 店家自稱「Bambu Lab 台灣代理」；本次無法開啟原廠 dealer 頁核對。
+  - name: 達億 3D 列印 Mastech3D
+    url: https://www.mastech3d.com/bambu-lab
+    kind: seller-claimed-agent
+    sources:
+    - url: https://www.mastech3d.com/bambu-lab
+      title: 達億 3D 列印 — Bambu Lab
+      accessed: '2026-12-02'
+    note: 店家自稱 Bambu Lab 授權銷售並提供台灣售後。
+  service:
+    value: null
+    evidence: unknown
+    sources:
+    - url: https://csm.bblcdn.com/hub/57a796c652a64b0fb7a75c41297eb95f.pdf
+      title: Bambu Lab — 官方使用手冊／支援入口
+      accessed: '2026-12-02'
+    note: 可透過 Bambu Handy 或官方支援系統開 ticket；未在官方資料查到具地址的台灣原廠維修中心。
+  warranty:
+    value: 3DMart 刊載：一般保固內符合條件的零件與工資免費，往返物流由消費者負擔；耗材及人為損壞不在保固內。
+    evidence: claim
+    sources:
+    - url: https://3dmart.com.tw/blogs/news/3dmart-repair-process-2026
+      title: 3DMart 三帝瑪保固商品維修流程（2026）
+      accessed: '2026-12-02'
+    note: 這是台灣店家的條款，不等於原廠全球政策；實際以購買憑證與受理結果為準。
+  last_verified: '2026-12-02'
+- id: prusa
+  name: Prusa Research
+  website: https://www.prusa3d.com/
+  official_support_url: https://help.prusa3d.com/
+  tw_channels:
+  - name: 3DMart 三帝瑪
+    url: https://3dmart.com.tw
+    kind: brand-listed-reseller
+    sources:
+    - url: https://www.prusa3d.com/resellers/
+      title: Prusa Research — Official Resellers
+      accessed: '2026-12-02'
+      quote: 3DMart / taiwan / baosheng rd., no. 1, 9f-5, 234605 new taipei
+    note: Prusa 官方經銷商名單列出（新北市）。
+  - name: 睿坊國際 RealFun
+    url: https://www.prusa3d.com/resellers/
+    kind: brand-listed-reseller
+    sources:
+    - url: https://www.prusa3d.com/resellers/
+      title: Prusa Research — Official Resellers
+      accessed: '2026-12-02'
+      quote: RealFun Co., Ltd. (睿坊國際有限公司) / taiwan / 2nd floor, no. 335, ruiguang rd., neihu district, taipei city
+    note: Prusa 官方經銷商名單列出（臺北市內湖區）；名單未附網站。
+  service:
+    value: null
+    evidence: unknown
+    sources:
+    - url: https://www.prusa3d.com/resellers/
+      title: Prusa Research — Official Resellers
+      accessed: '2026-12-02'
+      quote: 3DMart / taiwan / baosheng rd., no. 1, 9f-5, 234605 new taipei
+    note: 官方經銷商名單只確認銷售資格，未說明台灣授權維修。維修請先向原購買通路與 Prusa 官方支援確認。
+  warranty:
+    value: 3DMart FAQ 稱其販售的多數品牌列印機提供一年保固，並要求依品牌與機型另行確認。
+    evidence: claim
+    sources:
+    - url: https://3dmart.com.tw/pages/answer-3d-printing-service-and-purchase-question
+      title: 3DMart 常見問題－3D 列印服務與購買問題
+      accessed: '2026-12-02'
+    note: 不能概括成所有 Prusa 機型的原廠政策。
+  last_verified: '2026-12-02'
+- id: creality
+  name: Creality（創想三維）
+  website: https://www.creality.com/
+  official_support_url: https://www.creality.com/after-sales
+  tw_channels:
+  - name: Creality 官方商店（全球）
+    url: https://www.creality.com
+    kind: official-store
+    sources:
+    - url: https://www.creality.com/resellers
+      title: Creality — Find Authorized 3D Printer Dealers
+      accessed: '2026-12-02'
+  - name: 羽耀科技 FEASUN
+    url: https://www.feasun3d.com/authorized-distributor/
+    kind: seller-claimed-agent
+    sources:
+    - url: https://www.feasun3d.com/authorized-distributor/
+      title: 羽耀科技 — 原廠代理／認證經銷商
+      accessed: '2026-12-02'
+    note: 店家自稱原廠代理／認證經銷商；本次未在 Creality 官方經銷商查詢頁確認台灣名單。
+  service:
+    value: null
+    evidence: unknown
+    sources:
+    - url: https://www.creality.com/after-sales
+      title: Creality — After-sales
+      accessed: '2026-12-02'
+    note: 官方提供全球線上售後；未查到台灣實體授權維修中心名單。
+  warranty:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 未查到台灣專屬的原廠保固資料。
+  last_verified: '2026-12-02'
+- id: anycubic
+  name: Anycubic
+  website: https://www.anycubic.com/
+  official_support_url: https://www.anycubic.com/zh/SupportCenter
+  tw_channels:
+  - name: Anycubic 官方商店（全球）
+    url: https://store.anycubic.com
+    kind: official-store
+    sources:
+    - url: https://store.anycubic.com/pages/faqs
+      title: ANYCUBIC — FAQs
+      accessed: '2026-12-02'
+  service:
+    value: null
+    evidence: unknown
+    sources:
+    - url: https://www.anycubic.com/zh/SupportCenter
+      title: Anycubic — Support Center
+      accessed: '2026-12-02'
+    note: 官方有線上支援中心；未查到台灣實體授權維修中心或台灣授權經銷名單。
+  warranty:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 未查到台灣專屬保固資料。
+  last_verified: '2026-12-02'
+- id: elegoo
+  name: ELEGOO
+  website: https://www.elegoo.com/
+  tw_channels:
+  - name: 3D 列印基地（通星科技股份有限公司）
+    url: https://www.3dpbase.com
+    kind: brand-listed-reseller
+    sources:
+    - url: https://www.elegoo.com/pages/authorized-resellers
+      title: ELEGOO — Authorized Resellers
+      accessed: '2026-12-02'
+      quote: 通星科技股份有限公司 (Exclusive Reseller)
+    note: ELEGOO 官方授權經銷頁標示為台灣 Exclusive Reseller。
+  service:
+    value: 3D 列印基地公開高雄門市提供 ELEGOO 維修服務。
+    evidence: claim
+    sources:
+    - url: https://www.3dpbase.com/channel/
+      title: 通星科技 — 通路與維修據點
+      accessed: '2026-12-02'
+    note: 經銷資格由 ELEGOO 官網確認；各維修項目是否屬原廠授權應另向品牌確認。
+  warranty:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 原廠經銷頁未列台灣專屬保固期限，購買前請向經銷商按機型確認。
+  last_verified: '2026-12-02'
+- id: flashforge
+  name: Flashforge（閃鑄）
+  website: https://www.flashforge.com/
+  official_support_url: https://asia.flashforge.com/zh/pages/after-sales-policy
+  tw_channels:
+  - name: 立體智動精密機器（Solid Smart Precision Machinery）
+    url: https://www.flashforge.com/pages/distributor/
+    kind: brand-listed-reseller
+    sources:
+    - url: https://www.flashforge.com/pages/distributor/
+      title: Flashforge — Distributor
+      accessed: '2026-12-02'
+      quote: Solid Smart Precision Machinery Co., Ltd. / Taiwan(China)
+    note: Flashforge 官方經銷頁列出；名單未附台灣商店網址。
+  service:
+    value: 官方亞洲站表示目前提供線上支援而非線下維修；向經銷商購買者應先聯絡經銷商。
+    evidence: verified
+    sources:
+    - url: https://asia.flashforge.com/zh/pages/after-sales-policy
+      title: Flashforge Asia — After-sales Policy
+      accessed: '2026-12-02'
+  warranty:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 原廠頁未刊出台灣專屬保固期限。
+  last_verified: '2026-12-02'
+- id: sovol
+  name: Sovol
+  website: https://www.sovol3d.com/
+  official_support_url: https://www.sovol3d.com/pages/help-center
+  tw_channels:
+  - name: Sovol 官方商店（全球）
+    url: https://www.sovol3d.com
+    kind: official-store
+    sources:
+    - url: https://www.sovol3d.com/pages/help-center
+      title: Sovol — Help Center
+      accessed: '2026-12-02'
+    note: 官方將台灣列入可配送地區；無當地倉庫時可能由中國出貨，進口稅費不含在訂單內。
+  service:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 未查到原廠公開的台灣授權代理或維修名單。
+  warranty:
+    value: 官方刊載 14 天退貨政策；非品質問題的退貨運費由買方負擔。
+    evidence: verified
+    sources:
+    - url: https://www.sovol3d.com/pages/help-center
+      title: Sovol — Help Center
+      accessed: '2026-12-02'
+    note: 這是退貨政策，不是保固期限；跨境退貨成本須依實際出貨地確認。
+  last_verified: '2026-12-02'
+- id: qidi
+  name: QIDI
+  website: https://qidi3d.com/
+  official_support_url: https://kr.qidi3d.com/pages/warranty-policy-after-sales-support
+  tw_channels:
+  - name: QIDI 官方商店（全球）
+    url: https://qidi3d.com
+    kind: official-store
+    sources:
+    - url: https://us.qidi3d.com/pages/faq
+      title: QIDI — FAQ
+      accessed: '2026-12-02'
+    note: 官方 FAQ 表示未列出的國家／地區訂單可由中國出貨。
+  service:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 未查到原廠公開的台灣授權代理名單。
+  warranty:
+    value: 官方保固適用於官網、官方直營店與授權經銷商的購買，申請時需提供購買證明。
+    evidence: verified
+    sources:
+    - url: https://kr.qidi3d.com/pages/warranty-policy-after-sales-support
+      title: QIDI — Warranty Policy｜After-sales Support
+      accessed: '2026-12-02'
+    note: 向非明確授權的賣家購買前，請先確認是否符合保固範圍。
+  last_verified: '2026-12-02'
+- id: snapmaker
+  name: Snapmaker
+  website: https://www.snapmaker.com/
+  tw_channels:
+  - name: 起點設計 KIDEN DESIGN
+    url: https://www.kidendesign.com
+    kind: brand-listed-reseller
+    sources:
+    - url: https://wiki.snapmaker.com/en/Service_Policy/U1_Distributor_List
+      title: Snapmaker Wiki — U1 Distributor List
+      accessed: '2026-12-02'
+    note: Snapmaker 官方 U1 經銷名單列於港台區。
+  - name: 3DMart 三帝瑪
+    url: https://3dmart.com.tw
+    kind: brand-listed-reseller
+    sources:
+    - url: https://wiki.snapmaker.com/en/Service_Policy/U1_Distributor_List
+      title: Snapmaker Wiki — U1 Distributor List
+      accessed: '2026-12-02'
+    note: Snapmaker 官方 U1 經銷名單列於港台區。
+  - name: 起城科技
+    url: https://wiki.snapmaker.com/en/Service_Policy/U1_Distributor_List
+    kind: brand-listed-reseller
+    sources:
+    - url: https://wiki.snapmaker.com/en/Service_Policy/U1_Distributor_List
+      title: Snapmaker Wiki — U1 Distributor List
+      accessed: '2026-12-02'
+    note: Snapmaker 官方 U1 經銷名單列於港台區；連結為官方名單頁。
+  - name: Snapmaker 官方商店
+    url: https://shop.snapmaker.com
+    kind: official-store
+    sources:
+    - url: https://shop.snapmaker.com/policies/shipping-policy
+      title: Snapmaker — Shipping policy
+      accessed: '2026-12-02'
+    note: 官方配送政策列出台灣可由中國配送。
+  service:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 未查到台灣授權維修中心資料；請向經銷商確認。
+  warranty:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 台灣經銷商的保固與物流費用不能由原廠配送頁推定。
+  last_verified: '2026-12-02'
+- id: xyzprinting
+  name: XYZprinting（三緯）
+  website: https://www.xyzprinting.com/zh-TW/
+  tw_channels: []
+  service:
+    value: null
+    evidence: unknown
+    sources:
+    - url: https://data.gcis.nat.gov.tw/od/data/api/5F64D864-61CB-4D0D-8AD9-492047CC1EA6?$format=json&$filter=Business_Accounting_NO%20eq%2054352754&$skip=0&$top=1
+      title: 經濟部商工行政資料開放平臺 — 公司登記基本資料（統一編號 54352754）
+      accessed: '2026-12-02'
+      quote: 曜恆國際股份有限公司｜核准設立
+    note: 本次未查到能證明 2026 年仍提供服務的台灣官方送修中心或授權維修名單。官方產品手冊所列的台灣公司（三緯國際立體列印科技股份有限公司）統一編號目前在經濟部登記名稱為「曜恆國際股份有限公司」。購買二手機前請把「無法確認官方維修」納入考量。
+  warranty:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 舊保固文件不能證明現行政策。
+  last_verified: '2026-12-02'
+- id: raise3d
+  name: Raise3D
+  website: https://www.raise3d.com/
+  tw_channels:
+  - name: 起點設計 KIDEN DESIGN
+    url: https://shop.kidendesign.com
+    kind: brand-listed-reseller
+    sources:
+    - url: https://www.raise3d.com/reseller/
+      title: Raise3D — Resellers
+      accessed: '2026-12-02'
+    note: Raise3D 官方經銷商頁列出 Kiden Trading（臺北、臺中）。
+  service:
+    value: 起點設計自行刊載列印機與軟體技術支援頁。
+    evidence: claim
+    sources:
+    - url: https://www.kidendesign.com/support
+      title: 起點設計 — 3D 列印機與軟體技術支援
+      accessed: '2026-12-02'
+  warranty:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 未由 Raise3D 官方經銷頁取得台灣專屬保固期限。
+  last_verified: '2026-12-02'
+- id: ultimaker
+  name: UltiMaker
+  website: https://ultimaker.com/
+  tw_channels:
+  - name: 3DMart 三帝瑪
+    url: https://3dmart.com.tw
+    kind: brand-listed-reseller
+    sources:
+    - url: https://ultimaker.com/resellers/
+      title: UltiMaker — Find 3D printer resellers
+      accessed: '2026-12-02'
+    note: UltiMaker 官方經銷查詢頁列出 3DMart Taiwan；官方支援頁說明經銷商提供在地購買與保固支援。
+  service:
+    value: 官方說明由經銷商提供在地購買與保固支援。
+    evidence: verified
+    sources:
+    - url: https://support.ultimaker.com/s/article/1667337567855
+      title: UltiMaker — Where can I find official UltiMaker resellers?
+      accessed: '2026-12-02'
+  warranty:
+    value: 3DMart 刊載新購 UltiMaker 列印機提供一年保固，並列人為損壞與耗材等限制。
+    evidence: claim
+    sources:
+    - url: https://3dmart.com.tw/blogs/news/3dmart-repair-process
+      title: 3DMart 商品維修流程
+      accessed: '2026-12-02'
+    note: 台灣店家條款，不等同全球所有通路的原廠保固。
+  last_verified: '2026-12-02'

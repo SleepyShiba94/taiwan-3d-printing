@@ -15,6 +15,7 @@ const prices = (await getCollection('prices')).filter((price) => price.data.bran
 const countryNames = new Intl.DisplayNames(['zh-TW'], { type: 'region' });
 const countries = (codes: string[] | null) => codes?.map((code) => countryNames.of(code) ?? code).join('、') ?? undefined;
 const company = brand.data.company.value;
+const kindLabel = { 'official-store': '官方商店', 'brand-listed-reseller': '原廠名單列出的經銷商', 'seller-claimed-agent': '店家自稱代理', retailer: '零售通路', platform: '電商平台刊登' } as const;
 const datasetJsonLd = {
   '@context': 'https://schema.org', '@type': 'Dataset',
   name: `${brand.data.name} 品牌查證資料`, description: brand.data.summary,
@@ -33,9 +34,10 @@ const datasetJsonLd = {
       <FactRow label="公司" fact={brand.data.company} display={company ? `${company.legal_name}（${company.location}）${company.registry_id ? `，登記編號 ${company.registry_id}` : ''}` : undefined} />
       <FactRow label="母公司／持有人" fact={brand.data.parent} />
       <FactRow label="製造國家或地區" fact={brand.data.manufacturing} display={countries(brand.data.manufacturing.value)} />
+      <FactRow label="材料" fact={brand.data.materials} display={brand.data.materials.value?.join('、')} />
       <FactRow label="總部國家或地區" fact={brand.data.hq_country} display={brand.data.hq_country.value ? countryNames.of(brand.data.hq_country.value) : undefined} />
     </dl></section>
-    <section class="section"><h2>台灣購買管道</h2>{brand.data.tw_channels.length ? <div class="card-grid">{brand.data.tw_channels.map((channel) => <article class="card"><p class="meta">{channel.kind}</p><h3><a href={channel.url}>{channel.name}</a></h3></article>)}</div> : <EmptyState title="尚無已整理的台灣購買管道" />}</section>
+    <section class="section"><h2>台灣購買管道</h2>{brand.data.tw_channels.length ? <div class="card-grid">{brand.data.tw_channels.map((channel) => <article class="card"><p class="meta">{kindLabel[channel.kind]}</p><h3><a href={channel.url}>{channel.name}</a></h3>{channel.note && <p>{channel.note}</p>}</article>)}</div> : <EmptyState title="尚無已整理的台灣購買管道" />}</section>
     <section class="section"><h2>價格快照</h2>{prices.length ? <div class="table-wrap"><table><thead><tr><th>商品</th><th>賣家</th><th>價格</th><th>快照日期</th></tr></thead><tbody>{prices.map((price) => <tr><td><a href={price.data.url}>{price.data.product}</a></td><td>{price.data.seller}</td><td>NT$ {price.data.price_twd.toLocaleString('zh-TW')}</td><td>{price.data.captured_at.toLocaleDateString('zh-TW')}</td></tr>)}</tbody></table></div> : <EmptyState title="尚無價格快照" />}</section>
   </div>
 </Base>
