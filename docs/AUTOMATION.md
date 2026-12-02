@@ -78,3 +78,17 @@ npm.cmd --cache .npm-cache exec --yes --package=node@22.23.4 -- node "C:\Program
 - 輸出 `src/data/generated/ncc.json`：型號、設備名稱、申請廠商、製造廠商（未填報則為 null）、審驗日期、認證號碼、是否有效。印表機頁的「NCC 審驗合格型號」區塊由此產生。
 - 解讀限制寫在頁面上：申請廠商不等於製造商或授權通路；製造廠商多數未填；只涵蓋具無線功能的型號。
 - 下載失敗時保留上一份檔案（不改日期），只在完全沒有舊檔時以非 0 結束。
+
+## Updates feed (V1.2)
+`/updates/` and `/feed.xml` are generated at build time from data already in the repo (`src/lib/updates.ts`):
+price snapshots that changed, first snapshot of a new source, NCC approvals dated within 180 days, and community reports.
+Because the weekly data-update workflow commits new data and triggers a deploy, the feed refreshes with no extra job.
+
+## Parts listings (V1.2)
+`src/data/part-listings.yaml` holds manual, dated snapshots (no weekly fetch: most parts shops lack machine-readable
+single-variant prices). The monthly audit link-checks their URLs. To refresh, update prices/dates and run
+`node scripts/dev/verify-part-listings.mjs <file>` on a research file with `price_quote`/`qty_quote`/`origin_quote`.
+
+## Price fetch politeness
+`fetch-prices.mjs` waits `PRICE_HOST_GAP_MS` (default 8000 ms) between requests to the same host; several sources
+share a Shopify store that answers bursts with HTTP 429.

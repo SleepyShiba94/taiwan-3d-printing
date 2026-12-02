@@ -35,6 +35,21 @@ no og:image, no PR CI, and outdated SUNLU/JAYO/Creality ownership.
 | 1.7 | Security/SEO/maintenance: http(s)-only URLs, CSP + referrer meta, og:image, Dependabot (TS majors ignored), PR CI, retrying fetch, per-dataset fallback for CI-blocked gov hosts | Claude | ✅ |
 | 1.8 | R3b (13 more brands' ownership/origin) and R5b (more community reports) | Codex + Claude | ✅ merged after machine quote check |
 
+## V1.2 (2026-12-02 → 12-03) — practical value
+
+Review from the point of view of beginners, hobbyists, designers and experienced makers: the site answered "who makes
+this filament" well but not everyday questions — what will this print cost, how much filament is left, what temperature /
+drying does this material need, where do I buy inserts/magnets/nozzles and what is a fair unit price, and what changed
+since my last visit. V1.2 adds those without new dependencies or running costs.
+
+| # | Item | Owner | Status |
+|---|---|---|---|
+| 2.1 | `/tools/`: print-cost calculator (default NT$/kg = median of our dated snapshots per material; user's own NT$/kWh — Taipower tariff page unreadable to bots, so no unsourced rates), weight↔length converter (Prusament SDS/TDS densities), material temperature/drying table (Bambu Lab wiki, labelled as that maker's advice). Client-side, unit-tested | Claude | ✅ |
+| 2.2 | `/updates/` + Atom feed `/feed.xml` (price changes, new price sources, NCC approvals in the last 180 days, new community reports, upcoming events); feed advertised site-wide | Claude | ✅ |
+| 2.3 | `/parts/`: 12 common parts/consumables, 21 dated Taiwan listings with per-unit prices, seller-stated origin only (廠商宣稱), sourced buying tips | Codex R7 + Claude | ✅ |
+| 2.4 | Prices 16 → 27 weekly sources (R6, re-extracted with production extractors + weight text matched); per-host politeness delay in fetcher | Codex R6 + Claude | ✅ |
+| 2.5 | Navigation: 工具, 零件耗材 added; 零件採購 renamed 店家目錄 (/buy/) and cross-linked with /parts/; footer links to 最近更新 and RSS | Claude | ✅ |
+
 ## Log
 - 2026-12-02 — Codex configured model `gpt-6.2-astra` unavailable on account; using `gpt-5.6-sol`.
 - 2026-12-02 — Milestone 3 scaffold completed: Astro 7 static site, validated content collections, all specified routes, Pagefind, tests, link checker, and GitHub Pages workflow. `npm run verify` passed using Node 22.23.4.
@@ -64,12 +79,18 @@ no og:image, no PR CI, and outdated SUNLU/JAYO/Creality ownership.
 - 2026-12-02 — R5b: 5 reports, all quotes/titles matched; 4 merged (QTS vendor video, 2× Prusament blog, Kexcelled 2016 class); diman.tw dropped (article body not readable to verify the summary). 12 reports / 9 brands total. Most priority brands have no qualifying public Taiwanese report yet (see research/A5_notes.md).
 - 2026-12-02 — Compare table: community-report count column; desktop min-width so brand names no longer wrap mid-word.
 
+- 2026-12-02 19:50 — Codex usage limit (reset 00:13). R6 had finished; R7 (parts) wrote nothing. Paused per user, auto-resumed 00:14.
+- 2026-12-03 — R6 verification: 16 candidates, 12 passed price re-extraction + verbatim weight text; 4 on 3DMart deferred (HTTP 429 to us); PING dropped after it began returning 403 to our bot (not bypassed). fetch-prices now waits ≥8 s between requests to the same host.
+- 2026-12-03 — R7 verification: 24/24 quotes present on pages, but quote presence ≠ correct variant. Hand checks: iCShop insert quote was the first variant (M2) whose price happened to equal M3×4×4 (confirmed from the shop's variant data); Infinity3DP "62cm" was a recommended length, not the length sold → dropped; 錦華 magnet page never states pack size → dropped; 3DMart A1 hardened nozzle variant price not confirmable → held. 21 listings merged.
+- 2026-12-03 — Buying tips: of 16 cited technical sources, 7 returned 403/404 to our bot (K&J Magnetics, Bossard, SPIROL, 3M TDS, Magigoo, Gates, D-Force PDF). Only tips whose sentence was re-read on the page were published; magnets, screws, PTFE and GT2 belts have listings but no tips yet.
+
 ## Live
 - Site: https://sleepyshiba94.github.io/taiwan-3d-printing/
 - Audit issue: https://github.com/SleepyShiba94/taiwan-3d-printing/issues/1
 
 ## Backlog (by user value)
-1. More price sources: need pages that state net weight + machine-readable price. Skipped: Bambu PLA on 3DMart (no net weight on page), infinity3dp (prices hidden), BotFeeder Neo PLA (weight not confirmed).
+1. Retry the 4 deferred 3DMart price sources (Bambu PLA Basic/Matte, colorFabb WoodFill/Corkfill) and the 3DMart hardened-nozzle listing when the shop stops rate-limiting (`node scripts/dev/verify-price-candidates.mjs`, `scripts/dev/verify-part-listings.mjs`).
+1b. /parts/ prices are manual snapshots: re-check quarterly with `scripts/dev/verify-part-listings.mjs`; add tips for magnets (grade/temperature), screws (A2-70 vs 12.9), PTFE, GT2 from sources readable to us.
 2. Re-check 明燿線材 when tw-3dp.com is reachable; Pancolour/3DPW origin via a fixed product page.
 3. Work through audit issue #1 monthly (youtube/geeetech failures are likely bot-blocking; verify by hand).
 4. Quarterly: run `npm run data:registry` from a Taiwan connection (factory + PRC lists are blocked from CI).

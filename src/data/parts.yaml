@@ -1,2 +1,155 @@
-# Common hardware & consumables (populated from verified research; see research/A7_notes.md).
-[]
+# Common hardware & consumables for /parts/. Tips only where the source was opened and the quote matched
+# (2026-12-03). Items without a verifiable tip keep an empty list rather than unsourced advice.
+- id: heat-set-insert-m3
+  name: 熱熔螺母（M3 黃銅嵌件）
+  group: fastener
+  order: 1
+  use: 用烙鐵把黃銅嵌件熱壓進列印件，讓塑膠件有可反覆拆裝的金屬螺紋；設計外殼、治具與功能件最常用。
+  tips:
+  - text: 列印出的孔通常比 CAD 設計值小，請先用測試件找出適合你的線材、機器與列印方向的孔徑，再套用到正式設計。
+    sources:
+    - url: https://www.cnckitchen.com/blog/tips-and-tricks-for-heat-set-inserts
+      title: Tips & Tricks for Heat-Set Inserts
+      publisher: CNC Kitchen
+      accessed: '2026-12-03'
+      quote: Printed holes almost always come out smaller than in CAD, so there are test parts on Printables for finding the right diameter for your material, your printer and each print orientation.
+- id: magnet-6x3
+  name: 釹鐵硼磁鐵（圓形 6×3 mm）
+  group: magnet
+  order: 2
+  use: 嵌入列印件做磁吸蓋、可拆式配件或收納；設計時預留比磁鐵略大的孔位，以膠固定或在列印中途暫停放入。
+  tips: []
+- id: screw-m3-socket
+  name: M3 內六角螺絲
+  group: fastener
+  order: 3
+  use: 搭配熱熔螺母或螺帽組裝列印件，也是多數印表機維修最常用的規格；長度依板厚與嵌件長度選擇。
+  tips: []
+- id: bearing-608zz
+  name: 608ZZ 軸承
+  group: motion
+  order: 4
+  use: 常見於線材架、捲盤座與旋轉機構；也是許多印表機料架與舊款機型的標準零件。
+  tips:
+  - text: 608ZZ 的標準尺寸是內徑 8 mm、外徑 22 mm、寬 7 mm，「ZZ」代表兩側金屬防塵蓋；設計軸承座時三個尺寸都要核對。
+    sources:
+    - url: https://bearingfinder.ntnamericas.com/item/deep-groove-ball-bearings/single-row-radial-ball-bearings/608zz
+      title: 608ZZ Single Row Radial Ball Bearing
+      publisher: NTN Bearing Corp. of America
+      accessed: '2026-12-03'
+      quote: Single Row Radial Ball Bearing - Double Shielded - Dimensions d N/A 0.3150 in 8.000 mm D N/A 0.8661 in 22.000 mm B N/A 0.2756 in 7.000 mm
+- id: nozzle-brass-04
+  name: 黃銅噴嘴（0.4 mm）
+  group: hotend
+  order: 5
+  use: 最常見的消耗品：堵塞、磨損或換材料時更換。購買前先確認你的熱端規格（V6、MK8 或原廠專用），不同規格的長度與密封位置不同。
+  tips:
+  - text: E3D 標示其 0.4 mm 黃銅噴嘴最高 300°C，且不耐磨耗；含碳纖、玻纖或發光粉的線材會較快磨損黃銅噴嘴。
+    sources:
+    - url: https://beta.e3d-online.com/pages/e3d-classics-support-v6-nozzle
+      title: V6 Nozzle Support
+      publisher: E3D
+      accessed: '2026-12-03'
+      quote: Brass Diameter Number of Dots Max Temperature °C Abrasion Resistant? … 0.40 3 300 No
+  - text: E3D 建議在熱端加熱後鎖緊噴嘴，扭力約 2 Nm；用力過大可能扭斷噴嘴或喉管。
+    sources:
+    - url: https://beta.e3d-online.com/pages/e3d-classics-support-v6-nozzle
+      title: V6 Nozzle Support
+      publisher: E3D
+      accessed: '2026-12-03'
+      quote: You are aiming for 2Nm of torque here; if you apply too much pressure at this stage, you will risk shearing either the nozzle or HeatBreak.
+- id: nozzle-hardened-04
+  name: 硬化鋼噴嘴（耐磨，0.4 mm）
+  group: hotend
+  order: 6
+  use: 列印碳纖、玻纖等含磨耗性填料的線材時使用。部分機型（如 Bambu Lab）以整組噴頭總成販售，價格差異很大，請比對是否含加熱塊與喉管。
+  tips:
+  - text: E3D 標示其 0.4 mm 硬化鋼噴嘴最高 350°C，並屬耐磨款。
+    sources:
+    - url: https://beta.e3d-online.com/pages/e3d-classics-support-v6-nozzle
+      title: V6 Nozzle Support
+      publisher: E3D
+      accessed: '2026-12-03'
+      quote: Hardened Steel Diameter Number of Dots Max temp °C Abrasion resistant? … 0.40 3 350 Yes
+  - text: Bambu Lab 的材料表把 PLA-CF、PETG-CF、PA-CF 等纖維材料列為需要硬化鋼噴頭；詳見本站工具頁的材料速查表。
+    sources:
+    - url: https://wiki.bambulab.com/en/general/filament-guide-material-table
+      title: Filament guide material table
+      publisher: Bambu Lab
+      accessed: '2026-12-03'
+      quote: Is it necessary to use hardened steel nozzles?
+- id: ptfe-tube-2x4
+  name: 鐵氟龍管（PTFE 內徑 2 × 外徑 4 mm）
+  group: hotend
+  order: 7
+  use: 1.75 mm 線材的導料管與部分熱端喉管內襯；管口變形或燒焦會造成送料阻力與堵塞，屬於定期更換的耗材。
+  tips: []
+- id: pei-sheet
+  name: PEI 彈簧鋼板
+  group: bed
+  order: 8
+  use: 磁吸可撓的列印平台，取件時彎一下就能脫模；分光面、紋理面等不同表面，清潔方式不同。
+  tips:
+  - text: Prusa 建議用 90% 異丙醇（IPA）清潔 PEI 平台。
+    sources:
+    - url: https://help.prusa3d.com/article/first-layer-issues_1804
+      title: First layer issues
+      publisher: Prusa Research
+      accessed: '2026-12-03'
+      quote: We recommend always using 90% IPA.
+  - text: 紋理面與 satin 面鋼板完全不要用丙酮；光面 PEI 也只宜偶爾使用。
+    sources:
+    - url: https://help.prusa3d.com/article/first-layer-issues_1804
+      title: First layer issues
+      publisher: Prusa Research
+      accessed: '2026-12-03'
+      quote: For the textured and the satin steel sheets, do not use acetone at all!
+  - text: PETG 在光面 PEI 上可能黏得太牢而拉傷表面，可先塗一層 PVA 口紅膠當分離層。
+    sources:
+    - &id001
+      url: https://help.prusa3d.com/article/print-surface-preparation_686951?product=mk3-9s
+      title: Print surface preparation
+      publisher: Prusa Research
+      accessed: '2026-12-03'
+      quote: This is why we recommend using another type of steel sheet or adding PVA glue as a separation layer on the print surface.
+- id: bed-adhesive
+  name: 平台膠／口紅膠
+  group: bed
+  order: 9
+  use: 增加第一層附著，或在 PETG 等黏太緊的材料與平台之間當分離層。
+  tips:
+  - text: Prusa 對 PETG 列印建議在平台塗 PVA 膠作分離層，避免材料把鋼板表面拉傷。
+    sources:
+    - *id001
+- id: ca-glue
+  name: 瞬間膠（黏合 PLA）
+  group: adhesive
+  order: 10
+  use: 把分件列印的模型黏合，或修補斷裂件；凝膠型較不易流淌到表面。
+  tips:
+  - text: 黏合前接合面應密合、完全乾淨乾燥，最好用細砂紙稍微打粗。
+    sources:
+    - url: https://www.loctiteproducts.com/ideas/build-things/how-to-glue-pla-tips-and-techniques-for-3d-printing-projects.html
+      title: 'How to glue PLA: tips and techniques for 3D printing projects'
+      publisher: Loctite
+      accessed: '2026-12-03'
+      quote: The surfaces should be close-fitting, completely clean and dry, and ideally slightly rough.
+- id: desiccant
+  name: 防潮箱與線材乾燥機
+  group: storage
+  order: 11
+  use: 台灣濕度高，開封線材容易吸濕；乾燥機用加熱除濕，防潮箱與乾燥劑則用於保存，兩者功能不同。乾燥溫度請見本站工具頁的材料速查表。
+  tips:
+  - text: 可重複使用的矽膠乾燥劑要依該產品的說明再生；包在紙袋或布袋內的不要拆開，照散裝顆粒的方法處理。
+    sources:
+    - url: https://wisedry.com/moisture-control-guides/silica-gel-beads-instructions/
+      title: Silica Gel Beads Instructions
+      publisher: Wisedry
+      accessed: '2026-12-03'
+      quote: Beads sealed inside a paper or fabric sachet Keep the sachet intact and use its product-specific recharge instructions.
+- id: gt2-belt-6mm
+  name: GT2 同步皮帶（6 mm 寬）
+  group: motion
+  order: 12
+  use: 許多 FDM 印表機 X/Y 軸的傳動皮帶；換皮帶時需核對齒形（GT2）、寬度與長度。
+  tips: []

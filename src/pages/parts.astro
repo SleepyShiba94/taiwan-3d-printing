@@ -39,7 +39,7 @@ const latest = listings.map((l) => l.data.captured_at.getTime()).sort().at(-1);
           {part.data.tips.length > 0 && <div class="inset"><h3>選購重點</h3><ul>{part.data.tips.map((t) => <li>{t.text}<SourceList sources={t.sources} collapsed summary="來源" /></li>)}</ul></div>}
           {rows.length ? <div class="table-wrap"><table class="responsive-table parts-table"><thead><tr><th scope="col">商品</th><th scope="col">規格／包裝</th><th scope="col">價格</th><th scope="col">單價</th><th scope="col">賣家</th><th scope="col">產地（廠商宣稱）</th><th scope="col">查價日期</th></tr></thead><tbody>{rows.map((l) => <tr>
             <td data-label="商品"><a href={l.data.url} rel="noopener noreferrer">{l.data.title}</a>{l.data.brand && <small class="meta"> · {l.data.brand}</small>}</td>
-            <td data-label="規格／包裝">{l.data.spec}（{l.data.pack_qty.toLocaleString('zh-TW')} {unitLabels[l.data.pack_unit]}）</td>
+            <td data-label="規格／包裝">{l.data.spec}</td>
             <td data-label="價格">NT$ {l.data.price_twd.toLocaleString('zh-TW')}</td>
             <td data-label="單價"><strong>{unitPrice(l.data.price_twd, l.data.pack_qty)}</strong>／{unitLabels[l.data.pack_unit]}</td>
             <td data-label="賣家">{l.data.seller}</td>
