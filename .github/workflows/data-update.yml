@@ -28,6 +28,7 @@ jobs:
       - run: npm ci
       - name: Fetch government courses
         run: npm run data:courses
+        continue-on-error: true
       - name: Fetch prices
         run: npm run data:prices
         continue-on-error: true

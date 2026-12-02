@@ -63,3 +63,24 @@ export async function getText(url, { timeoutMs = 20_000, accept = 'text/html,app
   const body = await res.text();
   return { status: res.status, ok: res.ok, body, finalUrl: res.url };
 }
+
+/**
+ * fetch() with a few retries for network errors and 5xx/429 (government hosts drop connections now and then).
+ * 4xx other than 429 fail immediately: retrying a refusal is not polite and will not help.
+ */
+export async function fetchWithRetry(url, { timeoutMs = 60_000, attempts = 3, headers = {}, wait = (ms) => new Promise((r) => setTimeout(r, ms)) } = {}) {
+  let lastError;
+  for (let i = 0; i < attempts; i += 1) {
+    if (i > 0) await wait(5_000 * 2 ** (i - 1));
+    try {
+      const res = await fetch(url, { headers: { 'user-agent': USER_AGENT, ...headers }, redirect: 'follow', signal: AbortSignal.timeout(timeoutMs) });
+      if (res.ok) return res;
+      lastError = new Error(`HTTP ${res.status} for ${url}`);
+      if (res.status < 500 && res.status !== 429) throw lastError;
+    } catch (err) {
+      if (err === lastError) throw err;
+      lastError = new Error(`${err.message} for ${url}`);
+    }
+  }
+  throw lastError;
+}

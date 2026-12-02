@@ -5,7 +5,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { parseCsv, sortCourses, taipeiToday, toCourse } from './lib/courses.mjs';
-import { USER_AGENT } from './lib/http.mjs';
+import { fetchWithRetry } from './lib/http.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(root, 'src/data/generated/courses.json');
@@ -37,9 +37,7 @@ const DATASETS = [
 ];
 
 async function download(url) {
-  const res = await fetch(url, { headers: { 'user-agent': USER_AGENT }, signal: AbortSignal.timeout(60_000) });
-  if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
-  return res.text();
+  return (await fetchWithRetry(url)).text();
 }
 
 async function main() {

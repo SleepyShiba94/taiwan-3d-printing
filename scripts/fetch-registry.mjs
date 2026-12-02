@@ -10,7 +10,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import YAML from 'yaml';
-import { USER_AGENT, politeWait } from './lib/http.mjs';
+import { fetchWithRetry, politeWait } from './lib/http.mjs';
 import { parseCsv, parseCsvRows, taipeiToday } from './lib/courses.mjs';
 import { buildCompanyRecord, parsePrcCsv, unzipFirst } from './lib/registry.mjs';
 
@@ -29,8 +29,7 @@ export const SOURCES = {
 
 async function fetchBuffer(url, timeoutMs = 300_000) {
   await politeWait(new URL(url).host, 1000);
-  const res = await fetch(url, { headers: { 'user-agent': USER_AGENT }, redirect: 'follow', signal: AbortSignal.timeout(timeoutMs) });
-  if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+  const res = await fetchWithRetry(url, { timeoutMs });
   return Buffer.from(await res.arrayBuffer());
 }
 const fetchText = async (url) => (await fetchBuffer(url)).toString('utf8');
