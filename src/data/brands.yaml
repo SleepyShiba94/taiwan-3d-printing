@@ -377,13 +377,18 @@
   company:
     value:
       legal_name: BAMBULAB LIMITED
-      location: 法定註冊地址未於來源列出
+      location: 香港（2021-10-06 於香港公司註冊處登記，公司編號 3090952）
     evidence: verified
     sources:
     - url: https://cdn1.bambulab.com/warranty/en/Bambu%20Lab%20Laser%20Module%20Terms%20of%20Use.pdf
       title: Bambu Lab — Laser Module Terms of Use（PDF）
       accessed: '2026-12-02'
-    note: 官方條款對中國大陸以外地區列 BAMBULAB LIMITED 為締約方，並另列深圳拓竹科技、上海輪廓科技等關係企業。
+    - url: https://www.cr.gov.hk/docs/wrpt/RNC063_2021.10.04-2021.10.10.pdf
+      title: 香港公司註冊處 — 新成立／註冊公司一覽（2021-10-04 至 10-10）
+      accessed: '2026-12-02'
+      publisher: 香港公司註冊處
+      quote: BAMBULAB LIMITED
+    note: 香港公司是中國大陸以外地區的條款締約方，不代表它是最終母公司；最終股權未查到可靠資料。
   parent:
     value: null
     evidence: unknown
@@ -395,14 +400,15 @@
     sources: []
     note: 官方線材指南與條款均未說明特定線材的實際製造國或工廠。
   hq_country:
-    value: null
-    evidence: unknown
+    value: CN
+    evidence: verified
     sources:
-    - url: https://wiki.bambulab.com/en/about-us
-      title: Bambu Lab Wiki — About us
+    - url: https://cdn1.bambulab.com/trust-center/file/Security-White-Paper%28en%29.pdf
+      title: Bambu Lab Security White Paper
       accessed: '2026-12-02'
-      quote: we have three sites located at Shenzhen and Shanghai in China and Austin, Texas of U.S.
-    note: 官方 Wiki 表示據點位於中國深圳、上海與美國德州奧斯汀，但未指明哪一處為總部。
+      publisher: Bambu Lab
+      quote: headquartered in Shenzhen, China
+    note: 品牌官方白皮書所述總部；另有上海研發中心與美國 Austin 辦公室。
   materials:
     value:
     - PLA
@@ -461,10 +467,17 @@
   segment: international
   summary: 線材專業品牌，官方介紹列出中國常熟的總部與生產據點，以及美國休士頓據點；台灣可在多家通路買到。
   company:
-    value: null
-    evidence: unknown
-    sources: []
-    note: 官方 About 頁未清楚列出締約法律實體全名與法定註冊地。
+    value:
+      legal_name: JF Polymers (Suzhou) Co., Ltd.
+      location: 中國江蘇常熟
+    evidence: verified
+    sources:
+    - url: https://polymaker.com/wp-content/tech-docs/PolyMax_%20PETG-ESD_SDS_US_EN.pdf
+      title: Polymaker PolyMax PETG-ESD Safety Data Sheet
+      accessed: '2026-12-02'
+      publisher: Polymaker
+      quote: 'Supplier(Manufacturer): JF Polymers (Suzhou) Co., Ltd.'
+    note: 品牌官方安全資料表所列的供應商（製造商）。是否為集團最上層法人未查到。
   parent:
     value: null
     evidence: unknown
@@ -479,6 +492,11 @@
     - url: https://polymaker.com/about-polymaker/
       title: Polymaker — About Polymaker
       accessed: '2026-12-02'
+    - url: https://polymaker.com/about-polymaker/
+      title: About Polymaker
+      accessed: '2026-12-02'
+      publisher: Polymaker
+      quote: Changshu (China) Corporate Headquarter, R&D and Production
     note: 廠商自述在中國常熟與美國休士頓設有生產據點；在台販售的特定線軸出自哪一廠未知。
   hq_country:
     value: CN
@@ -606,39 +624,50 @@
   name: SUNLU
   website: https://www.sunlu.com/
   segment: international
-  summary: 官方頁列珠海三綠實業（Zhuhai Sunlu Industrial）為製造商，並自述在中國安徽、廣東及越南設有生產基地。
+  summary: 安徽三綠科技股份有限公司的線材品牌（集團另有 JAYO 等品牌）；深交所招股說明書申報稿揭露其在安徽蕪湖、廣東中山與越南的生產基地。
   company:
     value:
-      legal_name: Zhuhai Sunlu Industrial Co., Ltd.
-      location: 中國珠海
+      legal_name: 安徽三綠科技股份有限公司（Anhui Sunlu Technology Co., Ltd.）
+      location: 中國安徽蕪湖
     evidence: verified
     sources:
-    - url: https://store.sunlu.com/pages/dropshipping-service
-      title: SUNLU Store — Dropshipping Service／公司資訊
+    - url: https://reportdocs.static.szse.cn/UpFiles/rasinfodisc1/202606/RAS_202606_2219057E7AFF9808D74B789BC1B753A1B96BCD.pdf
+      title: 安徽三綠科技股份有限公司 首次公開發行股票並在創業板上市招股說明書（申報稿）
       accessed: '2026-12-02'
-    note: 網站頁尾另列 SUNLU INTERNATIONAL (HONG KONG) HOLDINGS LIMITED；兩者持股關係未說明。
+      publisher: 深圳證券交易所
+      quote: 安徽三绿科技股份有限公司 Anhui Sunlu Technology Co., Ltd. （安徽省芜湖市繁昌区经济开发区春谷 3D 打印产业园）
+    note: 原資料列的珠海三綠實業是集團子公司之一；申報稿的發行人為安徽三綠。申報稿是上市申請文件，尚非已核准上市。
   parent:
-    value: null
-    evidence: unknown
-    sources: []
-    note: 官方頁同時出現珠海與香港實體，但未說明持股關係，不由公司名稱推定母子公司。
+    value: 實際控制人為一名自然人（公司董事長），合計控制 70.00% 股份
+    evidence: verified
+    sources:
+    - url: https://reportdocs.static.szse.cn/UpFiles/rasinfodisc1/202606/RAS_202606_2219057E7AFF9808D74B789BC1B753A1B96BCD.pdf
+      title: 安徽三綠科技股份有限公司 首次公開發行股票並在創業板上市招股說明書（申報稿）
+      accessed: '2026-12-02'
+      publisher: 深圳證券交易所
+      quote: 合计控制公司 70.00%的股份
+    note: 依申報稿揭露的股權結構；本站不列個人姓名。
   manufacturing:
     value:
     - CN
     - VN
-    evidence: claim
+    evidence: verified
     sources:
-    - url: https://www.sunlu.com/about-us
-      title: SUNLU — About Us
+    - url: https://reportdocs.static.szse.cn/UpFiles/rasinfodisc1/202606/RAS_202606_2219057E7AFF9808D74B789BC1B753A1B96BCD.pdf
+      title: 安徽三綠科技股份有限公司 首次公開發行股票並在創業板上市招股說明書（申報稿）
       accessed: '2026-12-02'
-    note: 廠商自述在中國安徽、廣東有生產基地，並於 2024 年啟用越南工廠；特定線軸產地未標明。
+      publisher: 深圳證券交易所
+      quote: 公司在安徽芜湖、广东中山及越南布局规模化生产基地
+    note: 上市申請文件揭露的集團生產基地；未逐一對應每個商品的產地。
   hq_country:
     value: CN
-    evidence: claim
+    evidence: verified
     sources:
-    - url: https://store.sunlu.com/pages/dropshipping-service
-      title: SUNLU Store — Dropshipping Service／公司資訊
+    - url: https://reportdocs.static.szse.cn/UpFiles/rasinfodisc1/202606/RAS_202606_2219057E7AFF9808D74B789BC1B753A1B96BCD.pdf
+      title: 安徽三綠科技股份有限公司 首次公開發行股票並在創業板上市招股說明書（申報稿）
       accessed: '2026-12-02'
+      publisher: 深圳證券交易所
+      quote: 安徽三绿科技股份有限公司 Anhui Sunlu Technology Co., Ltd.
   materials:
     value:
     - PLA
@@ -732,34 +761,54 @@
   name_zh: 創想三維
   website: https://www.creality.com/
   segment: international
-  summary: 列印機品牌 Creality 的線材。官方條款列香港公司為締約方；官方稱在深圳、武漢、惠州有工廠，但未說明是否生產線材。
+  summary: 港交所上市的深圳市創想三維科技股份有限公司的線材；招股書稱多數產品（含大部分耗材）在惠州、武漢、深圳自有工廠生產。
   company:
     value:
-      legal_name: Creality 3D (HK) Technology Limited
-      location: 香港尖沙咀漆咸道南 87–105 號百利商業中心 1307 室
+      legal_name: 深圳市創想三維科技股份有限公司（Shenzhen Creality 3D Technology Co., Ltd.）
+      location: 中國深圳
     evidence: verified
     sources:
-    - url: https://store.creality.com/pages/terms-conditions
-      title: Creality Store — Terms & Conditions
+    - url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0520/2026052000023.pdf
+      title: Shenzhen Creality 3D Technology Co., Ltd. — Prospectus（招股書）
       accessed: '2026-12-02'
+      publisher: 香港交易所 HKEXnews
+      quote: Shenzhen Creality 3D Technology Co., Ltd.
+    note: 港交所招股書的發行人。原資料列的香港公司是官方商店條款的締約方，不是集團母公司。
   parent:
-    value: null
-    evidence: unknown
-    sources: []
-    note: 官方 About 與條款未明述最終母公司／所有權。
-  manufacturing:
-    value: null
-    evidence: unknown
-    sources: []
-    note: 官方稱在深圳、武漢、惠州有工廠，但沒有明確綁定線材生產，也未標示在台商品的產地。
-  hq_country:
-    value: HK
+    value: 港交所上市公司；控股股東集團於全球發售後合計控制約 69.2% 表決權
     evidence: verified
     sources:
-    - url: https://store.creality.com/pages/terms-conditions
-      title: Creality Store — Terms & Conditions
+    - url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0520/2026052000023.pdf
+      title: Shenzhen Creality 3D Technology Co., Ltd. — Prospectus（招股書）
       accessed: '2026-12-02'
-    note: 依條款所列締約法律實體。
+      publisher: 香港交易所 HKEXnews
+      quote: our Controlling Shareholders will control approximately 69.2% of the voting rights at our general meetings
+    note: 控股股東為創辦團隊成員及其持股平台；本站不列個人姓名。
+  manufacturing:
+    value:
+    - CN
+    evidence: verified
+    sources:
+    - url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0520/2026052000023.pdf
+      title: Shenzhen Creality 3D Technology Co., Ltd. — Prospectus（招股書）
+      accessed: '2026-12-02'
+      publisher: 香港交易所 HKEXnews
+      quote: we manufactured the majority of our products with our own manufacturing facilities, located in Huizhou, Wuhan and Shenzhen
+    - url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0520/2026052000023.pdf
+      title: Shenzhen Creality 3D Technology Co., Ltd. — Prospectus（招股書）
+      accessed: '2026-12-02'
+      publisher: 香港交易所 HKEXnews
+      quote: we manufactured our 3D printers, laser engravers, accessories and most of the 3D printing consumables in-house
+    note: 招股書稱大部分耗材自製，部分結構件與電子零件加工外包；未揭露每款線材的產地。
+  hq_country:
+    value: CN
+    evidence: verified
+    sources:
+    - url: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0520/2026052000023.pdf
+      title: Shenzhen Creality 3D Technology Co., Ltd. — Prospectus（招股書）
+      accessed: '2026-12-02'
+      publisher: 香港交易所 HKEXnews
+      quote: Shenzhen Creality 3D Technology Co., Ltd.
   materials:
     value:
     - PLA
@@ -917,7 +966,7 @@
   name: JAYO
   website: https://jayo3d.com/
   segment: international
-  summary: 官方聯絡頁列香港公司 JAYO INTERNATIONAL HOLDING；品牌自述在中國珠海研發、生產與銷售。
+  summary: JAYO 是安徽三綠科技（SUNLU 的發行人公司）的自有品牌之一；官方聯絡頁另列香港公司 JAYO INTERNATIONAL HOLDING。
   company:
     value:
       legal_name: JAYO INTERNATIONAL HOLDING COMPANY LIMITED
@@ -928,10 +977,15 @@
       title: JAYO — Contact Information
       accessed: '2026-12-02'
   parent:
-    value: null
-    evidence: unknown
-    sources: []
-    note: 同一官方頁也列出 SUNLU 的香港公司，但沒有說明兩者的股權或品牌關係，因此不推定 JAYO 為 SUNLU 子品牌。
+    value: 安徽三綠科技股份有限公司（與 SUNLU 同一集團）
+    evidence: verified
+    sources:
+    - url: https://reportdocs.static.szse.cn/UpFiles/rasinfodisc1/202606/RAS_202606_2219057E7AFF9808D74B789BC1B753A1B96BCD.pdf
+      title: 安徽三綠科技股份有限公司 首次公開發行股票並在創業板上市招股說明書（申報稿）
+      accessed: '2026-12-02'
+      publisher: 深圳證券交易所
+      quote: 公司拥有“SUNLU 三绿”“JAYO”“INSLOGIC”等自有品牌
+    note: 深交所招股說明書申報稿將 JAYO 列為發行人的自有品牌。
   manufacturing:
     value:
     - CN
@@ -940,7 +994,7 @@
     - url: https://store.jayo3d.com/pages/about-jayo-new
       title: JAYO — About JAYO
       accessed: '2026-12-02'
-    note: 廠商自述在中國珠海研發、生產與銷售。
+    note: 廠商自述在中國珠海研發、生產與銷售。 集團申報稿揭露的生產基地在安徽蕪湖、廣東中山與越南，但未逐一對應 JAYO 商品。
   hq_country:
     value: HK
     evidence: verified
@@ -1284,7 +1338,7 @@
     - url: https://store.anycubic.com/policies/terms-of-service
       title: Anycubic Store — Terms of Service
       accessed: '2026-12-02'
-    note: 依條款所列締約法律實體。
+    note: 這是官方商店條款所列締約法律實體（香港公司）的所在地，不等於集團總部；集團總部未查到可靠資料。
   materials:
     value:
     - PLA

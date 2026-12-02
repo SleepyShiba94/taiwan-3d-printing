@@ -5,7 +5,8 @@
 | 工作 | 檔案 | 排程 | 做什麼 |
 |---|---|---|---|
 | 部署 | `.github/workflows/deploy.yml` | push 到 `main`、手動、或由每週更新觸發 | 單元測試 → 建置（Zod schema 驗證所有資料）→ 站內連結檢查 → 發佈到 GitHub Pages |
-| 每週資料更新 | `.github/workflows/data-update.yml` | 每週一 10:00（台北） | 抓政府課程、抓價格 → 建置驗證 → 有變動就 commit → 觸發部署 |
+| 每週資料更新 | `.github/workflows/data-update.yml` | 每週一 10:00（台北） | 抓政府課程、抓價格、抓政府登記資料 → 建置驗證 → 有變動就 commit → 觸發部署 |
+| PR 檢查 | `.github/workflows/ci.yml` | 每個 pull request（含 Dependabot） | `npm run verify`（型別檢查、建置、站內連結、測試），不部署 |
 | 每月資料健檢 | `.github/workflows/data-audit.yml` | 每月 1 日 | 檢查所有來源網址、以統一編號核對台灣公司登記狀態、列出超過 180 天未重新查證的資料 → 更新 issue「資料健檢報告」 |
 
 ## 政府課程（`npm run data:courses`）
@@ -56,3 +57,15 @@ npm.cmd --cache .npm-cache exec --yes --package=node@22.23.4 -- node "C:\Program
 ## 新增價格來源的條件
 
 商品頁必須明確寫出線材淨重（例如 1kg）。只有運送重量（如 Shopify `grams`）時不加入，避免用推測的重量換算每公斤價格。
+
+## 政府登記資料（`npm run data:registry`）
+
+- 對 `brands.yaml` 的 `company.value.registry_id`，以及 `vendors.yaml`／`printer-brands.yaml` 的選填 `registry_id`（8 碼統一編號）逐一查詢。
+- 來源：經濟部商工行政資料開放平臺（公司基本資料、董監事資料）、[陸資來臺投資事業名錄](https://data.gov.tw/dataset/18431)、[僑外資、陸資來臺投資國內事業清冊](https://data.gov.tw/dataset/7075)、[登記工廠名錄](https://data.gov.tw/dataset/6569)（ZIP，約 10 萬筆）。data.gov.tw 的下載網址會隨每次更新改變，腳本每次先查 dataset API 取得最新網址。
+- **隱私**：董監事只保留由法人指派者（法人名稱、職稱、持股），不儲存任何個人姓名；工廠資料不保留負責人姓名。
+- 地址比對保留巷、弄、之號，避免把隔壁門牌誤判為同址。
+- 輸出 `src/data/generated/registry.json`，建置時以 Zod 驗證；任何資料集下載失敗或筆數異常偏少時以非 0 結束，不覆寫既有檔案。
+
+## Dependabot
+
+`.github/dependabot.yml` 每月開一次合併的 npm 與 GitHub Actions 更新 PR，由 `ci.yml` 自動檢查。檢查通過再合併。
