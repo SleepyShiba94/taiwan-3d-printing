@@ -1,1 +1,111 @@
-[]
+# Communities and channels. evidence: community (user-run) | claim (vendor-run).
+- id: ptt-printer3d
+  name: PTT Printer3D 看板
+  platform: PTT
+  url: https://www.ptt.cc/bbs/Printer3D/index.html
+  focus: 搜尋台灣使用者過往的機器選購、切片、材料與故障討論；舊文較多，請注意發文日期。
+  evidence: community
+  sources:
+  - url: https://www.ptt.cc/bbs/Printer3D/index1.html
+    title: PTT — Printer3D 看板
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: mobile01-3dprint
+  name: Mobile01 3D 列印相關討論
+  platform: Mobile01
+  url: https://www.mobile01.com/topicdetail.php?f=368&t=6586527
+  focus: 以關鍵字找單一機型的開箱與疑難討論；屬使用者經驗，不應當成規格或產地事實。
+  evidence: community
+  sources:
+  - url: https://www.mobile01.com/topicdetail.php?f=368&t=6586527
+    title: Mobile01 — 3D 列印相關討論範例
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: fablab-taipei-group
+  name: Fablab Taipei Facebook 社團
+  platform: Facebook
+  url: https://www.facebook.com/groups/fablabtaipei/
+  focus: 臺北自造活動、工具與作品交流；開放時段請回官方網站確認。
+  evidence: community
+  sources:
+  - url: https://www.fablabs.io/labs/fablabtaipei
+    title: FabLabs.io — Fablab Taipei profile
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: fablab-tainan-group
+  name: FabLab Tainan Facebook 社團
+  platform: Facebook
+  url: https://www.facebook.com/groups/fablabtainan/
+  focus: 臺南自造社群與活動訊息；場址與機台現況請另向場地方確認。
+  evidence: community
+  sources:
+  - url: https://www.fablabs.io/labs/fablabtainan
+    title: FabLabs.io — FabLab Tainan profile
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: healing-print-johnny
+  name: 療癒打印所 Johnny
+  platform: YouTube
+  url: https://www.youtube.com/channel/UCVlY9v6f4rrLFr_cQWdF8LA
+  focus: 中文 FDM 實作、模型與列印影片；個別建議請對照機器官方手冊。
+  evidence: community
+  sources:
+  - url: https://www.youtube.com/channel/UCVlY9v6f4rrLFr_cQWdF8LA
+    title: YouTube — 療癒打印所 Johnny
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: nexline-line
+  name: 次元線「3D列印創客討論社群」
+  platform: LINE 社群
+  url: https://linktr.ee/nexline
+  focus: 作品與基礎問題交流；由業者經營。
+  evidence: claim
+  sources:
+  - url: https://linktr.ee/nexline
+    title: 次元線 — 社群與頻道連結
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: 3dpbase-youtube
+  name: 3D 列印基地站
+  platform: YouTube
+  url: https://www.youtube.com/watch?v=PtMrNJkavqI
+  focus: 中文機器、切片與操作影片；由經銷商經營，規格請回品牌官方核對。
+  evidence: claim
+  sources:
+  - url: https://www.youtube.com/watch?v=PtMrNJkavqI
+    title: YouTube — 3D列印基地站影片
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: bmr3dp
+  name: 密斯特 3D 列印 BMR3DP
+  platform: 影音與社群入口
+  url: https://linktr.ee/bmr.3dprint
+  focus: 台灣 FDM／光固化列印、維修與作品內容；由業者經營。
+  evidence: claim
+  sources:
+  - url: https://linktr.ee/bmr.3dprint
+    title: BMR3DP — 官方連結聚合頁
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: teama-youtube
+  name: 台灣天馬 TEAMA 3D Solution Expert
+  platform: YouTube
+  url: https://www.youtube.com/channel/UC5lhzvxHkmDeci-tHloc-fQ
+  focus: 工業 3D 掃描、列印設備與案例；廠商行銷內容。
+  evidence: claim
+  sources:
+  - url: https://www.youtube.com/channel/UC5lhzvxHkmDeci-tHloc-fQ
+    title: YouTube — 台灣天馬 TEAMA
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: git-youtube
+  name: GIT 通業技研
+  platform: YouTube
+  url: https://www.youtube.com/channel/UC-N5TAEHGy40UZJGavhQxcA
+  focus: 工業級 3D 掃描、逆向工程與積層製造案例；廠商公開素材。
+  evidence: claim
+  sources:
+  - url: https://www.youtube.com/channel/UC-N5TAEHGy40UZJGavhQxcA
+    title: YouTube — GIT通業技研
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'

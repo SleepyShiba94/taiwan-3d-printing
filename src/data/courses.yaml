@@ -1,1 +1,268 @@
-[]
+# Curated courses (government courses from the live API are in generated/courses.json). status as of last_verified.
+- id: wda-yct-3dprint-prototype
+  name: 3D列印與客製化模型打樣01（加開班）
+  provider: 勞動力發展署雲嘉南分署永康就業中心
+  kind: government
+  city: 臺南市
+  start: '2027-02-22'
+  end: '2027-08-12'
+  status: registering
+  notes: 報名期間 2026-11-14～2027-02-11。分署自辦職前訓練：符合錄訓資格者，材料費、學雜費及訓練期間勞保費由政府負擔。
+  url: https://yct168.wda.gov.tw/News_Content.aspx?n=3457B06B7217EC61&s=00F179CF3B30BEB9&sms=9F8CD839BDD2F62F
+  sources:
+  - url: https://yct168.wda.gov.tw/News_Content.aspx?n=3457B06B7217EC61&s=00F179CF3B30BEB9&sms=9F8CD839BDD2F62F
+    title: 勞動力發展署雲嘉南分署 — 招生報名：3D列印與客製化模型打樣
+    accessed: '2026-12-02'
+  - url: https://yct168.wda.gov.tw/cp.aspx?n=246C24A9734A9FCD
+    title: 勞動力發展署雲嘉南分署 — 自辦職前訓練
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: wda-tcnr-jewelry-3dprint-2
+  name: 珠寶3D列印班第2期
+  provider: 勞動力發展署中彰投分署
+  kind: government
+  city: 臺中市
+  start: '2026-11-30'
+  end: '2027-04-02'
+  hours: 604
+  status: in-progress
+  notes: 分署自辦職前訓練：符合錄訓資格者，材料費、學雜費及訓練期間勞保費由政府負擔。
+  url: https://tcnr.wda.gov.tw/
+  sources:
+  - url: https://ws.wda.gov.tw/Download.ashx?n=MTE15bm06Ieq6L6m6IG35YmN6KiT57e05oub6KiT57Ch5LuLMTIxNi5wZGY%3D&u=LzAwMS9VcGxvYWQvMzEwL3JlbGZpbGUvOTMwMi8xODYwNjQvOGViNDZjM2UtY2Y1NC00ZDBlLWJiNzUtM2FkZjk3N2Y5ODgyLnBkZg%3D%3D
+    title: 勞動力發展署中彰投分署 — 115年自辦職前訓練招生簡介（PDF）
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: nkust-fdm-equipment-01
+  name: FDM 3D列印智慧製造設備班第01期
+  provider: 國立高雄科技大學
+  kind: government
+  city: 高雄市
+  start: '2027-03-06'
+  end: '2027-04-24'
+  hours: 42
+  fee_twd: 11000
+  status: upcoming
+  notes: 產業人才投資方案：一般身分補助 80%（估計實付 NT$2,200），特定身分補助 100%；先繳費、結訓審核後撥付補助。
+  url: https://job.taiwanjobs.gov.tw/upload/115/16b83898-2598-445e-9ea6-612fbc465f3e.pdf
+  sources:
+  - url: https://job.taiwanjobs.gov.tw/upload/115/16b83898-2598-445e-9ea6-612fbc465f3e.pdf
+    title: 勞動力發展署 — 115年度產業人才投資計畫政策性產業課程明細目錄（PDF）
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: wda-tcnr-product-3d
+  name: 產品造型設計與3D製作整合實務班第1期
+  provider: 勞動力發展署中彰投分署
+  kind: government
+  city: 臺中市
+  start: '2026-08-03'
+  end: '2026-12-01'
+  hours: 644
+  status: ended
+  notes: 課綱含 3D 列印原理、機型與材料、專題與輸出。分署自辦職前訓練：符合錄訓資格者，材料費、學雜費及訓練期間勞保費由政府負擔。
+  url: https://tcnr.wda.gov.tw/cp.aspx?n=5C6BE71F26FE16BF&s=7F53A33FFB371EB1
+  sources:
+  - url: https://tcnr.wda.gov.tw/cp.aspx?n=5C6BE71F26FE16BF&s=7F53A33FFB371EB1
+    title: 勞動力發展署中彰投分署 — 職業訓練課程
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: tipa-3dprint-engineer-01
+  name: 3D列印工程人員與3D建模繪圖實務班第01期
+  provider: 社團法人台灣產業人才培育協會
+  kind: government
+  city: 臺南市
+  start: '2026-05-09'
+  end: '2026-07-11'
+  hours: 54
+  fee_twd: 9600
+  status: ended
+  notes: 產業人才投資方案；作為費用參考。
+  url: https://job.taiwanjobs.gov.tw/upload/115/16b83898-2598-445e-9ea6-612fbc465f3e.pdf
+  sources:
+  - url: https://job.taiwanjobs.gov.tw/upload/115/16b83898-2598-445e-9ea6-612fbc465f3e.pdf
+    title: 勞動力發展署 — 115年度產業人才投資計畫政策性產業課程明細目錄（PDF）
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: chiayi-ai-3d-a01
+  name: AI協同產品開發與3D建模列印實務A班第01期
+  provider: 社團法人嘉義市多元產業推廣協會
+  kind: government
+  city: 嘉義市
+  start: '2026-07-22'
+  end: '2026-09-21'
+  hours: 54
+  fee_twd: 9800
+  status: ended
+  notes: 產業人才投資方案；作為費用參考。
+  url: https://job.taiwanjobs.gov.tw/upload/115/16b83898-2598-445e-9ea6-612fbc465f3e.pdf
+  sources:
+  - url: https://job.taiwanjobs.gov.tw/upload/115/16b83898-2598-445e-9ea6-612fbc465f3e.pdf
+    title: 勞動力發展署 — 115年度產業人才投資計畫政策性產業課程明細目錄（PDF）
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: changhua-3dprint-proto-01
+  name: 3D列印打樣應用實務班第01期
+  provider: 彰化縣職訓教育協會
+  kind: government
+  city: 彰化縣
+  start: '2026-06-11'
+  end: '2026-07-30'
+  hours: 45
+  fee_twd: 10000
+  status: ended
+  notes: 產業人才投資方案；作為費用參考。
+  url: https://job.taiwanjobs.gov.tw/upload/115/16b83898-2598-445e-9ea6-612fbc465f3e.pdf
+  sources:
+  - url: https://job.taiwanjobs.gov.tw/upload/115/16b83898-2598-445e-9ea6-612fbc465f3e.pdf
+    title: 勞動力發展署 — 115年度產業人才投資計畫政策性產業課程明細目錄（PDF）
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: pidc-genai-3dprint-01
+  name: 生成式AI與影像判讀輔助之3D列印機器實作班第01期
+  provider: 財團法人塑膠工業技術發展中心
+  kind: government
+  city: 臺南市
+  start: '2026-08-15'
+  end: '2026-09-19'
+  hours: 36
+  fee_twd: 11870
+  status: ended
+  notes: 產業人才投資方案；作為費用參考。
+  url: https://ws.wda.gov.tw/Download.ashx?n=MTE15bm05bqm55Si5qWt5Lq65omN5oqV6LOH6KiI55Wr5pS%2F562W5oCn55Si5qWt6Kqy56iL5qC45a6a5piO57Sw6KGoLeWNl%2BWIhue9si5wZGY%3D%3D&u=LzAwMS9VcGxvYWQvMzExL3JlbGZpbGUvOTMzOC8xOTAxNTYvMTNjZjk1NDAtZTEyNS00YjBiLTkyMWQtOGE4MTc5N2M1YWJhLnBkZg%3D%3D
+  sources:
+  - url: https://ws.wda.gov.tw/Download.ashx?n=MTE15bm05bqm55Si5qWt5Lq65omN5oqV6LOH6KiI55Wr5pS%2F562W5oCn55Si5qWt6Kqy56iL5qC45a6a5piO57Sw6KGoLeWNl%2BWIhue9si5wZGY%3D%3D&u=LzAwMS9VcGxvYWQvMzExL3JlbGZpbGUvOTMzOC8xOTAxNTYvMTNjZjk1NDAtZTEyNS00YjBiLTkyMWQtOGE4MTc5N2M1YWJhLnBkZg%3D%3D
+    title: 勞動力發展署雲嘉南分署 — 115年度產業人才投資計畫政策性產業課程明細目錄（PDF）
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: pidc-webcam-3dscan-01
+  name: Webcam×GAI影像式3D掃描與模型重建實務班第01期
+  provider: 財團法人塑膠工業技術發展中心
+  kind: government
+  city: 臺南市
+  start: '2026-08-16'
+  end: '2026-09-20'
+  hours: 36
+  fee_twd: 12000
+  status: ended
+  notes: 內容偏 3D 掃描與模型重建；產業人才投資方案。
+  url: https://ws.wda.gov.tw/Download.ashx?n=MTE15bm05bqm55Si5qWt5Lq65omN5oqV6LOH6KiI55Wr5pS%2F562W5oCn55Si5qWt6Kqy56iL5qC45a6a5piO57Sw6KGoLeWNl%2BWIhue9si5wZGY%3D%3D&u=LzAwMS9VcGxvYWQvMzExL3JlbGZpbGUvOTMzOC8xOTAxNTYvMTNjZjk1NDAtZTEyNS00YjBiLTkyMWQtOGE4MTc5N2M1YWJhLnBkZg%3D%3D
+  sources:
+  - url: https://ws.wda.gov.tw/Download.ashx?n=MTE15bm05bqm55Si5qWt5Lq65omN5oqV6LOH6KiI55Wr5pS%2F562W5oCn55Si5qWt6Kqy56iL5qC45a6a5piO57Sw6KGoLeWNl%2BWIhue9si5wZGY%3D%3D&u=LzAwMS9VcGxvYWQvMzExL3JlbGZpbGUvOTMzOC8xOTAxNTYvMTNjZjk1NDAtZTEyNS00YjBiLTkyMWQtOGE4MTc5N2M1YWJhLnBkZg%3D%3D
+    title: 勞動力發展署雲嘉南分署 — 115年度產業人才投資計畫政策性產業課程明細目錄（PDF）
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: cycu-solidworks-3dprint-03
+  name: SolidWorks AI輔助繪圖與3D列印建模班第03期
+  provider: 中原大學推廣教育處
+  kind: university
+  city: 桃園市
+  start: '2026-11-21'
+  end: '2027-01-23'
+  hours: 42
+  fee_twd: 8200
+  status: in-progress
+  notes: 頁面列一般補助 NT$6,560。
+  url: https://oce.cycu.edu.tw/course/detail/1155L0017/
+  sources:
+  - url: https://oce.cycu.edu.tw/course/detail/1155L0017/
+    title: 中原大學推廣教育處 — SolidWorks AI輔助繪圖與3D列印建模班第03期
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: ntut-ai-3dprint-2day
+  name: AI建模與3D列印實務（二日密集班）
+  provider: 國立臺北科技大學進修部推廣教育中心
+  kind: university
+  city: 臺北市
+  fee_twd: 6800
+  status: unknown
+  notes: 頁面早鳥價 NT$6,800；以 ChatGPT、Hi3D、SolidWorks、Bambu Studio 示範。實際梯次請看頁面更新。
+  url: https://sce.ntut.edu.tw/p/406-1034-157021%2Cr2441.php
+  sources:
+  - url: https://sce.ntut.edu.tw/p/406-1034-157021%2Cr2441.php
+    title: 國立臺北科技大學 — AI建模與3D列印實務（二日密集班）
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: ntut-3dprint-intro-2
+  name: 3D列印與建模－入門課程（第二期）
+  provider: 國立臺北科技大學進修部推廣教育中心
+  kind: university
+  city: 臺北市
+  start: '2026-09-19'
+  end: '2026-10-04'
+  hours: 28
+  fee_twd: 12000
+  status: cancelled
+  notes: 頁面顯示招生不足停開；可作為課綱與價格參考。
+  url: https://aps-staff.ntut.edu.tw/sce/Main?func=Course&g=g5&op=ShowDetail&open_code=20260174
+  sources:
+  - url: https://aps-staff.ntut.edu.tw/sce/Main?func=Course&g=g5&op=ShowDetail&open_code=20260174
+    title: 國立臺北科技大學 — 3D列印與建模－入門課程（第二期）
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: tcfst-03s077
+  name: 「3D列印你的夢想」3D列印設計實務與運用
+  provider: 財團法人自強工業科學基金會
+  kind: private
+  status: unknown
+  notes: 夜間班；地點、梯次與費用以當期頁面為準。
+  url: https://edu.tcfst.org.tw/web/tw/class/show.asp?courseidori=03S077
+  sources:
+  - url: https://edu.tcfst.org.tw/web/tw/class/show.asp?courseidori=03S077
+    title: 自強工業科學基金會 — [03S077] 3D列印設計實務與運用
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: tcfst-03s079
+  name: 3D列印與機器人整合應用
+  provider: 財團法人自強工業科學基金會
+  kind: private
+  status: unknown
+  notes: 適合已有基礎、想做機構整合者；梯次與費用以當期頁面為準。
+  url: https://edu.tcfst.org.tw/web/tw/class/show.asp?courseidori=03S079
+  sources:
+  - url: https://edu.tcfst.org.tw/web/tw/class/show.asp?courseidori=03S079
+    title: 自強工業科學基金會 — [03S079] 3D列印與機器人整合應用
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: ntpc-chongguang-3dprint
+  name: 基礎手機攝影、APP、AI、與3D列印生活化
+  provider: 新店崇光社區大學
+  kind: community-college
+  city: 新北市
+  start: '2026-03-11'
+  end: '2026-05-13'
+  fee_twd: 1600
+  status: ended
+  notes: 2026 春季，週三晚上；學分費 NT$1,600。生活應用入門。
+  url: https://cci.ntpc.edu.tw/cht/index.php?class_id=19987&code=list&ids=25
+  sources:
+  - url: https://cci.ntpc.edu.tw/cht/index.php?class_id=19987&code=list&ids=25
+    title: 新北市社區大學聯合資訊網 — 課程資料
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: wda-mooc-3dprint-culture
+  name: 當3D列印遇上文化創意
+  provider: 勞動力發展署職業訓練數位學習網
+  kind: online
+  city: online
+  hours: 2
+  status: available
+  notes: 線上 120 分鐘，概念與應用案例入門；頁面未列費用。
+  url: https://openstudy.wda.gov.tw/mooc/course_link.php?groupId=10
+  sources:
+  - url: https://openstudy.wda.gov.tw/mooc/course_link.php?groupId=10
+    title: 勞動力發展署職業訓練數位學習網 — 3D列印系列
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: ntpc-ezlearn-3dprint-basic
+  name: 零基礎3D列印入門
+  provider: 新北市政府數位學習平臺
+  kind: online
+  city: online
+  status: available
+  notes: 線上自學；頁面未列費用。
+  url: https://ezlearn.ntpc.gov.tw/courses/detail/22230
+  sources:
+  - url: https://ezlearn.ntpc.gov.tw/courses/detail/22230
+    title: 新北市政府數位學習平臺 — 零基礎3D列印入門
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'

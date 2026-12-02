@@ -1,1 +1,365 @@
-[]
+# Public makerspaces with 3D printers. access: bookable | certification | workshops | restricted | contact.
+- id: ncl-openlab
+  name: 國家圖書館多媒體創意實驗中心 OPEN LAB
+  city: 臺北市
+  address: 臺北市中正區秀山街 4 號 14 樓
+  access: bookable
+  public_use:
+    value: IT Maker 區有 3 台 FDM 列印機，其中 1 台可供民眾預約；自備模型檔並向櫃臺預約時段，另有 3D 列印初階活動。
+    evidence: verified
+    sources:
+    - url: https://www.ncl.edu.tw/en/openlab-spaces/0Q139502251952891123
+      title: 國家圖書館 — IT Maker Area
+      accessed: '2026-12-02'
+    - url: https://www.ncl.edu.tw/galleries/0Q082552416680935993
+      title: 國家圖書館 — OPEN LAB 開幕
+      accessed: '2026-12-02'
+  fees:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 官方頁面未公告費用。
+  url: https://www.ncl.edu.tw/en/openlab-spaces/0Q139502251952891123
+  last_verified: '2026-12-02'
+- id: fablab-taipei
+  name: Fablab Taipei
+  city: 臺北市
+  address: 臺北市中山區玉門街 1 號
+  access: contact
+  public_use:
+    value: 官方定位為開放公眾的 Fab Lab，列有 FDM 3D 列印設備；當期開放時段與會員、材料費未明列，去訪前請先聯絡。
+    evidence: verified
+    sources:
+    - url: https://www.fablabtaipei.org/
+      title: Fablab Taipei 官方網站
+      accessed: '2026-12-02'
+    - url: https://www.fablabs.io/labs/fablabtaipei
+      title: FabLabs.io — Fablab Taipei
+      accessed: '2026-12-02'
+  fees:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 官方頁面未公告費用。
+  url: https://www.fablabtaipei.org/
+  last_verified: '2026-12-02'
+- id: wda-north-maker
+  name: 北分署物聯網創客基地
+  city: 新北市
+  address: 新北市五股區五工五路 47 號 7 樓
+  access: certification
+  public_use:
+    value: 依申請書辦理空間與機台使用，設備含 Prusa MK4 等 FDM 機；須先申請，不是隨到隨印。
+    evidence: verified
+    sources:
+    - url: https://ws.wda.gov.tw/Download.ashx?n=6ZmE5Lu2MV%2FlibXlrqLln7rlnLDnqbrplpPkvb%2FnlKjnlLPoq4vmm7gucGRm&u=LzAwMS9VcGxvYWQvMC9yZWxmaWxlLzkxMjcvNDE1LzZiY2VlYjFhLThhZDktNDM3NS05ZGU5LWM2YTIxM2I3Nzk5ZC5wZGY%3D%3D
+      title: 勞動力發展署北分署 — 創客基地空間使用申請書（PDF）
+      accessed: '2026-12-02'
+  fees:
+    value: 場地使用免費；耗材由使用者自備或依基地規定。
+    evidence: verified
+    sources:
+    - url: https://ws.wda.gov.tw/Download.ashx?n=6ZmE5Lu2MV%2FlibXlrqLln7rlnLDnqbrplpPkvb%2FnlKjnlLPoq4vmm7gucGRm&u=LzAwMS9VcGxvYWQvMC9yZWxmaWxlLzkxMjcvNDE1LzZiY2VlYjFhLThhZDktNDM3NS05ZGU5LWM2YTIxM2I3Nzk5ZC5wZGY%3D%3D
+      title: 勞動力發展署北分署 — 創客基地空間使用申請書（PDF）
+      accessed: '2026-12-02'
+  url: https://ws.wda.gov.tw/Download.ashx?n=6ZmE5Lu2MV%2FlibXlrqLln7rlnLDnqbrplpPkvb%2FnlKjnlLPoq4vmm7gucGRm&u=LzAwMS9VcGxvYWQvMC9yZWxmaWxlLzkxMjcvNDE1LzZiY2VlYjFhLThhZDktNDM3NS05ZGU5LWM2YTIxM2I3Nzk5ZC5wZGY%3D%3D
+  last_verified: '2026-12-02'
+- id: ntpc-wugu-innovation
+  name: 新北市五股社會創新基地（創客空間）
+  city: 新北市
+  address: 新北市五股區五權路 13 號 5 樓
+  access: certification
+  public_use:
+    value: 有 3D 列印等設備；一般民眾需依基地規則完成教育訓練或認證後申請使用。
+    evidence: verified
+    sources:
+    - url: https://www.youth.ntpc.gov.tw/youth/ch/app/data/view?id=145&module=youth0001&serno=b541c3c5-7dc1-4798-84da-22dafbd5d5c9
+      title: 新北市政府青年局 — 五股社會創新基地
+      accessed: '2026-12-02'
+    - url: https://startup.sme.gov.tw/home/modules/PDF/PDF_rMap.php?sId=633
+      title: 經濟部中小及新創企業署 — 場域資料
+      accessed: '2026-12-02'
+  fees:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 機台費用未在官方頁面明列。
+  url: https://www.youth.ntpc.gov.tw/youth/ch/app/data/view?id=145&module=youth0001&serno=b541c3c5-7dc1-4798-84da-22dafbd5d5c9
+  last_verified: '2026-12-02'
+- id: fablab-taoyuan
+  name: Fablab Taoyuan（桃園青創指揮部）
+  city: 桃園市
+  address: 桃園市中壢區環北路 390 號 3 樓
+  access: certification
+  public_use:
+    value: 一般民眾可申請，但須取得基地機台認證；有 3D 列印機，機台租借請電洽。
+    evidence: verified
+    sources:
+    - url: https://youth.tycg.gov.tw/News_Content.aspx?n=11611&s=1470451&sms=14794
+      title: 桃園市政府青年事務局 — 青創指揮部設施與設備申請
+      accessed: '2026-12-02'
+  fees:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 機台費未公開；場地收費另依管理要點。
+  url: https://youth.tycg.gov.tw/News_Content.aspx?n=11611&s=1470451&sms=14794
+  last_verified: '2026-12-02'
+- id: typl-makerspace
+  name: 桃園市立圖書館新總館 MakerSpace
+  city: 桃園市
+  address: 桃園市桃園區南平路 303 號（4 樓青少年區）
+  access: workshops
+  public_use:
+    value: 有 3D 列印、雷射雕刻與機器人設備，以分組 DIY 與教學活動邀請民眾體驗；未查到一般讀者自行預約列印的規則。
+    evidence: verified
+    sources:
+    - url: https://www.typl.gov.tw/zh-tw/About/Introduce/50
+      title: 桃園市立圖書館 — 總館介紹
+      accessed: '2026-12-02'
+  url: https://www.typl.gov.tw/zh-tw/About/Introduce/50
+  last_verified: '2026-12-02'
+- id: yiqi-maker
+  name: 衣啟飛翔創客基地
+  city: 新竹市
+  address: 新竹市北區武陵路 10 號
+  access: certification
+  public_use:
+    value: 有 3D 列印與雷射設備，曾對一般民眾辦機台認證課。
+    evidence: verified
+    sources:
+    - url: https://thmr.wda.gov.tw/cp.aspx?n=2F3AA6D426CAAB64
+      title: 勞動力發展署桃竹苗分署 — 衣啟飛翔創客基地
+      accessed: '2026-12-02'
+  fees:
+    value: 基地頁稱場地與機台免費使用，耗材等細節依申請規則。
+    evidence: verified
+    sources:
+    - url: https://thmr.wda.gov.tw/cp.aspx?n=2F3AA6D426CAAB64
+      title: 勞動力發展署桃竹苗分署 — 衣啟飛翔創客基地
+      accessed: '2026-12-02'
+  url: https://thmr.wda.gov.tw/cp.aspx?n=2F3AA6D426CAAB64
+  last_verified: '2026-12-02'
+- id: tcn-taichung
+  name: TCN 創客基地（臺中）
+  city: 臺中市
+  address: 臺中市北區錦平街 40 號 2 樓
+  access: certification
+  public_use:
+    value: 場域資料列有 3D 列印設備、創客活動與申請使用；實際操作須依會員或認證規定。
+    evidence: verified
+    sources:
+    - url: https://startup.sme.gov.tw/home/modules/PDF/PDF_rMap.php?sId=447
+      title: 經濟部中小及新創企業署 — TCN 創客基地場域資料
+      accessed: '2026-12-02'
+  fees:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 官方頁面未公告費用。
+  url: https://startup.sme.gov.tw/home/modules/PDF/PDF_rMap.php?sId=447
+  last_verified: '2026-12-02'
+- id: tcn-nantou
+  name: TCN 創客基地（南投）
+  city: 南投縣
+  address: 南投縣南投市三和一路 8 號
+  access: workshops
+  public_use:
+    value: 有 3D 列印相關公開活動，部分工作坊對 15 歲以上一般民眾開放；自行操作的資格與費用須向基地確認。
+    evidence: verified
+    sources:
+    - url: https://ystc.wda.gov.tw/Content/Uploads/ArticleArea/15b8283b-8aa1-4162-83b2-34d2efe1b9cc.pdf
+      title: 勞動力發展署 — 創客基地活動資訊（PDF）
+      accessed: '2026-12-02'
+  url: https://ystc.wda.gov.tw/Content/Uploads/ArticleArea/15b8283b-8aa1-4162-83b2-34d2efe1b9cc.pdf
+  last_verified: '2026-12-02'
+- id: south-maker
+  name: 南方創客基地
+  city: 臺南市
+  address: 臺南市新營區大同路 32 號
+  access: workshops
+  public_use:
+    value: 曾持續對一般民眾辦 3D 列印進階應用活動；未查到自由操作機台的公開費率。
+    evidence: verified
+    sources:
+    - url: https://ws.wda.gov.tw/Download.ashx?n=MTEyIOW5tOWLnuWLleWKm%2BeZvOWxlee9suWJteWuouWfuuWcsDjmnIjmtLvli5Xos4foqIoucGRm&u=LzAwMS9VcGxvYWQvMjk5L3JlbGZpbGUvNzc2OS8xNjA3MDYvYTY3ZmRmZmUtNWYwMy00ZTU0LWIzZTctODJkYjBmYTM1OWM0LnBkZg%3D%3D
+      title: 勞動力發展署 — 112年創客基地8月活動資訊（PDF）
+      accessed: '2026-12-02'
+  url: https://ws.wda.gov.tw/Download.ashx?n=MTEyIOW5tOWLnuWLleWKm%2BeZvOWxlee9suWJteWuouWfuuWcsDjmnIjmtLvli5Xos4foqIoucGRm&u=LzAwMS9VcGxvYWQvMjk5L3JlbGZpbGUvNzc2OS8xNjA3MDYvYTY3ZmRmZmUtNWYwMy00ZTU0LWIzZTctODJkYjBmYTM1OWM0LnBkZg%3D%3D
+  last_verified: '2026-12-02'
+- id: fablab-tainan
+  name: FabLab Tainan
+  city: 臺南市
+  address: 臺南市南區西門路一段 358 號 1 樓
+  access: contact
+  public_use:
+    value: 臺南市政府創意資源頁列為自造與交流空間；未查到現行使用 3D 印表機的資格或價格，請先向場地方確認。
+    evidence: verified
+    sources:
+    - url: https://creativetainan.culture.tainan.gov.tw/index.php?lang=cht&pages=2&task=plus&temp=resources
+      title: 臺南市政府文化局 — 臺南創意中心創意資源
+      accessed: '2026-12-02'
+  url: https://creativetainan.culture.tainan.gov.tw/index.php?lang=cht&pages=2&task=plus&temp=resources
+  last_verified: '2026-12-02'
+- id: tnpl-makerspace
+  name: 臺南市立圖書館新總館創客空間
+  city: 臺南市
+  address: 臺南市永康區康橋大道 255 號
+  access: bookable
+  public_use:
+    value: 持借閱證、12 歲以上可依規定申請使用，設備含 3D 列印機。
+    evidence: verified
+    sources:
+    - url: https://www.tnpl.tn.edu.tw/n15144085635891631350/n1Content
+      title: 臺南市立圖書館 — 創客空間使用須知
+      accessed: '2026-12-02'
+  fees:
+    value: 每台設備每小時 NT$100，不足 1 小時以 1 小時計；持臺南市國、高中職、大專院校學生證可享 1 小時免費（限本人）。
+    evidence: verified
+    sources:
+    - url: https://www.tnpl.tn.edu.tw/n15144085635891631350/n1Content
+      title: 臺南市立圖書館 — 創客空間使用須知
+      accessed: '2026-12-02'
+      quote: 每台設備每小時收費100元，不足1小時仍以1小時計
+  url: https://www.tnpl.tn.edu.tw/n15144085635891631350/n1Content
+  last_verified: '2026-12-02'
+- id: maker-inn
+  name: 創客小棧 Maker Inn
+  city: 高雄市
+  address: 高雄市前鎮區凱旋四路 105 號活動中心 3 樓
+  access: workshops
+  public_use:
+    value: 曾對一般民眾辦 FDM 3D 列印機研習，以工作坊與創業輔導為主；未查到自由租機的費率。
+    evidence: verified
+    sources:
+    - url: https://ws.wda.gov.tw/Download.ashx?n=MTEyIOW5tOWLnuWLleWKm%2BeZvOWxlee9suWJteWuouWfuuWcsDjmnIjmtLvli5Xos4foqIoucGRm&u=LzAwMS9VcGxvYWQvMjk5L3JlbGZpbGUvNzc2OS8xNjA3MDYvYTY3ZmRmZmUtNWYwMy00ZTU0LWIzZTctODJkYjBmYTM1OWM0LnBkZg%3D%3D
+      title: 勞動力發展署 — 112年創客基地8月活動資訊（PDF）
+      accessed: '2026-12-02'
+  url: https://ws.wda.gov.tw/Download.ashx?n=MTEyIOW5tOWLnuWLleWKm%2BeZvOWxlee9suWJteWuouWfuuWcsDjmnIjmtLvli5Xos4foqIoucGRm&u=LzAwMS9VcGxvYWQvMjk5L3JlbGZpbGUvNzc2OS8xNjA3MDYvYTY3ZmRmZmUtNWYwMy00ZTU0LWIzZTctODJkYjBmYTM1OWM0LnBkZg%3D%3D
+  last_verified: '2026-12-02'
+- id: pinway
+  name: Pinway 駁二 8 號倉庫
+  city: 高雄市
+  address: 高雄市鹽埕區瀨南街 8 號
+  access: workshops
+  public_use:
+    value: 提供含 3D 列印的 Maker 課程體驗；不代表可自行租用印表機。
+    evidence: verified
+    sources:
+    - url: https://takao.kcg.gov.tw/article/802
+      title: 高雄市政府 — 青創空間 Pinway 打造創意實踐場域
+      accessed: '2026-12-02'
+    - url: https://findit.sme.gov.tw/tw/Res/2390
+      title: 經濟部 FINDIT — Pinway 駁二 8 號倉庫
+      accessed: '2026-12-02'
+  url: https://findit.sme.gov.tw/tw/Res/2390
+  last_verified: '2026-12-02'
+- id: nstm-maker
+  name: 國立科學工藝博物館創客工場
+  city: 高雄市
+  address: 高雄市三民區九如一路 720 號
+  access: workshops
+  public_use:
+    value: 館方資料可確認曾設創客工場並辦 3D 列印課程；未查到一般民眾自行使用設備的現行辦法。
+    evidence: verified
+    sources:
+    - url: https://www.nstm.gov.tw/FileHandler.ashx?fid=b8b15248-8e34-464b-96f1-e08d212e5b86&oid=2EDE5107-8FE8-45D2-964E-1D37D6ECD09B
+      title: 國立科學工藝博物館 — 館務年報（創客工場）
+      accessed: '2026-12-02'
+  url: https://www.nstm.gov.tw/
+  last_verified: '2026-12-02'
+- id: nkust-maker
+  name: 國立高雄科技大學創夢工場
+  city: 高雄市
+  address: 高雄市燕巢區大學路 1 號
+  access: contact
+  public_use:
+    value: 設備頁列 Prusa CORE One 共 10 台與預約計價資訊；未明文確認校外民眾皆可取得帳號，請先詢問。
+    evidence: verified
+    sources:
+    - url: https://maker.nkust.edu.tw/devices/20
+      title: 國立高雄科技大學創夢工場 — FDM 3D Printer Prusa CORE One
+      accessed: '2026-12-02'
+  url: https://maker.nkust.edu.tw/devices/20
+  last_verified: '2026-12-02'
+- id: alien-tribe-hualien
+  name: 外星人部落（花蓮青年發展中心新創基地）
+  city: 花蓮縣
+  address: 花蓮縣花蓮市海岸路 17 號
+  access: bookable
+  public_use:
+    value: 團隊頁公開自助式 3D 列印機與雷射機租借服務。
+    evidence: claim
+    sources:
+    - url: https://ydc.org.tw/zh-hant/teams/team_intro/135/
+      title: 花蓮青年發展中心 — 外星人部落團隊介紹
+      accessed: '2026-12-02'
+    - url: https://ydc.org.tw/zh-hant/intro/
+      title: 花蓮青年發展中心 — 新創基地介紹
+      accessed: '2026-12-02'
+  fees:
+    value: null
+    evidence: unknown
+    sources: []
+    note: 價格未在頁面明列，使用前請洽詢。
+  url: https://ydc.org.tw/zh-hant/teams/team_intro/135/
+  last_verified: '2026-12-02'
+- id: hualien-smart-edu
+  name: 花蓮縣智慧教育中心
+  city: 花蓮縣
+  address: 花蓮縣花蓮市達固湖灣大路 1 號
+  access: restricted
+  public_use:
+    value: 有 3D 列印等智慧製造設備，主要服務學校與教育活動；未查到一般個人租機規則。
+    evidence: verified
+    sources:
+    - url: https://smart.hlc.edu.tw/
+      title: 花蓮縣智慧教育中心 官方網站
+      accessed: '2026-12-02'
+  url: https://smart.hlc.edu.tw/
+  last_verified: '2026-12-02'
+- id: tticc
+  name: TTICC 臺東縣原住民文化創意產業聚落
+  city: 臺東縣
+  address: 臺東縣臺東市鐵花路 82 號
+  access: bookable
+  public_use:
+    value: 設備資料列 MakerBot Z18 等設備，並有平日設備租借申請與保證金規範；資格及金額以申請附件為準。
+    evidence: verified
+    sources:
+    - url: https://tticc.taitung.gov.tw/
+      title: TTICC 官方網站
+      accessed: '2026-12-02'
+    - url: https://tticc.taitung.gov.tw/zh-tw/about/tticc
+      title: TTICC — 關於 TTICC
+      accessed: '2026-12-02'
+  url: https://tticc.taitung.gov.tw/
+  last_verified: '2026-12-02'
+- id: penghu-maker
+  name: 澎湖創客基地
+  city: 澎湖縣
+  address: 澎湖縣馬公市民族路 63 號 綜合實習大樓 5 樓
+  access: contact
+  public_use:
+    value: 以提供民眾創客設備與課程為宗旨，包含 3D 列印；個人操作資格與費用依基地當期公告。
+    evidence: verified
+    sources:
+    - url: https://gomaker.hi-net.com.tw/about.php
+      title: 澎湖創客基地 — 基地介紹
+      accessed: '2026-12-02'
+  url: https://gomaker.hi-net.com.tw/about.php
+  last_verified: '2026-12-02'
+- id: nchu-maker
+  name: 國立中興大學數位自造工坊
+  city: 臺中市
+  address: 臺中市南區興大路 145 號（圖書館 5 樓）
+  access: restricted
+  public_use:
+    value: 有 3D 列印，機台使用免費、材料另計；以校內師生為主，非一般公共機房。
+    evidence: verified
+    sources:
+    - url: https://www.lib.nchu.edu.tw/service.php?Key=47&cID=20
+      title: 國立中興大學圖書館 — 數位自造工坊
+      accessed: '2026-12-02'
+  url: https://www.lib.nchu.edu.tw/service.php?Key=47&cID=20
+  last_verified: '2026-12-02'

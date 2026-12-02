@@ -1,1 +1,113 @@
-[]
+# Events and exhibitions. relevance: core (3D printing focused) | related.
+- id: tw-3dprinting-am-2027
+  name: 台灣3D列印暨積層製造設備展
+  organizer: 展昭國際企業
+  start: '2027-08-04'
+  end: '2027-08-07'
+  typical_month: 8
+  venue: 台北南港展覽館 2 館 4 樓
+  city: 臺北市
+  relevance: core
+  notes: 台灣最直接聚焦 3D 列印與積層製造的商展，通常與台北國際自動化工業大展同期。
+  url: https://3dprinting.chanchao.com.tw/
+  sources:
+  - url: https://3dprinting.chanchao.com.tw/ExhibitorInfo
+    title: 展昭國際 — 2027 台灣3D列印暨積層製造設備展參展資訊
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: taipei-automation-2027
+  name: 台北國際自動化工業大展
+  organizer: 台灣智慧自動化與機器人協會、展昭國際等
+  start: '2027-08-04'
+  end: '2027-08-07'
+  typical_month: 8
+  venue: 依主辦單位公告
+  city: 臺北市
+  relevance: related
+  notes: 自動化、機器人與智慧製造；3D 列印不是所有展區主題。
+  url: https://tairos.chanchao.com.tw/
+  sources:
+  - url: https://tairos.chanchao.com.tw/ExhibitorInfo
+    title: 展昭國際 — 2027 展覽資訊
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: timtos-2027
+  name: TIMTOS 台北國際工具機展
+  organizer: 外貿協會、臺灣機械工業同業公會
+  start: '2027-03-02'
+  end: '2027-03-06'
+  typical_month: 3
+  venue: 依主辦單位公告
+  city: 臺北市
+  relevance: related
+  notes: 雙年展；展品分類含積層製造。
+  url: https://www.timtos.com.tw/
+  sources:
+  - url: https://www.timtos.com.tw/zh-tw/menu/1683F5660BF4FAFED0636733C6861689/info.html
+    title: TIMTOS — 常見問題
+    accessed: '2026-12-02'
+  - url: https://cloudcdn.taiwantradeshows.com.tw/2027/timtos/kit-en/application-kit-en.pdf
+    title: TIMTOS 2027 Fact Sheet / Application Kit（PDF）
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: ampa-2027
+  name: Taipei AMPA 台北國際汽機車零配件展
+  organizer: 外貿協會與產業公協會
+  start: '2027-04-13'
+  end: '2027-04-16'
+  typical_month: 4
+  venue: 依主辦單位公告
+  city: 臺北市
+  relevance: related
+  notes: 可看汽車零件與原型應用，不是 3D 列印專展。
+  url: https://www.taipeiampa.com.tw/
+  sources:
+  - url: https://www.taipeiampa.com.tw/zh-tw/news/FF2D422C50EFBBF4FAFED0636733C6861689/list-info.html
+    title: Taipei AMPA — 2027 展覽資訊
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: monitech-2027
+  name: 智慧製造展 Monitech
+  organizer: 台灣顯示器產業聯合總會、展昭國際
+  start: '2027-04-21'
+  end: '2027-04-23'
+  typical_month: 4
+  venue: 依主辦單位公告
+  city: 臺北市
+  relevance: related
+  notes: 智慧工廠與設備整合；積層製造相關性視當屆參展商而定。
+  url: https://www.monitech.com.tw/
+  sources:
+  - url: https://www.monitech.com.tw/
+    title: 智慧製造展 官方網站
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: computex-2027
+  name: COMPUTEX TAIPEI
+  organizer: 外貿協會、台北市電腦公會
+  start: '2027-06-01'
+  end: '2027-06-04'
+  typical_month: 6
+  venue: 依主辦單位公告
+  city: 臺北市
+  relevance: related
+  notes: 運算、AI 與硬體生態；3D 列印僅為可能出現的周邊應用。
+  url: https://www.computextaipei.com.tw/
+  sources:
+  - url: https://www.computextaipei.com.tw/zh-tw/media/516E2AE597DC7FB1/info.html?cr=2
+    title: COMPUTEX 2027 dates
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: maker-faire-taipei
+  name: Maker Faire Taipei
+  organizer: Maker Faire Taipei 團隊
+  venue: 依主辦單位公告
+  city: 臺北市
+  relevance: core
+  notes: 涵蓋自造、機器人、數位製造與 3D 列印，歷屆常在秋季舉辦；2027 年日期尚未公告。
+  url: https://makerfairetaipei.com/
+  sources:
+  - url: https://makerfairetaipei.com/
+    title: Maker Faire Taipei 官方網站
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'

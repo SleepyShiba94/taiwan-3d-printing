@@ -94,8 +94,11 @@ const makerspaces = defineCollection({
     name: z.string().min(1),
     city: cities,
     address: z.string().min(1),
-    /** bookable: public can book machine time; certification: after training; workshops: classes/events only; restricted: mainly students/teachers. */
-    access: z.enum(['bookable', 'certification', 'workshops', 'restricted']),
+    /**
+     * bookable: public can book/rent machine time; certification: after training/approval;
+     * workshops: public classes/events only; restricted: mainly students/teachers; contact: rules not published, ask first.
+     */
+    access: z.enum(['bookable', 'certification', 'workshops', 'restricted', 'contact']),
     public_use: Fact(z.string().min(1)),
     fees: Fact(z.string().min(1)).optional(),
     url,
@@ -110,12 +113,13 @@ const courses = defineCollection({
     name: z.string().min(1),
     provider: z.string().min(1),
     kind: z.enum(['government', 'university', 'community-college', 'private', 'online']),
-    city: z.union([cities, z.literal('online')]),
+    city: z.union([cities, z.literal('online')]).optional(),
     start: date.optional(),
     end: date.optional(),
     hours: z.number().positive().optional(),
     fee_twd: z.number().nonnegative().optional(),
-    status: z.enum(['open', 'upcoming', 'ended', 'cancelled', 'unknown']).default('unknown'),
+    /** registering: sign-up open; available: self-paced online; status is as of last_verified. */
+    status: z.enum(['registering', 'upcoming', 'in-progress', 'ended', 'cancelled', 'available', 'unknown']).default('unknown'),
     notes: z.string().min(1).optional(),
     url,
     sources: z.array(Source).min(1),

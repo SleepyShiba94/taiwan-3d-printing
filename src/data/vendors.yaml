@@ -1,1 +1,448 @@
-[]
+# Shops for printers, parts, components and repairs. notes/addresses are what the shop publishes (evidence: claim).
+- id: 3dmart
+  name: 3DMart 三帝瑪
+  url: https://3dmart.com.tw
+  kinds:
+  - printers
+  - parts
+  - filament
+  - repair
+  city: 新北市
+  physical_store: false
+  repair_claim: 公告保固商品維修流程，受理其販售品牌的保固與延長保固維修。
+  notes: 販售 Bambu Lab、Prusa、UltiMaker 等列印機與品牌維修零件、熱端、PEI 列印板。Prusa、UltiMaker、Snapmaker 官方經銷名單均列出 3DMart。
+  evidence: claim
+  sources:
+  - url: https://3dmart.com.tw/collections/3d-printers-fdm-fff?page=5
+    title: FDM/FFF 3D 列印機與相關商品－3DMart
+    accessed: '2026-12-02'
+  - url: https://3dmart.com.tw/blogs/news/3dmart-repair-process-2026
+    title: 3DMart 三帝瑪保固商品維修流程
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: 3dpbase
+  name: 3D 列印基地站（通星科技）
+  url: https://www.3dpbase.com
+  kinds:
+  - printers
+  - filament
+  - parts
+  - repair
+  physical_store: true
+  repair_claim: 公開高雄門市提供 ELEGOO 維修服務。
+  notes: 販售 ELEGOO 等設備、線材與配件；ELEGOO 官方名單列為台灣獨家經銷商。官網列出台北、新竹、台中、高雄門市。
+  evidence: claim
+  sources:
+  - url: https://www.3dpbase.com/shop/
+    title: 3D 列印機、線材與配件選購－3D 列印基地站
+    accessed: '2026-12-02'
+  - url: https://www.3dpbase.com/channel/
+    title: 通星科技 — 通路與維修據點
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: mastech3d
+  name: 達億 3D 列印
+  url: https://www.mastech3d.com
+  kinds:
+  - printers
+  - parts
+  - dryer
+  - repair
+  physical_store: false
+  repair_claim: 自稱 Bambu Lab 授權銷售並提供台灣維修與售後。
+  notes: 販售 Bambu Lab 維修件、熱端、噴頭、PEI 板及 SUNLU 烘料設備。官網列出新北、台中、高雄服務據點。
+  evidence: claim
+  sources:
+  - url: https://www.mastech3d.com/fdm-3d-printers
+    title: 線材型 3D 列印機與配件－達億 3D 列印
+    accessed: '2026-12-02'
+  - url: https://www.mastech3d.com/bambu-lab
+    title: 達億 3D 列印 — Bambu Lab
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: pinrui
+  name: 穿透力 3D 列印 PINRUI
+  url: https://pinrui.com.tw
+  kinds:
+  - parts
+  physical_store: false
+  notes: 販售拓竹 X1／P1 熱端矽膠套等列印配件。
+  evidence: claim
+  sources:
+  - url: https://pinrui.com.tw/product/%E6%8B%93%E7%AB%B9-x1-p1-%E6%A9%9F%E5%8F%B0%E5%B0%88%E7%94%A8-%E7%86%B1%E7%AB%AF%E7%9F%BD%E8%86%A0%E5%A5%97-%E8%A4%87%E8%A3%BD/
+    title: 拓竹 X1／P1 熱端矽膠套－PINRUI
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: 3d-zongpu
+  name: 台中 3D 總舖（致動有限公司）
+  url: https://www.ruten.com.tw/store/theta_james/
+  kinds:
+  - parts
+  - extrusion
+  - hardware
+  - electronics
+  city: 臺中市
+  physical_store: true
+  notes: DIY 列印機零件：噴頭、熱端、熱床、軸承、皮帶、鋁擠型、螺絲與步進馬達。賣場刊載台中市南區實體門市。
+  evidence: claim
+  sources:
+  - url: https://www.ruten.com.tw/store/theta_james/
+    title: 3D 總舖露天賣場
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: 3d-onion-shop
+  name: 飛行海工坊 3D ONION
+  url: https://www.3d-onion.com/buy/main_index.php
+  kinds:
+  - parts
+  city: 臺中市
+  physical_store: false
+  notes: Creality／Bambu 零件、熱端、噴頭與 PEI 列印板。官網公司地圖刊載台中市西屯區。（與線材品牌 ONION3D 為不同網站）
+  evidence: claim
+  sources:
+  - url: https://www.3d-onion.com/buy/main_index.php
+    title: 3D ONION 商品總覽
+    accessed: '2026-12-02'
+  - url: https://www.3d-onion.com/mymap/main.php
+    title: 3D ONION 公司地圖
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: colormatrix
+  name: 彩家科技 ColorMatrix
+  url: https://www.colormatrix3d.tw
+  kinds:
+  - parts
+  - filament
+  city: 臺中市
+  physical_store: false
+  notes: 噴頭、加熱棒、感溫元件、皮帶與 PTFE 管等維修件，也有自有 PLA 線材。官網列出台中西屯與豐原銷售據點。
+  evidence: claim
+  sources:
+  - url: https://www.colormatrix3d.tw/pages/%E9%8A%B7%E5%94%AE%E6%93%9A%E9%BB%9E
+    title: 彩家科技銷售據點
+    accessed: '2026-12-02'
+  - url: https://www.ruten.com.tw/store/colormatrix/
+    title: ColorMatrix 露天商品頁
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: yuncreate
+  name: 蘊創設計 YUN CREATE
+  url: https://yuncreate.com.tw/products/
+  kinds:
+  - parts
+  - filament
+  city: 臺中市
+  physical_store: false
+  notes: Bambu 熱端、PEI／熱床貼片與替換零件，也販售多個品牌線材。官網刊載台中市西區據點。
+  evidence: claim
+  sources:
+  - url: https://yuncreate.com.tw/products/
+    title: 蘊創設計全部商品目錄
+    accessed: '2026-12-02'
+  - url: https://yuncreate.com.tw/taichung-3d-print/
+    title: 蘊創設計台中 3D 列印據點
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: inn3dstudio
+  name: Inn 3D Studio
+  url: https://inn3dstudio.com
+  kinds:
+  - dryer
+  - printers
+  city: 新竹縣
+  physical_store: false
+  notes: SUNLU S4、eSUN eBox 等線材烘乾箱與周邊設備。官網刊載新竹縣竹北市。
+  evidence: claim
+  sources:
+  - url: https://inn3dstudio.com/collections/%E5%91%A8%E9%82%8A%E6%A9%9F%E5%99%A8
+    title: Other Printing Equipments－Inn 3D Studio
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: kiden
+  name: 起點設計 KIDEN DESIGN
+  url: https://www.kidendesign.com
+  kinds:
+  - printers
+  - dryer
+  - repair
+  city: 臺北市
+  physical_store: true
+  address: 臺北市大同區民生西路 292 號 9 樓之 3；臺中市南屯區大墩五街 293 號
+  repair_claim: 自稱提供 Bambu Lab 及其他 FDM、光固化機種維修；是否屬特定品牌授權應另向品牌確認。
+  notes: Raise3D 官方經銷名單列出（臺北、臺中）；販售品牌列印設備與烘乾箱。
+  evidence: claim
+  sources:
+  - url: https://shop.kidendesign.com/products/polymaker-polydryer
+    title: Polymaker PolyDryer 烘乾防潮兩用機－起點設計
+    accessed: '2026-12-02'
+  - url: https://www.kidendesign.com/bambu-lab-service
+    title: 起點設計 — Bambu Lab 維修服務
+    accessed: '2026-12-02'
+  - url: https://www.kidendesign.com/1080724-1-3dprinting-service
+    title: 起點設計 — 3D 列印機維修服務
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: shengyao
+  name: 生曜 3D 列印賣場
+  url: https://shopee.tw/and78788
+  kinds:
+  - parts
+  physical_store: false
+  notes: E3D／MK8 噴頭、熱端、PEI 彈簧鋼板與 PTFE 管。
+  evidence: claim
+  sources:
+  - url: https://shopee.tw/and78788
+    title: 生曜 3D 列印賣場－蝦皮
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: 3dprt-maker
+  name: 3DPRT-MAKER 創客專賣店
+  url: https://shopee.tw/3dprt
+  kinds:
+  - parts
+  - extrusion
+  - hardware
+  city: 新北市
+  physical_store: false
+  notes: 光軸、直線運動件、熱床、鋁擠型、螺絲與 DIY 零件。店家頁刊載新北市中和區。
+  evidence: claim
+  sources:
+  - url: https://shopee.tw/3dprt
+    title: 3DPRT-MAKER 創客專賣店－蝦皮
+    accessed: '2026-12-02'
+  - url: https://page.line.me/pvz7708m
+    title: 3DPRT-MAKER LINE 官方頁
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: feasun
+  name: 羽耀科技 FEASUN
+  url: https://www.feasun3d.com
+  kinds:
+  - printers
+  - parts
+  city: 臺中市
+  physical_store: true
+  notes: Creality 等列印設備與配件；店家自稱 Creality 原廠代理（未由品牌名單確認）。露天店家頁刊載台中市西區實體店面。
+  evidence: claim
+  sources:
+  - url: https://www.ruten.com.tw/store/feasun3d/
+    title: 羽耀科技 FEASUN－露天
+    accessed: '2026-12-02'
+  - url: https://www.feasun3d.com/authorized-distributor/
+    title: 羽耀科技 — 原廠代理／認證經銷商
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: cpu-com
+  name: 廣華電子
+  url: https://shop.cpu.com.tw
+  kinds:
+  - electronics
+  physical_store: false
+  notes: 步進／伺服馬達、馬達固定件與電子控制零件。
+  evidence: claim
+  sources:
+  - url: https://shop.cpu.com.tw/cPath/947
+    title: 步進／伺服馬達－廣華電子
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: jin-hua
+  name: 今華電子
+  url: https://jin-hua.com.tw
+  kinds:
+  - electronics
+  physical_store: true
+  notes: A4988、DRV8825、TB6600 等馬達驅動與電子模組。官網標示有網路商城與實體門市。
+  evidence: claim
+  sources:
+  - url: https://jin-hua.com.tw/page/product/p02.aspx?kw=%E9%A6%AC%E9%81%94&lang=TW
+    title: 馬達與驅動搜尋－今華電子
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: robotkingdom
+  name: 機器人王國
+  url: https://robotkingdom.com.tw
+  kinds:
+  - electronics
+  - parts
+  city: 臺北市
+  physical_store: false
+  notes: 步進馬達、驅動器、機構與機器人零件。官網公司資料刊載台北市中正區寧波東街。
+  evidence: claim
+  sources:
+  - url: https://robotkingdom.com.tw/product-category/actuator/?page=2
+    title: 馬達－機器人王國商城
+    accessed: '2026-12-02'
+  - url: https://robotkingdom.com.tw/member/
+    title: 機器人王國公司資料
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: piepie
+  name: 台灣樹莓派
+  url: https://piepie.com.tw
+  kinds:
+  - electronics
+  physical_store: false
+  notes: 小型步進馬達、ULN2003 驅動板、塑膠螺絲包與 maker 電子零件。
+  evidence: claim
+  sources:
+  - url: https://piepie.com.tw/purchase/
+    title: 產品列表－台灣樹莓派
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: 100y
+  name: 勝特力材料 100Y
+  url: https://www.100y.com.tw
+  kinds:
+  - electronics
+  - parts
+  physical_store: true
+  notes: LM8UU 等直線軸承及電子、機構材料。官網列有光復與龍山門市。
+  evidence: claim
+  sources:
+  - url: https://www.100y.com.tw/product/139433
+    title: LM8UU 直線軸承－勝特力
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: ibc
+  name: IBC 軸承網路商店
+  url: https://www.ibc.com.tw
+  kinds:
+  - parts
+  physical_store: false
+  notes: LM8UU 與其他直線軸承、線性運動件。
+  evidence: claim
+  sources:
+  - url: https://www.ibc.com.tw/index.aspx?i=one&id=528996&no=LM-8UU&u=ibc
+    title: LM-8UU 直線軸承－IBC
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: 3dprow
+  name: 3DPW 祥貿科技
+  url: https://www.3dprow.com
+  kinds:
+  - parts
+  physical_store: false
+  notes: 直線軸承與線性運動零件。
+  evidence: claim
+  sources:
+  - url: https://www.3dprow.com/collections/%E7%9B%B4%E7%B7%9A%E8%BB%B8%E6%89%BF
+    title: 直線軸承－3DPW 祥貿科技
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: misumi-tw
+  name: 台灣三住 MISUMI
+  url: https://tw.misumi-ec.com
+  kinds:
+  - extrusion
+  - parts
+  - hardware
+  physical_store: false
+  notes: 鋁擠型、線性滑軌、皮帶輪、磁鐵及標準機械零件，線上採購。
+  evidence: claim
+  sources:
+  - url: https://tw.misumi-ec.com/pr/economy_catalog2023/
+    title: FA 經濟型型錄台灣版－MISUMI
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: igus-tw
+  name: igus 易格斯台灣
+  url: https://www.igus.com.tw
+  kinds:
+  - parts
+  physical_store: false
+  notes: 皮帶驅動線性模組、滑動件與 NEMA 步進馬達。
+  evidence: claim
+  sources:
+  - url: https://www.igus.com.tw/drylin-e/linear-modules-with-toothed-belt
+    title: 皮帶傳動軸線上商店－igus Taiwan
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: orientalmotor-tw
+  name: 台灣東方馬達
+  url: https://www.orientalmotor.com.tw
+  kinds:
+  - electronics
+  physical_store: false
+  notes: 工業級步進馬達與配套驅動器。
+  evidence: claim
+  sources:
+  - url: https://www.orientalmotor.com.tw/tw-zh/products/detail?hinmei=PK566NBW
+    title: PK566NBW 步進馬達－台灣東方馬達
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: ea-hwa
+  name: 銓譽實業
+  url: https://www.ea-hwa.com.tw
+  kinds:
+  - extrusion
+  physical_store: false
+  notes: AF2020、AF2040 等鋁擠型與連接配件。
+  evidence: claim
+  sources:
+  - url: https://www.ea-hwa.com.tw/upload_files/2016edm/cht/ea-hwa-aluminum-extrusion-catalogue-cht.pdf
+    title: 銓譽實業鋁擠型型錄
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: msmt
+  name: 磁之超市（磁通磁性科技）
+  url: https://www.msmt.com.tw
+  kinds:
+  - hardware
+  city: 臺北市
+  physical_store: false
+  notes: 釹鐵硼強力磁鐵與各式磁性零件。官網刊載台北市內湖區。
+  evidence: claim
+  sources:
+  - url: https://www.msmt.com.tw/products/%E8%B6%85%E5%BC%B7%E5%8A%9B%E7%A3%81%E9%90%B5/
+    title: 超強力磁鐵－磁之超市
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: manashop
+  name: 強力磁鐵專賣 ManaShop
+  url: https://www.manashop.com.tw
+  kinds:
+  - hardware
+  physical_store: false
+  notes: 釹鐵硼磁鐵及多種尺寸磁鐵，線上商店。
+  evidence: claim
+  sources:
+  - url: https://www.manashop.com.tw/shop/
+    title: 釹鐵硼磁鐵訂購－ManaShop
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: bmr3dp
+  name: 密斯特 3D 列印 BMR3DP
+  url: https://linktr.ee/bmr.3dprint
+  kinds:
+  - repair
+  city: 臺北市
+  physical_store: false
+  address: 臺北市萬華區柳州街 47 號
+  repair_claim: 公開 FDM 與光固化列印機維修服務。
+  notes: 業者公開 FDM／光固化列印機維修聯絡入口，品牌範圍與費用需個案詢價。
+  evidence: claim
+  sources:
+  - url: https://linktr.ee/bmr.3dprint
+    title: BMR3DP 官方連結與門市資訊
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
+- id: zaofeng
+  name: 造峯 3D 列印
+  url: https://www.zaofeng.com.tw
+  kinds:
+  - repair
+  - printers
+  city: 高雄市
+  physical_store: false
+  address: 高雄市三民區鼎山街 576 號 3 樓
+  repair_claim: 自稱可承接 3D 印表機檢測維修，含非本店購買的機器。
+  notes: 高雄據點，經銷 3D 印表機並提供檢測維修。
+  evidence: claim
+  sources:
+  - url: https://www.zaofeng.com.tw/3d-printer-dealer
+    title: 造峯 3D 列印 — 3D 印表機經銷／維修
+    accessed: '2026-12-02'
+  - url: https://www.zaofeng.com.tw/phrozen-repair-center
+    title: 造峯 3D 列印 — 維修中心
+    accessed: '2026-12-02'
+  last_verified: '2026-12-02'
