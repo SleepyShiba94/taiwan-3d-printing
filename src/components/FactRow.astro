@@ -1,0 +1,21 @@
+---
+import EvidenceBadge from './EvidenceBadge.astro';
+import type { FactValue } from '../lib/evidence';
+
+interface Props {
+  label: string;
+  fact: FactValue<unknown>;
+  display?: string;
+}
+
+const { label, fact, display } = Astro.props;
+const renderedValue = display ?? (fact.value === null ? '未查到可靠資料' : Array.isArray(fact.value) ? fact.value.join('、') : String(fact.value));
+---
+
+<div class="fact-row">
+  <dt>{label}</dt>
+  <dd>
+    <div>{renderedValue}</div>
+    <EvidenceBadge evidence={fact.evidence} sources={fact.sources} note={fact.note} />
+  </dd>
+</div>

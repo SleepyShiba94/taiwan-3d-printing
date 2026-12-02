@@ -1,0 +1,30 @@
+里程碑 3 已完成，`research/` 未修改。
+
+完成項目：
+
+- Astro 7.4.14 靜態專案、TypeScript strict、sitemap、Pagefind、Vitest
+- 完整資料 schema 與空 YAML／JSON collections：[content.config.ts](R:/claude/3D_printing_website/src/content.config.ts)、[evidence.ts](R:/claude/3D_printing_website/src/lib/evidence.ts)
+- Base path helper 與測試：[url.ts](R:/claude/3D_printing_website/src/lib/url.ts)
+- 共用 layout、6 個元件、響應式淺／深色 CSS
+- SPEC §5 全部頁面與兩個動態路由
+- `/learn/` 80%／100% 補助說明，依[勞動部官方方案頁](https://thmr.wda.gov.tw/cp.aspx?n=49A77CB49899654B&s=47D3FD72B386BCA5)查證
+- robots.txt、SVG favicon、canonical、OG、Twitter、JSON-LD
+- 內部連結檢查器、GitHub Pages workflow
+- 中文 README＋簡短英文說明
+- [PROGRESS.md](R:/claude/3D_printing_website/PROGRESS.md) 已標記 milestone 3 完成
+
+最終 `npm run verify`：
+
+- Astro check：30 個檔案，0 errors、0 warnings、0 hints
+- Build：12 個靜態頁成功
+- Pagefind：索引 12 頁、1,161 字
+- Link check：320 個站內連結／資產全部通過
+- Vitest：2 個測試檔、9 個測試全部通過
+- Exit code：0
+
+注意事項：
+
+- 空 collection 會產生 Astro 預期警告，但所有頁面均正常呈現友善空狀態。
+- 系統 Node 22.18.0 低於 Astro 7 要求，因此最終驗證使用臨時 Node 22.23.4；專案與 README 已標明最低版本。
+- `ojt.wda.gov.tw` 直接擷取逾時，但補助規則已由可正常開啟的勞動部官方頁面確認。
+- 尚未實際部署；已建立推送 `main` 後自動部署的 workflow。

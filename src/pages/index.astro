@@ -1,0 +1,68 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import EmptyState from '../components/EmptyState.astro';
+import SearchBox from '../components/SearchBox.astro';
+import { href } from '../lib/url';
+
+const events = (await getCollection('events'))
+  .filter((event) => event.data.start && event.data.start >= new Date())
+  .sort((a, b) => (a.data.start?.getTime() ?? 0) - (b.data.start?.getTime() ?? 0))
+  .slice(0, 3);
+const recentBrands = (await getCollection('brands'))
+  .sort((a, b) => b.data.last_verified.getTime() - a.data.last_verified.getTime())
+  .slice(0, 3);
+const websiteJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: '台灣 3D 列印資訊網',
+  url: new URL(href('/'), Astro.site).href,
+  inLanguage: 'zh-Hant-TW',
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: `${new URL(href('/'), Astro.site).href}?q={search_term_string}`,
+    'query-input': 'required name=search_term_string',
+  },
+};
+---
+
+<Base title="台灣 3D 列印資訊網" description="有來源、有證據等級、有查證日期的台灣 FDM 3D 列印品牌、價格、採購、課程與活動資訊。" canonicalPath="/">
+  <script slot="jsonld" type="application/ld+json" set:html={JSON.stringify(websiteJsonLd)} />
+  <section class="hero">
+    <div class="container hero-inner">
+      <p class="eyebrow">來源優先，不靠猜測</p>
+      <h1>把台灣 3D 列印資訊，整理得可以查證。</h1>
+      <p class="lead">品牌是誰的、在哪裡製造、在台灣去哪裡買與學——每一項重要資訊都標示證據等級、來源與查證日期。</p>
+      <SearchBox />
+      <div class="hero-actions">
+        <a class="button" href={href('/filaments/')}>查線材品牌</a>
+        <a class="button secondary" href={href('/about/')}>了解資料方法</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><div><p class="eyebrow">從問題開始</p><h2>你現在想找什麼？</h2></div></div>
+      <div class="card-grid">
+        <a class="card card-link" href={href('/filaments/')}><h3>這個線材品牌是誰的？</h3><p>查看公司、母公司、總部與製造地資訊，以及每個判斷的證據來源。</p></a>
+        <a class="card card-link" href={href('/prices/')}><h3>在台灣買多少錢？</h3><p>比較有日期的價格快照、每公斤換算與購買管道，不把舊價格當現價。</p></a>
+        <a class="card card-link" href={href('/learn/')}><h3>哪裡學、哪裡能用機器？</h3><p>查找在職訓練、一般課程、自造空間、活動與社群。</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><h2>近期活動</h2><a href={href('/events/')}>查看全部活動</a></div>
+      {events.length ? <div class="card-grid">{events.map((event) => <article class="card"><p class="meta">{event.data.start?.toLocaleDateString('zh-TW')} · {event.data.city}</p><h3><a href={event.data.url}>{event.data.name}</a></h3><p>{event.data.venue}</p></article>)}</div> : <EmptyState title="暫無已查證的近期活動" />}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><h2>最近查證的品牌</h2><a href={href('/filaments/')}>查看品牌目錄</a></div>
+      {recentBrands.length ? <div class="card-grid">{recentBrands.map((brand) => <a class="card card-link" href={href(`/filaments/${brand.id}/`)}><p class="meta">查證：{brand.data.last_verified.toLocaleDateString('zh-TW')}</p><h3>{brand.data.name_zh ?? brand.data.name}</h3><p>{brand.data.summary}</p></a>)}</div> : <EmptyState title="品牌資料正在逐筆查證" />}
+    </div>
+  </section>
+</Base>

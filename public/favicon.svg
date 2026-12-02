@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="台灣 3D 列印資訊網">
+  <rect width="64" height="64" rx="14" fill="#006b68"/>
+  <path d="M16 18h32v8H36v8h10v8H36v10h-8V42H18v-8h10v-8H16z" fill="#fff"/>
+</svg>

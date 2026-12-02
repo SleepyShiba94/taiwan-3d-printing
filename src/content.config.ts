@@ -1,0 +1,204 @@
+import { defineCollection } from 'astro:content';
+import { file, glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+import { Evidence, Fact, Source } from './lib/evidence';
+
+const id = z.string().min(1).regex(/^[a-z0-9][a-z0-9-]*$/);
+const date = z.coerce.date();
+const url = z.url();
+const cities = z.enum([
+  '基隆市', '臺北市', '新北市', '桃園市', '新竹市', '新竹縣', '苗栗縣',
+  '臺中市', '彰化縣', '南投縣', '雲林縣', '嘉義市', '嘉義縣', '臺南市',
+  '高雄市', '屏東縣', '宜蘭縣', '花蓮縣', '臺東縣', '澎湖縣', '金門縣', '連江縣',
+]);
+
+const brands = defineCollection({
+  loader: file('src/data/brands.yaml'),
+  schema: z.object({
+    id,
+    name: z.string().min(1),
+    name_zh: z.string().min(1).optional(),
+    website: url,
+    segment: z.enum(['tw-made', 'tw-brand', 'international']),
+    summary: z.string().min(1),
+    company: Fact(z.object({
+      legal_name: z.string().min(1),
+      registry_id: z.string().min(1).optional(),
+      location: z.string().min(1),
+    })),
+    parent: Fact(z.string().min(1)),
+    manufacturing: Fact(z.array(z.string().length(2).toUpperCase())),
+    hq_country: Fact(z.string().length(2).toUpperCase()),
+    materials: z.array(z.string().min(1)),
+    tw_channels: z.array(z.object({
+      name: z.string().min(1),
+      url,
+      kind: z.enum(['official', 'authorized', 'retailer', 'platform']),
+    })),
+    last_verified: date,
+  }),
+});
+
+const printerBrands = defineCollection({
+  loader: file('src/data/printer-brands.yaml'),
+  schema: z.object({
+    id,
+    name: z.string().min(1),
+    website: url,
+    tw_distributors: z.array(z.object({
+      name: z.string().min(1),
+      url,
+      authorized: Fact(z.boolean()),
+    })),
+    service: Fact(z.string().min(1)),
+    warranty: Fact(z.string().min(1)),
+    last_verified: date,
+  }),
+});
+
+const vendors = defineCollection({
+  loader: file('src/data/vendors.yaml'),
+  schema: z
+    .object({
+      id,
+      name: z.string().min(1),
+      url,
+      kinds: z.array(z.enum(['filament', 'parts', 'electronics', 'extrusion', 'hardware', 'printers'])),
+      city: cities.optional(),
+      physical_store: z.boolean(),
+      notes: z.string(),
+      evidence: Evidence,
+      sources: z.array(Source),
+      last_verified: date,
+    })
+    .refine((vendor) => vendor.evidence === 'unknown' || vendor.sources.length >= 1, {
+      message: 'Vendor entries with evidence other than unknown require at least one source.',
+      path: ['sources'],
+    }),
+});
+
+const makerspaces = defineCollection({
+  loader: file('src/data/makerspaces.yaml'),
+  schema: z.object({
+    id,
+    name: z.string().min(1),
+    city: cities,
+    address: z.string().min(1),
+    public_use: Fact(z.string().min(1)),
+    fees: Fact(z.string().min(1)).optional(),
+    url,
+    last_verified: date,
+  }),
+});
+
+const courses = defineCollection({
+  loader: file('src/data/courses.yaml'),
+  schema: z.object({
+    id,
+    name: z.string().min(1),
+    provider: z.string().min(1),
+    kind: z.enum(['university', 'community-college', 'private', 'online']),
+    city: z.union([cities, z.literal('online')]),
+    url,
+    sources: z.array(Source).min(1),
+    last_verified: date,
+  }),
+});
+
+const events = defineCollection({
+  loader: file('src/data/events.yaml'),
+  schema: z.object({
+    id,
+    name: z.string().min(1),
+    organizer: z.string().min(1),
+    start: date.optional(),
+    end: date.optional(),
+    typical_month: z.number().int().min(1).max(12).optional(),
+    venue: z.string().min(1),
+    city: cities,
+    url,
+    sources: z.array(Source).min(1),
+    last_verified: date,
+  }),
+});
+
+const communities = defineCollection({
+  loader: file('src/data/communities.yaml'),
+  schema: z.object({
+    id,
+    name: z.string().min(1),
+    platform: z.string().min(1),
+    url,
+    focus: z.string().min(1),
+    sources: z.array(Source).min(1),
+    last_verified: date,
+  }),
+});
+
+const guides = defineCollection({
+  loader: glob({ base: './src/content/guides', pattern: '**/*.{md,mdx}' }),
+  schema: z.object({
+    title: z.string().min(1),
+    description: z.string().min(1),
+    updated: date,
+    sources: z.array(Source).min(1),
+  }),
+});
+
+const priceSources = defineCollection({
+  loader: file('src/data/price-sources.yaml'),
+  schema: z.object({
+    id,
+    brand_id: id,
+    product: z.string().min(1),
+    material: z.string().min(1),
+    weight_g: z.number().positive(),
+    seller: z.string().min(1),
+    url,
+  }),
+});
+
+const generatedCourses = defineCollection({
+  loader: file('src/data/generated/courses.json'),
+  schema: z.object({
+    id,
+    name: z.string().min(1),
+    provider: z.string().min(1),
+    city: z.union([cities, z.literal('線上')]),
+    start: date.optional(),
+    end: date.optional(),
+    url,
+    source: Source,
+  }),
+});
+
+const prices = defineCollection({
+  loader: file('src/data/generated/prices.json'),
+  schema: z.object({
+    id,
+    brand_id: id,
+    product: z.string().min(1),
+    material: z.string().min(1),
+    weight_g: z.number().positive(),
+    seller: z.string().min(1),
+    price_twd: z.number().nonnegative(),
+    currency: z.literal('TWD'),
+    url,
+    captured_at: date,
+    source: Source,
+  }),
+});
+
+export const collections = {
+  brands,
+  printer_brands: printerBrands,
+  vendors,
+  makerspaces,
+  courses,
+  events,
+  communities,
+  guides,
+  price_sources: priceSources,
+  generated_courses: generatedCourses,
+  prices,
+};

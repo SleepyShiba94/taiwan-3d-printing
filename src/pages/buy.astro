@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import EmptyState from '../components/EmptyState.astro';
+import FilterBar from '../components/FilterBar.astro';
+import EvidenceBadge from '../components/EvidenceBadge.astro';
+
+const vendors = await getCollection('vendors');
+const kinds = [
+  { value: 'filament', label: '線材' }, { value: 'parts', label: '零件' }, { value: 'electronics', label: '電子元件' },
+  { value: 'extrusion', label: '鋁擠型' }, { value: 'hardware', label: '五金' }, { value: 'printers', label: '印表機' },
+];
+const cities = [...new Set(vendors.flatMap((vendor) => vendor.data.city ? [vendor.data.city] : []))].sort();
+---
+
+<Base title="零件與耗材採購" description="按品類與縣市查找台灣 3D 列印線材、零件、電子元件、鋁擠型、五金與印表機供應商。" canonicalPath="/buy/">
+  <div class="container page-shell"><header class="page-head"><p class="eyebrow">採購目錄</p><h1>零件與耗材去哪裡買</h1><p class="lead">依供應品類、縣市與是否有實體門市篩選；每筆商家資訊保留查證來源與日期。</p></header>
+  {vendors.length ? <FilterBar filters={[{ name: 'kind', label: '品類', options: kinds }, { name: 'city', label: '縣市', options: cities.map((city) => ({ value: city, label: city })) }]}><div class="card-grid">{vendors.map((vendor) => <article class="card" data-filter-card data-kind={vendor.data.kinds.join(',')} data-city={vendor.data.city ?? ''}><p class="meta">{vendor.data.city ?? '線上'} · {vendor.data.physical_store ? '有實體門市' : '未標示實體門市'}</p><h2><a href={vendor.data.url}>{vendor.data.name}</a></h2><p>{vendor.data.notes}</p><EvidenceBadge evidence={vendor.data.evidence} sources={vendor.data.sources} /><ul class="tag-list">{vendor.data.kinds.map((kind) => <li class="tag">{kinds.find((item) => item.value === kind)?.label ?? kind}</li>)}</ul></article>)}</div></FilterBar> : <EmptyState title="供應商資料正在逐筆查證" />}</div>
+</Base>

@@ -1,0 +1,83 @@
+---
+import { href } from '../lib/url';
+
+const pagefindScript = href('/pagefind/pagefind-ui.js');
+const pagefindStyle = href('/pagefind/pagefind-ui.css');
+const searchId = `site-search-${Math.random().toString(36).slice(2)}`;
+---
+
+<div class="search-box" data-pagefind-wrapper data-script={pagefindScript} data-style={pagefindStyle}>
+  <div id={searchId} data-pagefind-target>
+    <p class="search-prompt">搜尋功能會在需要時載入。</p>
+  </div>
+</div>
+
+<script>
+  type PagefindConstructor = new (options: Record<string, unknown>) => unknown;
+  type PagefindWindow = Window & { PagefindUI?: PagefindConstructor };
+
+  const loadSearch = async (wrapper: HTMLElement) => {
+    if (wrapper.dataset.loaded === 'true') return;
+    wrapper.dataset.loaded = 'true';
+    const scriptUrl = wrapper.dataset.script;
+    const styleUrl = wrapper.dataset.style;
+    const target = wrapper.querySelector<HTMLElement>('[data-pagefind-target]');
+    if (!scriptUrl || !styleUrl || !target) return;
+
+    if (!document.querySelector(`link[href="${styleUrl}"]`)) {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = styleUrl;
+      document.head.append(link);
+    }
+
+    await new Promise<void>((resolve, reject) => {
+      const existing = document.querySelector<HTMLScriptElement>(`script[src="${scriptUrl}"]`);
+      if (existing) {
+        if ((window as PagefindWindow).PagefindUI) resolve();
+        else existing.addEventListener('load', () => resolve(), { once: true });
+        return;
+      }
+      const script = document.createElement('script');
+      script.src = scriptUrl;
+      script.addEventListener('load', () => resolve(), { once: true });
+      script.addEventListener('error', () => reject(new Error('Pagefind failed to load')), { once: true });
+      document.head.append(script);
+    });
+
+    const PagefindUI = (window as PagefindWindow).PagefindUI;
+    if (!PagefindUI) return;
+    target.replaceChildren();
+    new PagefindUI({
+      element: `#${target.id}`,
+      showSubResults: true,
+      translations: {
+        placeholder: '搜尋站內資料',
+        clear_search: '清除',
+        load_more: '載入更多結果',
+        search_label: '站內搜尋',
+        filters_label: '篩選',
+        zero_results: '找不到「[SEARCH_TERM]」的結果',
+        many_results: '找到 [COUNT] 筆結果',
+        one_result: '找到 1 筆結果',
+        alt_search: '改為搜尋「[DIFFERENT_TERM]」',
+        search_suggestion: '搜尋「[SEARCH_TERM]」',
+      },
+    });
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-pagefind-wrapper]').forEach((wrapper) => {
+    wrapper.addEventListener('focusin', () => void loadSearch(wrapper), { once: true });
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          void loadSearch(wrapper);
+        }
+      }, { rootMargin: '300px' });
+      observer.observe(wrapper);
+    } else {
+      void loadSearch(wrapper);
+    }
+  });
+</script>

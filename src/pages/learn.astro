@@ -1,0 +1,41 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import EmptyState from '../components/EmptyState.astro';
+import EvidenceBadge from '../components/EvidenceBadge.astro';
+
+const generated = await getCollection('generated_courses');
+const curated = await getCollection('courses');
+const subsidySource = {
+  url: 'https://thmr.wda.gov.tw/cp.aspx?n=49A77CB49899654B&s=47D3FD72B386BCA5',
+  title: '產業人才投資方案－訓練費用',
+  publisher: '勞動部勞動力發展署桃竹苗分署',
+  accessed: new Date('2026-12-02'),
+};
+---
+
+<Base title="學習資源與在職訓練" description="用白話了解產業人才投資方案的 80%／100% 訓練費補助，並查找 3D 列印相關課程。" canonicalPath="/learn/">
+  <div class="container page-shell">
+    <header class="page-head"><p class="eyebrow">課程與補助</p><h1>學習 3D 列印</h1><p class="lead">先看懂政府補助怎麼運作，再找符合需求的 3D 列印、建模與積層製造課程。</p></header>
+    <section class="prose">
+      <h2>產業人才投資方案，白話怎麼看？</h2>
+      <p>這是勞動部提供給符合資格之在職勞工的訓練費補助。一般身分補助核定訓練費用的 80%，其餘 20% 由學員負擔；符合方案所列特定對象者，可補助全額訓練費用。</p>
+      <EvidenceBadge evidence="verified" sources={[subsidySource]} note="補助資格以開訓日與主管機關審查為準。" />
+      <div class="method-grid">
+        <article class="card"><h3>一般符合資格的在職勞工</h3><p><strong>補助 80%</strong>。通常先依課程規定繳費，完成訓練並符合結訓條件後，由分署審查撥款。</p></article>
+        <article class="card"><h3>特定對象</h3><p><strong>補助 100%</strong>。包含低收入或中低收入戶中有工作能力者、原住民、身心障礙者、中高齡者、獨力負擔家計者等官方列明身分；需備妥相應證明。</p></article>
+      </div>
+      <p class="notice">是否符合資格、要繳多少費用、出席與結訓條件，都應以該期課程與勞動部審查為準。報名前請到 <a href="https://ojt.wda.gov.tw/">在職訓練網</a> 查看課程頁與最新規定。</p>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2>政府補助課程</h2><a href="https://ojt.wda.gov.tw/">到在職訓練網搜尋</a></div>
+      {generated.length ? <div class="card-grid">{generated.map((course) => <article class="card"><p class="meta">{course.data.city}{course.data.start ? ` · ${course.data.start.toLocaleDateString('zh-TW')}` : ''}</p><h3><a href={course.data.url}>{course.data.name}</a></h3><p>{course.data.provider}</p></article>)}</div> : <EmptyState title="目前沒有自動匯入的 3D 列印課程" message="課程清單尚未產生；你仍可直接前往勞動部在職訓練網，以「3D列印」、「積層製造」或「3D建模」搜尋。" />}
+    </section>
+
+    <section class="section">
+      <h2>其他已查證課程</h2>
+      {curated.length ? <div class="card-grid">{curated.map((course) => <article class="card"><p class="meta">{course.data.city} · {course.data.kind}</p><h3><a href={course.data.url}>{course.data.name}</a></h3><p>{course.data.provider}</p></article>)}</div> : <EmptyState title="尚無人工整理的課程" />}
+    </section>
+  </div>
+</Base>

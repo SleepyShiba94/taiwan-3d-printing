@@ -1,0 +1,13 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import { href } from '../../lib/url';
+
+const guides = (await getCollection('guides')).sort((a, b) => b.data.updated.getTime() - a.data.updated.getTime());
+---
+
+<Base title="3D 列印指南" description="少而精、附來源的 FDM 3D 列印指南，使用台灣常用繁體中文術語。" canonicalPath="/guides/">
+  <div class="container page-shell"><header class="page-head"><p class="eyebrow">實用知識</p><h1>3D 列印指南</h1><p class="lead">我們優先維護少數真正有用、可追溯來源的指南，而不是大量改寫網路文章。</p></header>
+  {guides.length ? <div class="card-grid">{guides.map((guide) => <a class="card card-link" href={href(`/guides/${guide.id}/`)}><p class="meta">更新：{guide.data.updated.toLocaleDateString('zh-TW')}</p><h2>{guide.data.title}</h2><p>{guide.data.description}</p></a>)}</div> : <EmptyState title="第一批指南正在撰寫與查證" />}</div>
+</Base>

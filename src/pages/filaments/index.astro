@@ -1,0 +1,47 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import FilterBar from '../../components/FilterBar.astro';
+import EvidenceBadge from '../../components/EvidenceBadge.astro';
+import { href } from '../../lib/url';
+
+const brands = (await getCollection('brands')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+const materials = [...new Set(brands.flatMap((brand) => brand.data.materials))].sort();
+const filters = [
+  { name: 'segment', label: '品牌分類', options: [
+    { value: 'tw-made', label: '台灣製造' }, { value: 'tw-brand', label: '台灣品牌' }, { value: 'international', label: '國際品牌' },
+  ] },
+  { name: 'material', label: '線材材質', options: materials.map((material) => ({ value: material, label: material })) },
+  { name: 'origin', label: '製造地證據', options: [
+    { value: 'verified', label: '已查證' }, { value: 'claim', label: '廠商宣稱' }, { value: 'community', label: '社群回報' }, { value: 'unknown', label: '未查到可靠資料' },
+  ] },
+];
+const segmentLabel = { 'tw-made': '台灣製造', 'tw-brand': '台灣品牌', international: '國際品牌' } as const;
+const itemList = {
+  '@context': 'https://schema.org', '@type': 'ItemList', name: '線材品牌目錄',
+  itemListElement: brands.map((brand, index) => ({ '@type': 'ListItem', position: index + 1, name: brand.data.name, url: new URL(href(`/filaments/${brand.id}/`), Astro.site).href })),
+};
+---
+
+<Base title="線材品牌目錄" description="查找台灣可見的 FDM 線材品牌，逐項查看公司、母公司、製造地與來源證據。" canonicalPath="/filaments/">
+  <script slot="jsonld" type="application/ld+json" set:html={JSON.stringify(itemList)} />
+  <div class="container page-shell">
+    <header class="page-head"><p class="eyebrow">品牌透明度</p><h1>線材品牌目錄</h1><p class="lead">「台灣品牌」不等於「台灣製造」。我們分開呈現品牌背景與製造地證據，沒有資料時明確留白。</p></header>
+    {brands.length ? (
+      <FilterBar filters={filters} searchLabel="搜尋品牌或摘要">
+        <div class="card-grid">
+          {brands.map((brand) => (
+            <article class="card" data-filter-card data-segment={brand.data.segment} data-material={brand.data.materials.join(',')} data-origin={brand.data.manufacturing.evidence}>
+              <p class="meta">{segmentLabel[brand.data.segment]}</p>
+              <h2><a href={href(`/filaments/${brand.id}/`)}>{brand.data.name_zh ?? brand.data.name}</a></h2>
+              <p>{brand.data.summary}</p>
+              <EvidenceBadge evidence={brand.data.manufacturing.evidence} sources={brand.data.manufacturing.sources} note={brand.data.manufacturing.note} />
+              <ul class="tag-list">{brand.data.materials.map((material) => <li class="tag">{material}</li>)}</ul>
+            </article>
+          ))}
+        </div>
+      </FilterBar>
+    ) : <EmptyState title="目前沒有通過查證的線材品牌" />}
+  </div>
+</Base>

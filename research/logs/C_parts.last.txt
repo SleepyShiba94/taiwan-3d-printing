@@ -1,0 +1,14 @@
+Completed [research/C_parts_suppliers.md](R:/claude/3D_printing_website/research/C_parts_suppliers.md).
+
+Included:
+
+- All 13 requested printer brands
+- 28 verified-active Taiwanese parts/component suppliers
+- Major domestic and cross-border platforms
+- Customs NT$2,000 threshold and frequent-import rules
+- BSMI/NCC-related buyer guidance
+- Evidence level, source URL/title, and `accessed: 2026-12-02` for all 71 factual entries
+
+Validation passed: every table entry has exactly one evidence level and an access date.
+
+Project check/build/tests were attempted but could not run because dependencies are not installed (`astro` and `vitest` executables unavailable).

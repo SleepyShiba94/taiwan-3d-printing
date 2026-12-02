@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import EmptyState from '../components/EmptyState.astro';
+import FilterBar from '../components/FilterBar.astro';
+import EvidenceBadge from '../components/EvidenceBadge.astro';
+
+const spaces = await getCollection('makerspaces');
+const cities = [...new Set(spaces.map((space) => space.data.city))].sort();
+---
+
+<Base title="自造空間" description="按縣市查找台灣可使用 3D 列印設備的自造空間，包含開放方式、費用與查證來源。" canonicalPath="/makerspaces/">
+  <div class="container page-shell"><header class="page-head"><p class="eyebrow">設備與場域</p><h1>自造空間</h1><p class="lead">確認空間是否對外開放、使用條件與費用，再決定是否前往；營運狀態可能改變，請先聯絡場館。</p></header>
+  {spaces.length ? <FilterBar filters={[{ name: 'city', label: '縣市', options: cities.map((city) => ({ value: city, label: city })) }]}><div class="card-grid">{spaces.map((space) => <article class="card" data-filter-card data-city={space.data.city}><p class="meta">{space.data.city}</p><h2><a href={space.data.url}>{space.data.name}</a></h2><p>{space.data.address}</p><h3>對外使用方式</h3><p>{space.data.public_use.value ?? '未查到可靠資料'}</p><EvidenceBadge evidence={space.data.public_use.evidence} sources={space.data.public_use.sources} note={space.data.public_use.note} />{space.data.fees && <><h3>費用</h3><p>{space.data.fees.value ?? '未查到可靠資料'}</p><EvidenceBadge evidence={space.data.fees.evidence} sources={space.data.fees.sources} note={space.data.fees.note} /></>}</article>)}</div></FilterBar> : <EmptyState title="自造空間資料正在查證" />}</div>
+</Base>

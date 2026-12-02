@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+
+const issueUrl = 'https://github.com/SleepyShiba94/taiwan-3d-printing/issues/new/choose';
+---
+
+<Base title="資料方法與免責聲明" description="了解本站如何分類證據、記錄價格快照、避免推測品牌所有權，以及如何回報錯誤。" canonicalPath="/about/">
+  <div class="container page-shell prose">
+    <header class="page-head"><p class="eyebrow">方法透明</p><h1>資料方法與免責聲明</h1><p class="lead">可信，不是因為我們什麼都知道；而是因為我們清楚標示知道什麼、來源在哪裡，以及哪些仍未知。</p></header>
+    <h2>四種證據等級</h2>
+    <div class="method-grid">
+      <article class="card"><span class="badge badge-verified">已查證</span><h3>權威或獨立來源確認</h3><p>例如政府登記、官方申報、認證機構、具名可靠報導，或公司自己的法律與法人揭露。</p></article>
+      <article class="card"><span class="badge badge-claim">廠商宣稱</span><h3>來自廠商或賣家的說法</h3><p>例如商品頁標示「台灣製造」。我們會明確寫成廠商宣稱，不把行銷文案當成獨立查證。</p></article>
+      <article class="card"><span class="badge badge-community">社群回報</span><h3>來自特定貼文或使用者經驗</h3><p>必須連到具體內容，只代表該則回報，不會直接提升為普遍事實。</p></article>
+      <article class="card"><span class="badge badge-unknown">未查到可靠資料</span><h3>目前沒有足夠資料</h3><p>未知是可以接受的答案。沒有可引用來源時，我們寧可留白，也不補上推測。</p></article>
+    </div>
+    <h2>價格是快照，不是即時報價</h2>
+    <p>每筆價格都記錄金額、幣別、賣家、商品網址與日期。價格、促銷、運費與庫存會變動；本站的換算只幫助比較，不保證你現在仍能以同樣條件購買。</p>
+    <h2>不推測品牌所有權或製造地</h2>
+    <p>我們不會因價格、包裝風格、相似商品照片或電商平台刊登，就推斷品牌來自哪個國家、由誰持有或在哪裡製造。只有來源明確寫出的內容才會列入，且依來源性質標示證據等級。</p>
+    <h2>如何回報錯誤</h2>
+    <p>請使用 <a href={issueUrl}>GitHub 錯誤回報表單</a>，附上有問題的頁面、建議修正內容，以及可公開查閱的來源。我們會保留查證日期，必要時調整證據等級或改為「未查到可靠資料」。</p>
+    <h2>免責聲明</h2>
+    <p>本站提供資訊整理，不構成購買、投資、法律、安全或其他專業建議。使用設備與材料前，請閱讀並遵循製造商提供的安全文件。</p>
+  </div>
+</Base>

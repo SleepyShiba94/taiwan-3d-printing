@@ -1,0 +1,17 @@
+---
+interface Props {
+  title?: string;
+  message?: string;
+}
+
+const {
+  title = '資料整理中',
+  message = '目前還沒有通過來源與證據等級檢查的資料。我們寧可留白，也不放入未查證資訊。',
+} = Astro.props;
+---
+
+<section class="empty-state" aria-live="polite">
+  <h2>{title}</h2>
+  <p>{message}</p>
+  <slot />
+</section>

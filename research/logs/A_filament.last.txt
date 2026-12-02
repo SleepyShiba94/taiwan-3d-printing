@@ -1,0 +1,13 @@
+完成研究並寫入 [research/A_filament_brands.md](R:\claude\3D_printing_website\research\A_filament_brands.md)。
+
+內容包括：
+
+- 26 個品牌、每牌 7 個指定欄位
+- 97 筆附標題、URL、`accessed: 2026-12-02` 的來源
+- 7 筆符合條件的台灣 1 kg PLA 價格快照
+- Thunder 3D、遠東、鉅匠、印匠的排除原因與待查問題
+- 所有敘述均標為 `verified`、`claim`、`community` 或 `unknown`
+
+完整性檢查通過：26 個品牌、182 個必填資料列，沒有遺漏或未定義來源。
+
+整站 `npm run verify` 無法啟動：目前 Node.js 為 22.18.0，但 Astro 7.4.14 要求至少 22.23.4。未因而修改專案版本設定。

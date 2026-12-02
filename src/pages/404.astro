@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import { href } from '../lib/url';
+---
+
+<Base title="找不到頁面" description="你要找的頁面不存在或已移動。" canonicalPath="/404/" noindex>
+  <div class="container page-shell"><section class="empty-state"><p class="eyebrow">404</p><h1>找不到這一頁</h1><p>網址可能輸入錯誤，或資料頁面已經移動。</p><a class="button" href={href('/')}>回到首頁</a></section></div>
+</Base>

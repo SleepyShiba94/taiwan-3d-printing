@@ -1,0 +1,63 @@
+---
+interface FilterOption { value: string; label: string }
+interface FilterDefinition { name: string; label: string; options: FilterOption[] }
+interface Props {
+  filters?: FilterDefinition[];
+  searchLabel?: string;
+}
+
+const { filters = [], searchLabel = '搜尋名稱或關鍵字' } = Astro.props;
+---
+
+<filter-bar class="filter-bar">
+  <div class="filter-controls">
+    <label class="field">
+      {searchLabel}
+      <input type="search" data-filter-search placeholder="輸入關鍵字" autocomplete="off" />
+    </label>
+    {filters.map((filter) => (
+      <label class="field">
+        {filter.label}
+        <select data-filter-select={filter.name}>
+          <option value="">全部</option>
+          {filter.options.map((option) => <option value={option.value}>{option.label}</option>)}
+        </select>
+      </label>
+    ))}
+  </div>
+  <p class="meta" data-filter-count aria-live="polite"></p>
+  <div class="filter-results"><slot /></div>
+</filter-bar>
+
+<script>
+  class FilterBarElement extends HTMLElement {
+    connectedCallback() {
+      const search = this.querySelector<HTMLInputElement>('[data-filter-search]');
+      const selects = [...this.querySelectorAll<HTMLSelectElement>('[data-filter-select]')];
+      const cards = [...this.querySelectorAll<HTMLElement>('[data-filter-card]')];
+      const count = this.querySelector<HTMLElement>('[data-filter-count]');
+
+      const update = () => {
+        const query = search?.value.trim().toLocaleLowerCase('zh-Hant-TW') ?? '';
+        let visible = 0;
+        for (const card of cards) {
+          const matchesText = !query || (card.textContent ?? '').toLocaleLowerCase('zh-Hant-TW').includes(query);
+          const matchesSelects = selects.every((select) => {
+            if (!select.value) return true;
+            const key = select.dataset.filterSelect ?? '';
+            return (card.dataset[key] ?? '').split(',').includes(select.value);
+          });
+          card.hidden = !(matchesText && matchesSelects);
+          if (!card.hidden) visible += 1;
+        }
+        if (count) count.textContent = cards.length ? `顯示 ${visible} 筆，共 ${cards.length} 筆` : '';
+      };
+
+      search?.addEventListener('input', update);
+      selects.forEach((select) => select.addEventListener('change', update));
+      update();
+    }
+  }
+
+  if (!customElements.get('filter-bar')) customElements.define('filter-bar', FilterBarElement);
+</script>

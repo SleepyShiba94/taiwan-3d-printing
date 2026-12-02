@@ -1,0 +1,20 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import EmptyState from '../components/EmptyState.astro';
+
+const events = (await getCollection('events')).sort((a, b) => (a.data.start?.getTime() ?? Infinity) - (b.data.start?.getTime() ?? Infinity));
+const eventJsonLd = events.map((event) => ({
+  '@context': 'https://schema.org', '@type': 'Event', name: event.data.name,
+  ...(event.data.start ? { startDate: event.data.start.toISOString() } : {}),
+  ...(event.data.end ? { endDate: event.data.end.toISOString() } : {}),
+  location: { '@type': 'Place', name: event.data.venue, address: event.data.city },
+  organizer: { '@type': 'Organization', name: event.data.organizer }, url: event.data.url,
+}));
+---
+
+<Base title="活動與展覽" description="查看台灣 3D 列印、積層製造與自造相關活動、展覽及固定月份資訊。" canonicalPath="/events/">
+  <script slot="jsonld" type="application/ld+json" set:html={JSON.stringify(eventJsonLd)} />
+  <div class="container page-shell"><header class="page-head"><p class="eyebrow">見面與交流</p><h1>活動與展覽</h1><p class="lead">活動日期與場地可能異動。本站保留來源與查證日期，出發前仍請查看主辦單位最新公告。</p></header>
+  {events.length ? <div class="card-grid">{events.map((event) => <article class="card"><p class="meta">{event.data.start ? event.data.start.toLocaleDateString('zh-TW') : event.data.typical_month ? `通常在 ${event.data.typical_month} 月` : '日期待確認'} · {event.data.city}</p><h2><a href={event.data.url}>{event.data.name}</a></h2><p>{event.data.organizer} · {event.data.venue}</p></article>)}</div> : <EmptyState title="目前沒有已查證的活動" />}</div>
+</Base>

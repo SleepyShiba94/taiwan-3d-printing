@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sleepyshiba94.github.io/taiwan-3d-printing/sitemap-index.xml

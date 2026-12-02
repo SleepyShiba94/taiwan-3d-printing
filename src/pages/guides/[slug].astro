@@ -1,0 +1,25 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import SourceList from '../../components/SourceList.astro';
+import { href } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides');
+  return guides.map((guide) => ({ params: { slug: guide.id }, props: { guide } }));
+}
+
+const { guide } = Astro.props;
+const { Content } = await render(guide);
+const articleJsonLd = {
+  '@context': 'https://schema.org', '@type': 'Article', headline: guide.data.title,
+  description: guide.data.description, dateModified: guide.data.updated.toISOString(),
+  inLanguage: 'zh-Hant-TW', mainEntityOfPage: new URL(href(`/guides/${guide.id}/`), Astro.site).href,
+  author: { '@type': 'Organization', name: '台灣 3D 列印資訊網' },
+};
+---
+
+<Base title={guide.data.title} description={guide.data.description} canonicalPath={`/guides/${guide.id}/`} ogType="article">
+  <script slot="jsonld" type="application/ld+json" set:html={JSON.stringify(articleJsonLd)} />
+  <article class="container page-shell prose"><header class="page-head"><p class="eyebrow">指南</p><h1>{guide.data.title}</h1><p class="lead">{guide.data.description}</p><p class="meta">更新：{guide.data.updated.toLocaleDateString('zh-TW')}</p></header><Content /><section class="section"><h2>參考來源</h2><SourceList sources={guide.data.sources} /></section></article>
+</Base>

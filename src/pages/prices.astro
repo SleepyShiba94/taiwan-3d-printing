@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import EmptyState from '../components/EmptyState.astro';
+
+const prices = (await getCollection('prices')).sort((a, b) => b.data.captured_at.getTime() - a.data.captured_at.getTime());
+---
+
+<Base title="線材價格快照" description="比較台灣 FDM 線材的日期化價格快照與每公斤換算；價格不代表即時售價。" canonicalPath="/prices/">
+  <div class="container page-shell">
+    <header class="page-head"><p class="eyebrow">日期化價格</p><h1>線材價格快照</h1><p class="lead">價格會變動。每筆資料都保留賣家、商品重量、來源連結與擷取日期，方便你判斷資訊是否仍有參考價值。</p></header>
+    <p class="notice">表中金額是特定日期的快照，不保證目前售價或庫存；請在購買前回到賣家頁面確認。</p>
+    {prices.length ? <div class="table-wrap"><table><thead><tr><th>商品</th><th>材質</th><th>賣家</th><th>快照價格</th><th>換算 NT$/kg</th><th>日期</th></tr></thead><tbody>{prices.map((price) => <tr><td><a href={price.data.url}>{price.data.product}</a></td><td>{price.data.material}</td><td>{price.data.seller}</td><td>NT$ {price.data.price_twd.toLocaleString('zh-TW')}</td><td>NT$ {Math.round(price.data.price_twd / price.data.weight_g * 1000).toLocaleString('zh-TW')}</td><td>{price.data.captured_at.toLocaleDateString('zh-TW')}</td></tr>)}</tbody></table></div> : <EmptyState title="尚無通過驗證的價格快照" />}
+  </div>
+</Base>
