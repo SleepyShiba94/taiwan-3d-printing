@@ -6,9 +6,10 @@ interface Props {
   evidence: EvidenceValue;
   sources?: SourceValue[];
   note?: string;
+  label?: string;
 }
 
-const { evidence, sources = [], note } = Astro.props;
+const { evidence, sources = [], note, label } = Astro.props;
 const labels: Record<EvidenceValue, string> = {
   verified: '已查證',
   claim: '廠商宣稱',
@@ -18,8 +19,8 @@ const labels: Record<EvidenceValue, string> = {
 ---
 
 <details class="evidence">
-  <summary aria-label={`${labels[evidence]}，展開查看來源`}>
-    <span class:list={['badge', `badge-${evidence}`]}>{labels[evidence]}</span>
+  <summary aria-label={`${label ?? labels[evidence]}，展開查看來源`}>
+    <span class:list={['badge', `badge-${evidence}`]}>{label ?? labels[evidence]}</span>
     <span aria-hidden="true">＋</span>
   </summary>
   <div class="evidence-panel">

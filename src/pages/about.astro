@@ -1,26 +1,31 @@
 ---
 import Base from '../layouts/Base.astro';
+import SourceList from '../components/SourceList.astro';
 
-const issueUrl = 'https://github.com/SleepyShiba94/taiwan-3d-printing/issues/new/choose';
+const correctionIssue = 'https://github.com/SleepyShiba94/taiwan-3d-printing/issues/new?template=correction.yml';
+const sourceIssue = 'https://github.com/SleepyShiba94/taiwan-3d-printing/issues/new?template=source.yml';
+const registrySource = [{ url: 'https://data.gcis.nat.gov.tw/', title: '經濟部商工行政資料開放平臺', publisher: '經濟部商業發展署', accessed: new Date('2026-12-02') }];
 ---
 
-<Base title="資料方法與免責聲明" description="了解本站如何分類證據、記錄價格快照、避免推測品牌所有權，以及如何回報錯誤。" canonicalPath="/about/">
-  <div class="container page-shell prose">
+<Base title="資料方法、證據等級與更正" description="了解本站如何分類證據、判斷台灣公司品牌與製造地、記錄價格快照、自動更新及處理更正。" canonicalPath="/about/">
+  <div class="container page-shell prose-wide">
     <header class="page-head"><p class="eyebrow">方法透明</p><h1>資料方法與免責聲明</h1><p class="lead">可信，不是因為我們什麼都知道；而是因為我們清楚標示知道什麼、來源在哪裡，以及哪些仍未知。</p></header>
-    <h2>四種證據等級</h2>
-    <div class="method-grid">
-      <article class="card"><span class="badge badge-verified">已查證</span><h3>權威或獨立來源確認</h3><p>例如政府登記、官方申報、認證機構、具名可靠報導，或公司自己的法律與法人揭露。</p></article>
-      <article class="card"><span class="badge badge-claim">廠商宣稱</span><h3>來自廠商或賣家的說法</h3><p>例如商品頁標示「台灣製造」。我們會明確寫成廠商宣稱，不把行銷文案當成獨立查證。</p></article>
-      <article class="card"><span class="badge badge-community">社群回報</span><h3>來自特定貼文或使用者經驗</h3><p>必須連到具體內容，只代表該則回報，不會直接提升為普遍事實。</p></article>
+
+    <section id="evidence" class="anchor-section"><h2>四種證據等級</h2><div class="method-grid">
+      <article class="card"><span class="badge badge-verified">已查證</span><h3>權威或獨立來源確認</h3><p>例如政府登記、官方申報、認證機構、具名可靠報導，或公司的法律與法人揭露。</p></article>
+      <article class="card"><span class="badge badge-claim">廠商宣稱</span><h3>來自廠商或賣家的說法</h3><p>例如商品頁寫「台灣製造」。我們保留原始來源，但不把行銷說法當成獨立查證。</p></article>
+      <article class="card"><span class="badge badge-community">社群回報</span><h3>特定貼文或使用者經驗</h3><p>必須連到具體內容，只代表該則回報，不會直接提升為普遍事實。</p></article>
       <article class="card"><span class="badge badge-unknown">未查到可靠資料</span><h3>目前沒有足夠資料</h3><p>未知是可以接受的答案。沒有可引用來源時，我們寧可留白，也不補上推測。</p></article>
-    </div>
-    <h2>價格是快照，不是即時報價</h2>
-    <p>每筆價格都記錄金額、幣別、賣家、商品網址與日期。價格、促銷、運費與庫存會變動；本站的換算只幫助比較，不保證你現在仍能以同樣條件購買。</p>
-    <h2>不推測品牌所有權或製造地</h2>
-    <p>我們不會因價格、包裝風格、相似商品照片或電商平台刊登，就推斷品牌來自哪個國家、由誰持有或在哪裡製造。只有來源明確寫出的內容才會列入，且依來源性質標示證據等級。</p>
-    <h2>如何回報錯誤</h2>
-    <p>請使用 <a href={issueUrl}>GitHub 錯誤回報表單</a>，附上有問題的頁面、建議修正內容，以及可公開查閱的來源。我們會保留查證日期，必要時調整證據等級或改為「未查到可靠資料」。</p>
-    <h2>免責聲明</h2>
-    <p>本站提供資訊整理，不構成購買、投資、法律、安全或其他專業建議。使用設備與材料前，請閱讀並遵循製造商提供的安全文件。</p>
+    </div></section>
+
+    <section id="origin" class="anchor-section"><h2>台灣公司品牌不等於台灣製造</h2><p>本站的「台灣公司品牌」表示該品牌由在台灣登記的公司營運；能取得統一編號時，我們會用經濟部商工行政資料開放平臺交叉查核法律名稱與登記資料。這個分類說明公司主體，不直接證明產品在哪裡製造。</p><SourceList sources={registrySource} collapsed summary="公司登記查核來源" /><p>「宣稱台灣製造」表示品牌自己的頁面或商品文案如此描述，但尚未由獨立來源驗證。若有政府工廠登記、可追溯的原產地文件、第三方工廠認證或能對到批次的包裝證據，才可能提升證據等級。</p><p>我們不會從價格、包裝風格、商品外觀、相似照片或電商平台刊登推測品牌所有權、公司國籍或製造地。</p></section>
+
+    <section id="prices" class="anchor-section"><h2>價格是快照，不是即時報價</h2><p>每筆價格保留商品、重量、金額、幣別、賣家、來源網址、擷取方式與日期。頁面只把同一來源的最新紀錄拿來比較，歷史紀錄仍保留在品牌頁。價格、促銷、運費、規格選項與庫存都可能改變；本站的 NT$/kg 換算只用於比較，不構成購買推薦。</p><p>自動擷取失敗時，系統不會用舊價格建立一筆新日期的紀錄，也不會自行補猜缺少的數字。</p></section>
+
+    <section id="corrections" class="anchor-section"><h2>如何回報錯誤或補來源</h2><p>請使用 <a href={correctionIssue}>GitHub 資料更正表單</a>，附上有問題的頁面、建議修正與可公開查閱的來源。若是新增來源，可使用 <a href={sourceIssue}>來源建議表單</a>。查核後可能更新內容、調整證據等級，或在來源不足時改為「未查到可靠資料」。</p></section>
+
+    <section id="automation" class="anchor-section"><h2>自動更新與定期健檢</h2><ul><li><strong>每週：</strong>更新政府課程與可自動讀取的價格快照；失敗項目只留在執行紀錄，不補造資料。</li><li><strong>每月：</strong>檢查來源連結，並抽查台灣公司品牌的公司登記狀態與資料新鮮度。</li><li><strong>每次建置：</strong>由 schema 檢查必要欄位、來源與證據等級，並檢查站內連結。</li></ul></section>
+
+    <section class="anchor-section"><h2>免責聲明</h2><p>本站提供資訊整理，不構成購買、投資、法律、安全或其他專業建議。使用設備與材料前，請閱讀並遵循製造商的安全文件；課程、活動、門市、保固與法規狀態請以來源網站的最新公告為準。</p></section>
   </div>
 </Base>

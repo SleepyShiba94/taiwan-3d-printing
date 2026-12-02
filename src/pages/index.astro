@@ -2,27 +2,68 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import EmptyState from '../components/EmptyState.astro';
+import EvidenceBadge from '../components/EvidenceBadge.astro';
 import SearchBox from '../components/SearchBox.astro';
+import { latestPricePerSource, pricePerKg } from '../lib/catalog';
+import { countryNames, courseStatuses } from '../lib/labels';
 import { href } from '../lib/url';
 
-const events = (await getCollection('events'))
-  .filter((event) => event.data.start && event.data.start >= new Date())
+const today = new Date();
+today.setHours(0, 0, 0, 0);
+const [brands, priceRecords, eventRecords, generatedCourses, curatedCourses, printerBrands, vendors, makerspaces, communities, guides] = await Promise.all([
+  getCollection('brands'), getCollection('prices'), getCollection('events'), getCollection('generated_courses'),
+  getCollection('courses'), getCollection('printer_brands'), getCollection('vendors'), getCollection('makerspaces'),
+  getCollection('communities'), getCollection('guides'),
+]);
+
+const twBrands = brands.filter((brand) => brand.data.segment === 'tw-company').sort((a, b) => a.data.name.localeCompare(b.data.name));
+const latestPrices = latestPricePerSource(priceRecords)
+  .sort((a, b) => b.data.captured_at.getTime() - a.data.captured_at.getTime())
+  .slice(0, 5);
+const events = eventRecords
+  .filter((event) => event.data.start && event.data.start >= today)
   .sort((a, b) => (a.data.start?.getTime() ?? 0) - (b.data.start?.getTime() ?? 0))
   .slice(0, 3);
-const recentBrands = (await getCollection('brands'))
-  .sort((a, b) => b.data.last_verified.getTime() - a.data.last_verified.getTime())
-  .slice(0, 3);
+const autoGovernment = generatedCourses
+  .filter((course) => course.data.start >= today || (course.data.start <= today && course.data.end >= today))
+  .map((course) => ({
+    name: course.data.name, provider: course.data.provider, city: course.data.city, start: course.data.start,
+    url: course.data.url, status: course.data.start <= today ? 'in-progress' as const : 'upcoming' as const,
+  }));
+const curatedGovernment = curatedCourses
+  .filter((course) => course.data.kind === 'government' && ['registering', 'upcoming'].includes(course.data.status))
+  .map((course) => ({
+    name: course.data.name, provider: course.data.provider, city: course.data.city ?? '未標示', start: course.data.start,
+    url: course.data.url, status: course.data.status,
+  }));
+const governmentCourses = [...autoGovernment, ...curatedGovernment]
+  .sort((a, b) => (a.start?.getTime() ?? Infinity) - (b.start?.getTime() ?? Infinity))
+  .slice(0, 4);
+
+const sourceUrls = new Set<string>();
+const addSources = (sources: { url: string }[]) => sources.forEach((source) => sourceUrls.add(source.url));
+brands.forEach((brand) => {
+  [brand.data.company, brand.data.parent, brand.data.manufacturing, brand.data.hq_country, brand.data.materials].forEach((fact) => addSources(fact.sources));
+  brand.data.tw_channels.forEach((channel) => addSources(channel.sources));
+});
+printerBrands.forEach((brand) => {
+  addSources(brand.data.service.sources); addSources(brand.data.warranty.sources);
+  brand.data.tw_channels.forEach((channel) => addSources(channel.sources));
+});
+vendors.forEach((vendor) => addSources(vendor.data.sources));
+makerspaces.forEach((space) => { addSources(space.data.public_use.sources); if (space.data.fees) addSources(space.data.fees.sources); });
+curatedCourses.forEach((course) => addSources(course.data.sources));
+eventRecords.forEach((event) => addSources(event.data.sources));
+communities.forEach((community) => addSources(community.data.sources));
+guides.forEach((guide) => addSources(guide.data.sources));
+generatedCourses.forEach((course) => sourceUrls.add(course.data.source.url));
+priceRecords.forEach((price) => sourceUrls.add(price.data.source.url));
+
+const buildDate = new Intl.DateTimeFormat('zh-TW', { dateStyle: 'long', timeZone: 'Asia/Taipei' }).format(new Date());
 const websiteJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: '台灣 3D 列印資訊網',
-  url: new URL(href('/'), Astro.site).href,
-  inLanguage: 'zh-Hant-TW',
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: `${new URL(href('/'), Astro.site).href}?q={search_term_string}`,
-    'query-input': 'required name=search_term_string',
-  },
+  '@context': 'https://schema.org', '@type': 'WebSite', name: '台灣 3D 列印資訊網',
+  url: new URL(href('/'), Astro.site).href, inLanguage: 'zh-Hant-TW',
+  potentialAction: { '@type': 'SearchAction', target: `${new URL(href('/'), Astro.site).href}?q={search_term_string}`, 'query-input': 'required name=search_term_string' },
 };
 ---
 
@@ -31,38 +72,49 @@ const websiteJsonLd = {
   <section class="hero">
     <div class="container hero-inner">
       <p class="eyebrow">來源優先，不靠猜測</p>
-      <h1>把台灣 3D 列印資訊，整理得可以查證。</h1>
-      <p class="lead">品牌是誰的、在哪裡製造、在台灣去哪裡買與學——每一項重要資訊都標示證據等級、來源與查證日期。</p>
+      <h1>台灣 3D 列印資訊網</h1>
+      <p class="lead">查品牌與產地、比日期化價格，也找到在台灣可買、可學、可使用機器的地方。</p>
       <SearchBox />
-      <div class="hero-actions">
-        <a class="button" href={href('/filaments/')}>查線材品牌</a>
-        <a class="button secondary" href={href('/about/')}>了解資料方法</a>
-      </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="section-head"><div><p class="eyebrow">從問題開始</p><h2>你現在想找什麼？</h2></div></div>
-      <div class="card-grid">
-        <a class="card card-link" href={href('/filaments/')}><h3>這個線材品牌是誰的？</h3><p>查看公司、母公司、總部與製造地資訊，以及每個判斷的證據來源。</p></a>
-        <a class="card card-link" href={href('/prices/')}><h3>在台灣買多少錢？</h3><p>比較有日期的價格快照、每公斤換算與購買管道，不把舊價格當現價。</p></a>
-        <a class="card card-link" href={href('/learn/')}><h3>哪裡學、哪裡能用機器？</h3><p>查找在職訓練、一般課程、自造空間、活動與社群。</p></a>
-      </div>
-    </div>
-  </section>
+  <section class="section section-tight"><div class="container"><div class="card-grid entry-grid">
+    <a class="card card-link" href={href('/filaments/')}><p class="eyebrow">品牌透明度</p><h2>公司與產地</h2><p>分開查公司登記、品牌總部與製造地，不從包裝或價格猜測。</p></a>
+    <a class="card card-link" href={href('/prices/')}><p class="eyebrow">日期化快照</p><h2>價格與購買</h2><p>以 NT$/kg 比較線材價格，查看賣家、擷取方式與快照日期。</p></a>
+    <a class="card card-link" href={href('/learn/')}><p class="eyebrow">在台灣動手做</p><h2>課程與資源</h2><p>找政府補助課程、自造空間、活動與可交流的社群。</p></a>
+  </div></div></section>
 
-  <section class="section">
-    <div class="container">
-      <div class="section-head"><h2>近期活動</h2><a href={href('/events/')}>查看全部活動</a></div>
-      {events.length ? <div class="card-grid">{events.map((event) => <article class="card"><p class="meta">{event.data.start?.toLocaleDateString('zh-TW')} · {event.data.city}</p><h3><a href={event.data.url}>{event.data.name}</a></h3><p>{event.data.venue}</p></article>)}</div> : <EmptyState title="暫無已查證的近期活動" />}
-    </div>
-  </section>
+  <section class="section"><div class="container">
+    <div class="section-head"><div><p class="eyebrow">先辨識公司，再看產地</p><h2>台灣公司線材品牌</h2></div><a href={href('/filaments/')}>查看全部品牌</a></div>
+    {twBrands.length ? <div class="card-grid compact-grid">{twBrands.map((brand) => <article class="card">
+      <h3><a href={href(`/filaments/${brand.id}/`)}>{brand.data.name}</a>{brand.data.name_zh && <small class="secondary-name">{brand.data.name_zh}</small>}</h3>
+      <p class="meta">製造地：{countryNames(brand.data.manufacturing.value)}</p>
+      <EvidenceBadge evidence={brand.data.manufacturing.evidence} sources={brand.data.manufacturing.sources} note={brand.data.manufacturing.note} />
+    </article>)}</div> : <EmptyState />}
+  </div></section>
 
-  <section class="section">
-    <div class="container">
-      <div class="section-head"><h2>最近查證的品牌</h2><a href={href('/filaments/')}>查看品牌目錄</a></div>
-      {recentBrands.length ? <div class="card-grid">{recentBrands.map((brand) => <a class="card card-link" href={href(`/filaments/${brand.id}/`)}><p class="meta">查證：{brand.data.last_verified.toLocaleDateString('zh-TW')}</p><h3>{brand.data.name_zh ?? brand.data.name}</h3><p>{brand.data.summary}</p></a>)}</div> : <EmptyState title="品牌資料正在逐筆查證" />}
-    </div>
-  </section>
+  <section class="section"><div class="container">
+    <div class="section-head"><div><p class="eyebrow">同重量比較</p><h2>最新價格快照</h2></div><a href={href('/prices/')}>查看價格表</a></div>
+    {latestPrices.length ? <div class="card-grid compact-grid">{latestPrices.map((price) => <article class="card">
+      <p class="meta">{price.data.captured_at.toLocaleDateString('zh-TW')} · {price.data.seller}</p>
+      <h3><a href={price.data.url}>{price.data.product}</a></h3>
+      <p class="price">NT$ {pricePerKg(price.data.price_twd, price.data.weight_g).toLocaleString('zh-TW')}<small>／kg</small></p>
+    </article>)}</div> : <EmptyState title="尚無價格快照" />}
+  </div></section>
+
+  <section class="section"><div class="container">
+    <div class="section-head"><div><p class="eyebrow">出發前再確認官網</p><h2>即將舉辦的活動</h2></div><a href={href('/events/')}>查看全部活動</a></div>
+    {events.length ? <div class="card-grid">{events.map((event) => <article class="card"><p class="meta">{event.data.start?.toLocaleDateString('zh-TW')} · {event.data.city}</p><h3><a href={event.data.url}>{event.data.name}</a></h3><p>{event.data.venue}</p></article>)}</div> : <EmptyState title="暫無已公告日期的近期活動" />}
+  </div></section>
+
+  <section class="section"><div class="container">
+    <div class="section-head"><div><p class="eyebrow">自動資料加人工查證</p><h2>近期政府補助課程</h2></div><a href={href('/learn/')}>了解補助與課程</a></div>
+    {governmentCourses.length ? <div class="card-grid">{governmentCourses.map((course) => <article class="card"><p class="meta"><span class="status-text">{courseStatuses[course.status]}</span> · {course.start?.toLocaleDateString('zh-TW') ?? '日期見官網'} · {course.city}</p><h3><a href={course.url}>{course.name}</a></h3><p>{course.provider}</p></article>)}</div> : <EmptyState title="目前沒有符合條件的近期政府課程" />}
+  </div></section>
+
+  <section class="stats-strip" aria-label="資料統計"><div class="container stats-grid">
+    <div><strong>{brands.length}</strong><span>個線材品牌</span></div>
+    <div><strong>{sourceUrls.size}</strong><span>個不重複來源</span></div>
+    <div><strong>{buildDate}</strong><span>本站建置日期</span></div>
+  </div></section>
 </Base>

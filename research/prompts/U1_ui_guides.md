@@ -1,0 +1,34 @@
+Read AGENTS.md, docs/SPEC.md, src/content.config.ts and skim src/data/*.yaml first. Data and schemas are DONE and reviewed by the Tech Lead — DO NOT change src/data/**, src/content.config.ts, src/lib/evidence.ts, scripts/**, .github/**. You own src/pages/**, src/components/**, src/layouts/**, src/styles/**, src/content/guides/**, tests/*.test.ts (not tests/scripts).
+
+Local Node is 22.18 but Astro needs >=22.23.4. Verify with:
+  npm.cmd --cache .npm-cache exec --yes --package=node@22.23.4 -- node "C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js" run verify
+
+Be efficient: make focused edits, avoid rewriting files needlessly.
+
+## 1. Pages (use the current schema exactly)
+- Shared: add `src/lib/labels.ts` with zh-TW labels: channel kinds (official-store 官方商店, brand-listed-reseller 原廠名單列出的經銷商, seller-claimed-agent 店家自稱代理, retailer 零售通路, platform 電商平台刊登) each with a one-line explanation; makerspace access (bookable 可預約／租用機台, certification 需完成認證或申請, workshops 僅限課程與活動, restricted 主要供校內或學校, contact 規則未公告，請先聯絡); course status (registering 報名中, upcoming 即將開課, in-progress 進行中, ended 已結束, cancelled 已停開, available 隨時可上, unknown 請見官網); vendor kinds (printers 列印機, filament 線材, parts 零件, electronics 電子, extrusion 鋁擠型, hardware 五金／磁鐵, dryer 烘乾設備, repair 維修); country names via Intl.DisplayNames('zh-TW'). Use these everywhere instead of raw enum values.
+- Homepage: hero (kicker + H1「台灣 3D 列印資訊網」+ one-line value prop; `word-break: keep-all` on CJK headings; compact height), search, 3 entry cards, then: (a) 台灣公司線材品牌 list (segment tw-company) with manufacturing badge; (b) 最新價格快照: latest record per source_id from `prices`, show NT$/kg + date + seller, link /prices/; (c) 即將舉辦的活動: next 3 events with start >= build date; (d) 近期政府補助課程: next 4 from generated_courses (start >= today, or in progress) + curated courses with kind government and status registering/upcoming; (e) 資料統計 strip: brand count, total source count across collections, build date.
+- /filaments/: filters: 品牌分類 (台灣公司品牌/國際品牌), 材質 (from materials.value), 製造地資料 (宣稱台灣製造 = manufacturing.value includes TW; 有產地資料 = evidence verified|claim; 未查到 = unknown). Card shows segment, name (name_zh in smaller text if exists), summary, manufacturing badge + countries, materials chips. Callout linking /about/#origin explaining 台灣公司品牌 ≠ 台灣製造.
+- /filaments/[id]/: title should be `${name}${name_zh ? `（${name_zh}）` : ''}`; facts table: 公司（法律名稱、登記地、統一編號/登記號）, 母公司／所有權, 製造地, 總部／公司所在地, 材料 — each with EvidenceBadge (note + sources incl. quote shown as blockquote, publisher, 查證日期). Channels grouped by kind with the kind explanation and channel.note. Price history table for that brand (all records sorted by date desc, NT$/kg). "回報錯誤" link: https://github.com/SleepyShiba94/taiwan-3d-printing/issues/new?template=correction.yml&title=%5B%E8%B3%87%E6%96%99%E6%9B%B4%E6%AD%A3%5D%20<urlencoded name>.
+- /prices/: latest snapshot per product (table → cards on mobile), columns 商品, 品牌 (link), 賣家, 價格, NT$/kg, 快照日期, 取得方式 (自動擷取/人工); sorted by NT$/kg; explanation box: snapshots, weekly auto update, failed fetches are not filled in, not an endorsement; link to /about/#prices. Show price change vs previous record if any.
+- /printers/: card per brand: channels grouped by kind with notes + sources (SourceList collapsed), 維修服務 and 保固 facts with badges, official_support_url link. Section "送修前檢查清單": 1) 保固內先找原購買通路，保留發票、序號、錯誤影片與切片檔 2) 「代理」不等於原廠授權維修，以品牌官網名單或書面回覆為準 3) 過保再比較獨立維修店，先取得書面檢測費、零件與運費報價 — cite Flashforge after-sales policy, Prusa resellers, ELEGOO resellers (URLs in src/data/printer-brands.yaml).
+- /buy/: vendors with filter chips by kind and a city select; card: name, kinds chips, city/address, physical store badge, notes, repair_claim (labelled 店家宣稱的維修服務), sources collapsed. Section 跨境購買須知 (customs NT$2,000 完稅價格門檻、每半年度第 7 次起不適用低價免稅、BSMI 商品檢驗、NCC 無線) — summarise from research/C_parts_suppliers.md §3–4 with those official sources.
+- /makerspaces/: group by region (北部: 基隆市 臺北市 新北市 桃園市 新竹市 新竹縣 宜蘭縣; 中部: 苗栗縣 臺中市 彰化縣 南投縣 雲林縣; 南部: 嘉義市 嘉義縣 臺南市 高雄市 屏東縣; 東部與離島: 花蓮縣 臺東縣 澎湖縣 金門縣 連江縣), access badge + explanation, public_use with EvidenceBadge, fees, address with Google Maps link https://www.google.com/maps/search/?api=1&query=<encodeURIComponent(name + ' ' + address)>. Filter by access. Note: 「有 3D 印表機」不等於可隨到隨印.
+- /learn/: subsidy explainer (keep existing, verify it still renders), then 政府補助課程（自動更新）: generated_courses grouped 進行中/即將開課, show program, provider, city, hours, fee (fee_twd 總訓練費; for 產業人才投資方案 show 一般身分估計自付 20% = round(fee*0.2); for 分署自辦 show student_fee_twd as 學員負擔), course_code with note 「明細頁請至官方查詢頁以課程代碼搜尋」, link url. Then curated courses grouped by status (registering/upcoming/in-progress first; ended/cancelled inside <details> 「過往課程（費用參考）」). Then 如何找最新課程 steps (from research/B_resources.md §1.3).
+- /events/: upcoming sorted by start, then 未公布日期 group; relevance badge 核心/相關; notes; Event JSON-LD for dated events.
+- /community/: cards with platform, focus, evidence badge (community 社群經營 / claim 業者經營).
+- /about/: anchors #evidence #origin #prices #corrections #automation. Explain the 4 evidence levels; 「台灣公司品牌」= company registered in Taiwan (we cross-check 統一編號 with 經濟部商工行政資料開放平臺), 「宣稱台灣製造」 is the brand's own claim not independently verified; we never infer ownership/origin from price, packaging or appearance; prices are snapshots; automation schedule (weekly courses/prices, monthly link + company registry audit); how to report errors (GitHub issue templates).
+
+## 2. Guides (src/content/guides/*.md) — 4 guides, 700–1200 zh-TW characters each, grounded ONLY in research/*.md and src/data (cite sources in frontmatter `sources`, with accessed 2026-12-02; `updated: 2026-12-02`):
+- origin-check.md 「如何判斷線材品牌的公司與產地」— 公司登記 vs 製造地 vs 品牌總部; 統一編號 查詢; why 「Designed in Taiwan」≠ 製造; what evidence would upgrade a claim; examples from our data (SpiderMaker registry address in 平鎮 matches its claim but is not proof; QTS case; eSUN certificate now 404).
+- cross-border-buying.md 「跨境購買列印機與零件：關稅、商品檢驗與 NCC」
+- subsidized-courses.md 「產投補助 3D 列印課程：怎麼找、怎麼報名、實付多少」
+- repair-warranty.md 「送修與保固：原廠名單經銷商、店家自稱代理與獨立維修」
+Guide pages: Article JSON-LD, sources list at bottom, related links.
+
+## 3. Quality
+- Mobile-first; tables become stacked cards under 640px; `overflow-wrap:anywhere` for long names/URLs. NOTE: headless Chrome screenshots at --window-size below ~526px are misleading; to check mobile, use an iframe of width 390px.
+- Light theme default with dark via prefers-color-scheme; AA contrast; visible focus; filters are buttons/selects with labels and an aria-live result count; everything works without JS (all items shown).
+- Unique title/description per page; JSON-LD as specified; `npm run verify` must pass.
+- Add vitest tests for src/lib/labels.ts helpers and any new pure helpers (e.g. latest-price-per-source, NT$/kg, region grouping).
+Report: what changed per page, verify output.

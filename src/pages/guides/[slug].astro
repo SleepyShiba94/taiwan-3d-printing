@@ -11,6 +11,13 @@ export async function getStaticPaths() {
 
 const { guide } = Astro.props;
 const { Content } = await render(guide);
+const relatedBySlug: Record<string, { label: string; path: string }[]> = {
+  'origin-check': [{ label: '查看線材品牌查證', path: '/filaments/' }, { label: '了解證據與產地方法', path: '/about/#origin' }],
+  'cross-border-buying': [{ label: '查看零件與設備採購通路', path: '/buy/' }, { label: '查看印表機售後資訊', path: '/printers/' }],
+  'subsidized-courses': [{ label: '查看目前課程清單', path: '/learn/' }, { label: '尋找可使用設備的自造空間', path: '/makerspaces/' }],
+  'repair-warranty': [{ label: '查看品牌通路與保固', path: '/printers/' }, { label: '查看維修與零件商家', path: '/buy/' }],
+};
+const related = relatedBySlug[guide.id] ?? [{ label: '回到指南目錄', path: '/guides/' }];
 const articleJsonLd = {
   '@context': 'https://schema.org', '@type': 'Article', headline: guide.data.title,
   description: guide.data.description, dateModified: guide.data.updated.toISOString(),
@@ -21,5 +28,5 @@ const articleJsonLd = {
 
 <Base title={guide.data.title} description={guide.data.description} canonicalPath={`/guides/${guide.id}/`} ogType="article">
   <script slot="jsonld" type="application/ld+json" set:html={JSON.stringify(articleJsonLd)} />
-  <article class="container page-shell prose"><header class="page-head"><p class="eyebrow">指南</p><h1>{guide.data.title}</h1><p class="lead">{guide.data.description}</p><p class="meta">更新：{guide.data.updated.toLocaleDateString('zh-TW')}</p></header><Content /><section class="section"><h2>參考來源</h2><SourceList sources={guide.data.sources} /></section></article>
+  <article class="container page-shell prose"><header class="page-head"><p class="eyebrow">指南</p><h1>{guide.data.title}</h1><p class="lead">{guide.data.description}</p><p class="meta">更新：{guide.data.updated.toLocaleDateString('zh-TW')}</p></header><Content /><section class="section"><h2>參考來源</h2><SourceList sources={guide.data.sources} /></section><section class="related-links" aria-labelledby="related-title"><h2 id="related-title">相關連結</h2><ul>{related.map((item) => <li><a href={href(item.path)}>{item.label}</a></li>)}</ul></section></article>
 </Base>

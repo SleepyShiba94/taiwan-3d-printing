@@ -2,12 +2,12 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import EmptyState from '../components/EmptyState.astro';
-import SourceList from '../components/SourceList.astro';
+import EvidenceBadge from '../components/EvidenceBadge.astro';
 
-const communities = await getCollection('communities');
+const communities = (await getCollection('communities')).sort((a, b) => a.data.platform.localeCompare(b.data.platform));
 ---
 
-<Base title="3D 列印社群" description="查找台灣 3D 列印相關社群、論壇與頻道，了解各社群平台及討論主題。" canonicalPath="/community/">
-  <div class="container page-shell"><header class="page-head"><p class="eyebrow">交流與提問</p><h1>3D 列印社群</h1><p class="lead">社群內容代表個別成員經驗，不等於已查證事實。涉及安全、設備規格或商業資訊時，請再回到原廠或權威來源確認。</p></header>
-  {communities.length ? <div class="card-grid">{communities.map((community) => <article class="card"><p class="meta">{community.data.platform}</p><h2><a href={community.data.url}>{community.data.name}</a></h2><p>{community.data.focus}</p><SourceList sources={community.data.sources} /></article>)}</div> : <EmptyState title="社群清單正在查證" />}</div>
+<Base title="台灣 3D 列印社群與頻道" description="查找台灣 3D 列印相關社群、論壇與頻道，分辨社群經營和業者經營的內容。" canonicalPath="/community/">
+  <div class="container page-shell"><header class="page-head"><p class="eyebrow">交流與提問</p><h1>3D 列印社群與頻道</h1><p class="lead">社群經驗不等於已查證事實。涉及設備安全、規格、授權或產地時，請回原廠或權威來源確認。</p></header>
+  {communities.length ? <div class="card-grid">{communities.map((community) => <article class="card"><p class="meta">{community.data.platform}</p><h2><a href={community.data.url}>{community.data.name}</a></h2><p>{community.data.focus}</p><EvidenceBadge evidence={community.data.evidence} sources={community.data.sources} label={community.data.evidence === 'community' ? '社群經營' : '業者經營'} /></article>)}</div> : <EmptyState title="社群清單正在查證" />}</div>
 </Base>

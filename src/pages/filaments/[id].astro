@@ -3,6 +3,9 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import FactRow from '../../components/FactRow.astro';
 import EmptyState from '../../components/EmptyState.astro';
+import SourceList from '../../components/SourceList.astro';
+import { pricePerKg } from '../../lib/catalog';
+import { channelKinds, countryName, countryNames } from '../../lib/labels';
 import { href } from '../../lib/url';
 
 export async function getStaticPaths() {
@@ -11,33 +14,45 @@ export async function getStaticPaths() {
 }
 
 const { brand } = Astro.props;
-const prices = (await getCollection('prices')).filter((price) => price.data.brand_id === brand.id);
-const countryNames = new Intl.DisplayNames(['zh-TW'], { type: 'region' });
-const countries = (codes: string[] | null) => codes?.map((code) => countryNames.of(code) ?? code).join('、') ?? undefined;
+const prices = (await getCollection('prices'))
+  .filter((price) => price.data.brand_id === brand.id)
+  .sort((a, b) => b.data.captured_at.getTime() - a.data.captured_at.getTime());
 const company = brand.data.company.value;
-const kindLabel = { 'official-store': '官方商店', 'brand-listed-reseller': '原廠名單列出的經銷商', 'seller-claimed-agent': '店家自稱代理', retailer: '零售通路', platform: '電商平台刊登' } as const;
+const title = `${brand.data.name}${brand.data.name_zh ? `（${brand.data.name_zh}）` : ''}`;
+const groupedChannels = Object.entries(channelKinds).map(([kind, info]) => ({
+  kind: kind as keyof typeof channelKinds, info, channels: brand.data.tw_channels.filter((channel) => channel.kind === kind),
+})).filter((group) => group.channels.length);
+const correctionUrl = `https://github.com/SleepyShiba94/taiwan-3d-printing/issues/new?template=correction.yml&title=${encodeURIComponent(`[資料更正] ${brand.data.name}`)}`;
 const datasetJsonLd = {
-  '@context': 'https://schema.org', '@type': 'Dataset',
-  name: `${brand.data.name} 品牌查證資料`, description: brand.data.summary,
-  url: new URL(href(`/filaments/${brand.id}/`), Astro.site).href,
-  dateModified: brand.data.last_verified.toISOString(),
+  '@context': 'https://schema.org', '@type': 'Dataset', name: `${brand.data.name} 品牌查證資料`, description: brand.data.summary,
+  url: new URL(href(`/filaments/${brand.id}/`), Astro.site).href, dateModified: brand.data.last_verified.toISOString(),
   creator: { '@type': 'Organization', name: '台灣 3D 列印資訊網' },
   distribution: brand.data.company.sources.map((source) => ({ '@type': 'DataDownload', contentUrl: source.url, name: source.title })),
 };
 ---
 
-<Base title={brand.data.name_zh ?? brand.data.name} description={brand.data.summary} canonicalPath={`/filaments/${brand.id}/`}>
+<Base title={title} description={brand.data.summary} canonicalPath={`/filaments/${brand.id}/`}>
   <script slot="jsonld" type="application/ld+json" set:html={JSON.stringify(datasetJsonLd)} />
   <div class="container page-shell">
-    <header class="page-head"><p class="eyebrow">線材品牌查證</p><h1>{brand.data.name_zh ?? brand.data.name}</h1><p class="lead">{brand.data.summary}</p><p class="meta">最後查證：{brand.data.last_verified.toLocaleDateString('zh-TW')}</p></header>
-    <section><h2>品牌事實</h2><dl class="fact-list">
-      <FactRow label="公司" fact={brand.data.company} display={company ? `${company.legal_name}（${company.location}）${company.registry_id ? `，登記編號 ${company.registry_id}` : ''}` : undefined} />
-      <FactRow label="母公司／持有人" fact={brand.data.parent} />
-      <FactRow label="製造國家或地區" fact={brand.data.manufacturing} display={countries(brand.data.manufacturing.value)} />
+    <header class="page-head"><p class="eyebrow">線材品牌查證</p><h1>{title}</h1><p class="lead">{brand.data.summary}</p><p class="meta">最後查證：{brand.data.last_verified.toLocaleDateString('zh-TW')}</p></header>
+    <section aria-labelledby="facts-title"><h2 id="facts-title">品牌事實</h2><dl class="fact-list">
+      <FactRow label="公司（法律名稱、登記地、統一編號／登記號）" fact={brand.data.company} display={company ? `${company.legal_name}｜${company.location}${company.registry_id ? `｜${company.registry_id}` : ''}` : undefined} />
+      <FactRow label="母公司／所有權" fact={brand.data.parent} />
+      <FactRow label="製造地" fact={brand.data.manufacturing} display={countryNames(brand.data.manufacturing.value)} />
+      <FactRow label="總部／公司所在地" fact={brand.data.hq_country} display={brand.data.hq_country.value ? countryName(brand.data.hq_country.value) : undefined} />
       <FactRow label="材料" fact={brand.data.materials} display={brand.data.materials.value?.join('、')} />
-      <FactRow label="總部國家或地區" fact={brand.data.hq_country} display={brand.data.hq_country.value ? countryNames.of(brand.data.hq_country.value) : undefined} />
     </dl></section>
-    <section class="section"><h2>台灣購買管道</h2>{brand.data.tw_channels.length ? <div class="card-grid">{brand.data.tw_channels.map((channel) => <article class="card"><p class="meta">{kindLabel[channel.kind]}</p><h3><a href={channel.url}>{channel.name}</a></h3>{channel.note && <p>{channel.note}</p>}</article>)}</div> : <EmptyState title="尚無已整理的台灣購買管道" />}</section>
-    <section class="section"><h2>價格快照</h2>{prices.length ? <div class="table-wrap"><table><thead><tr><th>商品</th><th>賣家</th><th>價格</th><th>快照日期</th></tr></thead><tbody>{prices.map((price) => <tr><td><a href={price.data.url}>{price.data.product}</a></td><td>{price.data.seller}</td><td>NT$ {price.data.price_twd.toLocaleString('zh-TW')}</td><td>{price.data.captured_at.toLocaleDateString('zh-TW')}</td></tr>)}</tbody></table></div> : <EmptyState title="尚無價格快照" />}</section>
+
+    <section class="section"><h2>台灣購買管道</h2>{groupedChannels.length ? <div class="channel-groups">{groupedChannels.map((group) => <section class="channel-group">
+      <div class="subsection-head"><h3>{group.info.label}</h3><p>{group.info.explanation}</p></div>
+      <div class="card-grid">{group.channels.map((channel) => <article class="card"><h4><a href={channel.url}>{channel.name}</a></h4>{channel.note && <p>{channel.note}</p>}<SourceList sources={channel.sources} collapsed /></article>)}</div>
+    </section>)}</div> : <EmptyState title="尚無已整理的台灣購買管道" />}</section>
+
+    <section class="section"><h2>價格歷史</h2>{prices.length ? <div class="table-wrap"><table class="responsive-table"><thead><tr><th>商品</th><th>賣家</th><th>價格</th><th>NT$/kg</th><th>快照日期</th></tr></thead><tbody>{prices.map((price) => <tr>
+      <td data-label="商品"><a href={price.data.url}>{price.data.product}</a></td><td data-label="賣家">{price.data.seller}</td>
+      <td data-label="價格">NT$ {price.data.price_twd.toLocaleString('zh-TW')}</td><td data-label="NT$/kg">NT$ {pricePerKg(price.data.price_twd, price.data.weight_g).toLocaleString('zh-TW')}</td>
+      <td data-label="快照日期">{price.data.captured_at.toLocaleDateString('zh-TW')}</td>
+    </tr>)}</tbody></table></div> : <EmptyState title="尚無價格快照" />}</section>
+    <p class="correction-link"><a href={correctionUrl} rel="noopener noreferrer">回報錯誤</a></p>
   </div>
 </Base>

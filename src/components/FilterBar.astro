@@ -1,6 +1,6 @@
 ---
 interface FilterOption { value: string; label: string }
-interface FilterDefinition { name: string; label: string; options: FilterOption[] }
+interface FilterDefinition { name: string; label: string; options: FilterOption[]; control?: 'select' | 'chips' }
 interface Props {
   filters?: FilterDefinition[];
   searchLabel?: string;
@@ -15,7 +15,15 @@ const { filters = [], searchLabel = '搜尋名稱或關鍵字' } = Astro.props;
       {searchLabel}
       <input type="search" data-filter-search placeholder="輸入關鍵字" autocomplete="off" />
     </label>
-    {filters.map((filter) => (
+    {filters.map((filter) => filter.control === 'chips' ? (
+      <fieldset class="filter-fieldset" data-filter-buttons={filter.name}>
+        <legend>{filter.label}</legend>
+        <div class="filter-chips">
+          <button type="button" class="filter-chip is-active" data-filter-button="" aria-pressed="true">全部</button>
+          {filter.options.map((option) => <button type="button" class="filter-chip" data-filter-button={option.value} aria-pressed="false">{option.label}</button>)}
+        </div>
+      </fieldset>
+    ) : (
       <label class="field">
         {filter.label}
         <select data-filter-select={filter.name}>
@@ -34,6 +42,7 @@ const { filters = [], searchLabel = '搜尋名稱或關鍵字' } = Astro.props;
     connectedCallback() {
       const search = this.querySelector<HTMLInputElement>('[data-filter-search]');
       const selects = [...this.querySelectorAll<HTMLSelectElement>('[data-filter-select]')];
+      const buttonGroups = [...this.querySelectorAll<HTMLElement>('[data-filter-buttons]')];
       const cards = [...this.querySelectorAll<HTMLElement>('[data-filter-card]')];
       const count = this.querySelector<HTMLElement>('[data-filter-count]');
 
@@ -47,7 +56,13 @@ const { filters = [], searchLabel = '搜尋名稱或關鍵字' } = Astro.props;
             const key = select.dataset.filterSelect ?? '';
             return (card.dataset[key] ?? '').split(',').includes(select.value);
           });
-          card.hidden = !(matchesText && matchesSelects);
+          const matchesButtons = buttonGroups.every((group) => {
+            const active = group.querySelector<HTMLButtonElement>('[data-filter-button][aria-pressed="true"]');
+            const value = active?.dataset.filterButton ?? '';
+            const key = group.dataset.filterButtons ?? '';
+            return !value || (card.dataset[key] ?? '').split(',').includes(value);
+          });
+          card.hidden = !(matchesText && matchesSelects && matchesButtons);
           if (!card.hidden) visible += 1;
         }
         if (count) count.textContent = cards.length ? `顯示 ${visible} 筆，共 ${cards.length} 筆` : '';
@@ -55,6 +70,16 @@ const { filters = [], searchLabel = '搜尋名稱或關鍵字' } = Astro.props;
 
       search?.addEventListener('input', update);
       selects.forEach((select) => select.addEventListener('change', update));
+      buttonGroups.forEach((group) => group.addEventListener('click', (event) => {
+        const button = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-filter-button]');
+        if (!button) return;
+        group.querySelectorAll<HTMLButtonElement>('[data-filter-button]').forEach((item) => {
+          const active = item === button;
+          item.setAttribute('aria-pressed', String(active));
+          item.classList.toggle('is-active', active);
+        });
+        update();
+      }));
       update();
     }
   }

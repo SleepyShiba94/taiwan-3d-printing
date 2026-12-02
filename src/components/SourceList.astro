@@ -3,19 +3,37 @@ import type { SourceValue } from '../lib/evidence';
 
 interface Props {
   sources: SourceValue[];
+  collapsed?: boolean;
+  summary?: string;
 }
 
-const { sources } = Astro.props;
+const { sources, collapsed = false, summary = '查看來源' } = Astro.props;
 const formatDate = (date: Date) => new Intl.DateTimeFormat('zh-TW', { dateStyle: 'medium' }).format(date);
 ---
 
-{sources.length > 0 && (
+{sources.length > 0 && !collapsed && (
   <ul class="source-list">
     {sources.map((source) => (
       <li>
         <a href={source.url} rel="noopener noreferrer">{source.title}</a>
         <small>{source.publisher ? `${source.publisher} · ` : ''}查證日期：{formatDate(source.accessed)}</small>
+        {source.quote && <blockquote>{source.quote}</blockquote>}
       </li>
     ))}
   </ul>
+)}
+
+{sources.length > 0 && collapsed && (
+  <details class="source-details">
+    <summary>{summary}（{sources.length}）</summary>
+    <ul class="source-list">
+      {sources.map((source) => (
+        <li>
+          <a href={source.url} rel="noopener noreferrer">{source.title}</a>
+          <small>{source.publisher ? `${source.publisher} · ` : ''}查證日期：{formatDate(source.accessed)}</small>
+          {source.quote && <blockquote>{source.quote}</blockquote>}
+        </li>
+      ))}
+    </ul>
+  </details>
 )}

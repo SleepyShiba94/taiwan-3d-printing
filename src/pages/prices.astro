@@ -2,14 +2,34 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import EmptyState from '../components/EmptyState.astro';
+import { latestPricePerSource, previousPrice, pricePerKg } from '../lib/catalog';
+import { href } from '../lib/url';
 
-const prices = (await getCollection('prices')).sort((a, b) => b.data.captured_at.getTime() - a.data.captured_at.getTime());
+const [records, brands] = await Promise.all([getCollection('prices'), getCollection('brands')]);
+const brandMap = new Map(brands.map((brand) => [brand.id, brand.data.name]));
+const prices = latestPricePerSource(records).sort((a, b) => pricePerKg(a.data.price_twd, a.data.weight_g) - pricePerKg(b.data.price_twd, b.data.weight_g));
+const methodLabel = (method: string) => method === 'manual' ? '人工' : '自動擷取';
+const changeLabel = (price: typeof prices[number]) => {
+  const previous = previousPrice(price, records);
+  if (!previous) return '首次紀錄';
+  const change = pricePerKg(price.data.price_twd, price.data.weight_g) - pricePerKg(previous.data.price_twd, previous.data.weight_g);
+  if (change === 0) return '與前次相同';
+  return `較前次${change > 0 ? '增加' : '減少'} NT$ ${Math.abs(change).toLocaleString('zh-TW')}/kg`;
+};
 ---
 
-<Base title="線材價格快照" description="比較台灣 FDM 線材的日期化價格快照與每公斤換算；價格不代表即時售價。" canonicalPath="/prices/">
+<Base title="線材價格快照與每公斤比較" description="比較台灣 FDM 線材最新價格快照、每公斤換算、賣家、擷取方式與前次變化。" canonicalPath="/prices/">
   <div class="container page-shell">
-    <header class="page-head"><p class="eyebrow">日期化價格</p><h1>線材價格快照</h1><p class="lead">價格會變動。每筆資料都保留賣家、商品重量、來源連結與擷取日期，方便你判斷資訊是否仍有參考價值。</p></header>
-    <p class="notice">表中金額是特定日期的快照，不保證目前售價或庫存；請在購買前回到賣家頁面確認。</p>
-    {prices.length ? <div class="table-wrap"><table><thead><tr><th>商品</th><th>材質</th><th>賣家</th><th>快照價格</th><th>換算 NT$/kg</th><th>日期</th></tr></thead><tbody>{prices.map((price) => <tr><td><a href={price.data.url}>{price.data.product}</a></td><td>{price.data.material}</td><td>{price.data.seller}</td><td>NT$ {price.data.price_twd.toLocaleString('zh-TW')}</td><td>NT$ {Math.round(price.data.price_twd / price.data.weight_g * 1000).toLocaleString('zh-TW')}</td><td>{price.data.captured_at.toLocaleDateString('zh-TW')}</td></tr>)}</tbody></table></div> : <EmptyState title="尚無通過驗證的價格快照" />}
+    <header class="page-head"><p class="eyebrow">日期化價格</p><h1>線材價格快照</h1><p class="lead">每個商品只顯示最新一筆紀錄，並以 NT$/kg 排序；日期與前次變化能幫助你判斷資料是否仍有參考價值。</p></header>
+    <aside class="notice prose-compact"><strong>怎麼讀這張表？</strong><p>這些是特定日期的價格快照，不是即時報價或購買推薦。系統每週嘗試自動更新；擷取失敗時不會拿舊值補成新日期。購買前仍應回賣家頁確認價格、規格、運費與庫存。<a href={href('/about/#prices')}>了解價格資料方法</a>。</p></aside>
+    {prices.length ? <div class="table-wrap"><table class="responsive-table price-table"><thead><tr><th>商品</th><th>品牌</th><th>賣家</th><th>價格</th><th>NT$/kg</th><th>快照日期</th><th>取得方式</th></tr></thead><tbody>{prices.map((price) => <tr>
+      <td data-label="商品"><a href={price.data.url}>{price.data.product}</a></td>
+      <td data-label="品牌"><a href={href(`/filaments/${price.data.brand_id}/`)}>{brandMap.get(price.data.brand_id) ?? price.data.brand_id}</a></td>
+      <td data-label="賣家">{price.data.seller}</td>
+      <td data-label="價格">NT$ {price.data.price_twd.toLocaleString('zh-TW')}</td>
+      <td data-label="NT$/kg"><strong>NT$ {pricePerKg(price.data.price_twd, price.data.weight_g).toLocaleString('zh-TW')}</strong><small class="table-note">{changeLabel(price)}</small></td>
+      <td data-label="快照日期">{price.data.captured_at.toLocaleDateString('zh-TW')}</td>
+      <td data-label="取得方式">{methodLabel(price.data.method)}</td>
+    </tr>)}</tbody></table></div> : <EmptyState title="尚無通過驗證的價格快照" />}
   </div>
 </Base>

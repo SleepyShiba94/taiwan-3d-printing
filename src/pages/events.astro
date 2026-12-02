@@ -2,19 +2,19 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import EmptyState from '../components/EmptyState.astro';
+import SourceList from '../components/SourceList.astro';
 
-const events = (await getCollection('events')).sort((a, b) => (a.data.start?.getTime() ?? Infinity) - (b.data.start?.getTime() ?? Infinity));
-const eventJsonLd = events.map((event) => ({
-  '@context': 'https://schema.org', '@type': 'Event', name: event.data.name,
-  ...(event.data.start ? { startDate: event.data.start.toISOString() } : {}),
-  ...(event.data.end ? { endDate: event.data.end.toISOString() } : {}),
-  location: { '@type': 'Place', name: event.data.venue, address: event.data.city },
-  organizer: { '@type': 'Organization', name: event.data.organizer }, url: event.data.url,
-}));
+const today = new Date(); today.setHours(0, 0, 0, 0);
+const events = await getCollection('events');
+const upcoming = events.filter((event) => event.data.start && event.data.start >= today).sort((a, b) => a.data.start!.getTime() - b.data.start!.getTime());
+const undated = events.filter((event) => !event.data.start).sort((a, b) => (a.data.typical_month ?? 99) - (b.data.typical_month ?? 99));
+const relevanceLabel = { core: '核心', related: '相關' } as const;
+const eventJsonLd = upcoming.map((event) => ({ '@context': 'https://schema.org', '@type': 'Event', name: event.data.name, startDate: event.data.start!.toISOString(), ...(event.data.end ? { endDate: event.data.end.toISOString() } : {}), location: { '@type': 'Place', name: event.data.venue, address: event.data.city }, organizer: { '@type': 'Organization', name: event.data.organizer }, url: event.data.url }));
 ---
 
-<Base title="活動與展覽" description="查看台灣 3D 列印、積層製造與自造相關活動、展覽及固定月份資訊。" canonicalPath="/events/">
+<Base title="台灣 3D 列印活動與展覽" description="查看台灣 3D 列印、積層製造與自造相關的近期活動、展覽及尚未公布日期的年度活動。" canonicalPath="/events/">
   <script slot="jsonld" type="application/ld+json" set:html={JSON.stringify(eventJsonLd)} />
-  <div class="container page-shell"><header class="page-head"><p class="eyebrow">見面與交流</p><h1>活動與展覽</h1><p class="lead">活動日期與場地可能異動。本站保留來源與查證日期，出發前仍請查看主辦單位最新公告。</p></header>
-  {events.length ? <div class="card-grid">{events.map((event) => <article class="card"><p class="meta">{event.data.start ? event.data.start.toLocaleDateString('zh-TW') : event.data.typical_month ? `通常在 ${event.data.typical_month} 月` : '日期待確認'} · {event.data.city}</p><h2><a href={event.data.url}>{event.data.name}</a></h2><p>{event.data.organizer} · {event.data.venue}</p></article>)}</div> : <EmptyState title="目前沒有已查證的活動" />}</div>
+  <div class="container page-shell"><header class="page-head"><p class="eyebrow">見面與交流</p><h1>活動與展覽</h1><p class="lead">活動日期與場地可能異動；出發前請回主辦單位頁面確認最新公告。</p></header>
+  <section><h2>即將舉辦</h2>{upcoming.length ? <div class="card-grid">{upcoming.map((event) => <article class="card event-card"><div class="card-topline"><span class:list={['badge', event.data.relevance === 'core' ? 'badge-verified' : 'badge-claim']}>{relevanceLabel[event.data.relevance]}</span><span class="meta">{event.data.city}</span></div><p class="event-date">{event.data.start!.toLocaleDateString('zh-TW')}{event.data.end ? `－${event.data.end.toLocaleDateString('zh-TW')}` : ''}</p><h3><a href={event.data.url}>{event.data.name}</a></h3><p>{event.data.organizer} · {event.data.venue}</p>{event.data.notes && <p>{event.data.notes}</p>}<SourceList sources={event.data.sources} collapsed /></article>)}</div> : <EmptyState title="目前沒有已公告日期的近期活動" />}</section>
+  <section class="section"><h2>未公布日期</h2>{undated.length ? <div class="card-grid">{undated.map((event) => <article class="card event-card"><div class="card-topline"><span class:list={['badge', event.data.relevance === 'core' ? 'badge-verified' : 'badge-claim']}>{relevanceLabel[event.data.relevance]}</span><span class="meta">{event.data.city}</span></div><p class="event-date">{event.data.typical_month ? `通常在 ${event.data.typical_month} 月` : '日期待主辦單位公告'}</p><h3><a href={event.data.url}>{event.data.name}</a></h3><p>{event.data.organizer} · {event.data.venue}</p>{event.data.notes && <p>{event.data.notes}</p>}<SourceList sources={event.data.sources} collapsed /></article>)}</div> : <EmptyState title="沒有日期待公告的活動" />}</section></div>
 </Base>
