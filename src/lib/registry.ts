@@ -26,13 +26,15 @@ const company = z.object({
   used_by: z.array(z.string()),
 });
 
-const dataset = z.object({ url: z.url(), title: z.string(), publisher: z.string() }).passthrough();
+const isoDay = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+// Each list carries its own `accessed`: a list whose host refused the weekly job keeps its last successful date.
+const dataset = z.object({ url: z.url(), title: z.string(), publisher: z.string(), accessed: isoDay.optional() }).passthrough();
 
 const registrySchema = z.object({
   accessed: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   datasets: z.object({
     gcis: dataset,
-    factories: dataset.extend({ version: z.string(), rows: z.number(), accessed: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional() }),
+    factories: dataset.extend({ version: z.string(), rows: z.number() }),
     prc: dataset.extend({ coverage_until: z.string().nullable(), modified: z.string().nullable() }),
     foreign: dataset.extend({ modified: z.string().nullable() }),
   }),

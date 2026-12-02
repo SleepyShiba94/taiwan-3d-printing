@@ -4,8 +4,8 @@
 //  - 經濟部產業發展署 登記工廠名錄 (factories registered under the company's 統一編號, and other companies' factories at the same address)
 //  - 經濟部 陸資來臺投資事業名錄 (approved PRC investment) and 僑外資、陸資來臺投資國內事業清冊 (approved foreign/PRC investment)
 // Writes src/data/generated/registry.json. On any download failure: exits non-zero and leaves the file untouched.
-// Exception: the factory list host (ida.gov.tw) refuses some overseas/datacenter IPs such as GitHub runners. Then the
-// previous factory data is kept with its own `accessed` date (never re-dated) and the other sources still refresh.
+// Exception: the factory and PRC list hosts (ida.gov.tw, moea.gov.tw) refuse some overseas/datacenter IPs such as GitHub
+// runners. A list that cannot be read keeps its previous result with its own `accessed` date (never re-dated).
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -66,7 +66,7 @@ export function collectRegistryIds(datasets) {
 
 /** Factory list: the dataset's CSV is an index of yearly ZIPs; take the newest. */
 async function fetchFactories() {
-  if (process.env.REGISTRY_SKIP_FACTORIES) throw new Error('skipped by REGISTRY_SKIP_FACTORIES'); // to test the fallback
+  if (process.env.REGISTRY_SKIP_LISTS) throw new Error('skipped by REGISTRY_SKIP_LISTS'); // to test the fallback
   const factoryIndex = parseCsv((await fetchText((await datasetDownloadUrl(6569)).url)).replace(/^\uFEFF/, ''));
   const zipUrl = factoryIndex.map((r) => r['下載連結']).filter(Boolean).at(-1);
   if (!zipUrl) throw new Error('factory index has no download link');
@@ -87,21 +87,36 @@ async function main() {
   let previous = null;
   try { previous = JSON.parse(await readFile(OUT, 'utf8')); } catch { /* first run */ }
 
-  let factoryData = null;
-  try {
-    factoryData = await fetchFactories();
-  } catch (err) {
-    if (!previous?.datasets?.factories) throw err;
-    console.log(`::warning::factory list unavailable (${err.message}); keeping factory data from ${previous.datasets.factories.accessed ?? previous.accessed}.`);
+  // Each list is optional at run time: some government hosts refuse overseas/datacenter IPs (GitHub runners).
+  // A list that cannot be downloaded keeps its previous per-company result and its own previous `accessed` date.
+  const fallbackNote = [];
+  async function optional(key, load) {
+    try {
+      return await load();
+    } catch (err) {
+      if (!previous?.datasets?.[key]) throw err;
+      const since = previous.datasets[key].accessed ?? previous.accessed;
+      console.log(`::warning::${key} list unavailable (${err.message}); keeping data from ${since}.`);
+      fallbackNote.push(key);
+      return null;
+    }
   }
-
-  const prcMeta = await datasetDownloadUrl(18431);
-  const prc = parsePrcCsv(await fetchText(prcMeta.url), parseCsvRows);
-  if (prc.length < 500) throw new Error(`PRC list suspiciously small (${prc.length})`);
-  const foreignMeta = await datasetDownloadUrl(7075);
-  const foreign = parseCsv(await fetchText(foreignMeta.url));
-  if (foreign.length < 10_000) throw new Error(`foreign investment list suspiciously small (${foreign.length})`);
-  const prcLatest = prc.map((r) => r[0].trim()).sort().at(-1);
+  const factoryData = await optional('factories', fetchFactories);
+  const prcData = await optional('prc', async () => {
+    if (process.env.REGISTRY_SKIP_LISTS) throw new Error('skipped by REGISTRY_SKIP_LISTS');
+    const meta = await datasetDownloadUrl(18431);
+    const rows = parsePrcCsv(await fetchText(meta.url), parseCsvRows);
+    if (rows.length < 500) throw new Error(`PRC list suspiciously small (${rows.length})`);
+    const latest = rows.map((r) => r[0].trim()).sort().at(-1);
+    return { rows, modified: meta.modified, coverage: latest ? `${Number(latest.slice(0, 3)) + 1911}-${latest.slice(3, 5)}` : null };
+  });
+  const foreignData = await optional('foreign', async () => {
+    if (process.env.REGISTRY_SKIP_LISTS) throw new Error('skipped by REGISTRY_SKIP_LISTS');
+    const meta = await datasetDownloadUrl(7075);
+    const rows = parseCsv(await fetchText(meta.url));
+    if (rows.length < 10_000) throw new Error(`foreign investment list suspiciously small (${rows.length})`);
+    return { rows, modified: meta.modified };
+  });
 
   const companies = {};
   for (const [no, refs] of ids) {
@@ -112,36 +127,36 @@ async function main() {
       basic,
       directors,
       factories: factoryData?.rows ?? [],
-      prcRows: prc.filter((r) => String(r[4]).trim() === no),
-      foreignRows: foreign.filter((r) => r['統一編號'] === no),
+      prcRows: (prcData?.rows ?? []).filter((r) => String(r[4]).trim() === no),
+      foreignRows: (foreignData?.rows ?? []).filter((r) => r['統一編號'] === no),
     });
+    // Reuse the last successful match for unavailable lists; a company new since then gets nothing rather than a guess.
+    const old = previous?.companies?.[no];
     if (!factoryData) {
-      // Reuse the last successful factory match; a company new since then gets none rather than a guess.
-      const old = previous.companies?.[no];
       record.factories = old?.factories ?? [];
       record.same_address_factories = old?.same_address_factories ?? [];
     }
-    companies[no] = {
-      ...record,
-      used_by: refs,
-    };
+    if (!prcData) record.prc_investment = old?.prc_investment ?? [];
+    if (!foreignData) record.foreign_investment_approved = old?.foreign_investment_approved ?? null;
+    companies[no] = { ...record, used_by: refs };
     console.log(`${no} ${companies[no].name ?? '(not found)'}: factories ${companies[no].factories.length}, same-address ${companies[no].same_address_factories.length}, PRC ${companies[no].prc_investment.length}, foreign ${companies[no].foreign_investment_approved ?? '-'}`);
   }
 
+  const keep = (key) => ({ ...previous.datasets[key], accessed: previous.datasets[key].accessed ?? previous.accessed });
   const output = {
     accessed: today,
     datasets: {
       gcis: SOURCES.gcis,
-      factories: factoryData
-        ? { ...SOURCES.factories, version: factoryData.version, rows: factoryData.rows.length, accessed: today }
-        : { ...previous.datasets.factories, accessed: previous.datasets.factories.accessed ?? previous.accessed },
-      prc: { ...SOURCES.prc, coverage_until: prcLatest ? `${Number(prcLatest.slice(0, 3)) + 1911}-${prcLatest.slice(3, 5)}` : null, modified: prcMeta.modified },
-      foreign: { ...SOURCES.foreign, modified: foreignMeta.modified },
+      factories: factoryData ? { ...SOURCES.factories, version: factoryData.version, rows: factoryData.rows.length, accessed: today } : keep('factories'),
+      prc: prcData ? { ...SOURCES.prc, coverage_until: prcData.coverage, modified: prcData.modified, accessed: today } : keep('prc'),
+      foreign: foreignData ? { ...SOURCES.foreign, modified: foreignData.modified, accessed: today } : keep('foreign'),
     },
     companies,
   };
+  if (fallbackNote.length) console.log(`Kept previous data for: ${fallbackNote.join(', ')}.`);
 
-  const strip = (o) => JSON.stringify({ ...o, accessed: undefined });
+  // Only dates changed -> keep the file as is (no weekly no-op commits).
+  const strip = (o) => JSON.stringify(o, (k, v) => (k === 'accessed' ? undefined : v));
   if (previous && strip(previous) === strip(output)) {
     console.log('No registry changes.');
     return;

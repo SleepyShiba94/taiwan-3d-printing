@@ -7,10 +7,10 @@ interface Props { company: RegistryCompany }
 const { company: c } = Astro.props;
 const d = registry.datasets;
 const accessed = new Date(registry.accessed);
-const src = (ds: { url: string; title: string; publisher: string }, quote?: string) => ({ url: ds.url, title: ds.title, publisher: ds.publisher, accessed, ...(quote ? { quote } : {}) });
-// The factory list can lag behind the other sources (its host refuses CI runners), so it carries its own date.
+// Lists can lag behind GCIS (their hosts refuse CI runners), so each source uses its own date.
+const src = (ds: { url: string; title: string; publisher: string; accessed?: string }) => ({ url: ds.url, title: ds.title, publisher: ds.publisher, accessed: new Date(ds.accessed ?? registry.accessed) });
 const factoriesAccessedText = d.factories.accessed ?? registry.accessed;
-const factorySource = { ...src(d.factories), accessed: new Date(factoriesAccessedText) };
+const factorySource = src(d.factories);
 const gcisSource = {
   url: `https://data.gcis.nat.gov.tw/od/data/api/5F64D864-61CB-4D0D-8AD9-492047CC1EA6?$format=json&$filter=Business_Accounting_NO%20eq%20${c.registry_id}&$skip=0&$top=1`,
   title: `經濟部商工行政資料開放平臺 — 公司登記基本資料（統一編號 ${c.registry_id}）`, publisher: d.gcis.publisher, accessed,
