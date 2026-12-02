@@ -1,1 +1,51 @@
-[]
+# Products whose prices are fetched weekly by scripts/fetch-prices.mjs.
+# Only add pages that expose a machine-readable price (JSON-LD, Shopify .json, WooCommerce Store API)
+# or a stable price element. Prices are recorded as dated snapshots; failed fetches are never filled in.
+#
+# Fields: id, brand_id (brands.yaml id), product, material, weight_g, seller, url (human page),
+#         method: json-ld | shopify | woocommerce | html-pattern
+#         optional: data_url (machine-readable endpoint), variant (text in variant name), pattern (regex, 1 capture group)
+- id: qts-pla-1kg
+  brand_id: qts
+  product: QTS 標準 PLA 線材 1.75mm 1kg
+  material: PLA
+  weight_g: 1000
+  seller: QTS 品測科技官方商城
+  url: https://shop.qts.tw/products/qts-pla-175mm-3d-printing-filament
+  method: json-ld
+- id: onion3d-p-pla-1kg
+  brand_id: onion3d
+  product: ONION3D P系列 PLA 彩色 1.75mm 1kg（一般）
+  material: PLA
+  weight_g: 1000
+  seller: ONION3D 官方商店
+  url: https://www.onion3d.com/products/onion3d-p%E7%B3%BB%E5%88%97-pla%E7%B7%9A%E6%9D%90-%E5%BD%A9%E8%89%B2-1kg-1-75mm-pla-3d%E5%88%97%E5%8D%B0%E8%80%97%E6%9D%90-3d%E5%88%97%E5%8D%B0%E7%B7%9A%E6%9D%90
+  method: json-ld
+  variant: 一般
+- id: dayli-pla-plus-1kg
+  brand_id: dayli
+  product: DAYLI PLA+ 系列 1.75mm 1kg
+  material: PLA
+  weight_g: 1000
+  seller: DAYLI 大力3D 官方商店
+  url: https://dayli3d.com/product/pla-basic-series-%e5%a4%a7%e5%8a%9b-pla-%e5%9f%ba%e7%a4%8e%e7%b3%bb%e5%88%97/
+  data_url: https://dayli3d.com/wp-json/wc/store/v1/products/2279
+  method: woocommerce
+- id: atom-pla-1kg
+  brand_id: atom
+  product: ATOM 原廠 PLA 線材 1kg
+  material: PLA
+  weight_g: 1000
+  seller: ATOM 官方商城
+  url: https://store.atom3dp.com/product/68
+  method: html-pattern
+  pattern: 'id="product-for-sale-price"[^>]*>\s*([\d,]+)'
+- id: polymaker-pla-pro-3dmart
+  brand_id: polymaker
+  product: Polymaker PolyLite PLA Pro 1.75mm 1kg
+  material: PLA
+  weight_g: 1000
+  seller: 3DMart 三帝瑪
+  url: https://3dmart.com.tw/products/polymaker-polylite-pla-pro-series
+  data_url: https://3dmart.com.tw/products/polymaker-polylite-pla-pro-series.json
+  method: shopify

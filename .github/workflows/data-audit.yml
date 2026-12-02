@@ -1,0 +1,37 @@
+name: Monthly data audit
+
+# Checks every source URL and flags entries not re-verified for 180 days.
+# Results go to a single open issue titled 「資料健檢報告」 (created or updated).
+on:
+  schedule:
+    - cron: '0 3 1 * *' # 1st of each month
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Run audit
+        run: node scripts/audit.mjs --out audit-report.md
+      - name: Create or update issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create data-audit --color 0E8A16 --description "Automated data health report" 2>/dev/null || true
+          number=$(gh issue list --label data-audit --state open --json number --jq '.[0].number')
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file audit-report.md
+            gh issue comment "$number" --body "報告已於 $(TZ=Asia/Taipei date +%F) 更新。"
+          else
+            gh issue create --title "資料健檢報告" --label data-audit --body-file audit-report.md
+          fi

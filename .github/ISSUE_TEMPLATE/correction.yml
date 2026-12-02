@@ -1,0 +1,39 @@
+name: 資料更正
+description: 回報網站上錯誤、過時或缺少來源的資料
+title: "[資料更正] "
+labels: ["資料更正"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: 頁面網址
+      placeholder: https://sleepyshiba94.github.io/taiwan-3d-printing/filaments/...
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: 哪一項資料有誤？
+      description: 例如：「製造地」欄位、價格、地址、活動日期
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: 正確資料是什麼？
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: 可查證的來源連結
+      description: 請提供公開可開啟的來源（官方網站、政府公示資料、商品頁等）。沒有來源的資料我們無法採用。
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 確認
+      options:
+        - label: 我提供的內容不含他人的個人資料
+          required: true

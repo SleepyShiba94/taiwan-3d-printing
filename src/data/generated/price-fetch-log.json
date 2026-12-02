@@ -1,0 +1,35 @@
+{
+  "run_date": "2026-12-02",
+  "results": [
+    {
+      "id": "qts-pla-1kg",
+      "status": "ok",
+      "price_twd": 399,
+      "detail": "offer"
+    },
+    {
+      "id": "onion3d-p-pla-1kg",
+      "status": "ok",
+      "price_twd": 600,
+      "detail": "variant「一般」"
+    },
+    {
+      "id": "dayli-pla-plus-1kg",
+      "status": "ok",
+      "price_twd": 299,
+      "detail": "woocommerce"
+    },
+    {
+      "id": "atom-pla-1kg",
+      "status": "ok",
+      "price_twd": 950,
+      "detail": "html-pattern"
+    },
+    {
+      "id": "polymaker-pla-pro-3dmart",
+      "status": "ok",
+      "price_twd": 600,
+      "detail": "shopify"
+    }
+  ]
+}

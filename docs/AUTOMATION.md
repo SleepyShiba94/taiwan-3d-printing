@@ -1,0 +1,53 @@
+# 自動化資料更新說明
+
+所有自動化都跑在 GitHub Actions（免費額度內），不需要伺服器或付費 API。
+
+| 工作 | 檔案 | 排程 | 做什麼 |
+|---|---|---|---|
+| 部署 | `.github/workflows/deploy.yml` | push 到 `main`、手動、或由每週更新觸發 | 單元測試 → 建置（Zod schema 驗證所有資料）→ 站內連結檢查 → 發佈到 GitHub Pages |
+| 每週資料更新 | `.github/workflows/data-update.yml` | 每週一 10:00（台北） | 抓政府課程、抓價格 → 建置驗證 → 有變動就 commit → 觸發部署 |
+| 每月資料健檢 | `.github/workflows/data-audit.yml` | 每月 1 日 | 檢查所有來源網址、列出超過 180 天未重新查證的資料 → 更新 issue「資料健檢報告」 |
+
+## 政府課程（`npm run data:courses`）
+
+- 來源：勞動部勞動力發展署開放資料
+  - [產業人才投資方案課程](https://data.gov.tw/dataset/59296)（CSV，每月更新）
+  - [分署自辦在職訓練課程](https://data.gov.tw/dataset/6614)（JSON）
+- 依課程名稱分類為 `printing`（3D 列印／積層製造）、`modeling`（3D 建模／CAD）、`scanning`（3D 掃描），並排除「3D 室內設計」「無人機」「BIM」「光固化」等不相關課程。規則在 `scripts/lib/courses.mjs`，有單元測試。
+- 只保留結訓日 ≥ 今天的課程。輸出 `src/data/generated/courses.json`。
+- 政府課程的明細頁網址是每次產生的雜湊值，無法穩定連結，因此課程連到官方查詢頁，並顯示課程代碼方便查詢。
+- 下載失敗時腳本以非 0 結束，**不會覆寫**既有資料。
+
+## 價格快照（`npm run data:prices`）
+
+- 只抓 `src/data/price-sources.yaml` 列出的商品頁。每筆需指定 `method`：
+  - `json-ld`：頁面內 schema.org Product/Offer（多規格時用 `variant` 指定規格名稱）
+  - `shopify`：Shopify 商品 `.json`（填 `data_url`）
+  - `woocommerce`：WooCommerce Store API（填 `data_url`）
+  - `html-pattern`：穩定的價格元素，`pattern` 為含一個擷取群組的正規表示式
+- 禮貌抓取：先讀 robots.txt、同一主機間隔 ≥ 3 秒、20 秒逾時、User-Agent `TW3DPInfoBot/1.0`。遇到 403／防機器人機制就記錄失敗，**不嘗試繞過**。
+- 合理性檢查：每公斤 NT$50–5,000 之外的價格一律拒收；多規格價格不一致時要求設定 `variant`，不猜。
+- 價格與上一筆相同且未滿 7 天時不新增紀錄，歷史保持精簡。失敗的來源**不會**沿用舊價格；網站顯示的是每筆的擷取日期。
+- 每次執行結果寫在 `src/data/generated/price-fetch-log.json`。
+
+### 新增價格來源
+
+1. 確認商品是 1 kg（或明確重量）的單一規格，且頁面有機器可讀的價格（用瀏覽器檢視原始碼搜尋 `application/ld+json`，或在網址後加 `.json` 測試 Shopify）。
+2. 在 `price-sources.yaml` 新增一筆，`brand_id` 必須對應 `brands.yaml` 的 id。
+3. 本機執行 `npm run data:prices` 確認結果為 `ok`，再執行 `npm run verify`。
+
+## 資料健檢（`npm run data:audit -- --out report.md`）
+
+- 收集所有資料檔裡的 `url`／`website` 欄位，HEAD（必要時 GET）檢查，4 個並行、15 秒逾時。
+- 403／429 列為「拒絕自動存取」：不代表連結失效，需人工開啟確認。
+- 報告只提醒、不讓 CI 失敗。處理方式：開啟來源 → 更新或移除資料 → 把 `last_verified` 改成重新查證的日期。
+
+## 本機開發注意
+
+Astro 7 需要 Node.js ≥ 22.23.4。若系統 Node 較舊，可用臨時版本執行：
+
+```powershell
+npm.cmd --cache .npm-cache exec --yes --package=node@22.23.4 -- node "C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js" run verify
+```
+
+資料腳本本身只用 Node 內建功能，Node 22 任一版本都能執行。

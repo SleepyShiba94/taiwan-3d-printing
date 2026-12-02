@@ -1,0 +1,32 @@
+name: 新增資料
+description: 建議新增線材品牌、店家、自造空間、課程或活動
+title: "[新增資料] "
+labels: ["新增資料"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 類型
+      options: [線材品牌, 店家／零件通路, 印表機品牌與代理, 自造空間, 課程, 活動展覽, 社群]
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: 名稱
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: 資料內容
+      description: 官網、地址、提供的服務等
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: 來源連結
+      description: 每項事實請附可公開查證的來源
+    validations:
+      required: true

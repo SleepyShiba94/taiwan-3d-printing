@@ -1,1 +1,97 @@
-[]
+[
+  {
+    "id": "atom-pla-1kg-20261202",
+    "source_id": "atom-pla-1kg",
+    "brand_id": "atom",
+    "product": "ATOM 原廠 PLA 線材 1kg",
+    "material": "PLA",
+    "weight_g": 1000,
+    "seller": "ATOM 官方商城",
+    "price_twd": 950,
+    "currency": "TWD",
+    "url": "https://store.atom3dp.com/product/68",
+    "captured_at": "2026-12-02",
+    "method": "html-pattern",
+    "source": {
+      "url": "https://store.atom3dp.com/product/68",
+      "title": "ATOM 官方商城｜ATOM 原廠 PLA 線材 1kg",
+      "accessed": "2026-12-02"
+    }
+  },
+  {
+    "id": "dayli-pla-plus-1kg-20261202",
+    "source_id": "dayli-pla-plus-1kg",
+    "brand_id": "dayli",
+    "product": "DAYLI PLA+ 系列 1.75mm 1kg",
+    "material": "PLA",
+    "weight_g": 1000,
+    "seller": "DAYLI 大力3D 官方商店",
+    "price_twd": 299,
+    "currency": "TWD",
+    "url": "https://dayli3d.com/product/pla-basic-series-%e5%a4%a7%e5%8a%9b-pla-%e5%9f%ba%e7%a4%8e%e7%b3%bb%e5%88%97/",
+    "captured_at": "2026-12-02",
+    "method": "woocommerce",
+    "source": {
+      "url": "https://dayli3d.com/product/pla-basic-series-%e5%a4%a7%e5%8a%9b-pla-%e5%9f%ba%e7%a4%8e%e7%b3%bb%e5%88%97/",
+      "title": "DAYLI 大力3D 官方商店｜DAYLI PLA+ 系列 1.75mm 1kg",
+      "accessed": "2026-12-02"
+    }
+  },
+  {
+    "id": "onion3d-p-pla-1kg-20261202",
+    "source_id": "onion3d-p-pla-1kg",
+    "brand_id": "onion3d",
+    "product": "ONION3D P系列 PLA 彩色 1.75mm 1kg（一般）",
+    "material": "PLA",
+    "weight_g": 1000,
+    "seller": "ONION3D 官方商店",
+    "price_twd": 600,
+    "currency": "TWD",
+    "url": "https://www.onion3d.com/products/onion3d-p%E7%B3%BB%E5%88%97-pla%E7%B7%9A%E6%9D%90-%E5%BD%A9%E8%89%B2-1kg-1-75mm-pla-3d%E5%88%97%E5%8D%B0%E8%80%97%E6%9D%90-3d%E5%88%97%E5%8D%B0%E7%B7%9A%E6%9D%90",
+    "captured_at": "2026-12-02",
+    "method": "json-ld",
+    "source": {
+      "url": "https://www.onion3d.com/products/onion3d-p%E7%B3%BB%E5%88%97-pla%E7%B7%9A%E6%9D%90-%E5%BD%A9%E8%89%B2-1kg-1-75mm-pla-3d%E5%88%97%E5%8D%B0%E8%80%97%E6%9D%90-3d%E5%88%97%E5%8D%B0%E7%B7%9A%E6%9D%90",
+      "title": "ONION3D 官方商店｜ONION3D P系列 PLA 彩色 1.75mm 1kg（一般）",
+      "accessed": "2026-12-02"
+    }
+  },
+  {
+    "id": "polymaker-pla-pro-3dmart-20261202",
+    "source_id": "polymaker-pla-pro-3dmart",
+    "brand_id": "polymaker",
+    "product": "Polymaker PolyLite PLA Pro 1.75mm 1kg",
+    "material": "PLA",
+    "weight_g": 1000,
+    "seller": "3DMart 三帝瑪",
+    "price_twd": 600,
+    "currency": "TWD",
+    "url": "https://3dmart.com.tw/products/polymaker-polylite-pla-pro-series",
+    "captured_at": "2026-12-02",
+    "method": "shopify",
+    "source": {
+      "url": "https://3dmart.com.tw/products/polymaker-polylite-pla-pro-series",
+      "title": "3DMart 三帝瑪｜Polymaker PolyLite PLA Pro 1.75mm 1kg",
+      "accessed": "2026-12-02"
+    }
+  },
+  {
+    "id": "qts-pla-1kg-20261202",
+    "source_id": "qts-pla-1kg",
+    "brand_id": "qts",
+    "product": "QTS 標準 PLA 線材 1.75mm 1kg",
+    "material": "PLA",
+    "weight_g": 1000,
+    "seller": "QTS 品測科技官方商城",
+    "price_twd": 399,
+    "currency": "TWD",
+    "url": "https://shop.qts.tw/products/qts-pla-175mm-3d-printing-filament",
+    "captured_at": "2026-12-02",
+    "method": "json-ld",
+    "source": {
+      "url": "https://shop.qts.tw/products/qts-pla-175mm-3d-printing-filament",
+      "title": "QTS 品測科技官方商城｜QTS 標準 PLA 線材 1.75mm 1kg",
+      "accessed": "2026-12-02"
+    }
+  }
+]
