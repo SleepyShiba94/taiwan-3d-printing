@@ -1,0 +1,166 @@
+---
+// Practical calculators. All maths runs in the browser (src/lib/tools.ts); inputs never leave the page.
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import SourceList from '../components/SourceList.astro';
+import { latestPricePerSource, pricePerKg } from '../lib/catalog';
+import { DENSITY_PRESETS, MATERIAL_ROWS, MATERIAL_SOURCES } from '../lib/materials';
+import { median } from '../lib/tools';
+import { href } from '../lib/url';
+
+const latest = latestPricePerSource(await getCollection('prices')).map((p) => p.data);
+// Median NT$/kg per material from our own dated snapshots, offered as a starting value.
+const materialPrices = [...new Set(latest.map((p) => p.material))].sort().map((material) => {
+  const rows = latest.filter((p) => p.material === material);
+  const newest = rows.map((p) => p.captured_at.getTime()).sort().at(-1)!;
+  return { material, median: Math.round(median(rows.map((p) => pricePerKg(p.price_twd, p.weight_g)))!), count: rows.length, date: new Date(newest).toLocaleDateString('zh-TW') };
+});
+const defaultPrice = materialPrices.find((m) => m.material === 'PLA') ?? materialPrices[0];
+---
+
+<Base title="3D 列印計算工具：成本、線材長度、乾燥與溫度速查" description="計算一次列印的線材、電費與折舊成本（線材價格取自本站日期化快照），換算線材重量與長度，並速查常見材料的噴頭溫度、乾燥條件與是否需要硬化鋼噴頭。" canonicalPath="/tools/">
+  <div class="container page-shell">
+    <header class="page-head"><p class="eyebrow">實用工具</p><h1>3D 列印計算工具</h1><p class="lead">報價、比價、判斷一捲線還剩多少，或換新材料前先查條件。所有計算都在你的瀏覽器中進行，不會上傳任何資料。</p></header>
+    <nav class="notice prose-compact" aria-label="本頁工具"><p><strong>跳到：</strong><a href="#cost">列印成本計算</a>、<a href="#length">線材重量與長度換算</a>、<a href="#materials">材料溫度與乾燥速查</a></p></nav>
+
+    <section id="cost" class="section anchor-section" aria-labelledby="cost-title">
+      <h2 id="cost-title">列印成本計算</h2>
+      <p>適合幫朋友代印報價、估算小量生產成本。線材用量與列印時間可直接抄切片軟體的預估值。</p>
+      <form class="card tool-form" id="cost-form" data-tool="cost">
+        <div class="tool-grid">
+          <label class="field">材料參考價（本站快照中位數）
+            <select name="preset">
+              {materialPrices.map((m) => <option value={m.median} selected={m === defaultPrice}>{m.material}：NT$ {m.median.toLocaleString('zh-TW')}/kg（{m.count} 筆，{m.date}）</option>)}
+            </select>
+          </label>
+          <label class="field">線材價格（NT$/kg）<input name="pricePerKg" type="number" inputmode="decimal" min="0" step="1" value={defaultPrice?.median} required /></label>
+          <label class="field">線材用量（g）<input name="grams" type="number" inputmode="decimal" min="0" step="0.1" value="50" required /></label>
+          <label class="field">列印時間（小時）<input name="hours" type="number" inputmode="decimal" min="0" step="0.1" value="3" required /></label>
+          <label class="field">印表機平均功率（W）<input name="watts" type="number" inputmode="decimal" min="0" step="1" placeholder="用插座型電表實測最準" /></label>
+          <label class="field">每度電價（NT$/度）<input name="pricePerKwh" type="number" inputmode="decimal" min="0" step="0.01" placeholder="電費 ÷ 用電度數" /></label>
+          <label class="field">失敗重印比例（%）<input name="failureRate" type="number" inputmode="decimal" min="0" max="90" step="1" value="0" /></label>
+          <label class="field">一次印幾個<input name="quantity" type="number" inputmode="numeric" min="1" step="1" value="1" /></label>
+          <label class="field">機器價格（NT$，選填）<input name="machinePrice" type="number" inputmode="decimal" min="0" step="100" /></label>
+          <label class="field">預估機器壽命（小時，選填）<input name="machineLifeHours" type="number" inputmode="decimal" min="0" step="100" /></label>
+        </div>
+        <output class="tool-result" for="cost-form" aria-live="polite" data-result></output>
+      </form>
+      <ul class="plain-list muted-inline">
+        <li>參考價是本站最新價格快照的中位數，只供起算；請改成你實際買到的價格。<a href={href('/prices/')}>看價格快照</a></li>
+        <li>每度電價：住宅用電依台電累進級距與季節計價，最簡單的做法是用你電費單上的「電費金額 ÷ 用電度數」得到平均每度電價。</li>
+        <li>功率：熱床加熱時最耗電，列印中平均功率通常遠低於電源供應器標示的最大功率；請以實測或原廠規格為準。</li>
+      </ul>
+    </section>
+
+    <section id="length" class="section anchor-section" aria-labelledby="length-title">
+      <h2 id="length-title">線材重量與長度換算</h2>
+      <p>把線盤放上電子秤、扣掉空盤重量，就能估算剩下幾公尺，判斷夠不夠印下一個模型。</p>
+      <form class="card tool-form" id="length-form" data-tool="length">
+        <div class="tool-grid">
+          <label class="field">材料密度
+            <select name="densityPreset">
+              {DENSITY_PRESETS.map((d) => <option value={d.density}>{d.label}：{d.density} g/cm³</option>)}
+            </select>
+          </label>
+          <label class="field">密度（g/cm³，可改成線材 TDS 標示值）<input name="density" type="number" inputmode="decimal" min="0.5" max="3" step="0.01" value={DENSITY_PRESETS[0].density} required /></label>
+          <label class="field">線徑
+            <select name="diameter"><option value="1.75" selected>1.75 mm</option><option value="2.85">2.85 mm</option></select>
+          </label>
+          <label class="field">線材淨重（g）<input name="grams" type="number" inputmode="decimal" min="0" step="1" placeholder="例如秤得重量減空盤重" /></label>
+          <label class="field">或輸入長度（m）<input name="meters" type="number" inputmode="decimal" min="0" step="0.1" /></label>
+        </div>
+        <output class="tool-result" for="length-form" aria-live="polite" data-result></output>
+      </form>
+      <SourceList sources={DENSITY_PRESETS.map((d) => d.source)} collapsed summary="密度預設值來源" />
+      <p class="muted-inline">不同品牌與添加物（例如碳纖、金屬粉、發光粉）的密度會不同，請以該捲線材的 TDS 為準。</p>
+    </section>
+
+    <section id="materials" class="section anchor-section" aria-labelledby="materials-title">
+      <h2 id="materials-title">材料溫度與乾燥速查</h2>
+      <p>台灣多數時間濕度偏高，線材開封後容易吸濕，造成牽絲、氣泡、表面粗糙或強度下降。下表是 Bambu Lab 對<strong>自家線材</strong>的建議，其他品牌請以該品牌 TDS 為準。</p>
+      <div class="table-wrap">
+        <table class="responsive-table material-table">
+          <thead><tr><th scope="col">材料</th><th scope="col">噴頭溫度（°C）</th><th scope="col">硬化鋼噴頭</th><th scope="col">封閉機殼</th><th scope="col">使用前乾燥</th><th scope="col">烤箱／烘乾機條件</th></tr></thead>
+          <tbody>{MATERIAL_ROWS.map((m) => <tr>
+            <th scope="row" data-label="材料">{m.material}</th>
+            <td data-label="噴頭溫度（°C）">{m.nozzle}</td>
+            <td data-label="硬化鋼噴頭">{m.hardenedNozzle ? <strong>必須</strong> : '不需要'}</td>
+            <td data-label="封閉機殼">{m.enclosure === 'recommended' ? <strong>建議</strong> : '開放式即可'}</td>
+            <td data-label="使用前乾燥">{m.dryRequired ? <strong>必須</strong> : '建議'}</td>
+            <td data-label="烤箱／烘乾機條件">{m.ovenDry}</td>
+          </tr>)}</tbody>
+        </table>
+      </div>
+      <SourceList sources={[MATERIAL_SOURCES.bambuTable, MATERIAL_SOURCES.bambuDry]} collapsed summary="速查表來源（廠商建議）" />
+      <p class="muted-inline">家用烤箱溫度誤差可能很大，PLA 等低軟化點材料請先用溫度計確認，避免線材軟化黏在一起。含碳纖、玻纖的材料會磨損黃銅噴頭。</p>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import { filamentLengthM, filamentMassG, printCost } from '../lib/tools';
+
+  const nt = (n: number) => `NT$ ${n.toLocaleString('zh-TW', { maximumFractionDigits: n < 10 ? 2 : 0 })}`;
+  const num = (form: HTMLFormElement, name: string) => {
+    const el = form.elements.namedItem(name) as HTMLInputElement | null;
+    const v = el && el.value !== '' ? Number(el.value) : NaN;
+    return Number.isFinite(v) ? v : undefined;
+  };
+  const setResult = (form: HTMLFormElement, html: string) => {
+    const out = form.querySelector('[data-result]');
+    if (out) out.innerHTML = html;
+  };
+
+  const cost = document.querySelector<HTMLFormElement>('#cost-form');
+  if (cost) {
+    const preset = cost.elements.namedItem('preset') as HTMLSelectElement;
+    const price = cost.elements.namedItem('pricePerKg') as HTMLInputElement;
+    preset.addEventListener('change', () => { price.value = preset.value; update(); });
+    const update = () => {
+      const r = printCost({
+        grams: num(cost, 'grams') ?? 0, pricePerKg: num(cost, 'pricePerKg') ?? 0, hours: num(cost, 'hours') ?? 0,
+        watts: num(cost, 'watts') ?? 0, pricePerKwh: num(cost, 'pricePerKwh') ?? 0, failureRate: num(cost, 'failureRate'),
+        machinePrice: num(cost, 'machinePrice'), machineLifeHours: num(cost, 'machineLifeHours'), quantity: num(cost, 'quantity'),
+      });
+      const missingPower = !num(cost, 'watts') || !num(cost, 'pricePerKwh');
+      setResult(cost, `<dl class="result-list">
+        <div><dt>線材</dt><dd>${nt(r.material)}</dd></div>
+        <div><dt>電費</dt><dd>${missingPower ? '未計（請填功率與每度電價）' : `${nt(r.electricity)}（約 ${r.kwh.toFixed(2)} 度）`}</dd></div>
+        ${r.depreciation ? `<div><dt>機器折舊</dt><dd>${nt(r.depreciation)}</dd></div>` : ''}
+        <div class="result-total"><dt>合計</dt><dd>${nt(r.total)}${r.perPart !== r.total ? `，每個 ${nt(r.perPart)}` : ''}</dd></div>
+      </dl>`);
+    };
+    cost.addEventListener('input', update);
+    cost.addEventListener('submit', (e) => e.preventDefault());
+    update();
+  }
+
+  const length = document.querySelector<HTMLFormElement>('#length-form');
+  if (length) {
+    const preset = length.elements.namedItem('densityPreset') as HTMLSelectElement;
+    const density = length.elements.namedItem('density') as HTMLInputElement;
+    const grams = length.elements.namedItem('grams') as HTMLInputElement;
+    const meters = length.elements.namedItem('meters') as HTMLInputElement;
+    let last: 'grams' | 'meters' = 'grams';
+    preset.addEventListener('change', () => { density.value = preset.value; update(); });
+    grams.addEventListener('input', () => { last = 'grams'; });
+    meters.addEventListener('input', () => { last = 'meters'; });
+    const update = () => {
+      const d = num(length, 'density') ?? NaN;
+      const dia = num(length, 'diameter') ?? 1.75;
+      if (last === 'grams' && num(length, 'grams')) {
+        const m = filamentLengthM(num(length, 'grams')!, d, dia);
+        setResult(length, Number.isFinite(m) ? `約 <strong>${m.toFixed(1)} 公尺</strong>（${dia} mm）` : '');
+      } else if (last === 'meters' && num(length, 'meters')) {
+        const g = filamentMassG(num(length, 'meters')!, d, dia);
+        setResult(length, Number.isFinite(g) ? `約 <strong>${g.toFixed(1)} 公克</strong>（${dia} mm）` : '');
+      } else {
+        const m = filamentLengthM(1000, d, dia);
+        setResult(length, Number.isFinite(m) ? `參考：1 kg 約 ${m.toFixed(0)} 公尺（${dia} mm）` : '');
+      }
+    };
+    length.addEventListener('input', update);
+    length.addEventListener('submit', (e) => e.preventDefault());
+    update();
+  }
+</script>
