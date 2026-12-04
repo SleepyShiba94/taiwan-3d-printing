@@ -17,9 +17,9 @@ const labels: Record<EvidenceValue, string> = evidenceLabels;
 {sources.length === 0 && !note
   ? <p class="evidence"><span class:list={['badge', `badge-${evidence}`]}>{label ?? labels[evidence]}</span></p>
   : <details class="evidence">
-    <summary aria-label={`${label ?? labels[evidence]}，展開查看${sources.length ? '來源' : '說明'}`}>
+    <summary>
       <span class:list={['badge', `badge-${evidence}`]}>{label ?? labels[evidence]}</span>
-      <span class="evidence-more" aria-hidden="true">{sources.length ? '來源' : '說明'} ▾</span>
+      <span class="evidence-more">{sources.length ? '來源' : '說明'}<span aria-hidden="true"> ▾</span></span>
     </summary>
     <div class="evidence-panel">
       {note && <p>{note}</p>}
