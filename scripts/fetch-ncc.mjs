@@ -10,6 +10,7 @@ import YAML from 'yaml';
 import { fetchWithRetry } from './lib/http.mjs';
 import { parseCsv, taipeiToday } from './lib/courses.mjs';
 import { selectApprovals } from './lib/ncc.mjs';
+import { assertPlausibleCount, readPrevious } from './lib/guards.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(root, 'src/data/generated/ncc.json');
@@ -29,8 +30,7 @@ async function main() {
   const today = taipeiToday();
   const brands = YAML.parse(await readFile(path.join(root, 'src/data/printer-brands.yaml'), 'utf8'));
   const labels = new Map(brands.filter((b) => b.ncc_brands?.length).map((b) => [b.id, b.ncc_brands]));
-  let previous = null;
-  try { previous = JSON.parse(await readFile(OUT, 'utf8')); } catch { /* first run */ }
+  const previous = await readPrevious(OUT, null);
 
   let data;
   try {
@@ -43,6 +43,10 @@ async function main() {
   const approvals = selectApprovals(data.rows, labels);
   const counts = Object.fromEntries([...labels.keys()].map((id) => [id, approvals.filter((a) => a.brand_id === id).length]));
   console.log(`${data.rows.length} NCC rows; matched ${approvals.length}:`, counts);
+  // The NCC list only grows; a sharp drop for the brands still configured means labels or columns changed upstream.
+  // Removing a brand from printer-brands.yaml is not a drop. Set NCC_ALLOW_DROP=1 for an intended narrowing of labels.
+  const before = (previous?.approvals ?? []).filter((a) => labels.has(a.brand_id)).length;
+  if (process.env.NCC_ALLOW_DROP !== '1') assertPlausibleCount('NCC approvals', before, approvals.length, { maxDrop: 0.2 });
 
   const output = { accessed: today, dataset: { ...DATASET, modified: data.modified, rows: data.rows.length }, approvals };
   // Ignore dates and the total row count: only a change in matched approvals is worth a commit.

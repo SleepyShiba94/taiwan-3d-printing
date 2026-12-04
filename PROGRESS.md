@@ -50,6 +50,30 @@ since my last visit. V1.2 adds those without new dependencies or running costs.
 | 2.4 | Prices 16 → 27 weekly sources (R6, re-extracted with production extractors + weight text matched); per-host politeness delay in fetcher | Codex R6 + Claude | ✅ |
 | 2.5 | Navigation: 工具, 零件耗材 added; 零件採購 renamed 店家目錄 (/buy/) and cross-linked with /parts/; footer links to 最近更新 and RSS | Claude | ✅ |
 
+## V1.3 (2026-12-04) — critical audit, usability and data safety
+
+Audit from the point of view of Taiwanese FDM users (mobile screenshots of every page type, live Lighthouse, zh-TW web
+search for competitors and common questions) plus a Codex code audit (research/Q1_code_audit.md, every finding re-checked).
+Competitors in zh-TW are mostly vendor blogs (JLC3DP, Zelpio), ranking sites and mainland content; none offers dated,
+sourced Taiwan data, so the site's niche holds. The gaps were usability, not more data: a homepage that hid V1.2's
+tools under a long brand list, very long mobile tables, no beginner entry point, and automation that could silently
+blank pages after a broken upstream run.
+
+| # | Item | Owner | Status |
+|---|---|---|---|
+| 3.1 | Homepage rebuilt around tasks (8 entry cards with live counts), recent updates, compact Taiwan-brand list; beginner links | Claude | ✅ |
+| 3.2 | Mobile tables: compact two-column cards for prices / parts / price history (~40% shorter); labels no longer overlap or orphan "／個"; CJK headings stop leaving one-character lines | Claude | ✅ |
+| 3.3 | Evidence badge without sources is a plain badge (no empty "＋" panel); printers page collapses all-unknown service/warranty, adds brand jump nav | Claude | ✅ |
+| 3.4 | Guides: 台灣濕度下的線材保存與乾燥 (CWA 1991–2020 humidity table, Bambu Lab + Prusa drying/storage pages) and 新手入門 (try → learn → buy → filament → storage path through existing data); pinned first | Claude | ✅ |
+| 3.5 | Search: `/?q=` works (as JSON-LD SearchAction promised), search forms in mobile menu and footer, Pagefind (~140 KB) loads only on interaction | Claude | ✅ |
+| 3.6 | Data safety: corrupt generated JSON is fatal instead of silently reset; all-sources-failed price runs, zero-course runs and >20% NCC drops keep previous data and fail the job; audit exits 1 on crash; deploy runs full `verify` (incl. astro check); manual part listings flagged after 120 days | Claude (Codex Q1 findings) | ✅ |
+| 3.7 | Honesty: /prices/ shows last run health and "re-checked, unchanged" dates; /learn/ shows the open-data sources and access dates of auto-imported courses; unsourced electricity/power and part-description claims removed or reworded | Claude (Codex Q1 findings) | ✅ |
+| 3.8 | A11y/l10n: focus ring ≥3:1 in both themes, header brand label and dark-mode chip contrast (Lighthouse), accessible names for all 43 tables, one date format (Taipei time), 噴頭 used consistently; same-day new price sources grouped in /updates/ and the feed | Claude | ✅ |
+
+Not done, by decision: an evidence-level field on every schema (prices and government courses are dated records
+from the source itself, now shown with their sources); splitting printers/brands into more routes (pages are 15–80 KB,
+Lighthouse performance 96–100); pinning Actions to SHAs (low risk, Dependabot covers majors).
+
 ## Log
 - 2026-12-02 — Codex configured model `gpt-6.2-astra` unavailable on account; using `gpt-5.6-sol`.
 - 2026-12-02 — Milestone 3 scaffold completed: Astro 7 static site, validated content collections, all specified routes, Pagefind, tests, link checker, and GitHub Pages workflow. `npm run verify` passed using Node 22.23.4.
@@ -83,6 +107,12 @@ since my last visit. V1.2 adds those without new dependencies or running costs.
 - 2026-12-03 — R6 verification: 16 candidates, 12 passed price re-extraction + verbatim weight text; 4 on 3DMart deferred (HTTP 429 to us); PING dropped after it began returning 403 to our bot (not bypassed). fetch-prices now waits ≥8 s between requests to the same host.
 - 2026-12-03 — R7 verification: 24/24 quotes present on pages, but quote presence ≠ correct variant. Hand checks: iCShop insert quote was the first variant (M2) whose price happened to equal M3×4×4 (confirmed from the shop's variant data); Infinity3DP "62cm" was a recommended length, not the length sold → dropped; 錦華 magnet page never states pack size → dropped; 3DMart A1 hardened nozzle variant price not confirmable → held. 21 listings merged.
 - 2026-12-03 — Buying tips: of 16 cited technical sources, 7 returned 403/404 to our bot (K&J Magnetics, Bossard, SPIROL, 3M TDS, Magigoo, Gates, D-Force PDF). Only tips whose sentence was re-read on the page were published; magnets, screws, PTFE and GT2 belts have listings but no tips yet.
+
+- 2026-12-04 — V1.3 audit: Lighthouse (live, mobile) home 100/96/100/100, prices 97/95/100/100, parts 96/95/100/100 (perf/a11y/best/SEO); a11y failures were brand-mark contrast in dark mode and the header link's aria-label → fixed. Codex Q1 audit: 6 P1 (3 data-job overwrite paths, missing visible sources, evidence schema), 8 P2; all but the evidence-schema item addressed.
+- 2026-12-04 — CWA monthly-mean humidity is loaded from MonthlyMean/MOD/Taiwan_rh.html (UTF-8, robots.txt absent); figures in the guide re-read from it. Astro 7's Sätteri markdown rejects rehype plugins without an extra dependency → guides use relative links to site pages instead.
+
+- 2026-12-04 — Independent review (research/Q2_review.md; a fresh Claude reviewer, because Codex hit its usage limit until 23:42) re-fetched every guide source. All CWA figures and Bambu/Prusa drying values confirmed. Fixed: 3 blockers — a Prusa dry-box sentence that came from a search summary of a different Prusa article (removed); the 產投 "pay first, claim later" claim cited a WDA URL that now serves an unrelated page (now cites the 桃竹苗分署 page for 80%/full subsidy and a 2013 MOL press release, labelled with its year, for the payment flow; also fixed on /learn/ and the subsidy guide, where the dead citation predated V1.3); the mobile menu search form reflowed the header at 360 px (one dropdown panel now). Also fixed: brand list keeps expandable evidence, price log always written, course guard allows a genuinely empty season, NCC guard ignores removed brands (NCC_ALLOW_DROP=1 override), weekly workflow ends red when any fetch fails, Pagefind preloads when idle (not with Save-Data/2G) to avoid swapping the input mid-typing.
+- 2026-12-04 — Reviewer's claim that Bambu now recommends an enclosure for PETG was wrong; re-reading the table showed the opposite change: PLA/PETG/TPU and their CF/GF variants are "Open-frame or enclosed printer", so PETG-CF's 'recommended' on /tools/ was stale → corrected.
 
 ## Live
 - Site: https://sleepyshiba94.github.io/taiwan-3d-printing/

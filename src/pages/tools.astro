@@ -1,4 +1,5 @@
 ---
+import { fmtDate } from '../lib/dates';
 // Practical calculators. All maths runs in the browser (src/lib/tools.ts); inputs never leave the page.
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
@@ -13,7 +14,7 @@ const latest = latestPricePerSource(await getCollection('prices')).map((p) => p.
 const materialPrices = [...new Set(latest.map((p) => p.material))].sort().map((material) => {
   const rows = latest.filter((p) => p.material === material);
   const newest = rows.map((p) => p.captured_at.getTime()).sort().at(-1)!;
-  return { material, median: Math.round(median(rows.map((p) => pricePerKg(p.price_twd, p.weight_g)))!), count: rows.length, date: new Date(newest).toLocaleDateString('zh-TW') };
+  return { material, median: Math.round(median(rows.map((p) => pricePerKg(p.price_twd, p.weight_g)))!), count: rows.length, date: fmtDate(new Date(newest)) };
 });
 const defaultPrice = materialPrices.find((m) => m.material === 'PLA') ?? materialPrices[0];
 ---
@@ -47,8 +48,8 @@ const defaultPrice = materialPrices.find((m) => m.material === 'PLA') ?? materia
       </form>
       <ul class="plain-list muted-inline">
         <li>參考價是本站最新價格快照的中位數，只供起算；請改成你實際買到的價格。<a href={href('/prices/')}>看價格快照</a></li>
-        <li>每度電價：住宅用電依台電累進級距與季節計價，最簡單的做法是用你電費單上的「電費金額 ÷ 用電度數」得到平均每度電價。</li>
-        <li>功率：熱床加熱時最耗電，列印中平均功率通常遠低於電源供應器標示的最大功率；請以實測或原廠規格為準。</li>
+        <li>每度電價：用你電費單上的「電費金額 ÷ 用電度數」，就是你家實際的平均每度電價。</li>
+        <li>功率：用插座型電表量一次完整列印的用電度數最準；度數 ÷ 列印時數 × 1000 就是平均功率（W）。</li>
       </ul>
     </section>
 
@@ -77,9 +78,9 @@ const defaultPrice = materialPrices.find((m) => m.material === 'PLA') ?? materia
 
     <section id="materials" class="section anchor-section" aria-labelledby="materials-title">
       <h2 id="materials-title">材料溫度與乾燥速查</h2>
-      <p>台灣多數時間濕度偏高，線材開封後容易吸濕，造成牽絲、氣泡、表面粗糙或強度下降。下表是 Bambu Lab 對<strong>自家線材</strong>的建議，其他品牌請以該品牌 TDS 為準。</p>
+      <p>依中央氣象署 1991～2020 年統計，台灣主要平地測站的年平均相對溼度約 74%～81%（數據與保存方法見<a href={href('/guides/humidity-storage/')}>線材保存指南</a>）；線材受潮可能造成牽絲、氣泡、表面粗糙或強度下降。下表是 Bambu Lab 對<strong>自家線材</strong>的建議，其他品牌請以該品牌 TDS 為準。</p>
       <div class="table-wrap">
-        <table class="responsive-table material-table">
+        <table class="responsive-table material-table" aria-labelledby="materials-title">
           <thead><tr><th scope="col">材料</th><th scope="col">噴頭溫度（°C）</th><th scope="col">硬化鋼噴頭</th><th scope="col">封閉機殼</th><th scope="col">使用前乾燥</th><th scope="col">烤箱／烘乾機條件</th></tr></thead>
           <tbody>{MATERIAL_ROWS.map((m) => <tr>
             <th scope="row" data-label="材料">{m.material}</th>

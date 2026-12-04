@@ -14,6 +14,16 @@ describe('buildUpdates', () => {
     expect(items[0].date.toISOString().slice(0, 10)).toBe('2026-11-15');
   });
 
+  it('groups sources first seen on the same day into one item', () => {
+    const other = { ...price('2026-11-01', 600), source_id: 's2', product: 'Q PETG 1kg' };
+    const items = buildUpdates({ ...base, prices: [price('2026-11-01', 500), other] });
+    expect(items).toHaveLength(1);
+    expect(items[0].title).toBe('新增 2 筆線材價格追蹤');
+    expect(items[0].id).toBe('price-new-2026-11-01');
+    expect(items[0].summary).toContain('P PLA 1kg');
+    expect(items[0].summary).toContain('Q PETG 1kg');
+  });
+
   it('keeps only NCC approvals inside the window', () => {
     const items = buildUpdates({ ...base, prices: [], ncc: [
       { brand_id: 'bambu-lab', model: 'PF006-P', device: 'P3C', applicant: '甲', approved: '2026-11-24', certificate: 'C1' },

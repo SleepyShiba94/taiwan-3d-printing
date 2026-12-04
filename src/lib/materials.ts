@@ -5,7 +5,8 @@ const accessed = new Date('2026-12-02');
 
 export const MATERIAL_SOURCES = {
   bambuDry: { url: 'https://wiki.bambulab.com/en/filament-acc/filament/dry-filament', title: 'Bambu Lab Wiki — Filament drying recommendations', publisher: 'Bambu Lab', accessed, quote: 'Convection oven Drying temperature (°C) and time (H)' },
-  bambuTable: { url: 'https://wiki.bambulab.com/en/general/filament-guide-material-table', title: 'Bambu Lab Wiki — Filament guide material table', publisher: 'Bambu Lab', accessed, quote: 'Is it necessary to use hardened steel nozzles?' },
+  // Re-checked 2026-12-04: the enclosure table now lists PLA/PETG/TPU and their CF/GF variants as "Open-frame or enclosed printer".
+  bambuTable: { url: 'https://wiki.bambulab.com/en/general/filament-guide-material-table', title: 'Bambu Lab Wiki — Filament guide material table', publisher: 'Bambu Lab', accessed: new Date('2026-12-04'), quote: 'Open-frame or enclosed printer' },
   prusaPla: { url: 'https://storage.googleapis.com/prusa3d-content-prod-14e8-wordpress-prusament-prod/2024/08/50ad5a54-24_08_20_sds_prusament-pla-by-prusa-polymers_en.pdf', title: 'Prusament PLA — Safety Data Sheet', publisher: 'Prusa Polymers', accessed, quote: '1,24 g/cm³' },
   prusaPetg: { url: 'https://storage.googleapis.com/prusa3d-content-prod-14e8-wordpress-prusament-prod/2023/10/9f8d2165-tds_prusament-petg_n_en.pdf', title: 'Prusament PETG — Technical Data Sheet', publisher: 'Prusa Polymers', accessed, quote: '1.27 ISO 1183' },
   prusaAsa: { url: 'https://storage.googleapis.com/prusa3d-content-prod-14e8-wordpress-prusament-prod/2024/05/bc8551ef-tds_prusament-asa_2024_en.pdf', title: 'Prusament ASA — Technical Data Sheet', publisher: 'Prusa Polymers', accessed, quote: '1.07 ISO 1183' },
@@ -34,7 +35,7 @@ export const MATERIAL_ROWS: MaterialRow[] = [
   { material: 'PLA', nozzle: '190–240', hardenedNozzle: false, enclosure: 'optional', dryRequired: false, ovenDry: '50°C，8 小時' },
   { material: 'PLA-CF／GF', nozzle: '210–240', hardenedNozzle: true, enclosure: 'optional', dryRequired: false, ovenDry: '50–60°C，8 小時' },
   { material: 'PETG', nozzle: '240–270', hardenedNozzle: false, enclosure: 'optional', dryRequired: false, ovenDry: '60–65°C，8 小時' },
-  { material: 'PETG-CF', nozzle: '240–270', hardenedNozzle: true, enclosure: 'recommended', dryRequired: false, ovenDry: '60–65°C，8 小時' },
+  { material: 'PETG-CF', nozzle: '240–270', hardenedNozzle: true, enclosure: 'optional', dryRequired: false, ovenDry: '60–65°C，8 小時' },
   { material: 'TPU（95A HF）', nozzle: '200–250', hardenedNozzle: false, enclosure: 'optional', dryRequired: true, ovenDry: '70°C，8 小時' },
   { material: 'ABS', nozzle: '240–280', hardenedNozzle: false, enclosure: 'recommended', dryRequired: false, ovenDry: '75–85°C，8 小時' },
   { material: 'ASA', nozzle: '240–280', hardenedNozzle: false, enclosure: 'recommended', dryRequired: false, ovenDry: '75–85°C，8 小時' },

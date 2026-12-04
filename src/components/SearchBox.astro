@@ -8,7 +8,8 @@ const searchId = `site-search-${Math.random().toString(36).slice(2)}`;
 
 <div class="search-box" data-pagefind-wrapper data-script={pagefindScript} data-style={pagefindStyle}>
   <div id={searchId} data-pagefind-target>
-    <p class="search-prompt">搜尋功能會在需要時載入。</p>
+    <label class="visually-hidden" for={`${searchId}-input`}>搜尋站內資料</label>
+    <input id={`${searchId}-input`} class="search-placeholder" type="search" placeholder="搜尋站內資料" autocomplete="off" enterkeyhint="search" data-search-placeholder />
   </div>
 </div>
 
@@ -48,7 +49,7 @@ const searchId = `site-search-${Math.random().toString(36).slice(2)}`;
     const PagefindUI = (window as PagefindWindow).PagefindUI;
     if (!PagefindUI) return;
     target.replaceChildren();
-    new PagefindUI({
+    const ui = new PagefindUI({
       element: `#${target.id}`,
       showSubResults: true,
       translations: {
@@ -63,21 +64,28 @@ const searchId = `site-search-${Math.random().toString(36).slice(2)}`;
         alt_search: '改為搜尋「[DIFFERENT_TERM]」',
         search_suggestion: '搜尋「[SEARCH_TERM]」',
       },
-    });
+    }) as { triggerSearch?: (term: string) => void };
+    // "/?q=term" (header/footer search forms, WebSite SearchAction in JSON-LD) opens with results already shown.
+    // Carry over anything typed into the lightweight placeholder, or a "?q=" from the URL.
+    const typed = wrapper.dataset.typed?.trim();
+    const query = typed || new URLSearchParams(location.search).get('q')?.trim();
+    if (query) ui.triggerSearch?.(query);
+    if (wrapper.dataset.focus === 'true') target.querySelector<HTMLInputElement>('input')?.focus();
   };
 
+  // Pagefind (~140 KB) is not part of the first render. It loads when someone starts to search or the URL carries
+  // "?q=", and otherwise once the page is idle, so the input is rarely swapped while someone is typing (which can
+  // close a phone keyboard). With Save-Data or a 2G connection it waits for the user.
   document.querySelectorAll<HTMLElement>('[data-pagefind-wrapper]').forEach((wrapper) => {
-    wrapper.addEventListener('focusin', () => void loadSearch(wrapper), { once: true });
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver((entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          observer.disconnect();
-          void loadSearch(wrapper);
-        }
-      }, { rootMargin: '300px' });
-      observer.observe(wrapper);
-    } else {
-      void loadSearch(wrapper);
-    }
+    const placeholder = wrapper.querySelector<HTMLInputElement>('[data-search-placeholder]');
+    const start = () => { wrapper.dataset.focus = 'true'; void loadSearch(wrapper); };
+    ['focus', 'pointerdown', 'keydown'].forEach((type) => placeholder?.addEventListener(type, start, { once: true }));
+    placeholder?.addEventListener('input', () => { wrapper.dataset.typed = placeholder.value; start(); });
+    if (new URLSearchParams(location.search).get('q')) { void loadSearch(wrapper); return; }
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    if (connection?.saveData || /2g/.test(connection?.effectiveType ?? '')) return;
+    const idle = (cb: () => void) => ('requestIdleCallback' in window ? window.requestIdleCallback(cb, { timeout: 3000 }) : setTimeout(cb, 1500));
+    const preload = () => idle(() => void loadSearch(wrapper));
+    if (document.readyState === 'complete') preload(); else window.addEventListener('load', preload, { once: true });
   });
 </script>

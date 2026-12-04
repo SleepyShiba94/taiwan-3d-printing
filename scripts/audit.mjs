@@ -18,6 +18,8 @@ const argValue = (name, fallback) => {
 };
 const outPath = argValue('--out', null);
 const staleDays = Number(argValue('--stale-days', 180));
+// Manual price snapshots (src/data/part-listings.yaml) have no weekly job behind them: re-check them about every four months.
+const snapshotStaleDays = Number(argValue('--snapshot-stale-days', 120));
 
 /** Walks any value and collects { url, where } for objects that look like sources or have a url field. */
 export function collectUrls(value, where, acc = []) {
@@ -128,9 +130,12 @@ async function main() {
   for (const { file, data } of datasets) {
     if (!Array.isArray(data)) continue;
     for (const entry of data) {
-      if (!entry?.last_verified) continue;
-      const age = (Date.parse(today) - Date.parse(entry.last_verified)) / 86_400_000;
-      if (age > staleDays) stale.push({ file, id: entry.id ?? entry.name, last_verified: entry.last_verified, age: Math.round(age) });
+      const manualSnapshot = file.endsWith('part-listings.yaml') && entry?.captured_at;
+      const date = entry?.last_verified ?? (manualSnapshot ? entry.captured_at : null);
+      if (!date) continue;
+      const age = (Date.parse(today) - Date.parse(date)) / 86_400_000;
+      const limit = manualSnapshot && !entry.last_verified ? snapshotStaleDays : staleDays;
+      if (age > limit) stale.push({ file, id: entry.id ?? `${entry.item ?? ''} ${entry.seller ?? entry.name ?? ''}`.trim(), last_verified: date, age: Math.round(age) });
     }
   }
 
@@ -142,7 +147,7 @@ async function main() {
     '',
     `- 檢查來源網址：${urls.length} 個（共 ${refs.length} 次引用）`,
     `- 正常：${count('ok')}；重新導向：${count('redirect')}；拒絕自動存取（403/429，需人工確認）：${count('blocked')}；錯誤：${count('client-error')}；連線失敗：${count('failed')}`,
-    `- 超過 ${staleDays} 天未重新查證的資料：${stale.length} 筆`,
+    `- 待重新查證的資料：${stale.length} 筆（last_verified 超過 ${staleDays} 天，或零件人工查價超過 ${snapshotStaleDays} 天）`,
     `- 台灣公司登記檢查（經濟部商工行政資料開放平臺）：${registry.length} 家，異常 ${registryProblems.length} 家`,
     '',
     '## 需要處理的連結（4xx 或連線失敗）',
@@ -159,7 +164,7 @@ async function main() {
     '',
     ...(registryProblems.length ? registryProblems.map((r) => `- [ ] ${r.name}（${r.no}）— ${r.detail}（${r.where}）`) : ['無']),
     '',
-    `## 待重新查證（last_verified 超過 ${staleDays} 天）`,
+    `## 待重新查證（last_verified 超過 ${staleDays} 天；零件人工查價超過 ${snapshotStaleDays} 天）`,
     '',
     ...(stale.length ? stale.map((s) => `- [ ] ${s.file} · ${s.id} — ${s.last_verified}（${s.age} 天）`) : ['無']),
     '',
@@ -173,6 +178,6 @@ const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPat
 if (isMain) {
   main().catch((err) => {
     console.error(`audit failed: ${err.message}`);
-    process.exit(0);
+    process.exit(1);
   });
 }

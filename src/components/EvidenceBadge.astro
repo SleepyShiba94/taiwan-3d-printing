@@ -1,6 +1,7 @@
 ---
 import type { EvidenceValue, SourceValue } from '../lib/evidence';
 import SourceList from './SourceList.astro';
+import { evidenceLabels } from '../lib/labels';
 
 interface Props {
   evidence: EvidenceValue;
@@ -10,21 +11,18 @@ interface Props {
 }
 
 const { evidence, sources = [], note, label } = Astro.props;
-const labels: Record<EvidenceValue, string> = {
-  verified: '已查證',
-  claim: '廠商宣稱',
-  community: '社群回報',
-  unknown: '未查到可靠資料',
-};
+const labels: Record<EvidenceValue, string> = evidenceLabels;
 ---
 
-<details class="evidence">
-  <summary aria-label={`${label ?? labels[evidence]}，展開查看來源`}>
-    <span class:list={['badge', `badge-${evidence}`]}>{label ?? labels[evidence]}</span>
-    <span aria-hidden="true">＋</span>
-  </summary>
-  <div class="evidence-panel">
-    {note && <p>{note}</p>}
-    {sources.length > 0 ? <SourceList sources={sources} /> : <p class="muted">目前沒有可引用的可靠來源。</p>}
-  </div>
-</details>
+{sources.length === 0 && !note
+  ? <p class="evidence"><span class:list={['badge', `badge-${evidence}`]}>{label ?? labels[evidence]}</span></p>
+  : <details class="evidence">
+    <summary aria-label={`${label ?? labels[evidence]}，展開查看${sources.length ? '來源' : '說明'}`}>
+      <span class:list={['badge', `badge-${evidence}`]}>{label ?? labels[evidence]}</span>
+      <span class="evidence-more" aria-hidden="true">{sources.length ? '來源' : '說明'} ▾</span>
+    </summary>
+    <div class="evidence-panel">
+      {note && <p>{note}</p>}
+      {sources.length > 0 ? <SourceList sources={sources} /> : <p class="muted">目前沒有可引用的可靠來源。</p>}
+    </div>
+  </details>}

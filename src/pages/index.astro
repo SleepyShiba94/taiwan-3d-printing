@@ -1,25 +1,38 @@
 ---
+import { fmtDate } from '../lib/dates';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import EmptyState from '../components/EmptyState.astro';
 import EvidenceBadge from '../components/EvidenceBadge.astro';
 import SearchBox from '../components/SearchBox.astro';
-import { latestPricePerSource, pricePerKg } from '../lib/catalog';
+import { latestPricePerSource } from '../lib/catalog';
 import { countryNames, courseStatuses } from '../lib/labels';
 import { href } from '../lib/url';
+import { loadUpdates } from '../lib/updates-data';
+import { kindLabels } from '../lib/updates';
 
 const today = new Date();
 today.setHours(0, 0, 0, 0);
-const [brands, priceRecords, eventRecords, generatedCourses, curatedCourses, printerBrands, vendors, makerspaces, communities, guides] = await Promise.all([
+const [brands, priceRecords, eventRecords, generatedCourses, curatedCourses, printerBrands, vendors, makerspaces, communities, guides, parts, partListings] = await Promise.all([
   getCollection('brands'), getCollection('prices'), getCollection('events'), getCollection('generated_courses'),
   getCollection('courses'), getCollection('printer_brands'), getCollection('vendors'), getCollection('makerspaces'),
-  getCollection('communities'), getCollection('guides'),
+  getCollection('communities'), getCollection('guides'), getCollection('parts'), getCollection('part_listings'),
 ]);
 
 const twBrands = brands.filter((brand) => brand.data.segment === 'tw-company').sort((a, b) => a.data.name.localeCompare(b.data.name));
-const latestPrices = latestPricePerSource(priceRecords)
-  .sort((a, b) => b.data.captured_at.getTime() - a.data.captured_at.getTime())
-  .slice(0, 5);
+const currentPrices = latestPricePerSource(priceRecords);
+const recentUpdates = (await loadUpdates(today)).slice(0, 5);
+// Task-first entry points: what people come to do, with live counts so the card says what is behind it.
+const tasks = [
+  { path: '/prices/', title: '比線材價格', text: `${currentPrices.length} 筆每週更新的 NT$/kg 快照，依材料分表。` },
+  { path: '/tools/', title: '算列印成本', text: '材料、電費、失敗率與機器折舊；也能換算線材剩幾公尺。' },
+  { path: '/parts/', title: '買零件耗材', text: `熱熔螺母、磁鐵、噴頭等 ${parts.length} 類，${partListings.length} 筆台灣賣場單價比較。` },
+  { path: '/filaments/compare/', title: '查品牌公司與產地', text: `${brands.length} 個線材品牌的營運公司、所有權與製造地證據。` },
+  { path: '/printers/', title: '買印表機前', text: '台灣通路、保固、維修與 NCC 審驗型號。' },
+  { path: '/learn/', title: '上課與補助', text: '產投補助課程每週更新，附自付金額估算。' },
+  { path: '/makerspaces/', title: '找自造空間', text: `${makerspaces.length} 個可以使用機器的地方與開放條件。` },
+  { path: '/buy/', title: '找店家', text: `${vendors.length} 家線材、零件、電子與維修店家，可依縣市篩選。` },
+];
 const events = eventRecords
   .filter((event) => event.data.start && event.data.start >= today)
   .sort((a, b) => (a.data.start?.getTime() ?? 0) - (b.data.start?.getTime() ?? 0))
@@ -73,44 +86,43 @@ const websiteJsonLd = {
     <div class="container hero-inner">
       <p class="eyebrow">來源優先，不靠猜測</p>
       <h1>台灣 3D 列印資訊網</h1>
-      <p class="lead">查品牌與產地、比日期化價格，也找到在台灣可買、可學、可使用機器的地方。</p>
+      <p class="lead">比線材價格、算列印成本、找零件單價、查品牌公司與產地；每筆資料都附來源與查證日期。</p>
       <SearchBox />
     </div>
   </section>
 
-  <section class="section section-tight"><div class="container"><div class="card-grid entry-grid">
-    <a class="card card-link" href={href('/filaments/compare/')}><p class="eyebrow">品牌透明度</p><h2>公司、所有權與產地比較</h2><p>一張表比較營運公司、母公司、經濟部陸資與僑外資紀錄、登記工廠與製造地證據，不從包裝或價格猜測。</p></a>
-    <a class="card card-link" href={href('/prices/')}><p class="eyebrow">日期化快照</p><h2>價格與購買</h2><p>以 NT$/kg 比較線材價格，查看賣家、擷取方式與快照日期。</p></a>
-    <a class="card card-link" href={href('/learn/')}><p class="eyebrow">在台灣動手做</p><h2>課程與資源</h2><p>找政府補助課程、自造空間、活動與可交流的社群。</p></a>
-  </div></div></section>
-
-  <section class="section"><div class="container">
-    <div class="section-head"><div><p class="eyebrow">先辨識公司，再看產地</p><h2>台灣公司線材品牌</h2></div><a href={href('/filaments/')}>查看全部品牌</a></div>
-    {twBrands.length ? <div class="card-grid compact-grid">{twBrands.map((brand) => <article class="card">
-      <h3><a href={href(`/filaments/${brand.id}/`)}>{brand.data.name}</a>{brand.data.name_zh && <small class="secondary-name">{brand.data.name_zh}</small>}</h3>
-      <p class="meta">製造地：{countryNames(brand.data.manufacturing.value)}</p>
-      <EvidenceBadge evidence={brand.data.manufacturing.evidence} sources={brand.data.manufacturing.sources} note={brand.data.manufacturing.note} />
-    </article>)}</div> : <EmptyState />}
+  <section class="section section-tight" aria-labelledby="tasks-title"><div class="container">
+    <h2 id="tasks-title" class="visually-hidden">你想做什麼？</h2>
+    <ul class="task-grid">{tasks.map((t) => <li><a class="card card-link task" href={href(t.path)}><h3>{t.title}</h3><p>{t.text}</p></a></li>)}</ul>
+    <p class="meta starter">第一次接觸 3D 列印？先看<a href={href('/guides/getting-started/')}>新手入門：在台灣開始的順序</a>，或<a href={href('/guides/humidity-storage/')}>台灣溼度下的線材保存</a>。</p>
   </div></section>
 
   <section class="section"><div class="container">
-    <div class="section-head"><div><p class="eyebrow">同重量比較</p><h2>最新價格快照</h2></div><a href={href('/prices/')}>查看價格表</a></div>
-    <p class="meta">價格與 NCC 新機型每週自動更新：<a href={href('/updates/')}>看最近更新</a>，或用 RSS 閱讀器<a href={href('/feed.xml')}>訂閱</a>。</p>
-    {latestPrices.length ? <div class="card-grid compact-grid">{latestPrices.map((price) => <article class="card">
-      <p class="meta">{price.data.captured_at.toLocaleDateString('zh-TW')} · {price.data.seller}</p>
-      <h3><a href={price.data.url}>{price.data.product}</a></h3>
-      <p class="price">NT$ {pricePerKg(price.data.price_twd, price.data.weight_g).toLocaleString('zh-TW')}<small>／kg</small></p>
-    </article>)}</div> : <EmptyState title="尚無價格快照" />}
+    <div class="section-head"><div><p class="eyebrow">每週自動更新</p><h2>最近更新</h2></div><a href={href('/updates/')}>查看全部更新</a></div>
+    {recentUpdates.length ? <ul class="update-list compact-updates">{recentUpdates.map((u) => <li>
+      <p class="meta"><span class="status-text">{kindLabels[u.kind]}</span> · {fmtDate(u.date)}</p>
+      <p class="update-title">{u.path ? <a href={href(u.path)}>{u.title}</a> : u.title}</p>
+    </li>)}</ul> : <EmptyState title="目前沒有新的資料變動" />}
+    <p class="meta">價格、NCC 新機型與社群經驗有變動時會列在這裡；也可以用 RSS 閱讀器<a href={href('/feed.xml')}>訂閱更新</a>。</p>
+  </div></section>
+
+  <section class="section"><div class="container">
+    <div class="section-head"><div><p class="eyebrow">台灣公司品牌 ≠ 台灣製造</p><h2>台灣公司線材品牌</h2></div><a href={href('/filaments/')}>查看全部品牌</a></div>
+    {twBrands.length ? <ul class="brand-list">{twBrands.map((brand) => <li>
+      <a href={href(`/filaments/${brand.id}/`)}>{brand.data.name}</a>{brand.data.name_zh && <small class="secondary-name">{brand.data.name_zh}</small>}
+      <div class="brand-made"><span>製造地：{brand.data.manufacturing.value?.length ? countryNames(brand.data.manufacturing.value) : ''}</span><EvidenceBadge evidence={brand.data.manufacturing.evidence} sources={brand.data.manufacturing.sources} note={brand.data.manufacturing.note} /></div>
+    </li>)}</ul> : <EmptyState />}
+    <p class="meta">製造地的證據等級與來源請點進品牌頁查看；判斷方法見<a href={href('/guides/origin-check/')}>公司與產地方法說明</a>。</p>
   </div></section>
 
   <section class="section"><div class="container">
     <div class="section-head"><div><p class="eyebrow">出發前再確認官網</p><h2>即將舉辦的活動</h2></div><a href={href('/events/')}>查看全部活動</a></div>
-    {events.length ? <div class="card-grid">{events.map((event) => <article class="card"><p class="meta">{event.data.start?.toLocaleDateString('zh-TW')} · {event.data.city}</p><h3><a href={event.data.url}>{event.data.name}</a></h3><p>{event.data.venue}</p></article>)}</div> : <EmptyState title="暫無已公告日期的近期活動" />}
+    {events.length ? <div class="card-grid">{events.map((event) => <article class="card"><p class="meta">{(event.data.start ? fmtDate(event.data.start) : '')} · {event.data.city}</p><h3><a href={event.data.url}>{event.data.name}</a></h3><p>{event.data.venue}</p></article>)}</div> : <EmptyState title="暫無已公告日期的近期活動" />}
   </div></section>
 
   <section class="section"><div class="container">
     <div class="section-head"><div><p class="eyebrow">自動資料加人工查證</p><h2>近期政府補助課程</h2></div><a href={href('/learn/')}>了解補助與課程</a></div>
-    {governmentCourses.length ? <div class="card-grid">{governmentCourses.map((course) => <article class="card"><p class="meta"><span class="status-text">{courseStatuses[course.status]}</span> · {course.start?.toLocaleDateString('zh-TW') ?? '日期見官網'} · {course.city}</p><h3><a href={course.url}>{course.name}</a></h3><p>{course.provider}</p></article>)}</div> : <EmptyState title="目前沒有符合條件的近期政府課程" />}
+    {governmentCourses.length ? <div class="card-grid">{governmentCourses.map((course) => <article class="card"><p class="meta"><span class="status-text">{courseStatuses[course.status]}</span> · {(course.start ? fmtDate(course.start) : '日期見官網')} · {course.city}</p><h3><a href={course.url}>{course.name}</a></h3><p>{course.provider}</p></article>)}</div> : <EmptyState title="目前沒有符合條件的近期政府課程" />}
   </div></section>
 
   <section class="stats-strip" aria-label="資料統計"><div class="container stats-grid">

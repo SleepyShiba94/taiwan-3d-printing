@@ -17,20 +17,23 @@ const checklistSources = [
 
 <Base title="印表機通路、維修、保固與 NCC 審驗" description="查找 3D 印表機品牌在台灣的銷售通路、維修與保固說明，分辨原廠名單與店家自稱代理，並列出 NCC 審驗合格型號的申請廠商與製造廠商。" canonicalPath="/printers/">
   <div class="container page-shell"><header class="page-head"><p class="eyebrow">通路與售後</p><h1>印表機通路、維修與保固</h1><p class="lead">有販售不代表取得授權；在原廠經銷名單上，也不必然等於原廠授權維修中心。</p></header>
-  {brands.length ? <div class="stack-list">{brands.map((brand) => <article class="card printer-card">
+  {brands.length > 0 && <nav class="jump-nav" aria-label="品牌"><p class="meta">共 {brands.length} 個品牌。跳到：{brands.map((b, i) => <>{i > 0 && '、'}<a href={`#printer-${b.id}`}>{b.data.name}</a></>)}；<a href="#repair-checklist">送修前檢查清單</a></p></nav>}
+  {brands.length ? <div class="stack-list">{brands.map((brand) => <article class="card printer-card" id={`printer-${brand.id}`}>
     <div class="section-head"><h2><a href={brand.data.website}>{brand.data.name}</a></h2>{brand.data.official_support_url && <a class="button secondary compact" href={brand.data.official_support_url}>原廠支援</a>}</div>
     <section><h3>台灣通路</h3>{Object.entries(channelKinds).map(([kind, info]) => {
       const channels = brand.data.tw_channels.filter((channel) => channel.kind === kind);
       return channels.length ? <div class="channel-block"><h4>{info.label}</h4><p class="meta">{info.explanation}</p>{channels.map((channel) => <div class="channel-item"><a href={channel.url}><strong>{channel.name}</strong></a>{channel.note && <p>{channel.note}</p>}<SourceList sources={channel.sources} collapsed /></div>)}</div> : null;
     })}</section>
-    <div class="method-grid fact-cards">
-      <section class="inset"><h3>維修服務</h3><p>{brand.data.service.value ?? '未查到可靠資料'}</p><EvidenceBadge evidence={brand.data.service.evidence} sources={brand.data.service.sources} note={brand.data.service.note} /></section>
-      <section class="inset"><h3>保固</h3><p>{brand.data.warranty.value ?? '未查到可靠資料'}</p><EvidenceBadge evidence={brand.data.warranty.evidence} sources={brand.data.warranty.sources} note={brand.data.warranty.note} /></section>
-    </div>
+    {[brand.data.service, brand.data.warranty].every((f) => f.evidence === 'unknown' && !f.value && !f.sources.length && !f.note)
+      ? <p class="meta">維修服務、保固：<span class="badge badge-unknown">未查到可靠資料</span></p>
+      : <div class="method-grid fact-cards">
+      <section class="inset"><h3>維修服務</h3>{brand.data.service.value && <p>{brand.data.service.value}</p>}<EvidenceBadge evidence={brand.data.service.evidence} sources={brand.data.service.sources} note={brand.data.service.note} /></section>
+      <section class="inset"><h3>保固</h3>{brand.data.warranty.value && <p>{brand.data.warranty.value}</p>}<EvidenceBadge evidence={brand.data.warranty.evidence} sources={brand.data.warranty.sources} note={brand.data.warranty.note} /></section>
+    </div>}
     <NccPanel brandId={brand.id} brandName={brand.data.name} />
   </article>)}</div> : <EmptyState title="印表機通路與保固資料正在查證" />}
 
-  <section class="section prose"><h2>送修前檢查清單</h2><ol class="checklist">
+  <section class="section prose anchor-section" id="repair-checklist"><h2>送修前檢查清單</h2><ol class="checklist">
     <li><strong>保固內先找原購買通路。</strong>保留發票、機身序號、錯誤影片與當次切片檔，讓受理方能確認購買關係與重現問題。</li>
     <li><strong>「代理」不等於原廠授權維修。</strong>以品牌官網經銷／服務中心名單或品牌客服的書面回覆為準；經銷資格本身也不自動證明維修授權。</li>
     <li><strong>過保再比較獨立維修店。</strong>送機前先取得書面的檢測費、工資、零件與運費報價，並確認無法修復是否收費及修後保固。</li>

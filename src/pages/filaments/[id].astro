@@ -1,4 +1,5 @@
 ---
+import { fmtDate } from '../../lib/dates';
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import FactRow from '../../components/FactRow.astro';
@@ -40,7 +41,7 @@ const datasetJsonLd = {
 <Base title={title} description={brand.data.summary} canonicalPath={`/filaments/${brand.id}/`}>
   <script slot="jsonld" type="application/ld+json" set:html={JSON.stringify(datasetJsonLd)} />
   <div class="container page-shell">
-    <header class="page-head"><p class="eyebrow">線材品牌查證</p><h1>{title}</h1><p class="lead">{brand.data.summary}</p><p class="meta">最後查證：{brand.data.last_verified.toLocaleDateString('zh-TW')}</p></header>
+    <header class="page-head"><p class="eyebrow">線材品牌查證</p><h1>{title}</h1><p class="lead">{brand.data.summary}</p><p class="meta">最後查證：{fmtDate(brand.data.last_verified)}</p></header>
     <section aria-labelledby="facts-title"><h2 id="facts-title">品牌事實</h2><dl class="fact-list">
       <FactRow label="公司（法律名稱、登記地、統一編號／登記號）" fact={brand.data.company} display={company ? `${company.legal_name}｜${company.location}${company.registry_id ? `｜${company.registry_id}` : ''}` : undefined} />
       <FactRow label="母公司／所有權" fact={brand.data.parent} />
@@ -56,10 +57,10 @@ const datasetJsonLd = {
       <div class="card-grid">{group.channels.map((channel) => <article class="card"><h4><a href={channel.url}>{channel.name}</a></h4>{channel.note && <p>{channel.note}</p>}<SourceList sources={channel.sources} collapsed /></article>)}</div>
     </section>)}</div> : <EmptyState title="尚無已整理的台灣購買管道" />}</section>
 
-    <section class="section"><h2>價格歷史</h2>{prices.length ? <div class="table-wrap"><table class="responsive-table"><thead><tr><th>商品</th><th>賣家</th><th>價格</th><th>NT$/kg</th><th>快照日期</th></tr></thead><tbody>{prices.map((price) => <tr>
+    <section class="section"><h2 id="price-history-title">價格歷史</h2>{prices.length ? <div class="table-wrap"><table class="responsive-table compact" aria-labelledby="price-history-title"><thead><tr><th scope="col">商品</th><th scope="col">賣家</th><th scope="col">價格</th><th scope="col">NT$/kg</th><th scope="col">快照日期</th></tr></thead><tbody>{prices.map((price) => <tr>
       <td data-label="商品"><a href={price.data.url}>{price.data.product}</a></td><td data-label="賣家">{price.data.seller}</td>
       <td data-label="價格">NT$ {price.data.price_twd.toLocaleString('zh-TW')}</td><td data-label="NT$/kg">NT$ {pricePerKg(price.data.price_twd, price.data.weight_g).toLocaleString('zh-TW')}</td>
-      <td data-label="快照日期">{price.data.captured_at.toLocaleDateString('zh-TW')}</td>
+      <td data-label="快照日期">{fmtDate(price.data.captured_at)}</td>
     </tr>)}</tbody></table></div> : <EmptyState title="尚無價格快照" />}</section>
     <section class="section" aria-labelledby="reviews-title">
       <div class="subsection-head"><h2 id="reviews-title">社群使用經驗</h2>
@@ -67,12 +68,12 @@ const datasetJsonLd = {
       {reviews.length ? <ul class="review-list">{reviews.map((r) => {
         const who = reviewAuthorTypes[r.data.author_type];
         return <li class="card review">
-          <p class="meta">{r.data.platform}{r.data.posted && `・${r.data.posted.toLocaleDateString('zh-TW')}`}{r.data.product && `・${r.data.product}`}</p>
+          <p class="meta">{r.data.platform}{r.data.posted && `・${fmtDate(r.data.posted)}`}{r.data.product && `・${r.data.product}`}</p>
           <h3><a href={r.data.url} rel="noopener noreferrer">{r.data.title}</a></h3>
           <p>{r.data.summary}</p>
           <p class="review-tags"><span class="badge badge-community">社群回報</span><span class="tag">{reviewSentiments[r.data.sentiment]}</span><span class="tag">{who.label}</span>{r.data.aspects.map((a) => <span class="tag">{reviewAspects[a]}</span>)}</p>
           {who.note && <p class="muted-inline">{who.note}</p>}
-          <p class="muted-inline">查閱日期：{r.data.accessed.toLocaleDateString('zh-TW')}</p>
+          <p class="muted-inline">查閱日期：{fmtDate(r.data.accessed)}</p>
         </li>;
       })}</ul> : <p>本站尚未整理到可逐篇查證的台灣公開使用心得。</p>}
       <p>自己查更多討論：{communitySearchLinks(brand.data.name).map((l, i) => <>{i > 0 && '、'}<a href={l.url} rel="noopener noreferrer">{l.label}</a></>)}（外部搜尋結果，本站未審閱內容）。</p>

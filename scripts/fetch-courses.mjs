@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 // Fetches Ministry of Labor open-data training courses and keeps 3D printing / modeling / scanning ones.
 // Writes src/data/generated/courses.json. On any fetch failure: exits non-zero and leaves the file untouched.
-import { readFile, writeFile } from 'node:fs/promises';
+import { writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { parseCsv, sortCourses, taipeiToday, toCourse } from './lib/courses.mjs';
 import { fetchWithRetry } from './lib/http.mjs';
+import { assertPlausibleCount, readPrevious } from './lib/guards.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(root, 'src/data/generated/courses.json');
@@ -56,8 +57,11 @@ async function main() {
   const next = sortCourses(unique);
 
   // Keep the previous accessed date when nothing else changed, so unchanged data yields no git diff.
-  let prev = [];
-  try { prev = JSON.parse(await readFile(OUT, 'utf8')); } catch { /* first run */ }
+  const prev = await readPrevious(OUT, []);
+  // Zero relevant courses while some previous course is still running or upcoming almost always means the upstream
+  // columns or wording changed. Zero after every previous course has ended can be a genuinely quiet season.
+  const stillCurrent = prev.filter((c) => c.end >= today).length;
+  assertPlausibleCount('courses', stillCurrent, next.length);
   const strip = (list) => JSON.stringify(list.map(({ source, ...rest }) => rest));
   if (prev.length && strip(prev) === strip(next)) {
     console.log(`No course changes (${next.length} courses).`);

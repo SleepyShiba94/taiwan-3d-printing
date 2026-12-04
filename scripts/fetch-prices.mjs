@@ -12,6 +12,7 @@ import {
   extractShopifyPrice, extractWooPrice, sortPrices,
 } from './lib/prices.mjs';
 import { taipeiToday } from './lib/courses.mjs';
+import { readPrevious } from './lib/guards.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SOURCES = path.join(root, 'src/data/price-sources.yaml');
@@ -61,8 +62,7 @@ async function fetchPrice(src) {
 async function main() {
   const today = taipeiToday();
   const sources = YAML.parse(await readFile(SOURCES, 'utf8')) ?? [];
-  let history = [];
-  try { history = JSON.parse(await readFile(OUT, 'utf8')); } catch { /* first run */ }
+  let history = await readPrevious(OUT, []);
 
   const log = [];
   for (const src of sources) {
@@ -92,10 +92,13 @@ async function main() {
       console.log(`failed ${src.id}: ${err.message}`);
     }
   }
-  await writeFile(OUT, `${JSON.stringify(sortPrices(history), null, 2)}\n`, 'utf8');
-  await writeFile(LOG, `${JSON.stringify({ run_date: today, results: log }, null, 2)}\n`, 'utf8');
   const failed = log.filter((l) => l.status === 'failed').length;
   console.log(`${log.length - failed}/${log.length} sources ok`);
+  // Failed sources never touch history; the log is always written so /prices/ reports this run's real health.
+  await writeFile(OUT, `${JSON.stringify(sortPrices(history), null, 2)}\n`, 'utf8');
+  await writeFile(LOG, `${JSON.stringify({ run_date: today, results: log }, null, 2)}\n`, 'utf8');
+  // Every source failing means the run itself is broken (network, blocking): make the workflow step fail visibly.
+  if (log.length && failed === log.length) throw new Error('every price source failed; history unchanged');
 }
 
 main().catch((err) => {

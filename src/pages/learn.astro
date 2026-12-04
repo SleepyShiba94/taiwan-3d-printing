@@ -1,4 +1,5 @@
 ---
+import { fmtDate } from '../lib/dates';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import EmptyState from '../components/EmptyState.astro';
@@ -14,6 +15,8 @@ const generatedGroups = [
   { label: '進行中', courses: generated.filter((course) => course.data.start <= today && course.data.end >= today) },
   { label: '即將開課', courses: generated.filter((course) => course.data.start > today) },
 ];
+// Every auto-imported course carries its open-data source; show each dataset once with its access date.
+const generatedSources = [...new Map(generated.map((c) => [c.data.source.url, c.data.source])).values()];
 const activeStatuses = ['registering', 'upcoming', 'in-progress', 'available', 'unknown'] as const;
 const historyStatuses = ['ended', 'cancelled'] as const;
 const kindLabels = { government: '政府課程', university: '大學推廣', 'community-college': '社區大學', private: '民間課程', online: '線上課程' } as const;
@@ -22,19 +25,20 @@ const subsidySource = { url: 'https://thmr.wda.gov.tw/cp.aspx?n=49A77CB49899654B
 const findSources = [
   { url: 'https://course.taiwanjobs.gov.tw/course/search-map', title: '課程查詢｜地圖找課程｜職業訓練整合網', publisher: '勞動部勞動力發展署', accessed: new Date('2026-12-02') },
   { url: 'https://ojt.wda.gov.tw/', title: '在職訓練網', publisher: '勞動部勞動力發展署', accessed: new Date('2026-12-02') },
-  { url: 'https://www.wda.gov.tw/News_Content.aspx?n=98&s=19169&sms=10349', title: '產投方案報名及補助說明', publisher: '勞動部勞動力發展署', accessed: new Date('2026-12-02') },
+  { url: 'https://www.mol.gov.tw/1607/1632/1640/17226/post', title: '「3年7萬，學習不斷」新訓練課程公告（2013 年新聞稿：先繳費、結訓後申請補助）', publisher: '勞動部', accessed: new Date('2026-12-04') },
 ];
 ---
 
 <Base title="3D 列印課程與政府補助" description="了解產業人才投資方案 80%／100% 補助，查看自動更新與人工查證的 3D 列印、建模課程。" canonicalPath="/learn/">
   <div class="container page-shell"><header class="page-head"><p class="eyebrow">課程與補助</p><h1>3D 列印課程與政府補助</h1><p class="lead">先看懂訓練費、補助與實付方式，再用課程代碼回官方系統確認最新名額與日期。</p></header>
 
-  <section class="prose subsidy-explainer"><h2>產業人才投資方案，白話怎麼看？</h2><p>符合資格的在職勞工，一般身分補助核定訓練費用的 80%，其餘 20% 由學員負擔；符合方案列明的特定對象者，可補助全額訓練費用。通常須先依課程規定繳費，完成訓練並通過審查後再撥付補助。</p><EvidenceBadge evidence="verified" sources={[subsidySource]} note="資格、出席與核銷條件以開訓日及主管機關審查為準。" /><p class="notice">頁面顯示的 20% 是依總訓練費估算，不代表報名當下只需繳該金額；請以班別頁與繳費通知為準。</p></section>
+  <section class="prose subsidy-explainer"><h2>產業人才投資方案，白話怎麼看？</h2><p>符合資格的在職勞工，一般身分補助核定訓練費用的 80%，其餘 20% 由學員負擔；符合方案列明的特定對象者，可補助全額訓練費用。勞動部 2013 年新聞稿說明須先繳費，結訓且出席達四分之三以上後再申請補助；現行細節以當期公告為準。</p><EvidenceBadge evidence="verified" sources={[subsidySource, findSources[2]]} note="資格、出席與核銷條件以開訓日及主管機關審查為準。" /><p class="notice">頁面顯示的 20% 是依總訓練費估算，不代表報名當下只需繳該金額；請以班別頁與繳費通知為準。</p></section>
 
   <section class="section"><div class="section-head"><div><p class="eyebrow">每週自動更新</p><h2>政府補助課程（自動更新）</h2></div><a href="https://course.taiwanjobs.gov.tw/course/search-map">官方地圖找課程</a></div>
+    {generatedSources.length > 0 && <div class="auto-source"><p class="meta">課程名稱、日期、時數與訓練費取自勞動部勞動力發展署的政府開放資料，每週自動匯入；自付金額是本站依補助比例換算的估計值。</p><SourceList sources={generatedSources} collapsed summary="資料來源與擷取日期" /></div>}
     {generatedGroups.some((group) => group.courses.length) ? generatedGroups.map((group) => group.courses.length ? <section class="course-group"><h3>{group.label}</h3><div class="card-grid">{group.courses.map((course) => <article class="card course-card">
       <p class="meta">{course.data.program} · {course.data.city}</p><h4>{course.data.name}</h4><p>{course.data.provider}</p>
-      <dl class="mini-facts"><div><dt>日期</dt><dd>{course.data.start.toLocaleDateString('zh-TW')}－{course.data.end.toLocaleDateString('zh-TW')}</dd></div><div><dt>時數</dt><dd>{course.data.hours} 小時</dd></div><div><dt>總訓練費</dt><dd>{money(course.data.fee_twd)}</dd></div>
+      <dl class="mini-facts"><div><dt>日期</dt><dd>{fmtDate(course.data.start)}－{fmtDate(course.data.end)}</dd></div><div><dt>時數</dt><dd>{course.data.hours} 小時</dd></div><div><dt>總訓練費</dt><dd>{money(course.data.fee_twd)}</dd></div>
       {course.data.program === '產業人才投資方案' && <div><dt>一般身分估計自付 20%</dt><dd>{money(Math.round(course.data.fee_twd * .2))}</dd></div>}
       {course.data.program === '分署自辦在職訓練' && course.data.student_fee_twd !== undefined && <div><dt>學員負擔</dt><dd>{money(course.data.student_fee_twd)}</dd></div>}
       <div><dt>課程代碼</dt><dd>{course.data.course_code}</dd></div></dl>
@@ -44,7 +48,7 @@ const findSources = [
 
   <section class="section"><h2>人工整理課程</h2>{activeStatuses.map((status) => {
     const courses = curated.filter((course) => course.data.status === status);
-    return courses.length ? <section class="course-group"><h3>{courseStatuses[status]}</h3><div class="card-grid">{courses.map((course) => <article class="card course-card"><p class="meta">{kindLabels[course.data.kind]} · {course.data.city === 'online' ? '線上' : course.data.city ?? '地點見官網'}</p><h4><a href={course.data.url}>{course.data.name}</a></h4><p>{course.data.provider}</p><p>{course.data.start?.toLocaleDateString('zh-TW') ?? '日期見官網'}{course.data.hours ? ` · ${course.data.hours} 小時` : ''}{course.data.fee_twd !== undefined ? ` · ${money(course.data.fee_twd)}` : ''}</p>{course.data.notes && <p>{course.data.notes}</p>}<SourceList sources={course.data.sources} collapsed /></article>)}</div></section> : null;
+    return courses.length ? <section class="course-group"><h3>{courseStatuses[status]}</h3><div class="card-grid">{courses.map((course) => <article class="card course-card"><p class="meta">{kindLabels[course.data.kind]} · {course.data.city === 'online' ? '線上' : course.data.city ?? '地點見官網'}</p><h4><a href={course.data.url}>{course.data.name}</a></h4><p>{course.data.provider}</p><p>{(course.data.start ? fmtDate(course.data.start) : '日期見官網')}{course.data.hours ? ` · ${course.data.hours} 小時` : ''}{course.data.fee_twd !== undefined ? ` · ${money(course.data.fee_twd)}` : ''}</p>{course.data.notes && <p>{course.data.notes}</p>}<SourceList sources={course.data.sources} collapsed /></article>)}</div></section> : null;
   })}
     {curated.some((course) => historyStatuses.includes(course.data.status as typeof historyStatuses[number])) && <details class="history-details"><summary>過往課程（費用參考）</summary><div class="card-grid">{curated.filter((course) => historyStatuses.includes(course.data.status as typeof historyStatuses[number])).map((course) => <article class="card course-card"><p class="meta">{courseStatuses[course.data.status]} · {kindLabels[course.data.kind]}</p><h3><a href={course.data.url}>{course.data.name}</a></h3><p>{course.data.provider}{course.data.fee_twd !== undefined ? ` · ${money(course.data.fee_twd)}` : ''}</p>{course.data.notes && <p>{course.data.notes}</p>}<SourceList sources={course.data.sources} collapsed /></article>)}</div></details>}
   </section>

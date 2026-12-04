@@ -1,3 +1,10 @@
+export const evidenceLabels = {
+  verified: '已查證',
+  claim: '廠商宣稱',
+  community: '社群回報',
+  unknown: '未查到可靠資料',
+} as const;
+
 export const channelKinds = {
   'official-store': { label: '官方商店', explanation: '由品牌自行營運或由品牌官方明確指定的商店。' },
   'brand-listed-reseller': { label: '原廠名單列出的經銷商', explanation: '可在品牌官方經銷商名單中交叉確認的銷售通路。' },

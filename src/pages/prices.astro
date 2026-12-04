@@ -1,11 +1,13 @@
 ---
+import { fmtDate } from '../lib/dates';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import EmptyState from '../components/EmptyState.astro';
 import { latestPricePerSource, previousPrice, pricePerKg } from '../lib/catalog';
 import { href } from '../lib/url';
+import fetchLog from '../data/generated/price-fetch-log.json';
 
-const [records, brands] = await Promise.all([getCollection('prices'), getCollection('brands')]);
+const [records, brands, priceSources] = await Promise.all([getCollection('prices'), getCollection('brands'), getCollection('price_sources')]);
 const brandMap = new Map(brands.map((brand) => [brand.id, brand.data.name]));
 const prices = latestPricePerSource(records).sort((a, b) => pricePerKg(a.data.price_twd, a.data.weight_g) - pricePerKg(b.data.price_twd, b.data.weight_g));
 // Compare like with like: one table per material, PLA and PETG first (the most common), then the rest alphabetically.
@@ -15,6 +17,20 @@ const materials = [...new Set(prices.map((p) => p.data.material))].sort((a, b) =
   return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b, 'en');
 });
 const brandCount = new Set(prices.map((p) => p.data.brand_id)).size;
+// Health of the last weekly run, limited to sources still tracked. History only gains a row when the price changes,
+// so a successful check of an unchanged price is shown as "re-checked" rather than as a newer snapshot.
+const runDate = new Date(`${fetchLog.run_date}T00:00:00Z`);
+const tracked = new Set(priceSources.map((s) => s.id));
+const runResults = new Map(fetchLog.results.filter((r) => tracked.has(r.id)).map((r) => [r.id, r]));
+const failedSources = priceSources.filter((s) => runResults.get(s.id)?.status === 'failed');
+const okCount = [...runResults.values()].filter((r) => r.status === 'ok').length;
+const fmt = fmtDate;
+const checkNote = (sourceId: string, captured: Date) => {
+  const r = runResults.get(sourceId);
+  if (r?.status === 'failed') return `${fmt(runDate)} 擷取失敗，顯示上次成功的快照`;
+  if (r?.status === 'ok' && runDate.getTime() > captured.getTime()) return `${fmt(runDate)} 再次確認，價格未變`;
+  return '';
+};
 const methodLabel = (method: string) => method === 'manual' ? '人工' : '自動擷取';
 const changeLabel = (price: typeof prices[number]) => {
   const previous = previousPrice(price, records);
@@ -30,16 +46,17 @@ const changeLabel = (price: typeof prices[number]) => {
     <header class="page-head"><p class="eyebrow">日期化價格</p><h1>線材價格快照</h1><p class="lead">每個商品只顯示最新一筆紀錄，並以 NT$/kg 排序；日期與前次變化能幫助你判斷資料是否仍有參考價值。</p></header>
     <aside class="notice prose-compact"><strong>怎麼讀這張表？</strong><p>這些是特定日期的價格快照，不是即時報價或購買推薦。系統每週嘗試自動更新；擷取失敗時不會拿舊值補成新日期。購買前仍應回賣家頁確認價格、規格、運費與庫存。<a href={href('/about/#prices')}>了解價格資料方法</a>。</p></aside>
     {prices.length ? <>
+      <p class="meta fetch-health">最近一次自動擷取：{fmt(runDate)}，{okCount}／{runResults.size} 個來源成功{failedSources.length > 0 && <>；失敗：{failedSources.map((s) => s.data.product).join('、')}（保留上次成功的快照）</>}。</p>
       <p class="meta">共 {prices.length} 筆商品、{brandCount} 個品牌；依材料分表，各表內以 NT$/kg 由低到高排序。跳到：{materials.map((m, i) => <>{i > 0 && '、'}<a href={`#material-${m.toLowerCase()}`}>{m}</a></>)}</p>
       {materials.map((material) => <section class="section" aria-labelledby={`material-${material.toLowerCase()}`}>
         <h2 id={`material-${material.toLowerCase()}`}>{material}</h2>
-        <div class="table-wrap"><table class="responsive-table price-table"><thead><tr><th scope="col">商品</th><th scope="col">品牌</th><th scope="col">賣家</th><th scope="col">價格</th><th scope="col">NT$/kg</th><th scope="col">快照日期</th><th scope="col">取得方式</th></tr></thead><tbody>{prices.filter((p) => p.data.material === material).map((price) => <tr>
+        <div class="table-wrap"><table class="responsive-table compact price-table" aria-labelledby={`material-${material.toLowerCase()}`}><thead><tr><th scope="col">商品</th><th scope="col">品牌</th><th scope="col">賣家</th><th scope="col">價格</th><th scope="col">NT$/kg</th><th scope="col">快照日期</th><th scope="col">取得方式</th></tr></thead><tbody>{prices.filter((p) => p.data.material === material).map((price) => <tr>
       <td data-label="商品"><a href={price.data.url}>{price.data.product}</a></td>
       <td data-label="品牌"><a href={href(`/filaments/${price.data.brand_id}/`)}>{brandMap.get(price.data.brand_id) ?? price.data.brand_id}</a></td>
       <td data-label="賣家">{price.data.seller}</td>
       <td data-label="價格">NT$ {price.data.price_twd.toLocaleString('zh-TW')}</td>
       <td data-label="NT$/kg"><strong>NT$ {pricePerKg(price.data.price_twd, price.data.weight_g).toLocaleString('zh-TW')}</strong><small class="table-note">{changeLabel(price)}</small></td>
-      <td data-label="快照日期">{price.data.captured_at.toLocaleDateString('zh-TW')}</td>
+      <td data-label="快照日期">{fmt(price.data.captured_at)}{checkNote(price.data.source_id, price.data.captured_at) && <small class="table-note">{checkNote(price.data.source_id, price.data.captured_at)}</small>}</td>
       <td data-label="取得方式">{methodLabel(price.data.method)}</td>
     </tr>)}</tbody></table></div>
       </section>)}

@@ -30,12 +30,8 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
-      - name: Unit tests
-        run: npm test
-      - name: Build
-        run: npm run build
-      - name: Internal link check
-        run: node scripts/check-links.mjs
+      - name: Type check, build, link check and tests
+        run: npm run verify
       - name: Configure Pages
         uses: actions/configure-pages@v6
       - name: Upload artifact

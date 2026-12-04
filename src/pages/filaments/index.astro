@@ -36,7 +36,7 @@ const itemList = {
           <p class="meta">{segmentLabel[brand.data.segment]}</p>
           <h2><a href={href(`/filaments/${brand.id}/`)}>{brand.data.name}</a>{brand.data.name_zh && <small class="secondary-name">{brand.data.name_zh}</small>}</h2>
           <p>{brand.data.summary}</p>
-          <div class="fact-inline"><span>製造地：{countryNames(brand.data.manufacturing.value)}</span><EvidenceBadge evidence={brand.data.manufacturing.evidence} sources={brand.data.manufacturing.sources} note={brand.data.manufacturing.note} /></div>
+          <div class="fact-inline"><span>製造地：{brand.data.manufacturing.value?.length ? countryNames(brand.data.manufacturing.value) : ""}</span><EvidenceBadge evidence={brand.data.manufacturing.evidence} sources={brand.data.manufacturing.sources} note={brand.data.manufacturing.note} /></div>
           <ul class="tag-list" aria-label="材料">{(brand.data.materials.value ?? []).map((material) => <li class="tag">{material}</li>)}</ul>
         </article>;
       })}</div>

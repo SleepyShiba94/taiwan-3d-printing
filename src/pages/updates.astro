@@ -1,4 +1,5 @@
 ---
+import { fmtDate } from '../lib/dates';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import EmptyState from '../components/EmptyState.astro';
@@ -21,7 +22,7 @@ const kinds = Object.entries(kindLabels);
 
     {upcoming.length > 0 && <section class="section" aria-labelledby="upcoming-title">
       <h2 id="upcoming-title">近期活動</h2>
-      <ul class="plain-list">{upcoming.map((e) => <li><strong>{e.data.start!.toLocaleDateString('zh-TW')}{e.data.end && e.data.end.getTime() !== e.data.start!.getTime() && `–${e.data.end.toLocaleDateString('zh-TW')}`}</strong>　<a href={e.data.url} rel="noopener noreferrer">{e.data.name}</a>（{e.data.city}）</li>)}</ul>
+      <ul class="plain-list">{upcoming.map((e) => <li><strong>{fmtDate(e.data.start!)}{e.data.end && e.data.end.getTime() !== e.data.start!.getTime() && `–${fmtDate(e.data.end)}`}</strong>　<a href={e.data.url} rel="noopener noreferrer">{e.data.name}</a>（{e.data.city}）</li>)}</ul>
       <p><a href={href('/events/')}>看全部活動</a></p>
     </section>}
 
@@ -29,7 +30,7 @@ const kinds = Object.entries(kindLabels);
       <h2 id="changes-title">資料變動</h2>
       <p class="meta">分類：{kinds.map(([k, label], i) => <>{i > 0 && '、'}{label}（{items.filter((x) => x.kind === k).length}）</>)}</p>
       {items.length ? <ol class="update-list">{items.map((i) => <li class="card update">
-        <p class="meta"><span class="tag">{kindLabels[i.kind]}</span> {i.date.toLocaleDateString('zh-TW')}</p>
+        <p class="meta"><span class="tag">{kindLabels[i.kind]}</span> {fmtDate(i.date)}</p>
         <h3>{i.path ? <a href={href(i.path)}>{i.title}</a> : i.title}</h3>
         <p>{i.summary}{i.url && <> <a href={i.url} rel="noopener noreferrer">原始頁面</a></>}</p>
       </li>)}</ol> : <EmptyState title="目前沒有更新紀錄" />}

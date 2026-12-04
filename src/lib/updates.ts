@@ -37,6 +37,8 @@ export function buildUpdates(input: {
 
   // Prices: per source, compare each snapshot with the one before it.
   const bySource = new Map<string, PriceLike[]>();
+  // Sources first seen on the same day are reported as one item, so a batch of new sources does not flood the list.
+  const newByDay = new Map<string, Array<{ sourceId: string; p: PriceLike; kg: number }>>();
   for (const p of input.prices) bySource.set(p.source_id, [...(bySource.get(p.source_id) ?? []), p]);
   for (const [sourceId, list] of bySource) {
     const sorted = [...list].sort((a, b) => a.captured_at.getTime() - b.captured_at.getTime());
@@ -44,7 +46,7 @@ export function buildUpdates(input: {
       const kg = pricePerKg(p.price_twd, p.weight_g);
       const iso = p.captured_at.toISOString().slice(0, 10);
       if (i === 0) {
-        items.push({ id: `price-new-${sourceId}`, date: p.captured_at, kind: 'price-new', title: `${p.product}：開始追蹤價格`, summary: `${p.seller} NT$ ${p.price_twd.toLocaleString('zh-TW')}（約 NT$ ${kg.toLocaleString('zh-TW')}/kg），${iso} 快照。`, path: '/prices/', url: p.url });
+        newByDay.set(iso, [...(newByDay.get(iso) ?? []), { sourceId, p, kg }]);
         return;
       }
       const prev = sorted[i - 1];
@@ -52,6 +54,17 @@ export function buildUpdates(input: {
       const diff = kg - pricePerKg(prev.price_twd, prev.weight_g);
       items.push({ id: `price-${sourceId}-${iso}`, date: p.captured_at, kind: 'price-change', title: `${p.product}：每公斤${diff > 0 ? '漲' : '降'} NT$ ${Math.abs(diff).toLocaleString('zh-TW')}`, summary: `${p.seller} 由 NT$ ${prev.price_twd.toLocaleString('zh-TW')} 變為 NT$ ${p.price_twd.toLocaleString('zh-TW')}（${iso} 快照）。`, path: '/prices/', url: p.url });
     });
+  }
+
+  for (const [iso, list] of newByDay) {
+    const fmt = ({ p, kg }: { p: PriceLike; kg: number }) => `${p.product}（${p.seller} NT$ ${p.price_twd.toLocaleString('zh-TW')}，約 NT$ ${kg.toLocaleString('zh-TW')}/kg）`;
+    if (list.length === 1) {
+      const [{ sourceId, p }] = list;
+      items.push({ id: `price-new-${sourceId}`, date: p.captured_at, kind: 'price-new', title: `${p.product}：開始追蹤價格`, summary: `${fmt(list[0])}，${iso} 快照。`, path: '/prices/', url: p.url });
+    } else {
+      const sorted = [...list].sort((a, b) => a.p.product.localeCompare(b.p.product, 'zh-TW'));
+      items.push({ id: `price-new-${iso}`, date: sorted[0].p.captured_at, kind: 'price-new', title: `新增 ${list.length} 筆線材價格追蹤`, summary: `${sorted.map(({ p, kg }) => `${p.product}（約 NT$ ${kg.toLocaleString('zh-TW')}/kg）`).join('、')}；${iso} 快照，賣家與售價見價格頁。`, path: '/prices/' });
+    }
   }
 
   // NCC approvals within the window (new printer models reaching Taiwan).

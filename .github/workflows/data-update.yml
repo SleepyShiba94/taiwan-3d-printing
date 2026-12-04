@@ -27,15 +27,19 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Fetch government courses
+        id: courses
         run: npm run data:courses
         continue-on-error: true
       - name: Fetch prices
+        id: prices
         run: npm run data:prices
         continue-on-error: true
       - name: Fetch government registry facts
+        id: registry
         run: npm run data:registry
         continue-on-error: true
       - name: Fetch NCC printer approvals
+        id: ncc
         run: npm run data:ncc
         continue-on-error: true
       - name: Validate (schemas + build)
@@ -56,3 +60,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run deploy.yml --ref main
+      - name: Report failed fetches
+        # Each dataset may fail on its own without blocking the others (its previous data is kept), but the run must
+        # end red so the failure is noticed instead of hiding in the step log.
+        if: always()
+        run: |
+          failed=""
+          [ "${{ steps.courses.outcome }}" = "failure" ] && failed="$failed courses"
+          [ "${{ steps.prices.outcome }}" = "failure" ] && failed="$failed prices"
+          [ "${{ steps.registry.outcome }}" = "failure" ] && failed="$failed registry"
+          [ "${{ steps.ncc.outcome }}" = "failure" ] && failed="$failed ncc"
+          if [ -n "$failed" ]; then echo "::error::Failed data fetches:$failed (previous data kept)"; exit 1; fi
+          echo "All data fetches succeeded." 

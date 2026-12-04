@@ -92,3 +92,18 @@ single-variant prices). The monthly audit link-checks their URLs. To refresh, up
 ## Price fetch politeness
 `fetch-prices.mjs` waits `PRICE_HOST_GAP_MS` (default 8000 ms) between requests to the same host; several sources
 share a Shopify store that answers bursts with HTTP 429.
+
+## Write guards (V1.3)
+`scripts/lib/guards.mjs` protects generated data from broken runs:
+- An existing generated JSON that cannot be parsed is fatal (it is never silently replaced by an empty list).
+- `data:prices`: failed sources never change history; the fetch log is always written (so `/prices/` shows the real
+  success count), and the job exits 1 if every source failed.
+- `data:courses`: zero relevant courses while a previously listed course is still running or upcoming keeps the previous
+  file and exits 1 (zero after all previous courses ended is allowed).
+- `data:ncc`: matched approvals for still-configured brands dropping more than 20% keeps the previous file and exits 1.
+  For an intended narrowing of brand labels run with `NCC_ALLOW_DROP=1`.
+The weekly workflow keeps `continue-on-error` per dataset, so one failing dataset does not block the others, and a final
+"Report failed fetches" step makes the run end red (GitHub notifies the repo owner) when any fetch failed.
+
+`data:audit` now also lists `src/data/part-listings.yaml` entries whose `captured_at` is older than 120 days
+(`--snapshot-stale-days`), and exits 1 if the audit itself crashes. The deploy workflow runs `npm run verify`.

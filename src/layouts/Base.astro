@@ -57,7 +57,7 @@ const navItems = [
     <a class="skip-link" href="#main-content">跳到主要內容</a>
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href={href('/')} aria-label="台灣 3D 列印資訊網首頁">
+        <a class="brand" href={href('/')}>
           <span class="brand-mark" aria-hidden="true">3D</span>
           <span>台灣 3D 列印資訊網</span>
         </a>
@@ -66,9 +66,12 @@ const navItems = [
         </nav>
         <details class="mobile-menu">
           <summary>選單</summary>
-          <nav class="mobile-nav" aria-label="行動版導覽">
-            <ul>{navItems.map(([label, path]) => <li><a href={href(path)}>{label}</a></li>)}</ul>
-          </nav>
+          <div class="mobile-panel">
+            <form class="site-search-form" action={href('/')} method="get" role="search" aria-label="站內搜尋（選單）"><label for="menu-q" class="visually-hidden">搜尋站內資料</label><input id="menu-q" name="q" type="search" placeholder="搜尋站內資料" enterkeyhint="search" /><button type="submit" class="button compact">搜尋</button></form>
+            <nav class="mobile-nav" aria-label="行動版導覽">
+              <ul>{navItems.map(([label, path]) => <li><a href={href(path)}>{label}</a></li>)}</ul>
+            </nav>
+          </div>
         </details>
       </div>
     </header>
@@ -81,6 +84,7 @@ const navItems = [
           <strong>台灣 3D 列印資訊網</strong>
           <p class="meta">用來源、證據等級與查證日期，整理台灣 FDM 3D 列印資訊。</p>
         </div>
+        <form class="site-search-form footer-search" action={href('/')} method="get" role="search" aria-label="站內搜尋（頁尾）"><label for="footer-q" class="visually-hidden">搜尋站內資料</label><input id="footer-q" name="q" type="search" placeholder="搜尋站內資料" enterkeyhint="search" /><button type="submit" class="button compact">搜尋</button></form>
         <nav class="footer-links" aria-label="頁尾導覽">
           <a href={href('/updates/')}>最近更新</a>
           <a href={href('/feed.xml')}>RSS／Atom 訂閱</a>
