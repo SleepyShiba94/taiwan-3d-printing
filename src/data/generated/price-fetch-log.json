@@ -1,5 +1,5 @@
 {
-  "run_date": "2026-12-03",
+  "run_date": "2026-12-07",
   "results": [
     {
       "id": "qts-pla-1kg",
@@ -104,11 +104,6 @@
       "detail": "html-pattern"
     },
     {
-      "id": "ping-super-pla-1kg",
-      "status": "failed",
-      "reason": "HTTP 403"
-    },
-    {
       "id": "spidermaker-high-gloss-pla-black-1kg",
       "status": "ok",
       "price_twd": 690,
@@ -158,15 +153,13 @@
     },
     {
       "id": "sunlu-pla-1kg-ruten-fulai",
-      "status": "ok",
-      "price_twd": 680,
-      "detail": "offer"
+      "status": "failed",
+      "reason": "HTTP 403"
     },
     {
       "id": "kexcelled-petg-1kg-ruten-3dex",
-      "status": "ok",
-      "price_twd": 700,
-      "detail": "offer"
+      "status": "failed",
+      "reason": "HTTP 403"
     }
   ]
 }

@@ -1,11 +1,11 @@
 {
-  "accessed": "2026-12-02",
+  "accessed": "2026-12-07",
   "dataset": {
     "url": "https://data.gov.tw/dataset/5996",
     "title": "電信設備審驗合格清單",
     "publisher": "國家通訊傳播委員會",
     "modified": "2026-11-24 12:02:10",
-    "rows": 112056
+    "rows": 112162
   },
   "approvals": [
     {
@@ -61,6 +61,17 @@
       "manufacturer": null,
       "approved": "2026-11-17",
       "certificate": "CCAP26LP4550T8",
+      "valid": true
+    },
+    {
+      "brand_id": "bambu-lab",
+      "brand_label": "Bambu Lab",
+      "device": "Bambu Lab S1",
+      "model": "DS001",
+      "applicant": "深圳拓竹科技有限公司",
+      "manufacturer": null,
+      "approved": "2026-10-30",
+      "certificate": "CCAH26LP9190T1",
       "valid": true
     },
     {
