@@ -1,5 +1,5 @@
 {
-  "accessed": "2026-12-02",
+  "accessed": "2026-12-15",
   "datasets": {
     "gcis": {
       "url": "https://data.gcis.nat.gov.tw/od/rule",
@@ -12,20 +12,22 @@
       "publisher": "經濟部產業發展署",
       "version": "11510",
       "rows": 101527,
-      "accessed": "2026-12-02"
+      "accessed": "2026-12-15"
     },
     "prc": {
       "url": "https://data.gov.tw/dataset/18431",
       "title": "陸資來臺投資事業名錄",
       "publisher": "經濟部",
       "coverage_until": "2026-09",
-      "modified": "2025-06-16 11:03:04"
+      "modified": "2025-06-16 11:03:04",
+      "accessed": "2026-12-02"
     },
     "foreign": {
       "url": "https://data.gov.tw/dataset/7075",
       "title": "僑外資、陸資來臺投資國內事業清冊",
       "publisher": "經濟部",
-      "modified": "2025-12-12 15:58:54"
+      "modified": "2025-12-12 15:58:54",
+      "accessed": "2026-12-02"
     }
   },
   "companies": {
@@ -305,14 +307,14 @@
       "name": "新光幼獅股份有限公司",
       "status": "核准設立",
       "setup_date": "2022-03-04",
-      "paid_in_capital_twd": 1110000000,
+      "paid_in_capital_twd": 1510000000,
       "district": "桃園市平鎮區",
-      "issued_shares": 111000000,
+      "issued_shares": 151000000,
       "corporate_directors": [
         {
           "position": "董事長",
           "entity": "新光合成纖維股份有限公司",
-          "shares": 111000000,
+          "shares": 151000000,
           "share_pct": 100
         }
       ],
