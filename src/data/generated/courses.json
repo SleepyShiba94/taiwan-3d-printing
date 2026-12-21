@@ -1,125 +1,5 @@
 [
   {
-    "id": "mol-171238",
-    "name": "SolidWorks智慧機構設計與CAE分析繪圖班",
-    "provider": "社團法人臺南市心技能全齡學習推廣學會",
-    "program": "產業人才投資方案",
-    "city": "臺南市",
-    "course_code": "171238",
-    "hours": 45,
-    "fee_twd": 8790,
-    "start": "2026-11-12",
-    "end": "2026-12-31",
-    "topic": "modeling",
-    "url": "https://ojt.wda.gov.tw/ClassSearch",
-    "source": {
-      "url": "https://data.gov.tw/dataset/59296",
-      "title": "產業人才投資方案課程（勞動部勞動力發展署開放資料）",
-      "publisher": "勞動部勞動力發展署",
-      "accessed": "2026-12-02"
-    }
-  },
-  {
-    "id": "mol-171410",
-    "name": "Blender建模與3D列印智慧製造技術應用班",
-    "provider": "國立高雄科技大學",
-    "program": "產業人才投資方案",
-    "city": "高雄市",
-    "course_code": "171410",
-    "hours": 42,
-    "fee_twd": 11000,
-    "start": "2026-12-05",
-    "end": "2027-01-23",
-    "topic": "printing",
-    "url": "https://ojt.wda.gov.tw/ClassSearch",
-    "source": {
-      "url": "https://data.gov.tw/dataset/59296",
-      "title": "產業人才投資方案課程（勞動部勞動力發展署開放資料）",
-      "publisher": "勞動部勞動力發展署",
-      "accessed": "2026-12-02"
-    }
-  },
-  {
-    "id": "mol-171466",
-    "name": "AI協作機器人SolidWorks整合設計班",
-    "provider": "社團法人新竹市職訓教育協會",
-    "program": "產業人才投資方案",
-    "city": "新竹市",
-    "course_code": "171466",
-    "hours": 45,
-    "fee_twd": 8750,
-    "start": "2026-12-05",
-    "end": "2027-02-13",
-    "topic": "modeling",
-    "url": "https://ojt.wda.gov.tw/ClassSearch",
-    "source": {
-      "url": "https://data.gov.tw/dataset/59296",
-      "title": "產業人才投資方案課程（勞動部勞動力發展署開放資料）",
-      "publisher": "勞動部勞動力發展署",
-      "accessed": "2026-12-02"
-    }
-  },
-  {
-    "id": "mol-171357",
-    "name": "SolidWorks機械設計訓練班",
-    "provider": "社團法人台灣創造活動發展協會",
-    "program": "產業人才投資方案",
-    "city": "臺中市",
-    "course_code": "171357",
-    "hours": 54,
-    "fee_twd": 9180,
-    "start": "2026-12-13",
-    "end": "2027-02-21",
-    "topic": "modeling",
-    "url": "https://ojt.wda.gov.tw/ClassSearch",
-    "source": {
-      "url": "https://data.gov.tw/dataset/59296",
-      "title": "產業人才投資方案課程（勞動部勞動力發展署開放資料）",
-      "publisher": "勞動部勞動力發展署",
-      "accessed": "2026-12-02"
-    }
-  },
-  {
-    "id": "mol-172848",
-    "name": "SOLIDWORKS進階設計與結構鈑金模具整合實務班",
-    "provider": "財團法人金屬工業研究發展中心",
-    "program": "產業人才投資方案",
-    "city": "高雄市",
-    "course_code": "172848",
-    "hours": 48,
-    "fee_twd": 8160,
-    "start": "2026-12-19",
-    "end": "2027-01-24",
-    "topic": "modeling",
-    "url": "https://ojt.wda.gov.tw/ClassSearch",
-    "source": {
-      "url": "https://data.gov.tw/dataset/59296",
-      "title": "產業人才投資方案課程（勞動部勞動力發展署開放資料）",
-      "publisher": "勞動部勞動力發展署",
-      "accessed": "2026-12-02"
-    }
-  },
-  {
-    "id": "mol-171470",
-    "name": "SolidWorks智慧組件機器人CAE驗證班",
-    "provider": "社團法人新竹市職訓教育協會",
-    "program": "產業人才投資方案",
-    "city": "新竹市",
-    "course_code": "171470",
-    "hours": 45,
-    "fee_twd": 8750,
-    "start": "2026-12-20",
-    "end": "2027-03-07",
-    "topic": "modeling",
-    "url": "https://ojt.wda.gov.tw/ClassSearch",
-    "source": {
-      "url": "https://data.gov.tw/dataset/59296",
-      "title": "產業人才投資方案課程（勞動部勞動力發展署開放資料）",
-      "publisher": "勞動部勞動力發展署",
-      "accessed": "2026-12-02"
-    }
-  },
-  {
     "id": "mol-b174597",
     "name": "9005 Blender 3D基礎入門A班",
     "provider": "勞動力發展署中彰投分署",
@@ -137,7 +17,27 @@
       "url": "https://data.gov.tw/dataset/6614",
       "title": "勞動部勞動力發展署所屬分署自辦在職訓練課程資訊（開放資料）",
       "publisher": "勞動部勞動力發展署",
-      "accessed": "2026-12-02"
+      "accessed": "2026-12-21"
+    }
+  },
+  {
+    "id": "mol-171470",
+    "name": "SolidWorks智慧組件機器人CAE驗證班",
+    "provider": "社團法人新竹市職訓教育協會",
+    "program": "產業人才投資方案",
+    "city": "新竹市",
+    "course_code": "171470",
+    "hours": 45,
+    "fee_twd": 8750,
+    "start": "2027-01-10",
+    "end": "2027-03-14",
+    "topic": "modeling",
+    "url": "https://ojt.wda.gov.tw/ClassSearch",
+    "source": {
+      "url": "https://data.gov.tw/dataset/59296",
+      "title": "產業人才投資方案課程（勞動部勞動力發展署開放資料）",
+      "publisher": "勞動部勞動力發展署",
+      "accessed": "2026-12-21"
     }
   },
   {
@@ -158,7 +58,27 @@
       "url": "https://data.gov.tw/dataset/6614",
       "title": "勞動部勞動力發展署所屬分署自辦在職訓練課程資訊（開放資料）",
       "publisher": "勞動部勞動力發展署",
-      "accessed": "2026-12-02"
+      "accessed": "2026-12-21"
+    }
+  },
+  {
+    "id": "mol-171466",
+    "name": "AI協作機器人SolidWorks整合設計班",
+    "provider": "社團法人新竹市職訓教育協會",
+    "program": "產業人才投資方案",
+    "city": "新竹市",
+    "course_code": "171466",
+    "hours": 45,
+    "fee_twd": 8750,
+    "start": "2027-01-19",
+    "end": "2027-03-18",
+    "topic": "modeling",
+    "url": "https://ojt.wda.gov.tw/ClassSearch",
+    "source": {
+      "url": "https://data.gov.tw/dataset/59296",
+      "title": "產業人才投資方案課程（勞動部勞動力發展署開放資料）",
+      "publisher": "勞動部勞動力發展署",
+      "accessed": "2026-12-21"
     }
   },
   {
@@ -179,7 +99,7 @@
       "url": "https://data.gov.tw/dataset/6614",
       "title": "勞動部勞動力發展署所屬分署自辦在職訓練課程資訊（開放資料）",
       "publisher": "勞動部勞動力發展署",
-      "accessed": "2026-12-02"
+      "accessed": "2026-12-21"
     }
   },
   {
@@ -200,7 +120,7 @@
       "url": "https://data.gov.tw/dataset/6614",
       "title": "勞動部勞動力發展署所屬分署自辦在職訓練課程資訊（開放資料）",
       "publisher": "勞動部勞動力發展署",
-      "accessed": "2026-12-02"
+      "accessed": "2026-12-21"
     }
   },
   {
@@ -221,7 +141,7 @@
       "url": "https://data.gov.tw/dataset/6614",
       "title": "勞動部勞動力發展署所屬分署自辦在職訓練課程資訊（開放資料）",
       "publisher": "勞動部勞動力發展署",
-      "accessed": "2026-12-02"
+      "accessed": "2026-12-21"
     }
   },
   {
@@ -242,7 +162,7 @@
       "url": "https://data.gov.tw/dataset/6614",
       "title": "勞動部勞動力發展署所屬分署自辦在職訓練課程資訊（開放資料）",
       "publisher": "勞動部勞動力發展署",
-      "accessed": "2026-12-02"
+      "accessed": "2026-12-21"
     }
   }
 ]

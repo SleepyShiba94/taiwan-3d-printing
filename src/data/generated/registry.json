@@ -1,5 +1,5 @@
 {
-  "accessed": "2026-12-15",
+  "accessed": "2026-12-21",
   "datasets": {
     "gcis": {
       "url": "https://data.gcis.nat.gov.tw/od/rule",
@@ -10,9 +10,9 @@
       "url": "https://data.gov.tw/dataset/6569",
       "title": "登記工廠名錄（工廠登記狀態為生產中）",
       "publisher": "經濟部產業發展署",
-      "version": "11510",
-      "rows": 101527,
-      "accessed": "2026-12-15"
+      "version": "11511",
+      "rows": 101674,
+      "accessed": "2026-12-21"
     },
     "prc": {
       "url": "https://data.gov.tw/dataset/18431",
@@ -322,6 +322,17 @@
       "factories": [],
       "same_address_factories": [
         {
+          "name": "邦新工業股份有限公司中壢廠",
+          "registration_no": "99687226",
+          "district": "桃園市平鎮區",
+          "industries": [
+            "18化學材料及肥料製造業"
+          ],
+          "products": [
+            "185人造纖維"
+          ]
+        },
+        {
           "name": "新光合成纖維股份有限公司中壢廠",
           "registration_no": "99623862",
           "district": "桃園市平鎮區",
@@ -333,17 +344,6 @@
             "115紡織品",
             "185人造纖維",
             "184塑膠及合成橡膠原料"
-          ]
-        },
-        {
-          "name": "邦新工業股份有限公司中壢廠",
-          "registration_no": "99687226",
-          "district": "桃園市平鎮區",
-          "industries": [
-            "18化學材料及肥料製造業"
-          ],
-          "products": [
-            "185人造纖維"
           ]
         }
       ],

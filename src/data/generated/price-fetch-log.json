@@ -1,5 +1,5 @@
 {
-  "run_date": "2026-12-15",
+  "run_date": "2026-12-21",
   "results": [
     {
       "id": "qts-pla-1kg",
@@ -21,9 +21,8 @@
     },
     {
       "id": "atom-pla-1kg",
-      "status": "ok",
-      "price_twd": 950,
-      "detail": "html-pattern"
+      "status": "failed",
+      "reason": "fetch failed"
     },
     {
       "id": "polymaker-pla-pro-3dmart",
