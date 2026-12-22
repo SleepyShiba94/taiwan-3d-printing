@@ -66,6 +66,15 @@ test('upload → review → public: visible, searchable, downloadable with its o
   expect((await guest.get(`/api/models/${id}`)).status).toBe(404);
 });
 
+test('a file added to a public model cannot slip past review', async () => {
+  const id = await upload(maker, meta()); await approve('model', id);
+  const added = await maker.post(`/api/models/${id}/files`, { files: [{ name: '新檔.stl', size: 284 }] }); expect(added.status).toBe(201);
+  // The admin approves while the file is still being uploaded.
+  await approve('model', id);
+  expect((await maker.put(added.json.uploads[0].url, makeStl())).status).toBe(200);
+  expect((await guest.get(`/api/models/${id}`)).status).toBe(404);
+});
+
 test('page text is escaped', async () => {
   const id = await upload(maker, { title: '<script>alert(1)</script>', description: '</script><img src=x onerror=alert(1)>' });
   await approve('model', id);

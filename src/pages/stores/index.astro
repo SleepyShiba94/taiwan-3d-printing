@@ -4,12 +4,13 @@ import Base from '../../layouts/Base.astro';
 import FilterBar from '../../components/FilterBar.astro';
 import StoreCard from '../../components/StoreCard.astro';
 import { citySlugs, storeTypes } from '../../lib/labels';
-import { cityOrder, countChannels, usefulness } from '../../lib/stores';
+import { allChannels, cityOrder, countChannels, usefulness } from '../../lib/stores';
+import { goodsAliases } from '../../lib/goods-search';
 import { fmtDate } from '../../lib/dates';
 import { href } from '../../lib/url';
 const stores = (await getCollection('stores')).map((s) => s.data).sort((a, b) => usefulness(b) - usefulness(a));
 const goods = (await getCollection('shopping')).map((g) => g.data);
-const all = countChannels(stores);
+const all = countChannels(stores); const every = allChannels((await getCollection('vendors')).map((v) => v.data), stores);
 const typeCount = (t: string) => countChannels(stores.filter((s) => s.type === t));
 const types = Object.entries(storeTypes).filter(([t]) => stores.some((s) => s.type === t));
 const cities = cityOrder.map((c) => ({ name: c, n: stores.filter((s) => s.city === c).length })).filter((c) => c.n);
@@ -20,8 +21,8 @@ const missing = cityOrder.filter((c) => !cities.some((x) => x.name === c));
 <Base title="附近哪裡買得到：全台五金、螺絲、電子、3D 列印實體店" description={`${stores.length} 間實體門市，依縣市、行政區與店家類型查找，每間都有 Google Maps 連結。`} canonicalPath="/stores/">
   <div class="container page-shell">
     <header class="page-head"><h1>附近哪裡買得到？</h1><p class="lead">選你要買的東西和縣市，找到可能有賣的實體店。共 {stores.length.toLocaleString('zh-TW')} 間門市，每間都能直接開 Google Maps。</p></header>
-    <FilterBar src={href('/data/stores.json')} unit="間" pageSize={18} searchLabel="搜尋店名、路名或商品" placeholder="例如：螺絲、中華路、振宇" filters={[
-      { name: 'type', label: '我要買', options: goods.map((g) => ({ value: g.types.join('|'), label: g.name })) },
+    <FilterBar src={href('/data/stores.json')} unit="間" pageSize={18} searchLabel="搜尋商品、店名或路名" placeholder="例如：M3 螺絲、防潮箱、振宇" filters={[
+      { name: 'type', label: '我要買', options: goods.map((g) => ({ value: g.id, label: g.name, accepts: g.types, aliases: goodsAliases(g) })) },
       { name: 'city', label: '縣市', options: cities.map((c) => ({ value: c.name, label: `${c.name}（${c.n}）` })) },
       { name: 'kind', label: '店家類型', options: types.map(([value, i]) => ({ value, label: i.label })) },
       { name: 'district', label: '行政區', parent: 'city', options: districts },
@@ -30,7 +31,7 @@ const missing = cityOrder.filter((c) => !cities.some((x) => x.name === c));
 
     <section class="section" aria-labelledby="goods"><h2 id="goods">要買什麼、去哪種店？</h2>
       <div class="table-wrap"><table class="responsive-table compact" aria-labelledby="goods"><thead><tr><th scope="col">想買的東西</th><th scope="col">可以去的店</th><th scope="col">問店家時</th></tr></thead><tbody>
-        {goods.map((g) => <tr id={`g-${g.id}`}><td data-label="想買的東西">{g.part ? <a href={href(`/parts/#${g.part}`)}>{g.name}</a> : g.name}</td><td data-label="可以去的店" class="wide">{g.types.map((t, i) => <>{i > 0 && '、'}<a href={href(`/stores/?kind=${t}`)}>{storeTypes[t].label}</a></>)}</td><td data-label="問店家時" class="wide">{g.ask}</td></tr>)}
+        {goods.map((g) => <tr id={`g-${g.id}`}><td data-label="想買的東西"><a href={href(`/stores/?type=${g.id}`)}>{g.name}</a></td><td data-label="可以去的店" class="wide">{g.types.map((t, i) => <>{i > 0 && '、'}<a href={href(`/stores/?kind=${t}`)}>{storeTypes[t].label}</a></>)}</td><td data-label="問店家時" class="wide">{g.ask}</td></tr>)}
       </tbody></table></div><p class="meta">這是一般購物建議，由本站編輯整理，不是個別店家的庫存資料。</p></section>
 
     <section class="section" aria-labelledby="by-city"><h2 id="by-city">依縣市看完整清單</h2>
@@ -38,7 +39,7 @@ const missing = cityOrder.filter((c) => !cities.some((x) => x.name === c));
       {missing.length > 0 && <p class="meta">{missing.join('、')}目前沒有查到符合條件的店，歡迎回報。</p>}</section>
 
     <section class="section" aria-labelledby="by-type"><h2 id="by-type">收錄了哪些店？</h2>
-      <p>獨立店家 {all.independents} 家，連鎖品牌 {all.chains} 個（共 {all.branches} 間分店）。連鎖品牌只算一個通路。</p>
+      <p>獨立店家 {all.independents} 家（{all.shops} 間門市），連鎖品牌 {all.chains} 個（{all.branches} 間分店）。連鎖品牌和各地同名的店（例如旺客隆）都只算一個通路。加上<a href={href('/buy/')}>線上與專門通路</a>、扣掉重複的 {every.both} 個，全站共 {every.total} 個採購通路。</p>
       <div class="table-wrap"><table class="responsive-table compact" aria-labelledby="by-type"><thead><tr><th scope="col">類型</th><th scope="col">獨立店家</th><th scope="col">連鎖品牌／分店</th><th scope="col">通常有賣</th></tr></thead><tbody>
         {types.map(([t, i]) => { const n = typeCount(t); return <tr><td data-label="類型"><a href={href(`/stores/?kind=${t}`)}>{i.label}</a></td><td data-label="獨立店家">{n.independents}</td><td data-label="連鎖品牌／分店">{n.chains}／{n.branches}</td><td data-label="通常有賣" class="wide">{i.usual}</td></tr>; })}
       </tbody></table></div>

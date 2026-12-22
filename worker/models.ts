@@ -199,7 +199,8 @@ export async function putFile(ctx: Ctx, id: string, fileId: string): Promise<Res
     return new Uint8Array(await part!.arrayBuffer());
   });
   if (problem) { await ctx.env.BUCKET.delete(f.key); throw new HttpError(422, `${f.filename}：${problem}`); }
-  if (fileId !== 'main') await ctx.env.DB.prepare('UPDATE model_files SET uploaded = 1 WHERE id = ?').bind(fileId).run();
+  // The reviewer may have approved between "add file" and this upload: new content always goes back to review.
+  if (fileId !== 'main') await ctx.env.DB.batch([ctx.env.DB.prepare('UPDATE model_files SET uploaded = 1 WHERE id = ?').bind(fileId), backToReview(ctx.env, id)]);
   return json({ ok: true });
 }
 

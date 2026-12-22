@@ -1,7 +1,7 @@
 # "I need X" -> which kinds of shop usually carry it. General guidance written by the editors, not a stock claim for any shop.
 # types: keys of storeTypes in src/lib/labels.ts, best first. part: id in parts.yaml when there is a price table.
-- { id: filament, name: 線材, words: PLA PETG TPU ABS 耗材, types: [printing, computer], ask: 先問有沒有現貨和材質、線徑 1.75 mm }
-- { id: screw-m3, name: M2–M5 小螺絲, words: M3 內六角 螺釘 screw, types: [fasteners, hardware, electronics, homecenter], ask: 說規格「M3×10 內六角」，問能不能零買, part: screw-m3-socket }
+- { id: filament, name: 線材, words: PLA PETG PCTG TPU ABS ASA 尼龍 耗材 filament, types: [printing, computer], ask: 先問有沒有現貨和材質、線徑 1.75 mm }
+- { id: screw-m3, name: M2–M5 小螺絲, words: M2 M2.5 M3 M4 M5 M6 螺絲 內六角 螺釘 screw, types: [fasteners, hardware, electronics, homecenter], ask: 說規格「M3×10 內六角」，問能不能零買, part: screw-m3-socket }
 - { id: insert, name: 熱熔螺母（銅嵌件）, words: 銅柱 埋入 insert, types: [fasteners, electronics, printing], ask: 量好外徑和長度，實體店不一定有，可先打電話, part: heat-set-insert-m3 }
 - { id: nut, name: 螺帽、墊片、華司, words: 六角螺帽 防鬆 washer, types: [fasteners, hardware, homecenter], ask: 帶一顆螺絲去比對 }
 - { id: tap, name: 螺絲攻、鑽頭, words: 攻牙 tap drill, types: [tools, fasteners, hardware], ask: 告知螺紋規格，問搭配幾 mm 的鑽頭 }
@@ -10,10 +10,10 @@
 - { id: belt, name: 同步皮帶、皮帶輪, words: GT2 齒輪 belt, types: [motion, electronics, printing], ask: 量寬度和齒距, part: gt2-belt-6mm }
 - { id: rod, name: 光軸、導螺桿、滑軌, words: 線軌 T8 rod, types: [motion, metal, printing], ask: 量直徑和長度，問能不能代切 }
 - { id: spring, name: 彈簧, words: 壓簧 拉簧 扭簧 spring, types: [springs, hardware, fasteners], ask: 量線徑、外徑、長度，或帶樣品 }
-- { id: nozzle, name: 噴頭, words: 噴嘴 nozzle MK8 V6, types: [printing, electronics], ask: 帶舊噴頭或說印表機型號, part: nozzle-brass-04 }
+- { id: nozzle, name: 噴頭, words: 噴嘴 nozzle MK8 V6, types: [printing, electronics], ask: 帶舊噴頭或說印表機型號, part: nozzle-brass-04, also: [nozzle-hardened-04] }
 - { id: ptfe, name: 鐵氟龍管, words: PTFE 特氟龍 導管 氣動接頭, types: [printing, electronics, plastics, motion], ask: 量內徑和外徑, part: ptfe-tube-2x4 }
 - { id: plate, name: 列印鋼板、PEI 板, words: 平台 build plate, types: [printing], ask: 說印表機型號和尺寸, part: pei-sheet }
-- { id: fan, name: 小風扇, words: 4010 5015 散熱 fan, types: [electronics, computer, printing], ask: 確認尺寸和電壓（5V、12V、24V） }
+- { id: fan, name: 小風扇, words: 4010 5015 散熱 fan, types: [electronics, computer, printing], ask: 確認尺寸和電壓（5V、12V、24V）, part: cooling-fan }
 - { id: heater, name: 加熱棒、熱敏電阻, words: thermistor heater, types: [printing, electronics], ask: 電壓和瓦數一定要和原本相同 }
 - { id: led, name: LED 燈條、燈珠, words: 燈光 WS2812 燈串 led, types: [electronics, lighting, variety, hardware], ask: 確認電壓；做小夜燈可直接買 USB 燈條 }
 - { id: bulb, name: 燈座、燈泡、電線, words: E27 燈具 開關, types: [lighting, hardware, homecenter], ask: 接 110V 要買有商品檢驗標識的燈座 }
@@ -28,10 +28,10 @@
 - { id: glue-ca, name: 快乾膠, words: 瞬間膠 三秒膠 CA, types: [stationery, hardware, variety, model], ask: 黏 PLA 常用；凝膠型不會流, part: ca-glue }
 - { id: epoxy, name: AB 膠、環氧樹脂, words: epoxy 樹脂 水晶膠, types: [craft, hardware, adhesives, chemical, art], ask: 問固化時間；要裝食物一定要問認證 }
 - { id: gluestick, name: 口紅膠（平台用）, words: 平台膠 附著, types: [stationery, variety], ask: 一般文具口紅膠就可以, part: bed-adhesive }
-- { id: ipa, name: 異丙醇（IPA）、酒精, words: 清潔 isopropyl 平台清潔, types: [chemical, electronics, hardware], ask: 問濃度，90% 以上；易燃，遠離火源 }
+- { id: ipa, name: 異丙醇（IPA）、酒精, words: 清潔 isopropyl 平台清潔, types: [chemical, electronics, hardware], ask: 問濃度，90% 以上；易燃，遠離火源, part: isopropyl-alcohol }
 - { id: acetone, name: 丙酮, words: ABS 拋光 acetone, types: [chemical, paint, hardware], ask: 易燃又刺激，少量買、保持通風 }
 - { id: silicone, name: 翻模矽膠, words: 模具 矽利康 mold, types: [craft, chemical, art, rubber], ask: 說要翻什麼材料，問軟硬度 }
-- { id: grease, name: 潤滑脂、潤滑油, words: 黃油 鋰基 WD-40, types: [hardware, tools, motion, homecenter], ask: 先看印表機說明書；碳纖桿不能上油 }
+- { id: grease, name: 潤滑脂、潤滑油, words: 黃油 鋰基 WD-40, types: [hardware, tools, motion, homecenter], ask: 先看印表機說明書；碳纖桿不能上油, part: printer-grease }
 - { id: sandpaper, name: 砂紙、砂紙棒, words: 打磨 水砂紙 sandpaper, types: [hardware, paint, model, art, variety], ask: 買可水磨的，150 到 1000 號 }
 - { id: putty, name: 補土, words: 填縫 塑鋼土 putty, types: [model, art, paint, hardware], ask: 模型補土較細，AB 補土較硬 }
 - { id: primer, name: 噴漆、底漆、透明漆, words: 上色 水補土 保護漆, types: [model, paint, hardware, art], ask: 先在小塊測試，會不會溶解塑膠 }
@@ -51,5 +51,6 @@
 - { id: rc, name: 遙控車、航模零件, words: 馬達 電池 RC, types: [model, electronics], ask: 電池接頭和電壓要相符 }
 - { id: laser-cut, name: 雷射切割、CNC 加工, words: 代工 雷雕 加工, types: [laser, plastics, metal], ask: 先準備 DXF 或 AI 檔，問最低收費 }
 - { id: print-service, name: 3D 列印代工, words: 代印 打樣, types: [printing], ask: 附 STL、尺寸、材料和數量詢價 }
-- { id: respirator, name: 口罩、手套、護目鏡, words: 防護 打磨 噴漆 面具, types: [tools, hardware, paint, homecenter], ask: 打磨用防塵口罩，噴漆用濾毒面具 }
+- { id: respirator, name: 口罩、手套、護目鏡, words: 防護 打磨 噴漆 面具, types: [tools, hardware, paint, homecenter], ask: 打磨用防塵口罩，噴漆用濾毒面具；清噴頭用耐熱手套, part: insulated-gloves }
 - { id: extinguisher, name: 滅火器、偵煙器, words: 安全 火災, types: [hardware, homecenter], ask: 放在印表機附近、但拿得到的位置 }
+- { id: sd-card, name: 記憶卡、讀卡機, words: microSD TF 隨身碟 SD, types: [computer, electronics, variety], ask: 先看印表機說明書支援的容量和格式 }

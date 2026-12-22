@@ -33,11 +33,43 @@ export const normCity = (s) => s?.replace(/^台/, '臺').replace(/巿/, '市');
 export function parseAddress(raw) {
   let a = String(raw ?? '').normalize('NFKC').replace(/巿/g, '市').replace(/\s+/g, '').replace(/^(臺灣|台灣)?\d{3,6}/, '').replace(/^(臺灣|台灣)/, '').replace(/^台(?=[北中南東])/, '臺').replace(/桃園縣(..)市/, '桃園市$1區').replace(/桃園縣(..)[鄉鎮]/, '桃園市$1區').replace(/高雄縣(..)[市鄉鎮]/, '高雄市$1區').replace(/臺([中南])縣(..)[市鄉鎮]/, '臺$1市$2區').replace(/臺北縣(..)[市鄉鎮]/, '新北市$1區');
   const city = CITIES.find((c) => a.startsWith(c)); if (!city) return { address: a };
-  const rest = a.slice(3); const m = rest.match(/^([^\d路街道]{1,4}?[區鄉鎮市])/);
+  const rest = a.slice(3); const m = rest.match(/^(前鎮區|平鎮區|左鎮區|新市區|[^\d路街道]{1,4}?[區鄉鎮市])/);
   return { city, district: m?.[1], address: a };
 }
-/** Maps search by full name plus address (or area). Uses the public URL scheme, so no API key and no cost. */
-export const mapsUrl = (s) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${s.name}${s.branch && !s.name.includes(s.branch) ? ` ${s.branch}` : ''} ${s.address ?? `${s.city ?? ''}${s.district ?? ''}`}`.trim())}`;
+/**
+ * Google Maps link (public URL scheme: no API key, no cost).
+ * With a written address: name + address. Without one: the stored point itself, because a name + district search opened a different shop in one case out of four.
+ */
+const label = (s) => `${s.name}${s.branch && !s.name.includes(s.branch) ? ` ${s.branch}` : ''}`;
+const search = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q.trim())}`;
+export const mapsUrl = (s) => (!s.address && s.lat ? search(`${s.lat},${s.lon}`) : search(`${label(s)} ${s.address ?? `${s.city ?? ''}${s.district ?? ''}`}`));
+/** Second link for shops that open as a bare point: look the name up to read reviews and hours. */
+export const mapsNameUrl = (s) => (!s.address && s.lat ? search(`${label(s)} ${s.city ?? ''}${s.district ?? ''}`) : null);
+
+/**
+ * One channel per shop name for local chains ("旺客隆五金百貨", "旺客隆大賣場"): the distinctive part of the name when the rest is only a kind of store.
+ * This is a counting rule. It does not claim that shops with the same name have the same owner. Single-shop words such as 五金行 are left alone.
+ */
+export function brandKey(name) {
+  const n = name.normalize('NFKC').replace(/\(.*?\)/g, '').replace(/\s*-\s*.*$/, '').trim();
+  const known = NAMED.find((k) => n.startsWith(k)); if (known) return known.replace('大賣場', '');
+  if (/^(?:10元|五金|DIY)/.test(n)) return null;
+  const m = n.match(/^(.{2,5}?)(?:生活|日用|家庭|食品|五金|百貨|綜合|連鎖|超級|量販|大批發|居家|\/| )+(?:生活|日用|日用品|家庭|食品|五金|百貨|綜合|連鎖|超市|超商|量販|大賣場|賣場|廣場|市場|批發|零售|總匯|商場|館|店|商行|用品|\/|或|行)*(?:\s.*|[\u4e00-\u9fff]{1,3}店)?$/);
+  if (!m || /五金行$/.test(n) && !/百貨|賣場|量販|超/.test(n)) return LONE.has(n) ? n : null;
+  return m[1];
+}
+/** Channels = chains + shop names. Branches and same-name shops are not added up. */
+export function channelKeys(stores) { return new Set(stores.map((s) => (s.chain ? `chain:${s.chain}` : `shop:${brandKey(s.name) ?? s.id}`))); }
+const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return null; } };
+const plainName = (n) => n.normalize('NFKC').toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g, '').replace(/股份有限公司|有限公司/g, '');
+/** Entries of the online buying page that are the same business as a shop on the map (same website, or the names share their first four characters). */
+export function alsoOnMap(vendors, stores) {
+  const hosts = new Set(stores.flatMap((s) => (s.website && !/facebook|google|shopee|line\.me|sites\./.test(s.website) ? host(s.website) : [])));
+  const names = stores.map((s) => plainName(s.name));
+  return vendors.filter((v) => hosts.has(host(v.url)) || names.some((n) => n.length >= 3 && (n.slice(0, 4) === plainName(v.name).slice(0, 4) || plainName(v.name).includes(n))));
+}
+const LONE = new Set(['旺客隆', '全方位', '特欣行', '大龍大賣場']);
+const NAMED = ['旺客隆', '正一大賣場', '正一', '3D列印基地站', 'ULA 立體智動', '起點設計', '涵馥堂'];
 
 const DAYS = { Mo: '週一', Tu: '週二', We: '週三', Th: '週四', Fr: '週五', Sa: '週六', Su: '週日', PH: '國定假日' };
 /** OpenStreetMap opening_hours -> readable Chinese. Returns null for syntax we cannot translate safely. */

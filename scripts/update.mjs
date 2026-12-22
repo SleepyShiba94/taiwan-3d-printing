@@ -19,7 +19,7 @@ export const VIEWS = {
   stores: { label: '實體店', list: (d) => d.stores, key: (s) => s.id, name: (s) => `${s.city} ${s.name}${s.branch ? ` ${s.branch}` : ''}` },
   'store-reviews': { label: '買家評價', list: (d) => d.reviews, key: (r) => r.id, name: (r) => `${r.brand_id} ${r.product}（${r.rating} 星）` },
   'filament-db': { label: '線材品牌與產品線', list: (d) => [...d.brands.map((b) => ({ k: b.id, n: b.name })), ...Object.entries(d.lines).flatMap(([b, l]) => l.map((x) => ({ k: `${b}/${x.material}/${x.name}`, n: `${b} ${x.name}` })))], key: (x) => x.k, name: (x) => x.n },
-  prices: { label: '價格來源', list: (d) => (Array.isArray(d) ? d : d.items ?? d.prices ?? []), key: (p) => p.id ?? p.url, name: (p) => p.name ?? p.title ?? p.id },
+  prices: { label: '價格來源', list: (d) => (Array.isArray(d) ? d : d.items ?? d.prices ?? []), key: (p) => p.source_id ?? p.id ?? p.url, name: (p) => (p.product ? `${p.product}（${p.seller}）` : p.name ?? p.title ?? p.id) },
 };
 export function diff(view, before, after) {
   const map = (t) => new Map((t ? view.list(JSON.parse(t)) : []).map((x) => [view.key(x), view.name(x)])); const a = map(before); const b = map(after);

@@ -1,5 +1,5 @@
 ---
-interface FilterOption { value: string; label: string; /** Only offered when this value is chosen in the filter named by `parent`. */ under?: string }
+interface FilterOption { value: string; label: string; /** Only offered when this value is chosen in the filter named by `parent`. */ under?: string; /** Data values this option stands for, best first. Results follow that order. */ accepts?: string[]; /** Words that mean this option when typed in the search box. */ aliases?: string }
 interface FilterDefinition { name: string; label: string; options: FilterOption[]; control?: 'select' | 'chips'; /** Name of another filter: this one stays hidden until that one has a value. */ parent?: string }
 interface Props {
   filters?: FilterDefinition[];
@@ -35,7 +35,7 @@ const { filters = [], searchLabel = '搜尋名稱或關鍵字', pageSize = 0, pl
         {filter.label}
         <select data-filter-select={filter.name} data-parent={filter.parent}>
           <option value="">全部</option>
-          {filter.options.map((option) => <option value={option.value} data-under={option.under}>{option.label}</option>)}
+          {filter.options.map((option) => <option value={option.value} data-under={option.under} data-accepts={option.accepts?.join('|')} data-aliases={option.aliases?.toLocaleLowerCase('zh-Hant-TW')}>{option.label}</option>)}
         </select>
       </label>
     ))}
@@ -47,6 +47,7 @@ const { filters = [], searchLabel = '搜尋名稱或關鍵字', pageSize = 0, pl
 </filter-bar>
 
 <script>
+  import { meaningOf } from '../lib/goods-search';
   class FilterBarElement extends HTMLElement {
     connectedCallback() {
       const search = this.querySelector<HTMLInputElement>('[data-filter-search]');
@@ -72,15 +73,27 @@ const { filters = [], searchLabel = '搜尋名稱或關鍵字', pageSize = 0, pl
         if (wanted) group.querySelectorAll<HTMLButtonElement>('[data-filter-button]').forEach((b) => { b.setAttribute('aria-pressed', String(b === wanted)); b.classList.toggle('is-active', b === wanted); });
       });
 
+      // "m3" or "防潮箱" is something to buy, not part of a shop name: such a word also finds the kinds of shop that sell it, specialists first.
+      const known = selects.flatMap((s) => [...s.options].filter((o) => o.dataset.aliases).map((o) => ({ key: s.dataset.filterSelect ?? '', value: o.value, accepts: (o.dataset.accepts ?? o.value).split('|'), names: o.dataset.aliases!.split(/\s+/) })));
       const matcher = () => {
         const words = (search?.value.trim().toLocaleLowerCase('zh-Hant-TW') ?? '').split(/\s+/).filter(Boolean);
+        const senses = words.map((word) => ({ word, as: meaningOf(word, known) }));
         const wanted = [
-          ...selects.filter((s) => s.value).map((s) => [s.dataset.filterSelect ?? '', s.value]),
+          ...selects.filter((s) => s.value).map((s) => [s.dataset.filterSelect ?? '', s.selectedOptions[0]?.dataset.accepts ?? s.value]),
           ...buttonGroups.map((g) => [g.dataset.filterButtons ?? '', g.querySelector<HTMLButtonElement>('[data-filter-button][aria-pressed="true"]')?.dataset.filterButton ?? '']).filter(([, v]) => v),
         ];
-        // A wanted value may list several accepted ones with "|" (for example the kinds of shop that sell screws).
-        return (data: Record<string, string | undefined>, text: () => string) => wanted.every(([key, value]) => { const have = (data[key] ?? '').split(','); return value.split('|').some((v) => have.includes(v)); })
-          && (!words.length || ((t) => words.every((word) => t.includes(word)))(text().toLocaleLowerCase('zh-Hant-TW')));
+        // Returns a rank (0 = best) or -1 for no match. A wanted value may list several accepted ones with "|" (for example the kinds of shop that sell screws).
+        return (data: Record<string, string | undefined>, text: () => string) => {
+          let rank = 0;
+          for (const [key, value] of wanted) { const have = (data[key] ?? '').split(','); const at = value.split('|').findIndex((v) => have.includes(v)); if (at < 0) return -1; rank += at; }
+          if (!senses.length) return rank;
+          const t = text().toLocaleLowerCase('zh-Hant-TW');
+          for (const { word, as } of senses) {
+            const at = as.map((k) => k.accepts.findIndex((v) => (data[k.key] ?? '').split(',').includes(v))).filter((n) => n >= 0);
+            if (at.length) rank += Math.min(...at); else if (!t.includes(word)) return -1; else if (as.length) rank += 9;
+          }
+          return rank;
+        };
       };
       const showChildren = () => selects.filter((s) => s.dataset.parent).forEach((s) => {
         const chosen = selects.find((p) => p.dataset.filterSelect === s.dataset.parent)?.value ?? '';
@@ -92,11 +105,11 @@ const { filters = [], searchLabel = '搜尋名稱或關鍵字', pageSize = 0, pl
         showChildren();
         const match = matcher(); let visible = 0; const total = rows ? rows.length : cards.length;
         if (rows && grid) {
-          const hits = rows.filter((r) => match(r.d, () => r.k)); visible = hits.length;
+          const hits = rows.map((r) => ({ r, at: match(r.d, () => r.k) })).filter((x) => x.at >= 0).sort((a, b) => a.at - b.at).map((x) => x.r); visible = hits.length;
           // The html is our own build output (src/pages/data/), already escaped by Astro.
           grid.innerHTML = hits.slice(0, limit).map((r) => r.h).join(''); cards = [...grid.querySelectorAll<HTMLElement>('[data-filter-card]')];
         } else for (const card of cards) {
-          const ok = match(card.dataset, () => `${card.textContent} ${card.dataset.keywords ?? ''}`);
+          const ok = match(card.dataset, () => `${card.textContent} ${card.dataset.keywords ?? ''}`) >= 0;
           if (ok) visible += 1;
           card.hidden = !ok || visible > limit;
         }

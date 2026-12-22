@@ -36,7 +36,7 @@ export function productLine(title, brand = '') {
   const m = t.match(/^(.*?\b(?:PLA|PETG|PCTG|PET|ABS|ASA|TPU|TPE|TPC|PC|PA\d*|Nylon|HIPS|PVA|PVB|PP|PEBA|PHA|Wood|Filament|ngen)\b(?:\s*[+\-]\s*(?:CF|GF|S|HF|Plus|Pro|\d*D?)?)?\+?(?:\s*(?:Pro|Plus|Basic|Matte?|Silk\+?|HS|HF|High[- ]Speed|Rapid|Galaxy|Glow|Marble|Wood|Tough\+?|Premium|Ecoline|Easy|Speed|Translucent|CF|GF|CF\d+|GF\d+|\d{2}[AD]|\d\.\d|V\d|Lite|Max|Refill|Recycled|LW|Meta|Metal|Sparkle|Rainbow|Dual|Tri))*)/i);
   return (m ? m[1] : t).replace(/\s+/g, ' ').replace(/[-–\s]+$/, '').slice(0, 60).trim();
 }
-export const materialOf = (t) => (/PETG|PCTG/i.test(t) ? (/CF|GF|carbon/i.test(t) ? 'PETG-CF' : 'PETG') : /\bPLA\b.*(CF|carbon)|\bPLA-CF/i.test(t) ? 'PLA-CF' : /PLA\s?\+|PLA (Pro|Plus|Max|Tough)|Tough PLA/i.test(t) ? 'PLA+' : /PLA/i.test(t) ? 'PLA' : /ASA/i.test(t) ? 'ASA' : /ABS/i.test(t) ? 'ABS' : /TPU|TPE|flex|PEBA/i.test(t) ? 'TPU' : /nylon|\bPA\d*\b/i.test(t) ? 'PA' : /\bPC\b|polycarb/i.test(t) ? 'PC' : /HIPS/i.test(t) ? 'HIPS' : /PV[AB]/i.test(t) ? 'PVA/PVB' : null);
+export const materialOf = (t) => (/PCTG/i.test(t) ? 'PCTG' : /PETG/i.test(t) ? (/GF|glass/i.test(t) ? 'PETG-GF' : /CF|carbon/i.test(t) ? 'PETG-CF' : 'PETG') : /\bPLA\b.*(CF|carbon)|\bPLA-CF/i.test(t) ? 'PLA-CF' : /PLA\s?\+|PLA (Pro|Plus|Max|Tough)|Tough PLA/i.test(t) ? 'PLA+' : /PLA/i.test(t) ? 'PLA' : /ASA/i.test(t) ? 'ASA' : /ABS/i.test(t) ? 'ABS' : /TPU|TPE|flex|PEBA/i.test(t) ? 'TPU' : /nylon|\bPA\d*\b/i.test(t) ? 'PA' : /\bPC\b|polycarb/i.test(t) ? 'PC' : /HIPS/i.test(t) ? 'HIPS' : /PV[AB]/i.test(t) ? 'PVA/PVB' : null);
 
 const providers = {
   async* jake(s, state, seen) {
@@ -79,7 +79,7 @@ const providers = {
     for (let page = 1; page < 40; page += 1) {
       const r = await get(`https://api-cdn.yotpo.com/v1/widget/${s.key}/reviews?per_page=100&page=${page}`, true); const x = r?.data.response; if (!x?.reviews?.length) break;
       const names = { ...x.grouping_data }; for (const q of x.products ?? []) names[q.id] = { product_name: q.name, product_url: q.product_link };
-      for (const v of x.reviews) { const q = names[v.product_id] ?? names[v.domain_key] ?? {}; if (q.product_name && isFilament(q.product_name)) yield { rid: v.id, product: q.product_name, url: `https://${s.site}/`, rating: v.score, verified: Boolean(v.verified_buyer), date: v.created_at?.slice(0, 10), head: plain(v.title), text: plain(v.content), name: v.user?.display_name }; }
+      for (const v of x.reviews) { const q = names[v.product_id] ?? names[v.domain_key] ?? {}; if (q.product_name && isFilament(q.product_name)) yield { rid: v.id, product: q.product_name, url: q.product_url ?? `https://${s.site}/`, rating: v.score, verified: Boolean(v.verified_buyer), date: v.created_at?.slice(0, 10), head: plain(v.title), text: plain(v.content), name: v.user?.display_name }; }
     }
   },
   async* woo(s) {

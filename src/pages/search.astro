@@ -2,6 +2,13 @@
 import Base from '../layouts/Base.astro';
 import { modelsEnabled } from '../lib/site';
 import { href } from '../lib/url';
+import { getCollection } from 'astro:content';
+import { storeTypes } from '../lib/labels';
+import { cityOrder } from '../lib/stores';
+import { goodsAliases } from '../lib/goods-search';
+const stores = (await getCollection('stores')).map((s) => s.data);
+const count: Record<string, Record<string, number>> = {}; for (const s of stores) ((count[s.city] ??= {})[s.type] ??= 0, count[s.city][s.type] += 1);
+const shop = { cities: cityOrder, count, types: Object.fromEntries(Object.entries(storeTypes).map(([k, v]) => [k, v.label])), goods: (await getCollection('shopping')).map((g) => ({ key: 'type', value: g.data.id, label: g.data.name, accepts: g.data.types, names: goodsAliases(g.data).split(/\s+/) })) };
 const examples = ['PETG 牽絲', '熱熔螺母', '手機架', '霧面 PLA', '新手入門', '維修'].filter((e) => modelsEnabled || e !== '手機架');
 ---
 <Base title="搜尋" description="搜尋線材評價、零件、店家、指南與 3D 模型。" canonicalPath="/search/" noindex>
@@ -11,6 +18,8 @@ const examples = ['PETG 牽絲', '熱熔螺母', '手機架', '霧面 PLA', '新
     <p class="meta" id="search-status" role="status"></p>
     <div id="search-start"><p>試試看：</p><ul class="tag-list">{examples.map((e) => <li><a class="tag" href={`?q=${encodeURIComponent(e)}`}>{e}</a></li>)}</ul></div>
     {modelsEnabled && <section id="model-results" hidden><div class="section-head"><h2>模型</h2><a id="all-models" href="/models/">看全部模型</a></div><div class="model-grid"></div></section>}
+    <section id="shop-result" class="card" style="margin-bottom:1.5rem" hidden></section>
+    <script type="application/json" id="shop-data" is:inline set:html={JSON.stringify(shop).replace(/</g, '\\u003c')} />
     <section id="page-results" hidden><h2>資訊與採購</h2><ol class="result-pages"></ol><button type="button" class="button secondary" id="more-results" hidden>顯示更多</button></section>
     <noscript><p class="notice">搜尋需要開啟 JavaScript；也可以直接使用上方選單。</p></noscript>
   </div>
@@ -18,6 +27,7 @@ const examples = ['PETG 牽絲', '熱熔螺母', '手機架', '霧面 PLA', '新
 <script>
   import { $, api, h, renderCards, type Card } from '../scripts/app';
   import { alternatives } from '../lib/synonyms';
+  import { readShopQuery } from '../lib/goods-search';
   type Hit = { url: string; meta: { title?: string }; excerpt: string; sub_results?: { title: string; url: string; excerpt: string }[] };
   type Found = { id: string; data: () => Promise<Hit> };
   const root = $('#search-page'); const input = $<HTMLInputElement>('#q'); const status = $('#search-status'); const list = $('.result-pages', root);
@@ -31,8 +41,19 @@ const examples = ['PETG 牽絲', '熱熔螺母', '手機架', '霧面 PLA', '新
     const d = await hit.data(); const sub = (d.sub_results ?? []).filter((s) => s.url !== d.url).slice(0, 3);
     return h('li', {}, h('p', { class: 'meta' }, sectionOf(d.url)), h('h3', {}, h('a', { href: d.url }, d.meta.title ?? d.url)), excerpt(d.excerpt), sub.length ? h('ul', { class: 'sub-hits' }, sub.map((s) => h('li', {}, h('a', { href: s.url }, s.title)))) : null);
   }
+  const shop = JSON.parse($('#shop-data').textContent!); const shopBox = $('#shop-result');
+  /** "M3 螺絲 台中" is a question about shops: answer it first, with the shops of that county. */
+  function showShops(q: string) {
+    const hit = q ? readShopQuery(q, shop.goods, shop.cities) : null; shopBox.hidden = !hit; if (!hit) return false;
+    const goods = hit.goods as typeof hit.goods & { label: string }; const where = hit.city ? [hit.city] : shop.cities as string[];
+    const kinds = goods.accepts.map((t) => ({ t, n: where.reduce((sum, c) => sum + (shop.count[c]?.[t] ?? 0), 0) })).filter((k) => k.n); const total = kinds.reduce((n, k) => n + k.n, 0);
+    if (!total) { shopBox.hidden = true; return false; }
+    const url = `${root.dataset.base}stores/?type=${goods.value}${hit.city ? `&city=${encodeURIComponent(hit.city)}` : ''}`;
+    shopBox.replaceChildren(h('p', { class: 'meta' }, '附近實體店'), h('h2', { class: 'small-title' }, h('a', { href: url }, `${hit.city ?? '全台'}可能有賣「${goods.label}」的店（${total} 間）`)), h('p', {}, `${kinds.map((k) => `${shop.types[k.t]} ${k.n} 間`).join('、')}。依店家類型推測，出發前請先打電話確認。`));
+    return true;
+  }
   async function search(q: string) {
-    const mine = ++ticket; start.hidden = Boolean(q); if (models) models.hidden = true; pages.hidden = true; status.textContent = q ? '搜尋中…' : ''; if (!q) return;
+    const mine = ++ticket; start.hidden = Boolean(q); const shops = showShops(q); if (models) models.hidden = true; pages.hidden = true; status.textContent = q ? '搜尋中…' : ''; if (!q) return;
     document.title = `${q}｜搜尋｜台灣 3D 列印資訊網`;
     const tries = [q, ...alternatives(q)];
     const [found, cards] = await Promise.all([
@@ -45,8 +66,8 @@ const examples = ['PETG 牽絲', '熱熔螺母', '手機架', '霧面 PLA', '新
     const next = async () => { const batch = await Promise.all((found ?? []).slice(shown, shown + 8).map(render)); if (mine !== ticket) return; list.append(...batch); shown += batch.length; more.hidden = shown >= (found?.length ?? 0); };
     list.replaceChildren(); if (found?.length) { await next(); pages.hidden = false; } more.onclick = () => void next();
     const total = (found?.length ?? 0) + (cards?.total ?? 0);
-    status.textContent = found === null ? '站內搜尋暫時無法載入，請重新整理頁面。' : total ? `找到 ${found.length} 個頁面${cards?.total ? `、${cards.total} 個模型` : ''}` : `找不到「${q}」。試試較短的詞，或從上方選單瀏覽。`;
-    if (!total) start.hidden = false;
+    status.textContent = found === null ? '站內搜尋暫時無法載入，請重新整理頁面。' : total ? `找到 ${found.length} 個頁面${cards?.total ? `、${cards.total} 個模型` : ''}`   : shops ? '沒有其他頁面，請看上面的實體店。' : `找不到「${q}」。試試較短的詞，或從上方選單瀏覽。`;
+    if (!total && !shops) start.hidden = false;
   }
   const read = () => { const q = new URLSearchParams(location.search).get('q')?.trim() ?? ''; input.value = q; void search(q); };
   $('#search-form').addEventListener('submit', (e) => { e.preventDefault(); const q = input.value.trim(); history.pushState(null, '', q ? `?q=${encodeURIComponent(q)}` : location.pathname); input.blur(); void search(q); });

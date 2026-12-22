@@ -28,6 +28,7 @@ import { MODEL_CATEGORIES, PRINT_MATERIALS } from '../lib/model-options';
   import { $, api, h, renderCards } from '../scripts/app';
   const form = $<HTMLFormElement>('#gallery-form'); const grid = $('#gallery'); const count = $('#gallery-count'); const pager = $('#pager');
   let ticket = 0;
+  const FREE_SITES = [['Printables', 'https://www.printables.com/', 'Prusa 經營的模型社群'], ['MakerWorld', 'https://makerworld.com/', 'Bambu Lab 經營的模型社群'], ['Thingiverse', 'https://www.thingiverse.com/', '歷史較久的模型分享網站']];
   const readUrl = () => {
     const q = new URLSearchParams(location.search);
     for (const el of form.elements as unknown as (HTMLInputElement | HTMLSelectElement)[]) {
@@ -46,7 +47,8 @@ import { MODEL_CATEGORIES, PRINT_MATERIALS } from '../lib/model-options';
       count.textContent = r.total ? `${tag ? `標籤「${tag}」：` : ''}共 ${r.total} 個模型` : '';
       renderCards(grid, r.models, filtered
         ? h('div', { class: 'empty-state' }, h('h2', {}, '找不到符合的模型'), h('p', {}, '試試較短的關鍵字，或清除條件。'), h('a', { class: 'button secondary', href: '/models/' }, '清除所有條件'))
-        : h('div', { class: 'empty-state' }, h('h2', {}, '這裡還沒有公開的模型'), h('p', {}, '第一個分享的人可以是你：選檔案、寫名稱、選授權，三步驟完成。'), h('a', { class: 'button', href: '/models/upload/' }, '分享第一個模型')));
+        : h('div', { class: 'empty-state' }, h('h2', {}, '這裡還沒有公開的模型'), h('p', {}, '第一個分享的人可以是你：選檔案、寫名稱、選授權，三步驟完成。'), h('a', { class: 'button', href: '/models/upload/' }, '分享第一個模型'),
+          h('h3', {}, '現在就想印？先到這些免費模型網站找'), h('ul', { class: 'line-list' }, FREE_SITES.map(([name, url, note]) => h('li', {}, h('a', { href: url, rel: 'noopener noreferrer', target: '_blank' }, name), h('small', {}, note)))), h('p', { class: 'meta' }, '這些是國外網站，與本站無關。下載前請看每個模型自己的授權，尤其是想販售列印品的時候。')));
       const link = (page: number, label: string) => { const p = new URLSearchParams(q); p.set('page', String(page)); return h('a', { class: 'button secondary', href: `?${p}` }, label); };
       pager.replaceChildren(...(r.pages > 1 ? [r.page > 1 ? link(r.page - 1, '上一頁') : '', h('span', { class: 'meta' }, `第 ${r.page}／${r.pages} 頁`), r.page < r.pages ? link(r.page + 1, '下一頁') : ''] : []));
     } catch (e) { grid.replaceChildren(h('div', { class: 'empty-state' }, h('p', {}, (e as Error).message), h('button', { class: 'button', onclick: load }, '重試'))); count.textContent = ''; }

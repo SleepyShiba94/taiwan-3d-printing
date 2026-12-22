@@ -243,20 +243,6 @@
           publisher: CNC Kitchen
           accessed: 2026-12-22
           quote: if you buy cheap nozzles, make sure they aren't chamfered
-- id: insert-cheap
-  item: 高價熱熔螺母
-  group: fastener
-  options:
-    - name: 便宜的射出用銅嵌件
-      fit: 受力不大時夠用，影片測試的這款一百顆約 3 美元。
-      limits: 拉拔強度只有好的四分之一左右（39 kg 對 181 kg），也較難壓正。
-      where: 蝦皮、電子材料行、螺絲行
-      sources:
-        - url: https://www.cnckitchen.com/blog/threaded-inserts-for-3d-prints-cheap-vs-expensive
-          title: Threaded Inserts for 3D Prints - Cheap VS Expensive
-          publisher: CNC Kitchen
-          accessed: 2026-12-22
-          quote: The cheap ones remain a usable alternative if your loads aren't high.
 - id: insert-resin
   item: 光固化件的熱熔螺母
   group: fastener
@@ -309,30 +295,6 @@
           publisher: Prusa Research
           accessed: 2026-12-22
           quote: A model cut in half can be easily glued together and visible seams will disappear with postprocessing.
-- id: glue-pla
-  item: 3D 列印專用膠
-  group: adhesive
-  options:
-    - name: 一般快乾膠（CA 膠）
-      fit: PLA、PETG、ASA、ABS 和光固化件都能黏。
-      limits: 黏合面要先磨平、擦乾淨。
-      where: 超商、文具店、五金行
-      sources:
-        - url: https://blog.prusa3d.com/the-great-guide-to-gluing-and-assembling-3d-prints_44908/
-          title: The Great Guide to Gluing and Assembling 3D Prints - Original Prusa 3D Printers
-          publisher: Prusa Research
-          accessed: 2026-12-22
-          quote: CA is almost equally suitable for all common 3D printed materials
-    - name: 二液型環氧樹脂（AB 膠）
-      fit: 適合受力件和有縫隙的接合面。
-      limits: 要等較久才會固化，也要準確調配。
-      where: 五金行、模型店
-      sources:
-        - url: https://blog.prusa3d.com/the-great-guide-to-gluing-and-assembling-3d-prints_44908/
-          title: The Great Guide to Gluing and Assembling 3D Prints - Original Prusa 3D Printers
-          publisher: Prusa Research
-          accessed: 2026-12-22
-          quote: mainly cyanoacrylate glues, then solvent glues, and two-part epoxy glues
 - id: ca-activator
   item: 快乾膠專用促進劑
   group: adhesive
@@ -553,20 +515,6 @@
           publisher: CNC Kitchen
           accessed: 2026-12-22
           quote: I don’t recommend desiccant with indicator anymore
-- id: dryer-food
-  item: 線材烘乾機
-  group: storage
-  options:
-    - name: 家用食物乾燥機
-      fit: PLA、PETG、ABS 夠用，也有對流風。
-      limits: 溫度不夠高，尼龍、PC 這類材料烘不透。烘過線材就不要再處理食物。
-      where: 家電賣場、二手
-      sources:
-        - url: https://www.cnckitchen.com/blog/filament-drying-methods-dehydrator-vacuum-oven-desiccant
-          title: "Filament Drying: Vacuum vs Oven vs Dehydrator"
-          publisher: CNC Kitchen
-          accessed: 2026-12-22
-          quote: A food dehydrator is sufficient for common materials like PLA, PETG and ABS
 - id: spool-holder
   item: 市售線材架
   group: storage
@@ -1441,3 +1389,55 @@
           publisher: CNC Kitchen
           accessed: 2026-12-22
           quote: "Multiplex gives the best of both worlds: low weight, high stiffness and strength"
+- id: tape-bed
+  item: PEI 列印板（舊機器、還沒買到替換板）
+  group: bed
+  options:
+    - name: 紙質遮蔽膠帶（油漆用藍色膠帶）貼滿平台
+      fit: 印 PLA、PETG。便宜，貼一次大約能印 10–20 次，平台不加熱也能用。
+      limits: 膠帶不要重疊；接近膠帶邊緣的直角容易把膠帶掀起來。貼完要重新調第一層高度。
+      where: 五金行、油漆行、大賣場
+      sources:
+        - url: https://www.desiquintans.com/bluetape
+          title: The Complete Guide to 3D Printing on Blue Tape
+          publisher: Desi Quintans
+          accessed: 2026-12-22
+          quote: It can be used on an unheated bed (PLA and PETG only).
+- id: filament-rivet
+  item: 小螺絲、小插銷（接合薄片零件）
+  group: fastener
+  options:
+    - name: 剪一小段線材當鉚釘
+      fit: 薄片對接、輕的轉軸。把線材一端加熱壓平，穿過孔後剪短，再壓平另一端。
+      limits: 不適合受力大的地方；要拆就得剪掉一端。加熱工具會燙，注意通風。
+      where: 用手邊剩下的線材，加上烙鐵或熱熔膠槍
+      sources:
+        - url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/pro-tip-use-filament-add-simple-rivets-and-hinges-to-3d-prints/
+          title: "Pro Tip: Use Filament to Add Simple Rivets and Hinges to 3D Prints"
+          publisher: Make
+          accessed: 2026-12-22
+          quote: simply heat one end of the filament with the business end of the glue gun or soldering iron
+- id: plastic-spring
+  item: 小型金屬彈簧（輕負載）
+  group: motion
+  options:
+    - name: PETG 印的彈簧結構
+      fit: 夾子、按鈕這類輕負載、不會一直壓著的零件。
+      limits: 不要用 PLA，彈性很差。長時間壓著可能變鬆，需要固定力道時還是買金屬彈簧。
+      where: 用手邊的 PETG 線材列印
+      sources:
+        - url: https://hackaday.com/2026/04/27/the-challenges-of-3d-printing-reliable-springs/
+          title: The Challenges Of 3D Printing Reliable Springs
+          publisher: Hackaday
+          accessed: 2026-12-22
+          quote: PLA makes for a very poor spring material
+    - name: 線材繞在鋼棒上加熱定型
+      fit: 需要壓簧或拉簧、尺寸較大時。作者用烤箱，PLA 120°C、PETG 160°C。
+      limits: 要用烤箱，不要用煮食的那一台；全程看著並保持通風。
+      where: 剩下的線材，鋼棒可到五金行買
+      sources:
+        - url: https://hackaday.com/2021/01/06/heat-turns-3d-printer-filament-into-springs/
+          title: Heat Turns 3D Printer Filament Into Springs
+          publisher: Hackaday
+          accessed: 2026-12-22
+          quote: tightly wind some 3D printer filament around a steel rod

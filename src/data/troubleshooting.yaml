@@ -414,6 +414,7 @@
         accessed: 2026-12-22
         quote: If you decrease the gap, you may get better results, but the supports may be more difficult to remove.
   parts: []
+  no_purchase: true
   caution: null
 - id: support-fail
   title: 支撐印到一半倒掉
@@ -448,6 +449,7 @@
         accessed: 2026-12-22
         quote: The rectilinear grid pattern is sturdier and less prone to breaking
   parts: []
+  no_purchase: true
   caution: null
 - id: ghosting
   title: 轉角後面有波浪殘影
@@ -514,6 +516,7 @@
         accessed: 2026-12-22
         quote: you likely have Elephant foot compensation set too high
   parts: []
+  no_purchase: true
   caution: null
 - id: bridging
   title: 懸空的橫樑下垂
@@ -542,6 +545,7 @@
         accessed: 2026-12-22
         quote: you can use support enforcers to create a support island half-way through
   parts: []
+  no_purchase: true
   caution: null
 - id: infill
   title: 填充斷裂或沒有黏在一起
@@ -577,6 +581,7 @@
         accessed: 2026-12-22
         quote: try to slow down the printing speed of the infill
   parts: []
+  no_purchase: true
   caution: null
 - id: ams
   title: AMS 進退料失敗或卡線
@@ -695,6 +700,7 @@
         accessed: 2026-12-22
         quote: Ensure that everything is tight in your toolhead
   parts: []
+  no_purchase: true
   caution: null
 - id: first-layer-drift
   title: 印久了，第一層高度愈跑愈多
@@ -724,6 +730,7 @@
         accessed: 2026-12-22
         quote: Z will drift upwards as the frame and gantry thermally expand with chamber heat.
   parts: []
+  no_purchase: true
   caution: null
 - id: perimeter-gap
   title: 外牆一圈圈分開，沒有黏在一起
@@ -759,6 +766,7 @@
         accessed: 2026-12-22
         quote: Try decreasing your perimeter speed.
   parts: []
+  no_purchase: true
   caution: null
 - id: lines-not-joined
   title: 填充線碰不到外牆，中間有縫
@@ -788,6 +796,7 @@
         accessed: 2026-12-22
         quote: we strongly recommend cleaning the extruder and the hotend before performing the Flow Dynamics Calibration again
   parts: []
+  no_purchase: true
   caution: null
 - id: top-pillow
   title: 頂面凹凸不平、有洞或像枕頭鼓起
@@ -824,6 +833,7 @@
         accessed: 2026-12-22
         quote: Increase top layers (e.g., 6–8 layers) to compensate for reduced support
   parts: []
+  no_purchase: true
   caution: null
 - id: small-top-melt
   title: 小零件或尖頂融成一團
@@ -860,6 +870,7 @@
         accessed: 2026-12-22
         quote: these thin areas will have time to cool as the print head moves to print the second object
   parts: []
+  no_purchase: true
   caution: null
 - id: droopy-layers
   title: 整體軟塌、層紋糊成一片
@@ -933,6 +944,7 @@
         accessed: 2026-12-22
         quote: when the overhang tilt angle is smaller than 45°, it is recommended to add supports
   parts: []
+  no_purchase: true
   caution: null
 - id: overhang-limit
   title: 懸空底面粗糙、有垂絲
@@ -1005,6 +1017,7 @@
         accessed: 2026-12-22
         quote: it is recommended to dry all filaments before starting a print
   parts: []
+  no_purchase: true
   caution: null
 - id: pockmarks
   title: 表面有小坑洞
@@ -1070,6 +1083,7 @@
         accessed: 2026-12-22
         quote: For some special models, you can enable the “Spiral vase” mode.
   parts: []
+  no_purchase: true
   caution: null
 - id: gloss-bands
   title: 同一件有的亮、有的霧
@@ -1099,6 +1113,7 @@
         accessed: 2026-12-22
         quote: Print multiple objects at the same time, to avoid slowdowns caused by cooling requirements
   parts: []
+  no_purchase: true
   caution: null
 - id: layer-line-band
   title: 外表在特定高度出現一道橫線
@@ -1127,6 +1142,7 @@
         accessed: 2026-12-22
         quote: lower the Fan speed for overhangs to reduce bridging shrinkage
   parts: []
+  no_purchase: true
   caution: null
 - id: bulging
   title: 轉角或特定層凸出來
@@ -1162,6 +1178,7 @@
         accessed: 2026-12-22
         quote: If you are using input shaper, try disabling or re-tuning it.
   parts: []
+  no_purchase: true
   caution: null
 - id: z-wobble
   title: 每隔固定高度就凸一圈
@@ -1271,6 +1288,7 @@
         accessed: 2026-12-22
         quote: Try adjusting your filament tension screw/thumbscrew
   parts: []
+  no_purchase: true
   caution: null
 - id: infill-small-over
   title: 小面積頂面看起來擠太多
@@ -1298,6 +1316,7 @@
         accessed: 2026-12-22
         quote: Try reducing your pressure advance smooth time
   parts: []
+  no_purchase: true
   caution: null
 - id: infill-show
   title: 外牆看得到裡面的填充紋
@@ -1326,6 +1345,7 @@
         accessed: 2026-12-22
         quote: Use 3–4 shells (1.2–1.6mm) for durability.
   parts: []
+  no_purchase: true
   caution: null
 - id: thin-wall-missing
   title: 薄牆或細字切片後不見了
@@ -1355,6 +1375,7 @@
         accessed: 2026-12-22
         quote: The 0.2 mm nozzle works best when you need to print models with a lot of detail.
   parts: []
+  goods: [nozzle]
   caution: null
 - id: weak-parts
   title: 印出來一折就斷
@@ -1391,6 +1412,7 @@
         accessed: 2026-12-22
         quote: you can reduce the inner wall speed to 150 mm/s and the outer wall speed to 100 mm/s
   parts: []
+  no_purchase: true
   caution: null
 - id: watertight
   title: 花盆、水杯會漏水
@@ -1426,6 +1448,7 @@
         accessed: 2026-12-22
         quote: to eliminate voids between adjacent walls
   parts: []
+  no_purchase: true
   caution: null
 - id: hole-too-small
   title: 孔太小，螺絲或磁鐵放不進去
@@ -1502,6 +1525,7 @@
         accessed: 2026-12-22
         quote: Use calipers to measure both the holes and the inner tester.
   parts: []
+  goods: [caliper]
   caution: null
 - id: shrinkage
   title: 成品整體比設計小
@@ -1537,6 +1561,7 @@
         accessed: 2026-12-22
         quote: The shrinkage factor of this material is usually somewhere around 1-2%.
   parts: []
+  no_purchase: true
   caution: null
 - id: skewed
   title: 印出來是歪的，四角不成直角
@@ -1565,6 +1590,7 @@
         accessed: 2026-12-22
         quote: Make sure that no skew correction is applied during this print.
   parts: []
+  no_purchase: true
   caution: null
 - id: elephant-brim
   title: 邊緣裙邊沒有連到模型
@@ -1593,6 +1619,7 @@
         accessed: 2026-12-22
         quote: Values around 0.2 mm usually work well for the default 0.4 mm nozzle.
   parts: []
+  no_purchase: true
   caution: null
 - id: raft-choice
   title: 不知道該用裙邊還是底座（raft）
@@ -1628,6 +1655,7 @@
         accessed: 2026-12-22
         quote: the raft is easier to remove, but the bottom of the object is rougher
   parts: []
+  no_purchase: true
   caution: null
 - id: tree-support-hard
   title: 樹狀支撐很難拆
@@ -1655,6 +1683,7 @@
         accessed: 2026-12-22
         quote: enable top support interfaces instead of using a high branch density value
   parts: []
+  no_purchase: true
   caution: null
 - id: support-surface
   title: 支撐拆掉後，那一面很醜
@@ -1683,6 +1712,7 @@
         accessed: 2026-12-22
         quote: increase the number of interface layers to 3-4
   parts: []
+  no_purchase: true
   caution: null
 - id: pla-petg-support
   title: 想用 PLA 和 PETG 互相當支撐
@@ -1711,6 +1741,7 @@
         accessed: 2026-12-22
         quote: We recommend using PETG only as the support interface.
   parts: []
+  goods: [filament]
   caution: null
 - id: soluble-support
   title: 水溶性支撐怎麼用才不會失敗
@@ -1775,6 +1806,7 @@
         accessed: 2026-12-22
         quote: equal to or less than the nozzle diameter for optimal coverage and surface finish
   parts: []
+  no_purchase: true
   caution: null
 - id: ringing-corners
   title: 轉角附近出現重複的波紋，要怎麼調
@@ -1812,6 +1844,7 @@
         accessed: 2026-12-22
         quote: Proper cornering settings can reduce artifacts such as ringing, ghosting, and overshooting
   parts: []
+  no_purchase: true
   caution: null
 - id: heat-creep
   title: 印到一半突然不出料（熱爬升）
@@ -1963,6 +1996,7 @@
         accessed: 2026-12-22
         quote: Make sure that your extruder idler is properly tightened.
   parts: []
+  no_purchase: true
   caution: null
 - id: load-fail
   title: 線材插不進去、進料失敗
@@ -1997,6 +2031,7 @@
         accessed: 2026-12-22
         quote: ensure that the set screw of the extruder drive gear is secured
   parts: []
+  no_purchase: true
   caution: null
 - id: gaps-random
   title: 印件中間偶爾缺一層或有洞
@@ -2026,6 +2061,7 @@
         accessed: 2026-12-22
         quote: then the stepper itself will turn while the gear is not
   parts: []
+  no_purchase: true
   caution: null
 - id: black-spots
   title: 印件上有黑點、焦黑顆粒
@@ -2162,6 +2198,7 @@
         accessed: 2026-12-22
         quote: to ensure the filament is clean and free of any debris
   parts: []
+  goods: [filament]
   caution: null
 - id: wood-metal-clog
   title: 木質、金屬線材容易堵
@@ -2329,6 +2366,7 @@
         accessed: 2026-12-22
         quote: use glue sticks as a release agent
   parts: []
+  goods: [gluestick]
   caution: null
 - id: tpu-hardness
   title: TPU 該買 85A、90A 還是 95A？
@@ -2357,6 +2395,7 @@
         accessed: 2026-12-22
         quote: 10–20% for softness, 50–100% for rigidity
   parts: []
+  goods: [filament]
   caution: null
 - id: nylon-print
   title: 尼龍起泡、毛躁、翹曲
@@ -2500,6 +2539,7 @@
         accessed: 2026-12-22
         quote: suitable for outdoor use, due to its high UV light and temperature resistance
   parts: []
+  goods: [filament]
   caution: null
 - id: food-safe
   title: 印的杯子、餐具可以裝食物嗎？
@@ -2599,6 +2639,7 @@
         accessed: 2026-12-22
         quote: Recommended to use high temperatures and low print speeds.
   parts: []
+  no_purchase: true
   caution: null
 - id: dual-color-twist
   title: 雙色絲綢線材的顏色位置跑掉
@@ -2635,6 +2676,7 @@
         accessed: 2026-12-22
         quote: Retraction that’s too aggressive can cause minor twisting of the filament
   parts: []
+  no_purchase: true
   caution: null
 - id: not-enough-filament
   title: 剩下的線材夠不夠印完？
@@ -2664,6 +2706,7 @@
         accessed: 2026-12-22
         quote: add a "Pause at Layer Height" command in the slicing software
   parts: []
+  goods: [scale]
   caution: null
 - id: filament-tangle
   title: 線材打結、卡住拉不動
@@ -2692,6 +2735,7 @@
         accessed: 2026-12-22
         quote: avoid pulling or tugging on the filament
   parts: []
+  no_purchase: true
   caution: null
 - id: cardboard-spool
   title: 紙捲在 AMS 裡打滑、卡住
@@ -2778,6 +2822,7 @@
         accessed: 2026-12-22
         quote: If yes, cut expansion parts and try again.
   parts: []
+  no_purchase: true
   caution: null
 - id: ams-not-found
   title: 印表機偵測不到 AMS
@@ -2869,6 +2914,7 @@
         accessed: 2026-12-22
         quote: you can clean the magnet and Hall sensor position and retry
   parts: []
+  no_purchase: true
   caution: null
 - id: purge-waste
   title: 多色列印的廢料太多
@@ -2899,6 +2945,7 @@
         accessed: 2026-12-22
         quote: a small amount of filament is left in the extruder and nozzle
   parts: []
+  no_purchase: true
   caution: null
 - id: carbon-rod
   title: X 軸移動變緊、側面出現波紋
@@ -2964,6 +3011,7 @@
         accessed: 2026-12-22
         quote: Inspect if the build plate markers are intact and free from foreign object obstruction.
   parts: []
+  no_purchase: true
   caution: null
 - id: level-fail-bambu
   title: 調平或歸零失敗
@@ -3001,6 +3049,7 @@
         accessed: 2026-12-22
         quote: we strongly recommend doing a heatbed leveling from the calibration page
   parts: []
+  no_purchase: true
   caution: null
 - id: zlock-screws
   title: 新機第一次開機就 Z 軸歸零失敗
@@ -3030,6 +3079,7 @@
         accessed: 2026-12-22
         quote: Clean Foreign Objects on the Bottom and Surface of the Heatbed
   parts: []
+  no_purchase: true
   caution: null
 - id: printer-offline
   title: Bambu Studio 找不到印表機
@@ -3066,6 +3116,7 @@
         accessed: 2026-12-22
         quote: Try turning off the firewall if it is still not displayed in the list.
   parts: []
+  no_purchase: true
   caution: null
 - id: send-fail
   title: 檔案傳不到印表機
@@ -3094,6 +3145,7 @@
         accessed: 2026-12-22
         quote: Please ensure that your computer and printer are on the same network.
   parts: []
+  no_purchase: true
   caution: null
 - id: sd-card
   title: 記憶卡讀不到
@@ -3137,6 +3189,7 @@
         accessed: 2026-12-22
         quote: Please check whether the file naming method is correct.
   parts: []
+  goods: [sd-card]
   caution: null
 - id: wifi-bind
   title: P1 系列綁定不了手機
@@ -3173,6 +3226,7 @@
         accessed: 2026-12-22
         quote: verify that the connector is securely fastened to the board
   parts: []
+  no_purchase: true
   caution: null
 - id: bed-no-heat
   title: 熱床不加熱
@@ -3407,6 +3461,7 @@
         accessed: 2026-12-22
         quote: should be viewed as a method for salvaging a print rather than as a guarantee of perfect continuity
   parts: []
+  no_purchase: true
   caution: null
 - id: kobra-level
   title: Anycubic Kobra 自動調平失敗
@@ -3435,6 +3490,7 @@
         accessed: 2026-12-22
         quote: check whether the wiring of the proximity switch on the main board is plugged in properly
   parts: []
+  no_purchase: true
   caution: null
 - id: kobra-clog
   title: Anycubic Kobra 噴頭堵住
@@ -3492,6 +3548,7 @@
         accessed: 2026-12-22
         quote: consider using MeshLab or similar software to repair and smooth the model
   parts: []
+  no_purchase: true
   caution: null
 - id: vase-gap
   title: 花瓶模式接縫處不順
@@ -3519,6 +3576,7 @@
         accessed: 2026-12-22
         quote: Thin-walled objects (e.g., vases) may use 1 shell in "spiralize" (vase) mode.
   parts: []
+  no_purchase: true
   caution: null
 - id: speed-limit
   title: 開快一點就出料不足
@@ -3547,6 +3605,7 @@
         accessed: 2026-12-22
         quote: it’s a good idea to increase your nozzle temperature
   parts: []
+  no_purchase: true
   caution: null
 - id: temp-choose
   title: 不知道線材該用幾度
@@ -3574,6 +3633,7 @@
         accessed: 2026-12-22
         quote: lower temperatures typically reduce stringing, but going too low can cause it too
   parts: []
+  no_purchase: true
   caution: null
 - id: retraction-choose
   title: 不知道回抽要設多少
@@ -3609,6 +3669,7 @@
         accessed: 2026-12-22
         quote: Incrementally increase distance (e.g., +0.2mm steps) until stringing resolves.
   parts: []
+  no_purchase: true
   caution: null
 - id: flow-choose
   title: 頂面太擠或有縫，流量怎麼調
@@ -3636,6 +3697,7 @@
         accessed: 2026-12-22
         quote: Make sure you do not select the 'Flow calibration' option.
   parts: []
+  no_purchase: true
   caution: null
 - id: maintenance-basic
   title: 印表機多久要保養一次？
@@ -3845,4 +3907,5 @@
         accessed: 2026-12-22
         quote: prevent fast toolhead movements from yanking the filament
   parts: []
+  no_purchase: true
   caution: null

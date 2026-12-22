@@ -323,6 +323,10 @@ const troubleshooting = defineCollection({
     cause: z.string().min(1),
     steps: z.array(z.object({ text: z.string().min(1), source: QuotedSource })).min(2),
     parts: z.array(id),
+    /** ids in shopping.yaml for things without a price table */
+    goods: z.array(id).default([]),
+    /** true: every step is a setting, a check or a clean with what people already have */
+    no_purchase: z.boolean().default(false),
     caution: z.string().min(1).nullable(),
   }),
 });
@@ -351,7 +355,7 @@ const stores = defineCollection({
 
 const shopping = defineCollection({
   loader: file('src/data/shopping.yaml'),
-  schema: z.object({ id, name: z.string().min(1), words: z.string(), types: z.array(z.enum(keysOf(storeTypes))).min(1), ask: z.string().min(1), part: id.optional() }),
+  schema: z.object({ id, name: z.string().min(1), words: z.string(), types: z.array(z.enum(keysOf(storeTypes))).min(1), ask: z.string().min(1), part: id.optional(), /** other parts bought at the same shops */ also: z.array(id).optional() }),
 });
 
 export const collections = {

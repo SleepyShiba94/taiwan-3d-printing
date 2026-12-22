@@ -8,6 +8,8 @@
 | 新增一則公開論壇或部落格評價 | 直接加到 `reviews.yaml`，必填 `quote`，再跑 `npm run data:quotes -- src/data/reviews.yaml` |
 | 新增實體店 | `stores.yaml` 加一筆，再執行 `npm run data:stores` |
 | 改寫自動整理的評價 | `review-notes.yaml` 以評價代號加上 `summary`、`sentiment`、`aspects`；不該收錄的寫 `null`。再執行 `node scripts/build-reviews.mjs` |
+| 看哪些商店評價在等人閱讀 | 執行 `node scripts/build-reviews.mjs` 後開 `.cache/reviews-unread.json`。四星以下、提到缺點或規則讀不懂的評價不會自動顯示，寫進 `review-notes.yaml` 才會上架 |
+| 移除不相關的店、合併重複的店 | `scripts/stores/blocklist.yaml`，再執行 `npm run data:stores`；每月更新也會套用 |
 | 新增線上通路、替代方案、疑難排解 | `vendors.yaml`、`substitutes.yaml`、`troubleshooting.yaml` |
 | 想買的東西對應哪種店 | `shopping.yaml` |
 | 檢查連結失效與過期資料 | `npm run data:audit -- --out report.md`（每月自動執行，見 AUTOMATION.md） |

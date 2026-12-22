@@ -4,12 +4,13 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import YAML from 'yaml';
 import { fetchWithRetry } from './lib/http.mjs';
-import { CHAINS, classify, dedupe, hoursZh, parseAddress, phoneTw } from './lib/stores.mjs';
+import { CHAINS, channelKeys, classify, dedupe, hoursZh, normCity, parseAddress, phoneTw } from './lib/stores.mjs';
 
 const today = new Date().toISOString().slice(0, 10); const out = 'src/data/generated/stores.json';
 const previous = JSON.parse(await readFile(out, 'utf8').catch(() => '{"stores":[]}')); const log = [];
 const strip = (s) => s.replace(/<a [^>]*>店line@<\/a>/g, '').replace(/<[^>]+>/g, ' ').replace(/&#8211;|&ndash;/g, '–').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 const src = (url, title) => ({ url, title, accessed: today });
+const block = YAML.parse(await readFile('scripts/stores/blocklist.yaml', 'utf8')); const blockedNames = new Set(block.names); const blockedRule = new RegExp(block.patterns.join('|')); const blocked = [];
 const rows = [];
 for (const s of YAML.parse(await readFile('src/data/stores.yaml', 'utf8'))) { const p = parseAddress(s.address); rows.push({ ...s, city: p.city, district: s.district ?? p.district, address: p.address, evidence: /名單日期/.test(s.goods ?? '') ? 'community' : 'verified', checked: s.checked ?? s.source.accessed, origin: 'curated' }); }
 
@@ -36,16 +37,24 @@ await official('coolpc', 'https://www.coolpc.com.tw/tw/maps/', '原價屋 — �
 const osm = JSON.parse(await readFile('.cache/osm.json', 'utf8').catch(() => 'null')); const officialChains = new Set(rows.filter((r) => r.origin === 'official').map((r) => r.chain));
 if (osm) {
   for (const e of osm) {
-    const t = e.tags; const name = (t.name ?? '').replace(/\s+/g, ' ').trim(); const c = classify(name, t); if (!c || officialChains.has(c.chain) || name.length < 2) continue;
+    const t = e.tags; const name = (t.name ?? '').replace(/\s+/g, ' ').replaceAll('电', '電').trim(); const c = classify(name, t); if (!c || officialChains.has(c.chain) || name.length < 2) continue;
+    if (blockedNames.has(name) || (!c.chain && blockedRule.test(name))) { blocked.push(`${e.city} ${name}`); continue; }
     if (!c.chain && e.ts < '2017') continue; // untouched for ten years: too likely to be gone
     const street = t['addr:street'] && t['addr:housenumber'] ? `${t['addr:street']}${/號/.test(t['addr:housenumber']) ? t['addr:housenumber'] : `${t['addr:housenumber']}號`}` : null;
     const full = parseAddress(t['addr:full'] ?? ''); const address = full.city === e.city && /號/.test(full.address) ? full.address : street ? `${e.city}${e.district ?? ''}${street}` : null;
+    // A written address in another district than the map point: one of the two is wrong, so the address is not shown and the link opens the point.
+    const at = parseAddress(address).district; const trusted = !at || !e.district || normCity(at) === normCity(e.district) ? address : null; if (address && !trusted) log.push(`address conflict: ${name} ${address} / ${e.city}${e.district}`);
     const chain = CHAINS.find(([id]) => id === c.chain); const branch = chain ? (t.branch ?? name.replace(chain[2], '').replace(/^[\s\-–—|｜（(]+|[）)]+$/g, '').replace(/五金百貨|量販|3C|百貨|DIY|文具|批發廣場|大批發|天堂|[-－]/g, '').trim()).match(/^.{2,14}(?:店|門市|館)$/)?.[0] : undefined;
     const site = t.website ?? t['contact:website'];
-    rows.push({ name: chain ? chain[1] : name, chain: c.chain, branch, type: c.type, city: e.city, district: e.district ?? undefined, address: address ?? undefined, phone: phoneTw(t.phone ?? t['contact:phone'] ?? t['contact:mobile']), hours: hoursZh(t.opening_hours), website: /^https?:\/\/[^\s]+$/.test(site ?? '') ? site : undefined, lat: e.lat, lon: e.lon, evidence: 'community', checked: e.ts, origin: 'osm', source: { url: `https://www.openstreetmap.org/${e.id}`, title: 'OpenStreetMap', accessed: today } });
+    rows.push({ name: chain ? chain[1] : name, chain: c.chain, branch, type: block.types[name] ?? c.type, city: e.city, district: e.district ?? undefined, address: trusted ?? undefined, phone: phoneTw(t.phone ?? t['contact:phone'] ?? t['contact:mobile']), hours: hoursZh(t.opening_hours), website: /^https?:\/\/[^\s]+$/.test(site ?? '') ? site : undefined, lat: e.lat, lon: e.lon, evidence: 'community', checked: e.ts, origin: 'osm', source: { url: `https://www.openstreetmap.org/${e.id}`, title: 'OpenStreetMap', accessed: today } });
   }
 } else { rows.push(...previous.stores.filter((s) => s.origin === 'osm')); log.push('osm: no new extract, kept old rows'); }
 
+// Two records of one shop under different names (scripts/stores/blocklist.yaml, `same`): the first name is kept and missing facts are filled in.
+for (const [keep, drop] of block.same) {
+  const all = rows.filter((r) => r.name === keep || r.name === drop); const first = all.find((r) => r.name === keep); if (!first) continue;
+  for (const other of all.filter((r) => r !== first && r.city === first.city && (!r.district || !first.district || r.district === first.district))) { for (const k of ['phone', 'hours', 'website', 'address', 'lat', 'lon', 'district']) first[k] ??= other[k]; rows.splice(rows.indexOf(other), 1); }
+}
 const { rows: unique, removed } = dedupe(rows.filter((r) => r.city));
 const known = new Map(previous.stores.map((s) => [s.source.url + (s.branch ?? '') + s.name, s.id])); const used = new Set();
 const stores = unique.map((s) => {
@@ -57,4 +66,4 @@ const ids = new Set(stores.map((s) => s.id)); const before = new Set(previous.st
 const changes = { added: stores.filter((s) => !before.has(s.id)).map((s) => `${s.city} ${s.name}${s.branch ? ` ${s.branch}` : ''}`), removed: previous.stores.filter((s) => !ids.has(s.id)).map((s) => `${s.city} ${s.name}${s.branch ? ` ${s.branch}` : ''}`) };
 await writeFile(out, `${JSON.stringify({ updated: today, stores }, null, 0).replaceAll('},{"', '},\n{"')}\n`); await writeFile('.cache/stores-changes.json', JSON.stringify(changes, null, 1));
 const count = (f) => Object.fromEntries(Object.entries(Object.groupBy(stores, f)).map(([k, v]) => [k, v.length]).sort((a, b) => b[1] - a[1]));
-console.log(log.join('\n')); console.log(JSON.stringify({ stores: stores.length, independents: stores.filter((s) => !s.chain).length, chains: new Set(stores.flatMap((s) => s.chain ?? [])).size, duplicates_removed: removed, added: changes.added.length, removed: changes.removed.length, type: count((s) => s.type), city: count((s) => s.city), address: stores.filter((s) => s.address).length, phone: stores.filter((s) => s.phone).length, hours: stores.filter((s) => s.hours).length, no_district: stores.filter((s) => !s.district).length }, null, 1));
+console.log(log.join('\n')); console.log(JSON.stringify({ stores: stores.length, independents: stores.filter((s) => !s.chain).length, channels: channelKeys(stores).size, blocked: blocked.length, chains: new Set(stores.flatMap((s) => s.chain ?? [])).size, duplicates_removed: removed, added: changes.added.length, removed: changes.removed.length, type: count((s) => s.type), city: count((s) => s.city), address: stores.filter((s) => s.address).length, phone: stores.filter((s) => s.phone).length, hours: stores.filter((s) => s.hours).length, no_district: stores.filter((s) => !s.district).length }, null, 1));

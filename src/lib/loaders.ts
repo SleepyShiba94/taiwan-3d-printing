@@ -34,7 +34,7 @@ export async function loadReviews() {
   return [...((await yaml('reviews')) as { id: string }[]), ...auto];
 }
 
-/** Short store reviews that only say one good thing: counted per brand, not listed one by one. */
+/** Store reviews that are counted per brand but not listed: one general word of praise, or waiting for a person to read them. */
 export async function shortReviewCounts() {
   const m = new Map<string, number>(); for (const r of (await json('store-reviews')).reviews as StoreReview[]) if (r.thin) m.set(r.brand_id, (m.get(r.brand_id) ?? 0) + 1); return m;
 }

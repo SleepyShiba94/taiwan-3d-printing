@@ -11,7 +11,7 @@ const brands = (await getCollection('brands')).sort((a, b) => a.data.depth.local
 const checked = brands.filter((b) => b.data.depth === 'checked').length;
 const reviewCount = new Map<string, number>(); for (const r of await getCollection('reviews')) reviewCount.set(r.data.brand_id, (reviewCount.get(r.data.brand_id) ?? 0) + 1);
 const hq = [...new Set(brands.flatMap((b) => b.data.hq_country.value ?? []))].map((c) => ({ value: c, label: `${countryName(c)}（${brands.filter((b) => b.data.hq_country.value === c).length}）` })).sort((a, b) => a.label.localeCompare(b.label, 'zh-Hant'));
-const mainMaterials = ['PLA', 'PETG', 'ABS', 'ASA', 'TPU', 'PA', 'PC', 'PP', 'PVA', 'HIPS'];
+const mainMaterials = ['PLA', 'PETG', 'PCTG', 'ABS', 'ASA', 'TPU', 'PA', 'PC', 'PP', 'PVA', 'HIPS'];
 /** Brand sites write PLA+, PLA Silk, PA6-CF…; one filter value per family keeps the list short. */
 const families = (list: string[]) => mainMaterials.filter((m) => list.some((x) => new RegExp(`^${m}(?![A-Z])`, 'i').test(x)));
 const filters = [

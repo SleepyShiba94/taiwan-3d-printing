@@ -98,13 +98,28 @@ Local branch `v2-integration` only, **not pushed, not deployed**. The update sch
 | # | Item | Before → after |
 |---|---|---|
 | 3.1 | Filament reviews: store reviews via `fetch-store-reviews.mjs` + `build-reviews.mjs` (fixed rules, no AI), low-star and problem reviews read and rewritten by hand in `review-notes.yaml` | see `npm run data:weekly` report; 101 before |
-| 3.2 | Shops: `/stores/` with county and district filters and a Google Maps button on every card (`build-stores.mjs`: hand-checked + official branch lists + OpenStreetMap) | 53 channels → 53 + 836 independent shops + 23 chains (499 branches); 1,335 shops on the map |
+| 3.2 | Shops: `/stores/` with county and district filters and a Google Maps button on every card (`build-stores.mjs`: hand-checked + official branch lists + OpenStreetMap) | 53 channels → 1,335 shops on the map (corrected in V2.2) |
 | 3.3 | Brands: Open Filament Database, `depth: basic` | 35 → 129, 2,183 product lines |
 | 3.4 | Troubleshooting 16 → 114, substitutes 13 → 90 items / 108 options, all 417 quotes re-read on the live pages | |
 | 3.5 | `scripts/update.mjs weekly|monthly`, `.github/workflows/data-update.yml`, history on `/updates/` | docs/AUTOMATION.md |
 
 Known limits: store reviews are English/German and mostly five-star; Taobao/Tmall/Shopee/JD/Amazon/Reddit/PTT need a person (`reviews:import`). Shops named only in OpenStreetMap were not phoned. Wikis of Creality, Elegoo, Snapmaker, QIDI, Flashforge and Sovol could not be read. `small_qty` is only set when the shop's own page says so (22 shops); do not infer it from the shop type.
 Next: company/origin research for the 94 basic brands; `ziro, coex, eolas, sovol, flashforge, ambrosia, x3d-au` returned no reviews (perhaps rate-limited) and are retried by the weekly job.
+
+## V2.2 (2026-12-22) — corrections after an independent review
+
+Figures reported for V2.1 were too high: 912 channels counted 17 businesses twice and local chains once per shop. **De-duplicated total: 745** (709 on the map + 53 online − 17 in both).
+
+| # | Item | Before → after |
+|---|---|---|
+| 4.1 | Google Maps: shops without a written address open at their stored point; the name search is a second link | 30 random shops opened in Chrome: 30 within 100 m |
+| 4.2 | Review summaries: no automatic card for four stars or fewer, for any drawback or reservation, or when a rule is unsure. Those wait in `.cache/reviews-unread.json` | cards 2,339 → about 1,800, of which 622 written by hand; two random samples of 40: no reversal |
+| 4.3 | PCTG and PETG-GF are materials of their own | 315 reviews moved out of PETG |
+| 4.4 | `scripts/stores/blocklist.yaml`: irrelevant shops, merges, address conflicts | 1,335 → 1,258 shops |
+| 4.5 | Typing "M3" or "防潮箱" finds the kinds of shop that sell it, specialists first (`src/lib/goods-search.ts`); the site search answers "M3 螺絲 台中" with the shops there | |
+| 4.6 | Every troubleshooting buy link opens the shops for that item; 54 entries say 不需購買 | |
+| 4.7 | Adding a file to a public model always returns it to review, also when an admin approved during the upload | |
+| 4.8 | Substitutes: 3 repeats removed, 3 new ones added | 90 → 90 |
 
 ## Log
 - 2026-12-02 — Codex configured model `gpt-6.2-astra` unavailable on account; using `gpt-5.6-sol`.

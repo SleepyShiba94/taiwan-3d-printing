@@ -91,7 +91,7 @@ const websiteJsonLd = {
   <section class="section section-tight"><div class="container">
     <div class="section-head"><h2>最近更新</h2><a href={href('/updates/')}>全部更新</a></div>
     <ul class="line-list">{recentUpdates.map((u) => <li><p class="meta">{fmtDate(u.date)}</p>{u.path ? <a href={href(u.path)}>{u.title}</a> : u.title}</li>)}</ul>
-    <p class="meta">另有 {brands.length} 個<a href={href('/filaments/')}>線材品牌</a>的公司、產地與台灣通路資料，{parts.length} 類<a href={href('/parts/')}>零件規格與單價</a>。資料來源與方法見<a href={href('/about/')}>說明</a>。</p>
+    <p class="meta">另有 {brands.length} 個<a href={href('/filaments/')}>線材品牌</a>的產品線（其中 {brands.filter((b) => b.data.depth !== 'basic').length} 個另外查過公司、產地與台灣通路），{parts.length} 類<a href={href('/parts/')}>零件規格與單價</a>。資料來源與方法見<a href={href('/about/')}>說明</a>。</p>
   </div></section>
 </Base>
 <script>

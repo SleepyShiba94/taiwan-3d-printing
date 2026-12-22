@@ -49,6 +49,6 @@ const list = (rows: [keyof typeof reviewAspects, number][]) => rows.map(([a, n])
       ]}><div class="card-grid">{reviews.slice(0, 12).map((r) => <ReviewCard review={r} brandName={names.get(r.brand_id)} />)}</div></FilterBar>
     </section>
     <section class="prose"><h2>你也用過？</h2><p>{modelsEnabled ? '點上方的品牌名稱，在「本站會員評價」就能寫，台灣使用者的經驗最有參考價值。' : '歡迎透過頁尾的錯誤回報提供你的使用經驗。'}</p>
-      <details><summary>這些評價怎麼整理？</summary><p>其中 {(reviews.length - auto).toLocaleString('zh-TW')} 則由編輯重新撰寫；{auto.toLocaleString('zh-TW')} 則標示「自動整理」，是用固定規則從商店的公開買家評論整理出優缺點與列印條件，可能有誤判。另有 {short.toLocaleString('zh-TW')} 則只提到一項優點的短評，只計數、不逐則列出。只寫「很棒」「出貨快」的評論不收。同一個人對同一產品只收一則，低星評論優先閱讀。廠商與賣家的說法另外標示，不列入統計。原始網址、摘錄與查閱日期保存在資料檔，供查證與更新。最近一次整理：{fmtDate(newest)}。</p><details><summary>來源分布（{sources.length} 個來源）</summary><ul>{sources.slice(0, 40).map(([l, n]) => <li>{l}：{n} 則</li>)}</ul></details><p>淘寶、天貓、Reddit 等網站禁止自動讀取，本站不繞過限制，因此目前沒有收錄；不會用其他網站的內容假裝是那裡的評價。</p></details></section>
+      <details><summary>這些評價怎麼整理？</summary><p>其中 {(reviews.length - auto).toLocaleString('zh-TW')} 則由編輯重新撰寫；{auto.toLocaleString('zh-TW')} 則標示「自動整理」，是用固定規則從商店的公開買家評論整理出優缺點與列印條件，可能有誤判。另有 {short.toLocaleString('zh-TW')} 則只計數、不逐則列出：只有一句稱讚，或含有保留意見、等待人工閱讀。四星以下的商店評價都由人讀過才會列出。只寫「很棒」「出貨快」的評論不收。同一個人對同一產品只收一則。廠商與賣家的說法另外標示，不列入統計。原始網址、摘錄與查閱日期保存在資料檔，供查證與更新。最近一次整理：{fmtDate(newest)}。</p><details><summary>來源分布（{sources.length} 個來源）</summary><ul>{sources.slice(0, 40).map(([l, n]) => <li>{l}：{n} 則</li>)}</ul></details><p>淘寶、天貓、Reddit 等網站禁止自動讀取，本站不繞過限制，因此目前沒有收錄；不會用其他網站的內容假裝是那裡的評價。</p></details></section>
   </div>
 </Base>

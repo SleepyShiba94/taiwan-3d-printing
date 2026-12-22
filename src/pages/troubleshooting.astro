@@ -6,6 +6,8 @@ import SourceList from '../components/SourceList.astro';
 import { troubleGroups } from '../lib/labels';
 import { href } from '../lib/url';
 const items = (await getCollection('troubleshooting')).map((t) => t.data).sort((a, b) => a.order - b.order);
+const shopping = (await getCollection('shopping')).map((g) => g.data);
+const goodsFor = (t: (typeof items)[number]) => [...t.parts.map((part) => ({ part: part as string | undefined, goods: shopping.find((g) => g.part === part || g.also?.includes(part)) })), ...t.goods.map((id) => ({ part: undefined, goods: shopping.find((g) => g.id === id) }))];
 const parts = new Map((await getCollection('parts')).map((p) => [p.id, p.data.name]));
 const groups = Object.entries(troubleGroups).map(([value, label]) => ({ value, label, items: items.filter((i) => i.group === value) })).filter((g) => g.items.length);
 const uniq = (t: (typeof items)[number]) => [...new Map(t.steps.map((s) => [s.source.url, { url: s.source.url, title: s.source.title, publisher: s.source.publisher, accessed: s.source.accessed }])).values()];
@@ -21,7 +23,8 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
         <p class="meta">{troubleGroups[t.group]}</p><h2>{t.title}</h2><p>{t.cause}</p>
         <ol class="checklist">{t.steps.map((s) => <li>{s.text}</li>)}</ol>
         {t.caution && <p class="notice">{t.caution}</p>}
-        {t.parts.length > 0 && <p>可能需要：{t.parts.map((p, i) => <>{i > 0 && '、'}<a href={href(`/parts/#${p}`)}>{parts.get(p) ?? p}</a></>)}・<a href={href('/stores/#goods')}>去哪種店買</a></p>}
+        {goodsFor(t).length > 0 && <p>可能需要：{goodsFor(t).map(({ part, goods }, i) => <>{i > 0 && '、'}{part ? <a href={href(`/parts/#${part}`)}>{parts.get(part) ?? part}</a> : goods!.name}{goods && <>（<a href={href(`/stores/?type=${goods.id}`)} aria-label={`找附近可能有賣${goods.name}的店`}>附近哪裡買</a>）</>}</>)}</p>}
+        {t.no_purchase && <p class="meta">不需購買：調整設定、檢查或清潔就能處理。</p>}
         <SourceList sources={uniq(t)} collapsed summary="步驟依據" />
       </article>)}
     </div></FilterBar>
