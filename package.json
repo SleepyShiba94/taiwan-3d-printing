@@ -19,6 +19,8 @@
     "data:ncc": "node scripts/fetch-ncc.mjs",
     "data:audit": "node scripts/audit.mjs",
     "test:e2e": "node tests/e2e/journeys.mjs",
+    "reviews:import": "node scripts/import-reviews.mjs",
+    "backup": "node scripts/backup.mjs",
     "data:quotes": "node scripts/verify-quotes.mjs",
     "test:scripts": "vitest run tests/scripts",
     "start": "npm run build && npm run db:local && wrangler dev",

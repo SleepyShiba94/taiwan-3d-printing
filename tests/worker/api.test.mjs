@@ -1,6 +1,10 @@
-import { afterAll, beforeAll, expect, test } from 'vitest';
+import { existsSync } from 'node:fs';
+import { afterAll, beforeAll, expect, test as base } from 'vitest';
 import { client, LEGACY, makeStl, startServer } from './server.mjs';
 
+// The information-only build (GitHub Pages) has no model platform to test.
+const enabled = existsSync('dist/models/view/index.html');
+const test = base.skipIf(!enabled);
 let server; let guest; let maker; let other; let admin;
 const JPEG = Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(400, 1)]);
 const meta = (extra = {}) => ({ title: '桌面收納盒', description: '可堆疊的收納盒，免支撐。', category: 'home', license: 'CC BY-NC 4.0', rightsConfirmed: true, tags: '收納, 桌面', supports: 'none', material: 'PLA', files: [{ name: '盒子.stl', size: makeStl().length }], ...extra });
@@ -16,6 +20,7 @@ async function upload(who, extra, bodies = [makeStl()], visibility = 'public') {
 const approve = (type, id) => admin.post('/api/admin/moderation', { type, id, decision: 'approved' });
 
 beforeAll(async () => {
+  if (!enabled) return;
   server = await startServer();
   [guest, maker, other, admin] = await Promise.all([client(server.origin), client(server.origin, 'maker@example.test'), client(server.origin, 'other@example.test'), client(server.origin, 'admin@example.test')]);
 }, 60_000);

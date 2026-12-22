@@ -131,7 +131,8 @@ async function main() {
     if (!Array.isArray(data)) continue;
     for (const entry of data) {
       const manualSnapshot = file.endsWith('part-listings.yaml') && entry?.captured_at;
-      const date = entry?.last_verified ?? (manualSnapshot ? entry.captured_at : null);
+      const help = file.endsWith('troubleshooting.yaml') ? entry?.steps?.[0]?.source?.accessed : file.endsWith('substitutes.yaml') ? entry?.options?.[0]?.sources?.[0]?.accessed : null;
+      const date = entry?.last_verified ?? (manualSnapshot ? entry.captured_at : help);
       if (!date) continue;
       const age = (Date.parse(today) - Date.parse(date)) / 86_400_000;
       const limit = manualSnapshot && !entry.last_verified ? snapshotStaleDays : staleDays;

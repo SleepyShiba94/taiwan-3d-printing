@@ -14,7 +14,7 @@ const registrySource = [{ url: 'https://data.gcis.nat.gov.tw/', title: '經濟�
     <section id="evidence" class="anchor-section"><h2>四種證據等級</h2><div class="method-grid">
       <article class="card"><span class="badge badge-verified">已查證</span><h3>權威或獨立來源確認</h3><p>例如政府登記、官方申報、認證機構、具名可靠報導，或公司的法律與法人揭露。</p></article>
       <article class="card"><span class="badge badge-claim">廠商宣稱</span><h3>來自廠商或賣家的說法</h3><p>例如商品頁寫「台灣製造」。我們保留原始來源，但不把行銷說法當成獨立查證。</p></article>
-      <article class="card"><span class="badge badge-community">社群回報</span><h3>特定貼文或使用者經驗</h3><p>必須連到具體內容，只代表該則回報，不會直接提升為普遍事實。</p></article>
+      <article class="card"><span class="badge badge-community">社群回報</span><h3>特定貼文或使用者經驗</h3><p>只代表該則回報，不會直接當成普遍事實。原始網址保存在資料檔供查證。</p></article>
       <article class="card"><span class="badge badge-unknown">未查到可靠資料</span><h3>目前沒有足夠資料</h3><p>未知是可以接受的答案。沒有可引用來源時，我們寧可留白，也不補上推測。</p></article>
     </div></section>
 
@@ -32,9 +32,11 @@ const registrySource = [{ url: 'https://data.gcis.nat.gov.tw/', title: '經濟�
       <p>印表機頁另列國家通訊傳播委員會「電信設備審驗合格清單」中各品牌具無線功能的型號，包含申請廠商與（若有填報）製造廠商。申請廠商是負責在台合規的公司，可能是原廠或進口商，不等於製造商，也不代表授權通路。</p>
     </section>
 
-    <section id="community" class="anchor-section"><h2>社群使用經驗怎麼收錄</h2>
-      <p>每一筆社群經驗都連到原始文章或影片，摘要由本站改寫，並標示發文者身分：個人、賣家／品牌發布、或揭露試用品與合作。我們不把這些經驗換算成星等或分數，因為使用結果高度取決於機器、設定、環境濕度與保存方式。</p>
-      <p>PTT 的 robots.txt 明確不允許 AI 爬蟲擷取內容，因此本站尊重其意願，不自動擷取或摘要 PTT 文章，只在品牌頁提供 PTT Printer3D 板與 YouTube 的搜尋連結，讓你直接閱讀原始討論。</p>
+    <section id="community" class="anchor-section"><h2>線材評價怎麼收錄</h2>
+      <p>每則評價都由本站重新撰寫，並標示來源，例如「來源：Bambu Lab 論壇使用者」。內容分成四類：使用者經驗、獨立測試、媒體試用、廠商說法。廠商與賣家的說法不列入統計，收到試用品的作者也會註明。</p>
+      <p>品牌頁的歸納只計算則數：有幾則正面、有條件或負面，以及哪些優點與問題被提到兩次以上。少於三則就不歸納。我們不換算成星等，因為結果高度取決於機器、設定、濕度與保存方式。</p>
+      <p>原始網址、短摘錄、列印條件與查閱日期保存在公開的資料檔，每則都能重新核對。</p>
+      <p>淘寶、天貓、Reddit、知乎與 PTT 不允許自動讀取，本站不繞過限制；這些平台的評價只會由人工閱讀後整理加入。只在品牌頁提供 PTT Printer3D 板與 YouTube 的搜尋連結，讓你直接閱讀原始討論。</p>
     </section>
 
     <section id="prices" class="anchor-section"><h2>價格是快照，不是即時報價</h2><p>每筆價格保留商品、重量、金額、幣別、賣家、來源網址、擷取方式與日期。頁面只把同一來源的最新紀錄拿來比較，歷史紀錄仍保留在品牌頁。價格、促銷、運費、規格選項與庫存都可能改變；本站的 NT$/kg 換算只用於比較，不構成購買推薦。</p><p>自動擷取失敗時，系統不會用舊價格建立一筆新日期的紀錄，也不會自行補猜缺少的數字。</p></section>

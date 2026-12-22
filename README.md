@@ -1,6 +1,11 @@
 # 台灣 3D 列印資訊網
 
-一個以來源、證據等級與查證日期為核心的台灣 FDM 3D 列印靜態資訊站。網站使用 Astro、TypeScript、純 CSS 與少量原生 JavaScript，部署目標是 GitHub Pages。
+台灣 3D 列印入口網站：線材評價與價格、零件採購、疑難排解、課程與自造空間，加上 STLFormosa 模型分享（由原本的 Model Commons 整併而來）。
+
+- 資訊頁：Astro 靜態網站，資料放在版本控制的 YAML，每筆都有來源與查證日期。
+- 模型分享：一個 Cloudflare Worker（`worker/`）加 D1 資料庫與 R2 檔案，頁面在 `src/models-app/`。
+- 可以只部署資訊頁（GitHub Pages），也可以部署完整網站（Cloudflare 免費方案）。見 [部署指南](docs/DEPLOY.md)。
+- 日常更新、匯入評價、備份：見 [內容維護](docs/CONTENT.md)。
 
 ## 本機開發
 
@@ -8,8 +13,13 @@
 
 ```bash
 npm ci
-npm run dev
+cp .dev.vars.example .dev.vars   # 本機測試登入，只在 localhost 有效
+npm start                        # 完整網站：http://localhost:8787
+npm run dev                      # 只改資訊頁時使用，較快（沒有會員功能）
+npm run test:e2e                 # 另開視窗執行：新手、創作者、管理者的瀏覽器流程測試
 ```
+
+本機管理者帳號是 `admin@example.test`，從任何要求登入的地方輸入即可。
 
 完整驗證：
 
@@ -25,7 +35,9 @@ npm run verify
 
 - `brands.yaml`：線材品牌
 - `printer-brands.yaml`：印表機品牌、台灣經銷與保固
-- `vendors.yaml`：線材、零件與設備供應商
+- `reviews.yaml`：線材評價（來源、條件、摘要、查證用摘錄）
+- `troubleshooting.yaml`、`substitutes.yaml`：疑難排解與替代方案
+- `vendors.yaml`：購買管道（3D 列印店、五金、電子、工業、美術、跨境）
 - `makerspaces.yaml`：自造空間
 - `courses.yaml`：人工整理的非政府課程
 - `events.yaml`：活動與展覽
@@ -50,7 +62,7 @@ npm run verify
 
 ## 網址與資產
 
-站台部署在 `/taiwan-3d-printing` base path。Astro 元件中的站內連結與公開資產必須透過 `src/lib/url.ts` 的 `href()` 產生，避免本機可用但 GitHub Pages 失效。
+網址與 base path 由環境變數 `SITE_URL`、`BASE_PATH`、`PUBLIC_MODELS` 決定（`site.config.mjs`）；GitHub Pages 使用 `/taiwan-3d-printing`。資訊頁的站內連結必須用 `src/lib/url.ts` 的 `href()` 產生。
 
 ## English
 
