@@ -91,6 +91,21 @@ Open: Taobao/Tmall/Shopee/JD reviews need a person (`reviews:import`); live D1/R
 Codex research (R1 reviews, R2 channels) produced no file: quota ran out twice (next reset 2026-12-27). Done by Claude instead.
 Not merged: `sinrich.com.tw` (robots disallow). Quotes for taiwaniot, dachscrew, cifong, mrjoe and craftcloud were read by hand; those servers refuse the project's bot (403/406).
 
+## V2.1 (2026-12-22) — data expansion and unattended updates
+
+Local branch `v2-integration` only, **not pushed, not deployed**. The update schedule starts working only after `main` contains this version.
+
+| # | Item | Before → after |
+|---|---|---|
+| 3.1 | Filament reviews: store reviews via `fetch-store-reviews.mjs` + `build-reviews.mjs` (fixed rules, no AI), low-star and problem reviews read and rewritten by hand in `review-notes.yaml` | see `npm run data:weekly` report; 101 before |
+| 3.2 | Shops: `/stores/` with county and district filters and a Google Maps button on every card (`build-stores.mjs`: hand-checked + official branch lists + OpenStreetMap) | 53 channels → 53 + ~800 independents + 23 chains |
+| 3.3 | Brands: Open Filament Database, `depth: basic` | 35 → 129, 2,183 product lines |
+| 3.4 | Troubleshooting 16 → 114, substitutes 13 → 90 items / 108 options, all 417 quotes re-read on the live pages | |
+| 3.5 | `scripts/update.mjs weekly|monthly`, `.github/workflows/data-update.yml`, history on `/updates/` | docs/AUTOMATION.md |
+
+Known limits: store reviews are English/German and mostly five-star; Taobao/Tmall/Shopee/JD/Amazon/Reddit/PTT need a person (`reviews:import`). Shops named only in OpenStreetMap were not phoned. Wikis of Creality, Elegoo, Snapmaker, QIDI, Flashforge and Sovol could not be read. Few specialist shops for springs, magnets and bearings were found.
+Next: company/origin research for the 94 basic brands; `ziro, coex, eolas, sovol, flashforge, ambrosia, x3d-au` returned no reviews (perhaps rate-limited) and are retried by the weekly job.
+
 ## Log
 - 2026-12-02 — Codex configured model `gpt-6.2-astra` unavailable on account; using `gpt-5.6-sol`.
 - 2026-12-02 — Milestone 3 scaffold completed: Astro 7 static site, validated content collections, all specified routes, Pagefind, tests, link checker, and GitHub Pages workflow. `npm run verify` passed using Node 22.23.4.

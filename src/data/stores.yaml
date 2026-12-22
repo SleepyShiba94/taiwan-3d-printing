@@ -583,3 +583,317 @@
   website: "https://www.simbalion.com.tw/qa/dealer"
   goods: "壓克力顏料、補土、畫筆、黏著與裁切工具（雄獅經銷名單，未標日期）"
   source: { url: "https://www.simbalion.com.tw/qa/dealer", title: "經銷商資訊 — 雄獅鉛筆廠", accessed: 2026-12-22 }
+- id: c-lhembd-216
+  name: "協成五金號"
+  type: tools
+  address: "台中市東區自由路四段121巷18號"
+  phone: "04-22115222"
+  hours: "週一至週五 09:00–18:00"
+  goods: "汽車板金工具、機械五金"
+  source: { url: "https://lhembd.com/store-detail.php?id=216", title: "協成五金號｜台中市自由五金電料商圈", accessed: 2026-12-22 }
+- id: c-lhembd-217
+  name: "亞德電機"
+  type: electronics
+  address: "台中市東區自由路四段109巷6號"
+  phone: "04-22150912"
+  hours: "週一至週六 09:00 起"
+  goods: "電容器、整流器、變壓器、風扇、強力磁鐵、軸封"
+  source: { url: "https://lhembd.com/store-detail.php?id=217", title: "亞德電機｜台中市自由五金電料商圈", accessed: 2026-12-22 }
+- id: c-lhembd-219
+  name: "真多貿易"
+  type: tools
+  address: "台中市東區自由路四段116號"
+  phone: "04-22115200"
+  hours: "08:00–17:00"
+  goods: "拉帽、研磨耗材、彈簧吊車、手工具、快乾膠、螺絲固定劑"
+  source: { url: "https://lhembd.com/store-detail.php?id=219", title: "真多貿易｜台中市自由五金電料商圈", accessed: 2026-12-22 }
+- id: c-lhembd-220
+  name: "吉利電料行"
+  type: electronics
+  address: "台中市東區自由路四段126號"
+  phone: "04-22117622"
+  hours: "週一至週六 08:00–18:00"
+  goods: "電機、自動控制器材"
+  source: { url: "https://lhembd.com/store-detail.php?id=220", title: "吉利電料行｜台中市自由五金電料商圈", accessed: 2026-12-22 }
+- id: c-lhembd-221
+  name: "明德螺絲實業社"
+  type: fasteners
+  address: "台中市東區自由路四段121巷10號"
+  phone: "04-22155858"
+  hours: "週一至週五 08:30–17:30"
+  goods: "汽機車螺絲、工業用螺絲零售"
+  small_qty: true
+  source: { url: "https://lhembd.com/store-detail.php?id=221", title: "明德螺絲實業社｜台中市自由五金電料商圈", accessed: 2026-12-22 }
+- id: c-lhembd-222
+  name: "三信塑膠"
+  type: plastics
+  address: "台中市東區自由路四段121巷2號"
+  phone: "04-22111100"
+  hours: "週一至週五 08:30–18:00、週六 08:30–17:00"
+  goods: "橡膠、塑膠、矽膠製品（管、板材）、PVC"
+  source: { url: "https://lhembd.com/store-detail.php?id=222", title: "三信塑膠｜台中市自由五金電料商圈", accessed: 2026-12-22 }
+- id: c-lhembd-223
+  name: "元新五金行"
+  type: tools
+  address: "台中市東區自由路四段166號"
+  phone: "04-22135656"
+  hours: "週一至週六 09:00–17:30"
+  goods: "鑽頭、牙攻、銑刀、車刀、鉸刀"
+  source: { url: "https://lhembd.com/store-detail.php?id=223", title: "元新五金行｜台中市自由五金電料商圈", accessed: 2026-12-22 }
+- id: c-lhembd-224
+  name: "有成五金行"
+  type: tools
+  address: "台中市東區自由路四段128號"
+  phone: "04-22131666"
+  hours: "09:00–18:00"
+  goods: "空壓機、鑽床、切斷機、充電與插電電動工具"
+  source: { url: "https://lhembd.com/store-detail.php?id=224", title: "有成五金行｜台中市自由五金電料商圈", accessed: 2026-12-22 }
+- id: c-lhembd-225
+  name: "益昇五金行"
+  type: motion
+  address: "台中市東區自由路四段154號"
+  phone: "04-22111333"
+  hours: "週一至週五 08:00–18:00（週六不定期休）"
+  goods: "軸承、滑軌、齒輪、鏈條、皮帶、把手、鋼珠、腳座"
+  source: { url: "https://lhembd.com/store-detail.php?id=225", title: "益昇五金行｜台中市自由五金電料商圈", accessed: 2026-12-22 }
+- id: c-lhembd-227
+  name: "大元五金商行"
+  type: electronics
+  address: "台中市東區自由路四段115巷2號"
+  phone: "04-22128865"
+  hours: "09:00–18:00"
+  goods: "變壓器、電熱加熱器、散熱風扇、空壓機"
+  source: { url: "https://lhembd.com/store-detail.php?id=227", title: "大元五金商行｜台中市自由五金電料商圈", accessed: 2026-12-22 }
+- id: c-lhembd-228
+  name: "富源彈簧五金行"
+  type: springs
+  address: "台中市東區自由路四段121巷3號"
+  phone: "04-22126470"
+  hours: "週一至週五 08:30–18:00、週六 08:30–16:00"
+  goods: "各種大小的彈簧"
+  source: { url: "https://lhembd.com/store-detail.php?id=228", title: "富源彈簧五金行｜台中市自由五金電料商圈", accessed: 2026-12-22 }
+- id: c-lhembd-230
+  name: "慶興五金行"
+  type: hardware
+  address: "台中市東區自由路四段127巷2號"
+  phone: "04-22135458"
+  hours: "09:00–18:30"
+  goods: "空壓、油壓零件"
+  source: { url: "https://lhembd.com/store-detail.php?id=230", title: "慶興五金行｜台中市自由五金電料商圈", accessed: 2026-12-22 }
+- id: c-lhembd-231
+  name: "元達切削刀具"
+  type: tools
+  address: "台中市東區自由路四段127巷1號"
+  phone: "04-22116469"
+  hours: "週一至週五 09:00–17:30"
+  goods: "量具、氣動工具、研磨工具、手工具"
+  source: { url: "https://lhembd.com/store-detail.php?id=231", title: "元達切削刀具｜台中市自由五金電料商圈", accessed: 2026-12-22 }
+- id: c-lhembd-232
+  name: "勝吉電機行"
+  type: electronics
+  address: "台中市東區自由路四段121巷26號"
+  phone: "04-22136613"
+  hours: "週一至週五 09:00–19:00、週六 09:00–18:00"
+  goods: "小型風扇、變頻器風扇、變壓器、穩壓器"
+  source: { url: "https://lhembd.com/store-detail.php?id=232", title: "勝吉電機行｜台中市自由五金電料商圈", accessed: 2026-12-22 }
+- id: c-lhembd-233
+  name: "濬揚電料"
+  type: electronics
+  address: "台中市東區自由路四段115巷5號"
+  phone: "04-22117388"
+  hours: "週一至週六 08:30–17:30"
+  goods: "防水開關箱、接線盒、電源插頭插座"
+  source: { url: "https://lhembd.com/store-detail.php?id=233", title: "濬揚電料｜台中市自由五金電料商圈", accessed: 2026-12-22 }
+- id: c-lhembd-236
+  name: "泉灃塑膠"
+  type: plastics
+  address: "台中市東區自由路四段121巷1號"
+  phone: "04-22138882"
+  hours: "週一至週六 08:20 起"
+  goods: "工程塑膠、海綿、矽橡膠、優力膠"
+  source: { url: "https://lhembd.com/store-detail.php?id=236", title: "泉灃塑膠｜台中市自由五金電料商圈", accessed: 2026-12-22 }
+- id: c-lhembd-238
+  name: "皇冠電料行"
+  type: electronics
+  address: "台中市東區自由路四段121巷6號"
+  phone: "04-22129487"
+  hours: "週一至週五 08:30–17:30、單數週週六 09:00–16:00"
+  goods: "電料五金"
+  source: { url: "https://lhembd.com/store-detail.php?id=238", title: "皇冠電料行｜台中市自由五金電料商圈", accessed: 2026-12-22 }
+- id: c-lhembd-239
+  name: "大發切削刀具"
+  type: tools
+  address: "台中市東區自由路四段115巷3號"
+  phone: "04-22113678"
+  hours: "週一至週五 08:00–17:00、週六 08:00–15:00"
+  goods: "中古與新品切削刀具、銑床配件"
+  source: { url: "https://lhembd.com/store-detail.php?id=239", title: "大發切削刀具｜台中市自由五金電料商圈", accessed: 2026-12-22 }
+- id: c-lhembd-240
+  name: "辰品五金行"
+  type: hardware
+  address: "台中市東區自由路四段115巷19號"
+  phone: "04-22152313"
+  hours: "08:30–18:30"
+  goods: "各式輪子、橡膠輪、PU 輪、推車"
+  source: { url: "https://lhembd.com/store-detail.php?id=240", title: "辰品五金行｜台中市自由五金電料商圈", accessed: 2026-12-22 }
+- id: c-lhembd-241
+  name: "展立五金行"
+  type: plastics
+  address: "台中市東區自由路四段121巷17號"
+  phone: "04-22112025"
+  hours: "09:00–17:30"
+  goods: "油封、橡膠與塑膠管、膠條、橡膠板、塑膠板"
+  source: { url: "https://lhembd.com/store-detail.php?id=241", title: "展立五金行｜台中市自由五金電料商圈", accessed: 2026-12-22 }
+- id: c-lhembd-243
+  name: "旭峯電料行"
+  type: electronics
+  address: "台中市東區自由路四段119號"
+  phone: "04-22126569"
+  hours: "09:00–17:30"
+  goods: "溫度控制器、計時器、感應器、近接開關、自動控制材料"
+  source: { url: "https://lhembd.com/store-detail.php?id=243", title: "旭峯電料行｜台中市自由五金電料商圈", accessed: 2026-12-22 }
+- id: c-lhembd-244
+  name: "金龍五金行"
+  type: hardware
+  address: "台中市東區自由路四段162號"
+  phone: "04-22133460"
+  hours: "09:00–18:30"
+  goods: "電動工具、機械五金"
+  source: { url: "https://lhembd.com/store-detail.php?id=244", title: "金龍五金行｜台中市自由五金電料商圈", accessed: 2026-12-22 }
+- id: c-lhembd-249
+  name: "久進軸承"
+  type: motion
+  address: "台中市東區旱溪東路一段348-1號"
+  phone: "04-22131299"
+  hours: "週一至週五 08:30–18:00、週六 08:30–15:30"
+  goods: "軸承、輪子、推車、鋼珠、鏈條、油封"
+  source: { url: "https://lhembd.com/store-detail.php?id=249", title: "久進軸承｜台中市自由五金電料商圈", accessed: 2026-12-22 }
+- id: c-lhembd-250
+  name: "永生五金行"
+  type: hardware
+  address: "台中市東區自由路四段121巷15號"
+  phone: "04-22122180"
+  hours: "09:00–17:00"
+  goods: "機械五金、空壓與油壓接頭"
+  source: { url: "https://lhembd.com/store-detail.php?id=250", title: "永生五金行｜台中市自由五金電料商圈", accessed: 2026-12-22 }
+- id: c-springs-rf
+  name: "瑞豐五金彈簧"
+  type: springs
+  address: "新北市三重區中興北街204巷33號"
+  phone: "02-29954312"
+  website: "https://www.rfspring.com/"
+  goods: "拉伸彈簧、壓縮彈簧、模具彈簧；官網寫常備標準品現貨"
+  source: { url: "https://www.rfspring.com/contactus.html", title: "聯繫我們 - 瑞豐五金彈簧機器實業有限公司", accessed: 2026-12-22 }
+- id: c-magnets-msmt
+  name: "磁之超市（磁通）"
+  type: magnets
+  address: "台北市內湖區新湖三路168號3樓"
+  phone: "02-27904906"
+  hours: "週一至週五 08:30–12:30、13:30–17:30（假日公休）"
+  website: "https://www.msmt.com.tw/"
+  goods: "釹鐵硼、軟磁鐵、磁條；以網路購買為主，前往前請先電話確認"
+  small_qty: true
+  online: true
+  source: { url: "https://www.msmt.com.tw/", title: "磁之超市-磁鐵的行家", accessed: 2026-12-22 }
+- id: c-printing-zaofeng
+  name: "造峯工藝（達億 3D 列印高雄門市）"
+  type: printing
+  address: "高雄市三民區鼎山街576號3樓"
+  phone: "07-3928056"
+  hours: "平日 10:00–18:00"
+  website: "https://www.zaofeng.com.tw/"
+  goods: "3D 列印代工、設備經銷、原型打樣"
+  source: { url: "https://www.zaofeng.com.tw/", title: "高雄3D列印代工與設備經銷｜造峯工藝", accessed: 2026-12-22 }
+- id: c-printing-ddd
+  name: "D.D.D 3D 列印專門店"
+  type: printing
+  address: "高雄市三民區建國二路27-2號"
+  phone: "07-2363505"
+  hours: "週一至週六 13:00–21:00"
+  website: "https://ddd3dprint.com/"
+  goods: "3D 列印機、線材、代印；網頁版權年份為 2018，前往前請先電話確認"
+  source: { url: "https://ddd3dprint.com/", title: "3D列印服務專門店 - D.D.D 3D 列印機", accessed: 2026-12-22 }
+- id: c-printing-ula-tpe
+  name: "ULA 立體智動（台北）"
+  type: printing
+  address: "台北市中山區林森北路487號201室"
+  hours: "採預約制"
+  website: "https://3d-ula.com/"
+  goods: "3D 列印代工、3D 掃描、代客繪圖、列印機展示"
+  source: { url: "https://3d-ula.com/", title: "ULA 立體智動精密機器股份有限公司", accessed: 2026-12-22 }
+- id: c-printing-ula-khh
+  name: "ULA 立體智動（高雄）"
+  type: printing
+  address: "高雄市三民區建國二路7號"
+  hours: "採預約制"
+  website: "https://3d-ula.com/"
+  goods: "3D 列印代工、3D 掃描、代客繪圖、列印機展示"
+  source: { url: "https://3d-ula.com/", title: "ULA 立體智動精密機器股份有限公司", accessed: 2026-12-22 }
+- id: c-motion-puk
+  name: "品源科技"
+  type: motion
+  address: "桃園市桃園區延平路199號"
+  phone: "03-3648585"
+  website: "https://pukg8585.com.tw/"
+  goods: "陶瓷軸承、特殊規格軸承"
+  source: { url: "https://pukg8585.com.tw/about.html", title: "培林,陶瓷軸承,軸承|品源科技首選", accessed: 2026-12-22 }
+- id: c-laser-geek
+  name: "極客雷射"
+  type: laser
+  address: "高雄市仁武區八德一路92號"
+  phone: "0922-777151"
+  hours: "前往前請先聯絡"
+  website: "https://geeklaser1111.com/"
+  goods: "木材、壓克力等非金屬雷射雕刻與切割代工"
+  source: { url: "https://geeklaser1111.com/", title: "【極客雷射】高雄非金屬雷射雕刻切割代工 | GeekLaser", accessed: 2026-12-22 }
+- id: c-clock-sanyi
+  name: "三益鐘錶材料行"
+  type: clock
+  address: "台中市中區大誠街60號"
+  phone: "04-22261519"
+  goods: "時鐘與手錶零件（黃頁資料，名單日期未標示，前往前請先電話確認）"
+  source: { url: "https://poi.zhupiter.com/p/cht-765006/", title: "樂趣地圖：鐘錶零件", accessed: 2026-12-22 }
+- id: c-clock-guohua
+  name: "國華鐘錶材料行"
+  type: clock
+  address: "高雄市鹽埕區大公路46號"
+  phone: "07-5618101"
+  hours: "09:30–21:30"
+  goods: "時鐘與手錶零件（黃頁資料，名單日期未標示，前往前請先電話確認）"
+  source: { url: "https://poi.zhupiter.com/p/cht-765005/", title: "樂趣地圖：鐘錶零件", accessed: 2026-12-22 }
+- id: c-clock-zexing
+  name: "澤興鐘錶材料行"
+  type: clock
+  address: "高雄市鹽埕區大有街62號"
+  phone: "07-5214138"
+  hours: "09:30–21:30"
+  goods: "時鐘與手錶零件（黃頁資料，名單日期未標示，前往前請先電話確認）"
+  source: { url: "https://poi.zhupiter.com/p/cht-765040/", title: "樂趣地圖：鐘錶零件", accessed: 2026-12-22 }
+- id: c-clock-darong
+  name: "大榮鐘錶材料行"
+  type: clock
+  address: "台北市大同區甘谷街21號"
+  phone: "02-25589888"
+  goods: "時鐘與手錶零件（黃頁資料，名單日期未標示，前往前請先電話確認）"
+  source: { url: "https://poi.zhupiter.com/p/cht-765010/", title: "樂趣地圖：鐘錶零件", accessed: 2026-12-22 }
+- id: c-clock-qiye
+  name: "啟業鐘錶材料行"
+  type: clock
+  address: "台北市萬華區桂林路100號1樓"
+  phone: "02-23029646"
+  goods: "時鐘與手錶零件（黃頁資料，名單日期未標示，前往前請先電話確認）"
+  source: { url: "https://poi.zhupiter.com/p/cht-765010/", title: "樂趣地圖：鐘錶零件", accessed: 2026-12-22 }
+- id: c-clock-ruili
+  name: "瑞利鐘錶材料行"
+  type: clock
+  address: "台北市萬華區桂林路12號"
+  phone: "02-23084974"
+  goods: "時鐘與手錶零件（黃頁資料，名單日期未標示，前往前請先電話確認）"
+  source: { url: "https://poi.zhupiter.com/p/cht-765010/", title: "樂趣地圖：鐘錶零件", accessed: 2026-12-22 }
+- id: c-clock-taiyuan
+  name: "泰源鐘錶材料行"
+  type: clock
+  address: "台北市大同區長安西路249號1樓"
+  phone: "02-25564899"
+  goods: "時鐘與手錶零件（黃頁資料，名單日期未標示，前往前請先電話確認）"
+  source: { url: "https://poi.zhupiter.com/p/cht-765010/", title: "樂趣地圖：鐘錶零件", accessed: 2026-12-22 }

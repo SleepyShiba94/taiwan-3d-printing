@@ -40,6 +40,9 @@ describe('store reviews', () => {
     expect(sentence(review(2, 'It clogged my nozzle and prints are brittle.'))).toMatch(/偏脆.*堵頭/);
     expect(review(5, 'No stringing at all, prints great.').problems).toEqual([]);
     expect(review(5, 'Thanks!').points).toBe(0);
+    expect(sentence(review(5, 'Prints great but I could not stand the smell.'))).not.toMatch(/氣味/);
+    expect(sentence(review(5, 'Prints great, but very minor stringing.'))).not.toMatch(/牽絲/);
+    expect(sentence(review(1, 'I could not stand the smell.'))).toMatch(/有氣味/);
     expect(review(2, 'Awful, constant jams.').sentiment).toBe('negative');
   });
 });

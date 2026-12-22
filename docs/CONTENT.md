@@ -6,8 +6,11 @@
 |---|---|
 | 加入淘寶、天貓、蝦皮、京東等買家評價 | 見下方「匯入評價」 |
 | 新增一則公開論壇或部落格評價 | 直接加到 `reviews.yaml`，必填 `quote`，再跑 `npm run data:quotes -- src/data/reviews.yaml` |
-| 新增店家、替代方案、疑難排解 | `vendors.yaml`、`substitutes.yaml`、`troubleshooting.yaml` |
-| 檢查連結失效與過期資料 | `npm run data:audit -- --out report.md`（每月也會自動執行） |
+| 新增實體店 | `stores.yaml` 加一筆，再執行 `npm run data:stores` |
+| 改寫自動整理的評價 | `review-notes.yaml` 以評價代號加上 `summary`、`sentiment`、`aspects`；不該收錄的寫 `null`。再執行 `node scripts/build-reviews.mjs` |
+| 新增線上通路、替代方案、疑難排解 | `vendors.yaml`、`substitutes.yaml`、`troubleshooting.yaml` |
+| 想買的東西對應哪種店 | `shopping.yaml` |
+| 檢查連結失效與過期資料 | `npm run data:audit -- --out report.md`（每月自動執行，見 AUTOMATION.md） |
 | 更新價格、課程、公司登記、NCC | 每週自動執行；手動用 `npm run data:prices` 等 |
 | 審核會員模型、成果、評價 | 登入管理者帳號，開 `/admin/` |
 | 備份會員資料與模型 | `npm run backup`（線上資料加 `-- --remote`） |

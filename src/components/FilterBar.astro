@@ -134,7 +134,7 @@ const { filters = [], searchLabel = '搜尋名稱或關鍵字', pageSize = 0, pl
       if (!this.dataset.src) { update(); reveal(); return; }
       if (count) count.textContent = '載入完整清單…';
       this.setAttribute('aria-busy', 'true');
-      void fetch(this.dataset.src).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).then((list) => { rows = list; update(); })
+      void fetch(this.dataset.src).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).then((list) => { rows = list; update(); if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView(); })
         .catch(() => { update(); if (count) count.textContent += '。完整清單載入失敗，請重新整理。'; }).finally(() => this.removeAttribute('aria-busy'));
     }
   }

@@ -57,7 +57,9 @@ export function extract(review) {
   const mark = (m) => { hit ??= m.index; };
   for (const [aspect, zh, absent, re] of PROBLEMS) {
     const m = text.match(re); if (!m) continue; const before = text.slice(Math.max(0, m.index - 45), m.index);
-    if (NEG.test(before) || /^[^.!?]{0,12}(?:-free|free\b)/i.test(text.slice(m.index + m[0].length))) { if (absent) { good.set(absent, aspect); mark(m); } continue; }
+    if (/if it (?:was|were)n't for\W+(?:\w+\W+){0,2}$/i.test(before) || /(?:stand|handle|take|tolerate|bear|get rid of|avoid|eliminate|stop|fix|figure out|mind|only)\W+(?:\w+\W+){0,2}$/i.test(before)) { if (review.rating >= 4) continue; } // "could not stand the smell" is not "no smell"
+    else if (NEG.test(before) || /^[^.!?]{0,12}(?:-free|free\b)/i.test(text.slice(m.index + m[0].length))) { if (absent) { good.set(absent, aspect); mark(m); } continue; }
+    if (review.rating >= 4 && /\b(?:minor|slight(?:ly)?|tiny|bit of|some|occasional(?:ly)?|very little)\W+(?:\w+\W+)?$/i.test(before)) continue; // a small remark in a good review
     const near = text.slice(Math.max(0, m.index - 80), m.index + m[0].length + 45);
     if (review.rating >= 4 && /\b(?:never|used to|others?|another|different brands?|unlike|than|if|compared|instead|usually|typically|normally|most|prevent|avoid|reduce|worried|known for|supposed|neither|nor|free|not a single|cheaper|name brands?|previous|before this|until i|hasn't|haven't|didn't|don't have|first printer|years ago)\b/i.test(near)) continue; // probably about something else
     const from = Math.max(...['.', '!', '?', ';', ' - '].map((c) => text.lastIndexOf(c, m.index - 1))) + 1; const own = text.slice(from, m.index + m[0].length + 25);
@@ -71,6 +73,8 @@ export function extract(review) {
     if (review.rating <= 4 && aspect === 'color' && /^[^.!?]{0,40}\b(?:but|however|though|not|less|off)\b/i.test(text.slice(m.index + m[0].length))) continue; // "nice colour, but a bit orange"
     good.set(zh, aspect); mark(m);
   }
+  // Both "good value" and "expensive" from one person cannot be summarised by a rule: say neither.
+  for (const [yes, no] of [['價格划算', '偏貴'], ['強度或韌性好', '強度不足'], ['到貨乾燥、包裝完整', '到貨時偏潮或包裝漏氣'], ['層間黏合好', '層間黏合弱'], ['平台附著好', '黏不住平台'], ['每捲品質穩定', '批次或每捲之間品質不一'], ['出貨快或客服好', '出貨或到貨慢']]) if (good.has(yes) && bad.has(no)) { good.delete(yes); bad.delete(no); }
   const cond = []; const seen = new Set();
   for (const [zh, re] of PRINTERS) if (re.test(text) && !(zh.includes('未寫機型') && [...seen].some((s) => s.startsWith(zh.split('（')[0])))) seen.add(zh);
   if (seen.size && seen.size <= 3) cond.push([...seen].join('、'));
