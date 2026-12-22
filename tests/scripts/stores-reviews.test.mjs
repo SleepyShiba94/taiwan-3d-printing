@@ -86,6 +86,22 @@ describe('summaries never turn a review around', () => {
     expect(c('I print it without an enclosure.')).toContain('無機箱'); expect(c('No enclosure needed.')).not.toContain('有封閉機箱'); expect(c('I use an enclosure.')).toContain('有封閉機箱'); expect(c('You should use an enclosure.')).not.toContain('機箱');
     expect(c('I dried it for 6 hours.')).toContain('有烘乾'); expect(c('I never dried it.')).not.toContain('有烘乾'); expect(c('No drying needed.')).not.toContain('有烘乾');
   });
+  it('does not turn "my go-to", a reliable shop or a doubtful nozzle into steady quality', () => {
+    expect(sentence(review(5, 'My go-to filament. Prints great.'))).toBe('容易列印、買家的常用線材。'); expect(sentence(review(5, 'Cheaper than my previous go to brand and prints great.'))).not.toMatch(/常用線材/);
+    for (const t of ["I don't know for sure if a 0,4 mm nozzle is reliable enough. Prints great.", 'They have always been very prompt and reliable. Prints great.', 'Reel is wound consistently. Prints great.']) expect(sentence(review(5, t))).toBe('容易列印。');
+    expect(sentence(review(5, 'Very consistent quality.'))).toBe('品質穩定。'); expect(sentence(review(5, 'Consistency roll after roll.'))).toBe('每捲品質穩定。');
+  });
+  it('understands negations without an apostrophe', () => {
+    const c = (t) => review(5, t).conditions ?? '';
+    const said = 'Worked flawlessly. I was so excited to try this out I didnt even put it in the dryer before loading it into my AMS.';
+    expect(c(said)).toBe('用 AMS'); expect((reviews.find((r) => r.id === 'american-filament-f6de114bc75d42')?.conditions ?? '')).not.toContain('有烘乾');
+    for (const t of ['I havent dried it.', 'It wasnt dried first.', "I did'nt put it in the dryer.", 'I dont put it in the dryer.']) expect(c(`Prints great. ${t}`), t).not.toContain('有烘乾');
+    expect(c('Prints great. I dont have an enclosure.')).toContain('無機箱');
+    expect(sentence(review(5, 'Prints great and I didnt have any stringing.'))).toMatch(/幾乎不牽絲/); expect(sentence(review(4, 'The parts arent strong.'))).not.toMatch(/強度或韌性好/); expect(sentence(review(4, 'It isnt easy to print.'))).not.toMatch(/容易列印/);
+  });
+  it('quotes the buyer word for word, missing apostrophes included', () => {
+    const t = 'I dont like many brands and I cant say that often, but this one did not disappoint: no stringing at all on my printer.'; expect(t).toContain(review(5, t).quote);
+  });
   it('shows automatic summaries only for clearly positive five-star reviews', () => { expect(reviews.filter((r) => !r.thin && !r.written && (r.rating < 5 || r.sentiment !== 'positive')).map((r) => r.id)).toEqual([]); });
   it('keeps PCTG apart from PETG', () => { expect(reviews.filter((r) => /PCTG/i.test(r.product) && r.material !== 'PCTG')).toEqual([]); expect(reviews.some((r) => r.material === 'PCTG')).toBe(true); });
 });
@@ -113,7 +129,7 @@ describe('low ratings are not misrepresented', () => {
     expect(sentence(review(2, 'The colour is nice but i will not buy it again: -It smells a lot. -Tangled spool.'))).not.toContain('幾乎沒有氣味');
   });
   it('never lists a review of three stars or fewer with automatic praise only', () => {
-    const good = /^(?:容易列印|顏色好看|表面質感好|平台附著好|每捲品質穩定|價格划算|、)+。$/;
+    const good = /^(?:容易列印|顏色好看|表面質感好|平台附著好|每捲品質穩定|品質穩定|買家的常用線材|價格划算|、)+。$/;
     expect(json('store-reviews').reviews.filter((r) => !r.thin && !r.written && r.rating <= 3 && good.test(r.summary))).toEqual([]);
   });
 });

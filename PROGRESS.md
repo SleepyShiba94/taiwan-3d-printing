@@ -108,18 +108,23 @@ Next: company/origin research for the 94 basic brands; `ziro, coex, eolas, sovol
 
 ## V2.2 (2026-12-22) — corrections after an independent review
 
-Figures reported for V2.1 were too high: 912 channels counted 17 businesses twice and local chains once per shop. **De-duplicated total: 745** (709 on the map + 53 online − 17 in both).
+Figures reported for V2.1 were too high: 912 channels counted 17 businesses twice and local chains once per shop. **De-duplicated total: 743** (707 on the map: 684 independents + 23 chains; + 53 online − 17 in both; an earlier note said 745, which was wrong).
 
 | # | Item | Before → after |
 |---|---|---|
 | 4.1 | Google Maps: shops without a written address open at their stored point; the name search is a second link | 30 random shops opened in Chrome: 30 within 100 m |
-| 4.2 | Review summaries: no automatic card for four stars or fewer, for any drawback or reservation, or when a rule is unsure. Those wait in `.cache/reviews-unread.json` | cards 2,339 → about 1,800, of which 622 written by hand; two random samples of 40: no reversal |
+| 4.2 | Review summaries: no automatic card for four stars or fewer, for any drawback or reservation, or when a rule is unsure. Those wait in `.cache/reviews-unread.json` | cards 2,339 → 1,799, of which 623 written by hand; 3,686 reviews counted, 853 of them wait for a person |
 | 4.3 | PCTG and PETG-GF are materials of their own | 315 reviews moved out of PETG |
 | 4.4 | `scripts/stores/blocklist.yaml`: irrelevant shops, merges, address conflicts | 1,335 → 1,258 shops |
 | 4.5 | Typing "M3" or "防潮箱" finds the kinds of shop that sell it, specialists first (`src/lib/goods-search.ts`); the site search answers "M3 螺絲 台中" with the shops there | |
 | 4.6 | Every troubleshooting buy link opens the shops for that item; 54 entries say 不需購買 | |
 | 4.7 | Adding a file to a public model always returns it to review, also when an admin approved during the upload | |
 | 4.8 | Substitutes: 3 repeats removed, 3 new ones added | 90 → 90 |
+| 4.9 | Missing apostrophes ("didnt") read as a negation in every rule | 1 shown card corrected (`american-filament-f6de114bc75d42`) |
+| 4.10 | 「每捲品質穩定」 was also claimed for "my go-to filament", a reliable shop or neat winding. Now three labels: 每捲品質穩定 / 品質穩定 / 買家的常用線材 | about 230 shown cards reworded; 19 reviews with no usable point left the count |
+| 4.11 | Good only after tuning ("once I figured out…") waits for a person | found in a random sample of 40 (1 of 40) |
+
+Full monthly run 2026-12-22 23:36 → 00:49, map data fetched fresh: 12 of 12 steps done, 50 new reviews, none of the 77 removed shops came back (1,258 shops before and after). `polymaker-us` answered HTTP 429; its 2,686 stored reviews were kept.
 
 ## Log
 - 2026-12-02 — Codex configured model `gpt-6.2-astra` unavailable on account; using `gpt-5.6-sol`.

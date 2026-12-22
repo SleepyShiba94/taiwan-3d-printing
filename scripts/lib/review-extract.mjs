@@ -42,7 +42,10 @@ const PRAISE = [
   ['strength', '強度或韌性好', /(?:very|really|super|extremely|incredibly|so|surprisingly|quite|pretty|is|are|and|strong,|great|good|excellent|amazing|impressive|incredible)\s+(?:strong|durable|tough|sturdy|rigid|stiff|strength|toughness|durability|impact resist\w*)\b|as strong as|holds? up (?:\w+ )?(?:well|great)|less brittle|more durable|(?:strong|durable|tough|sturdy) (?:and|parts?|prints?|filament|material)|strong\.|(?:sehr )?(?:stabil|robust|belastbar)|(?:très |bien )?(?:solide|résistant)|(?:molto )?resistente|sterk/i],
   ['strength', '層間黏合好', /(?:great|good|excellent|amazing|strong|fantastic|incredible|perfect|nice|superb|solid) layer (?:adhesion|bond|line)|layer adhesion (?:is |was )?(?:\w+ )?(?:great|good|excellent|amazing|strong|fantastic|perfect|superb)|(?:gute|klasse|super|tolle|perfekte) layerhaftung|layerhaftung (?:ist )?(?:sehr )?gut/i],
   ['adhesion', '平台附著好', /(?:great|good|excellent|amazing|perfect|fantastic|nice|no (?:issues? with|problems? with)|solid|strong|superb) (?:bed |plate |build plate |first layer )?adhesion|adhesion (?:is |was |to the (?:bed|plate) (?:is |was )?)?(?:\w+ )?(?:great|good|excellent|amazing|perfect|fantastic)|sticks? (?:\w+ )?(?:well|great|perfect|good|nicely|really well|like)|adheres? (?:\w+ )?(?:well|great|perfect|nicely)|(?:gute|sehr gute|perfekte) (?:bett)?haftung|haftet (?:sehr |super )?gut|bonne adh[ée]rence|ottima adesione/i],
-  ['consistency', '每捲品質穩定', /\bconsisten(?:t|tly|cy)\b|never (?:let me down|had (?:a|an|any) (?:issue|problem|bad|fail)|failed|disappoint)|(?:always|every) (?:\w+ ){0,3}(?:perfect|great|reliable|good|excellent|quality|the same)(?! (?:to|deal|service|experience|customer|seller|company))|\breliabl[ey]\b|\breliability\b|go[- ]to (?:filament|brand|pla|petg|abs|asa|material|choice|for)|(?:gleichbleibend|konstant)\w* |immer (?:wieder )?(?:gut|gern|top)|zuverlässig|toujours (?:bon|satisfait|au top)|sempre (?:ottim|perfett)/i],
+  // Three different things a buyer can say: every roll is the same, the results are steady, or simply "I use this one". They are not merged into the strongest claim.
+  ['consistency', '每捲品質穩定', /(?:spool|roll|batch)[- ](?:to|after|by)[- ](?:spool|roll|batch)|(?:every|each) (?:single )?(?:spool|roll|batch)\b[^.!?]{0,30}\b(?:perfect|great|good|excellent|the same|consistent|flawless)/i],
+  ['consistency', '品質穩定', /\bconsisten(?:t|tly|cy)\b|never (?:let me down|had (?:a|an|any) (?:issue|problem|bad|fail)|failed|disappoint)|(?:always|every) (?:\w+ ){0,3}(?:perfect|great|reliable|good|excellent|quality|the same)(?! (?:to|deal|service|experience|customer|seller|company))|\breliabl[ey]\b|\breliability\b|(?:gleichbleibend|konstant)\w* |immer (?:wieder )?(?:gut|gern|top)|zuverlässig|toujours (?:bon|satisfait|au top)|sempre (?:ottim|perfett)/i],
+  [null, '買家的常用線材', /(?<!\b(?:previous|former|old|other|usual|was my|used to be my|not my|than my|than our) )\bgo[- ]?to (?:filament|brand|pla|petg|pctg|abs|asa|tpu|material|choice|for)\b/i],
   ['value', '價格划算', /(?:great|good|excellent|amazing|unbeatable|best|fair|reasonable|fantastic|awesome|nice|low|decent|incredible|affordable|right|perfect)\s+(?:(?!to )\w+ )?(?:price|value|deal|cost|bang)|(?:price|value) (?:is |was )?(?:\w+ )?(?:great|good|excellent|amazing|unbeatable|fair|reasonable|right|awesome|fantastic|perfect|can.?t be beat)|worth (?:it|every|the)|affordabl|inexpensive|\bcheap(?:er)?\b(?!ly)|for the (?:price|money)|preis[- ]?leistung|(?:guter|fairer|günstiger|toller|top) preis|günstig|(?:bon|excellent|super) (?:rapport|prix)|(?:ottimo|buon|giusto) prezzo|goede prijs|buen precio|calidad.precio/i],
   ['support', '出貨快或客服好', /(?:fast|quick|speedy|prompt|super fast|rapid|lightning)\s+(?:\w+ )?(?:shipping|delivery|shipment|dispatch|service)|(?:shipping|delivery|shipped|arrived|ships|delivered)\s+(?:\w+ ){0,3}(?:fast|quick|promptly|on time|early|quickly)|(?:great|excellent|amazing|awesome|good|fantastic|outstanding|top[- ]notch|best) (?:customer )?(?:service|support)|schnelle(?:r)? (?:lieferung|versand)|(?:lieferung|versand)[^.!?]{0,20}schnell|livraison rapide|spedizione (?:veloce|rapida)|snelle (?:levering|verzending)|envío rápido/i],
   ['spool', '線盤或繞線整齊', /(?:well|neatly|perfectly|nicely|tightly|cleanly) (?:wound|spooled|wrapped|rolled)|(?:love|like|great|good|nice|appreciate|sturdy|quality|excellent)[^.!?]{0,22}(?:cardboard )?spool|(?:gut|sauber|ordentlich|perfekt) (?:gewickelt|aufgewickelt)|bien (?:enroul|bobin)/i],
@@ -56,8 +59,14 @@ const PRAISE = [
 const PRINTERS = [['Bambu Lab X1C', /\bx1[ -]?c(?:arbon)?\b/i], ['Bambu Lab H2D', /\bh2d\b/i], ['Bambu Lab H2S', /\bh2s\b/i], ['Bambu Lab H2C', /\bh2c\b/i], ['Bambu Lab P2S', /\bp2s\b/i], ['Bambu Lab P1S', /\bp1s\b/i], ['Bambu Lab P1P', /\bp1p\b/i], ['Bambu Lab A1 mini', /\ba1[ -]?mini\b/i], ['Bambu Lab A1', /\ba1\b(?!\s?mini)/i], ['Prusa MK4', /\bmk4s?\b/i], ['Prusa MK3', /\bmk3s?\+?\b/i], ['Prusa CORE One', /\bcore ?one\b/i], ['Prusa XL', /\bprusa xl\b/i], ['Prusa MINI', /\bprusa mini\b/i], ['Elegoo Centauri Carbon', /centauri/i], ['Elegoo Neptune', /neptune/i], ['Creality K1', /\bk1(?: ?max|c|se)?\b/i], ['Creality K2', /\bk2(?: ?plus| ?pro)?\b/i], ['Creality Ender', /\bender\b/i], ['Creality CR-10', /\bcr-?10/i], ['Voron', /\bvoron\b/i], ['Qidi', /\bqidi\b/i], ['Snapmaker', /snapmaker/i], ['Sovol', /\bsovol\b/i], ['Anycubic', /anycubic/i], ['Flashforge', /flashforge|adventurer|\bad5[mx]\b/i], ['Bambu Lab（未寫機型）', /\bbambu/i], ['Prusa（未寫機型）', /\bprusa\b/i]];
 const USES = [['遙控飛機／無人機', /\brc (?:plane|air|car)|\bdrones?\b|airplane/i], ['戶外', /\boutdoors?\b|\bgarden\b|\b(?:left|leave|put|placed|used?|living|lives?|sit|sits|sitting|parts?) outside\b/i], ['機構或工具零件', /functional (?:part|print|item)|\bbrackets?\b|\bjigs?\b|\bmechanical\b/i], ['車用零件', /\bcar (?:part|interior)|\bautomotive\b|\bdash(?:board)?\b/i], ['Cosplay／道具', /cosplay|\bprops?\b/i], ['公仔／模型', /figurines?|miniatures?|\bminis\b|statues?|\bmodels? kits?/i], ['販售用量產', /print farm|\bmy (?:shop|business|customers)|craft (?:fair|show)|\betsy\b/i], ['花瓶／裝飾', /\bvases?\b|decorations?|ornaments?/i], ['燈具', /\blamps?\b|\blithophane|\blight ?box/i]];
 
+/** Buyers often leave the apostrophe out ("didnt", "dont", "cant") or misplace it ("did'nt"). Every rule below reads the normal spelling. */
+const LOOSE_NOT = /\b(did|do|does|was|were|is|are|have|has|had|could|would|should|must|need|ca|wo|ai)(?:nt|'nt|n 't|n t)\b/gi;
+export const plainNot = (t) => t.replace(LOOSE_NOT, "$1n't");
+/** "Reliable" and "consistent" also describe the shop, the winding, a nozzle or a wish. In such a sentence they say nothing about the filament's quality. */
+const NOT_THE_FILAMENT = /\b(?:nozzle|service|seller|company|business|shipping|shipped|delivery|prompt|wound|winding|spooled|wrapped|temperatures?|not sure|unsure|don't know|hope\w*|critical|important|if|depend\w*|inconsisten\w*)\b|n't (?:be |been |very |as |that |always )?(?:consistent|reliable)|\bnot (?:very |as |that |always )?(?:consistent|reliable)/i;
+const sentenceAround = (t, i) => { const from = Math.max(...['.', '!', '?', '\n'].map((c) => t.lastIndexOf(c, i - 1))) + 1; const end = t.slice(i).search(/[.!?\n]/); return t.slice(from, end < 0 ? undefined : i + end); };
 export function extract(review) {
-  const text = `${review.head ? `${review.head}. ` : ''}${review.text}`.replace(/&#x27;|&#39;/g, "'").replace(/[’`]/g, "'"); const bad = new Map(); const good = new Map(); let hit = null; let unsure = false; // unsure: a drawback is mentioned that the rules cannot read. Such a review is not shown until a person has read it.
+  const written = `${review.head ? `${review.head}. ` : ''}${review.text}`.replace(/&#x27;|&#39;/g, "'").replace(/[’`]/g, "'"); const text = plainNot(written); const bad = new Map(); const good = new Map(); let hit = null; let unsure = false; // unsure: a drawback is mentioned that the rules cannot read. Such a review is not shown until a person has read it.
   const mark = (m) => { hit ??= m.index; };
   for (const [aspect, zh, absent, re] of PROBLEMS) {
     const all = PROBLEM_WORD_AGAIN(re, text); if (!all.length) continue;
@@ -76,17 +85,18 @@ export function extract(review) {
     bad.set(zh, aspect); mark(m);
   }
   for (const [aspect, zh, re] of PRAISE) {
-    const m = text.match(re); if (!m) continue; const before = text.slice(Math.max(0, m.index - 22), m.index);
+    const m = aspect === 'consistency' ? PROBLEM_WORD_AGAIN(re, text).find((x) => !NOT_THE_FILAMENT.test(sentenceAround(text, x.index))) : text.match(re); if (!m) continue; const before = text.slice(Math.max(0, m.index - 22), m.index);
     if (!/not only/i.test(before) && /(?:\bnot\b|n['’]t\b|\bnever\b|\bisn|\bwas ?n|\bnicht\b|\bpas\b)[^.!?;]{0,18}$/i.test(before) && !/^(?:no|never|zero|without)/i.test(m[0])) continue;
     if (review.rating <= 2 && /\b(?:would|should|other|expected|hoped|wish|was supposed|used to|usually|if)\b/i.test(text.slice(Math.max(0, m.index - 50), m.index))) continue;
     if (review.rating <= 4 && aspect === 'color' && /^[^.!?]{0,40}\b(?:but|however|though|not|less|off)\b/i.test(text.slice(m.index + m[0].length))) continue; // "nice colour, but a bit orange"
     if (zh === '容易列印' && /^(?:no|without|zero)\b/i.test(m[0]) && /\b(?:order\w*|deliver\w*|shipp\w*|purchas\w*|website|checkout|service)\b[^.!?;]{0,25}$/i.test(before) && !/\bprint/i.test(text)) continue; // "easy to order with no issues" is about the shop
     good.set(zh, aspect); mark(m);
   }
+  if (good.has('每捲品質穩定')) good.delete('品質穩定'); // the same point, said more exactly
   if (/(?:bag|seal)\w*[^.!?]{0,30}(?:hole|broke|open|torn|punctur|leak|not sealed)|not (?:vacuum )?sealed/i.test(text)) { good.delete('到貨乾燥'); good.delete('包裝完整'); }
   if (/\bpopping\b|\bhiss(?:es|ing)\b|\bcrackl/i.test(text)) unsure = true; // the sound of damp filament
   // Both "good value" and "expensive" from one person cannot be summarised by a rule: say neither.
-  for (const [yes, no] of [['價格划算', '偏貴'], ['強度或韌性好', '強度不足'], ['到貨乾燥', '到貨時偏潮或包裝漏氣'], ['包裝完整', '到貨時偏潮或包裝漏氣'], ['層間黏合好', '層間黏合弱'], ['平台附著好', '黏不住平台'], ['每捲品質穩定', '批次或每捲之間品質不一'], ['出貨快或客服好', '出貨或到貨慢']]) if (good.has(yes) && bad.has(no)) { good.delete(yes); bad.delete(no); }
+  for (const [yes, no] of [['價格划算', '偏貴'], ['強度或韌性好', '強度不足'], ['到貨乾燥', '到貨時偏潮或包裝漏氣'], ['包裝完整', '到貨時偏潮或包裝漏氣'], ['層間黏合好', '層間黏合弱'], ['平台附著好', '黏不住平台'], ['每捲品質穩定', '批次或每捲之間品質不一'], ['品質穩定', '批次或每捲之間品質不一'], ['出貨快或客服好', '出貨或到貨慢']]) if (good.has(yes) && bad.has(no)) { good.delete(yes); bad.delete(no); }
   const cond = []; const seen = new Set();
   for (const [zh, re] of PRINTERS) if (re.test(text) && !(zh.includes('未寫機型') && [...seen].some((s) => s.startsWith(zh.split('（')[0])))) seen.add(zh);
   if (seen.size && seen.size <= 3) cond.push([...seen].join('、'));
@@ -101,10 +111,11 @@ export function extract(review) {
   const noz2 = text.match(/\b0?\.([2468])\s?(?:mm)?\s?nozzle/i); if (noz2) cond.push(`0.${noz2[1]} mm 噴嘴`);
   const use = USES.filter(([, re]) => re.test(text)).map(([u]) => u).slice(0, 2);
   const problems = [...bad.keys()].slice(0, 4); const praise = [...good.keys()].slice(0, 4);
-  const aspects = [...new Set([...bad.values(), ...good.values()])];
+  const aspects = [...new Set([...bad.values(), ...good.values()])].filter(Boolean);
   const sentiment = review.rating <= 2 ? 'negative' : review.rating === 3 || (review.rating === 4 && problems.length) || (review.rating >= 5 && problems.length > praise.length) ? 'mixed' : 'positive';
-  const start = Math.max(0, text.lastIndexOf(' ', Math.max(0, (hit ?? 0) - 25)) + 1);
-  return { unsure, points: problems.length + praise.length, problems, praise, use, aspects, sentiment, conditions: cond.join('・').slice(0, 100) || undefined, quote: text.slice(start, start + 90).replace(/\s+\S*$/, '').trim() || text.slice(0, 60) };
+  const at = Math.max(0, (hit ?? 0) - [...text.slice(0, hit ?? 0).matchAll(/n't\b/gi)].length + [...written.slice(0, hit ?? 0).matchAll(/n't\b/gi)].length); // the quote stays word for word as the buyer wrote it
+  const start = Math.max(0, written.lastIndexOf(' ', Math.max(0, at - 25)) + 1);
+  return { unsure, points: problems.length + praise.length, problems, praise, use, aspects, sentiment, conditions: cond.join('・').slice(0, 100) || undefined, quote: written.slice(start, start + 90).replace(/\s+\S*$/, '').trim() || written.slice(0, 60) };
 }
 /** Our own sentence, built only from recognised points. */
 export function sentence(x) {

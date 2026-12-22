@@ -4,6 +4,75 @@
   "mode": "monthly",
   "steps": [
    {
+    "label": "政府課程",
+    "ok": true
+   },
+   {
+    "label": "線材價格",
+    "ok": true
+   },
+   {
+    "label": "公司登記",
+    "ok": true
+   },
+   {
+    "label": "NCC 印表機審驗",
+    "ok": true
+   },
+   {
+    "label": "商店買家評價",
+    "ok": true
+   },
+   {
+    "label": "線材品牌與產品線",
+    "ok": true
+   },
+   {
+    "label": "地圖店家",
+    "ok": true
+   },
+   {
+    "label": "實體店",
+    "ok": true
+   },
+   {
+    "label": "新的疑難排解說明頁",
+    "ok": true
+   },
+   {
+    "label": "疑難排解來源複查",
+    "ok": true
+   },
+   {
+    "label": "替代方案來源複查",
+    "ok": true
+   },
+   {
+    "label": "失效連結與過期資料",
+    "ok": true
+   }
+  ],
+  "changes": [
+   {
+    "label": "買家評價",
+    "total": 3700,
+    "added": 50,
+    "removed": 0,
+    "examples": [
+     "azurefilm PLA Refill（1 星）",
+     "azurefilm PLA（5 星）",
+     "bambu-lab PLA Basic（5 星）",
+     "bambu-lab PLA Tough+（5 星）",
+     "esun ABS-GF（5 星）"
+    ]
+   }
+  ]
+ },
+ {
+  "date": "2026-12-22",
+  "mode": "monthly",
+  "steps": [
+   {
     "label": "線材品牌與產品線",
     "ok": true
    },

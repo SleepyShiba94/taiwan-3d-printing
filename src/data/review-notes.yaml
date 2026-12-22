@@ -724,3 +724,4 @@ polymaker-us-4744a37e30c948: {"summary": "最喜歡的線材之一，堅固有�
 polymaker-us-485060cd9ae947: {"summary": "耐用、品質好；但有時出料偏多，噴頭會刮到表面。", "aspects": ["strength", "print-quality"], "conditions": "Bambu Lab A1 mini", "sentiment": "mixed"}
 polymaker-us-d2b544e465f948: {"summary": "成品品質和強度很好，只是有點貴。", "aspects": ["strength", "print-quality", "value"], "sentiment": "mixed"}
 polymaker-us-9cc4b943728240: {"summary": "好印又堅固，但只有 750 克，價格偏高。", "aspects": ["strength", "print-quality", "value"], "sentiment": "mixed"}
+filaments-ca-b3377f334e4f4f: {"summary": "便宜又好印；但紙捲放進多色換料機不太理想。", "aspects": ["print-quality", "value", "spool"], "conditions": "Creality K2 Plus・噴頭 270°C・熱床 70°C", "sentiment": "positive"}
