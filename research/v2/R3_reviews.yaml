@@ -1,0 +1,149 @@
+- id: itkacher-polymaker-pla
+  brand_id: polymaker
+  product: PLA
+  material: PLA
+  url: https://itkacher.com/pages/pla-filament-strength-test
+  title: 'PLA Filament Strength Test: 5 Brands, 6 Spools'
+  platform: itkacher
+  source_type: independent-test
+  source_label: itkacher 五品牌盲測
+  posted: '2026-05-21'
+  author_type: individual
+  sentiment: positive
+  aspects:
+  - strength
+  conditions: Prusa MK4；同設定；強度各 3 件，尺寸 1 件；拆封未烘乾
+  summary: 層間附著是六款中最高，平均 12.8 kg，綜合物理表現第一；順著線的拉力有一次明顯偏低。
+  quote: Dominated this test at 12.8 kg and won overall physical performance
+  accessed: '2026-12-22'
+- id: itkacher-esun-pla
+  brand_id: esun
+  product: PLA
+  material: PLA
+  url: https://itkacher.com/pages/pla-filament-strength-test
+  title: 'PLA Filament Strength Test: 5 Brands, 6 Spools'
+  platform: itkacher
+  source_type: independent-test
+  source_label: itkacher 五品牌盲測
+  posted: '2026-05-21'
+  author_type: individual
+  sentiment: mixed
+  aspects:
+  - strength
+  - diameter
+  conditions: Prusa MK4；同設定；強度各 3 件，尺寸 1 件；拆封未烘乾
+  summary: 螺絲抗拉脫中上，但層間附著六款最低，平均 4.87 kg；圓孔縮得稍多，要留大一點。
+  quote: eSUN was weakest at 4.87 kg.
+  accessed: '2026-12-22'
+- id: itkacher-bambu-basic
+  brand_id: bambu-lab
+  product: PLA Basic
+  material: PLA
+  url: https://itkacher.com/pages/pla-filament-strength-test
+  title: 'PLA Filament Strength Test: 5 Brands, 6 Spools'
+  platform: itkacher
+  source_type: independent-test
+  source_label: itkacher 五品牌盲測
+  posted: '2026-05-21'
+  author_type: individual
+  sentiment: mixed
+  aspects:
+  - strength
+  - consistency
+  conditions: Prusa MK4；同設定；強度各 3 件，尺寸 1 件；拆封未烘乾
+  summary: 成品尺寸最準，寬度只小 0.02 mm；順著線的拉力則是六款最低。
+  quote: Bambu Basic was the most accurate filament
+  accessed: '2026-12-22'
+- id: itkacher-bambu-toughplus
+  brand_id: bambu-lab
+  product: PLA Tough+
+  material: PLA+
+  url: https://itkacher.com/pages/pla-filament-strength-test
+  title: 'PLA Filament Strength Test: 5 Brands, 6 Spools'
+  platform: itkacher
+  source_type: independent-test
+  source_label: itkacher 五品牌盲測
+  posted: '2026-05-21'
+  author_type: individual
+  sentiment: mixed
+  aspects:
+  - strength
+  - consistency
+  conditions: Prusa MK4；同設定；強度各 3 件，尺寸 1 件；拆封未烘乾
+  summary: 唯一裂開但沒有碎掉的一款，適合怕摔的零件；尺寸誤差最大，螺絲也較容易拉脫。
+  quote: Every filament fractured explosively — except Bambu Tough+
+  accessed: '2026-12-22'
+- id: itkacher-prusament-pla
+  brand_id: prusament
+  product: PLA
+  material: PLA
+  url: https://itkacher.com/pages/pla-filament-strength-test
+  title: 'PLA Filament Strength Test: 5 Brands, 6 Spools'
+  platform: itkacher
+  source_type: independent-test
+  source_label: itkacher 五品牌盲測
+  posted: '2026-05-21'
+  author_type: individual
+  sentiment: mixed
+  aspects:
+  - strength
+  - value
+  conditions: Prusa MK4；同設定；強度各 3 件，尺寸 1 件；拆封未烘乾
+  summary: 拉力與螺絲抗拉脫最好，層間附著只排第四；把價格算進去後排最後。
+  quote: Prusament won two out of five tests and finished last when price was factored in
+  accessed: '2026-12-22'
+- id: itkacher-polymaker-copa
+  brand_id: polymaker
+  product: CoPA 尼龍
+  material: PA
+  url: https://itkacher.com/pages/nylon-filament-moisture-test-does-drying-fully-restore-strength
+  title: Nylon Filament Moisture Test
+  platform: itkacher
+  source_type: independent-test
+  source_label: itkacher 尼龍受潮測試
+  author_type: individual
+  sentiment: mixed
+  aspects:
+  - moisture
+  - strength
+  conditions: 四種含水狀態，共 8 件實際零件
+  summary: 剛拆封未烘乾的強度比烘乾後低約兩成，每件差異也大；重新烘乾後就恢復。用前先烘。
+  quote: Even factory-sealed bags can admit trace moisture over time
+  accessed: '2026-12-22'
+- id: cnckitchen-polymaker-polymax
+  brand_id: polymaker
+  product: PolyMax PLA
+  material: PLA+
+  url: https://www.cnckitchen.com/blog/the-difference-of-pla-and-pla-tested-feat-polymaker
+  title: The difference of PLA and PLA+
+  platform: CNC Kitchen
+  source_type: independent-test
+  source_label: CNC Kitchen 材料測試
+  author_type: unknown
+  sentiment: mixed
+  aspects:
+  - strength
+  - heat
+  - value
+  conditions: 先烘乾；與同廠 PolyLite 比較；標題寫 feat. Polymaker，未說明線材來源
+  summary: 斷裂前會先明顯變形，比一般 PLA 耐撞；耐熱沒有比較好，都在 65°C 失效，價格卻高出許多。
+  quote: both bars failed at 65 °C at the same moment
+  accessed: '2026-12-22'
+- id: cnckitchen-prusament-asa
+  brand_id: prusament
+  product: ASA
+  material: ASA
+  url: https://www.cnckitchen.com/blog/comparing-pla-petg-amp-asa-feat-prusament
+  title: Comparing PLA, PETG and ASA feat. Prusament
+  platform: CNC Kitchen
+  source_type: independent-test
+  source_label: CNC Kitchen 材料測試
+  author_type: unknown
+  sentiment: mixed
+  aspects:
+  - print-quality
+  - strength
+  conditions: MK3S 原廠設定、無外罩；標題寫 feat. Prusament，未說明線材來源
+  summary: 沒有外罩也印得漂亮，但層與層之間比同品牌的 PLA、PETG 弱不少。
+  quote: all of the Prusament filaments printed really nicely, even ASA without any enclosure
+  accessed: '2026-12-22'

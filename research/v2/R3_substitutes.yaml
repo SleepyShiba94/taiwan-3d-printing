@@ -1,0 +1,206 @@
+- id: heat-set-insert
+  item: 熱熔螺母（銅嵌件）
+  group: fastener
+  options:
+  - name: 一般六角螺帽，嵌進預留的槽
+    fit: 不必用烙鐵，螺帽最便宜；槽開在底面時最不容易拉脫。
+    limits: 要先在模型留好槽位，組裝時螺帽容易掉出來。鎖太緊會先壓壞塑膠。
+    where: 五金行、螺絲專賣店
+    sources:
+    - url: https://www.cnckitchen.com/blog/helicoils-threaded-insets-and-embedded-nuts-in-3d-prints-strength-amp-strength-assessment
+      title: Helicoils vs Threaded Inserts vs Embedded Nuts
+      publisher: CNC Kitchen
+      accessed: '2026-12-22'
+      quote: Nuts are a cheap and viable alternative if your design gives you access
+  - name: 螺絲直接鎖進略小的孔
+    fit: 只裝一兩次的零件。PETG 測試中，抗拉脫和熱熔螺母差不多。
+    limits: 能承受的鎖緊扭力只有熱熔螺母的三分之一左右，常拆的地方不適合。
+    sources:
+    - url: https://www.cnckitchen.com/blog/helicoils-threaded-insets-and-embedded-nuts-in-3d-prints-strength-amp-strength-assessment
+      title: Helicoils vs Threaded Inserts vs Embedded Nuts
+      publisher: CNC Kitchen
+      accessed: '2026-12-22'
+      quote: direct screwing 118 kg, the insert 119 kg, the Helicoil 120 kg, effectively identical
+  - name: 便宜的射出成型用銅螺母
+    fit: 受力不大的外殼與小盒子。
+    limits: 抗拉脫約 39 kg，品牌款約 181 kg；也比較難壓正。
+    where: 拍賣網站、電子材料行
+    sources:
+    - url: https://www.cnckitchen.com/blog/threaded-inserts-for-3d-prints-cheap-vs-expensive
+      title: 'Threaded Inserts: Cheap vs Expensive'
+      publisher: CNC Kitchen
+      accessed: '2026-12-22'
+      quote: The cheap ones remain a usable alternative if your loads aren't high
+- id: printing-glue
+  item: 模型專用膠
+  group: adhesive
+  options:
+  - name: 一般瞬間膠（CA）
+    fit: PLA、PETG、ABS 都能黏，小零件最方便。
+    limits: 不耐扭也不耐剝離，接縫旁可能泛白。避免用在會受熱或低溫的地方。
+    where: 超商、文具店、五金行
+    sources:
+    - url: https://blog.prusa3d.com/the-great-guide-to-gluing-and-assembling-3d-prints_44908/
+      title: The great guide to gluing and assembling 3D prints
+      publisher: Prusa Research
+      accessed: '2026-12-22'
+      quote: CA is almost equally suitable for all common 3D printed materials
+  - name: AB 膠（環氧樹脂）
+    fit: 接面不平、要填縫，或需要慢慢對位時。
+    limits: 要等比例混合，放太久的膠可能永遠不會硬。
+    where: 五金行、文具店
+    sources:
+    - url: https://blog.prusa3d.com/the-great-guide-to-gluing-and-assembling-3d-prints_44908/
+      title: The great guide to gluing and assembling 3D prints
+      publisher: Prusa Research
+      accessed: '2026-12-22'
+      quote: They can be used as coatings or putty
+  - name: PU 建築接著劑
+    fit: 大面積黏合 PETG。一項多種膠水的拉力測試中，它的成績最好。
+    limits: 要放好幾天才會全乾，不適合細小零件。
+    where: 五金行、建材行
+    sources:
+    - url: https://hackaday.com/2025/01/30/comparing-adhesives-for-gluing-petg-prints
+      title: Comparing Adhesives For Gluing PETG Prints
+      publisher: Hackaday
+      accessed: '2026-12-22'
+      quote: Some superglues seem to weaken PETG, and a construction polyurethane glue is the absolute winner
+- id: ca-debonder
+  item: 瞬間膠除膠劑
+  group: adhesive
+  options:
+  - name: 去光水或丙酮
+    fit: 拆開黏錯的零件。
+    limits: 可能連塑膠一起溶掉，先在看不到的地方試。要通風並遠離火源，不要用在 PEI 鋼板。
+    where: 美妝店、五金行
+    sources:
+    - url: https://blog.prusa3d.com/the-great-guide-to-gluing-and-assembling-3d-prints_44908/
+      title: The great guide to gluing and assembling 3D prints
+      publisher: Prusa Research
+      accessed: '2026-12-22'
+      quote: you can use some nail polish removers or even pure acetone
+- id: model-putty
+  item: 模型補土
+  group: finishing
+  options:
+  - name: 汽車用補土
+    fit: 大型作品填接縫。薄薄一層，乾了用 100 號砂紙磨，再重複。
+    limits: 味道重，要通風並戴口罩。細小細節容易被填平。
+    where: 汽車百貨、五金行
+    sources:
+    - url: https://blog.prusa3d.com/postprocessing-of-3d-prints-step-by-step_29270/
+      title: Postprocessing of 3D prints step by step
+      publisher: Prusa Research
+      accessed: '2026-12-22'
+      quote: I recommend using body filler used in the automotive industry
+  - name: 瞬間膠當補土
+    fit: 填小洞與細縫，乾得快，能磨得很光滑。
+    limits: 比旁邊的塑膠硬，磨太多會讓周圍凹下去。
+    where: 超商、文具店
+    sources:
+    - url: https://blog.prusa3d.com/the-great-guide-to-gluing-and-assembling-3d-prints_44908/
+      title: The great guide to gluing and assembling 3D prints
+      publisher: Prusa Research
+      accessed: '2026-12-22'
+      quote: it is often used as a surface coating or excellent makeshift putty
+- id: bed-cleaner
+  item: 異丙醇（IPA）清潔鋼板
+  group: bed
+  options:
+  - name: 洗碗精加溫水
+    fit: 紋理 PEI 板特別適合，能把紋路裡的油洗掉。
+    limits: 選沒有護手成分的洗碗精，沖乾淨並擦乾。不要用丙酮。
+    where: 家裡就有
+    sources:
+    - url: https://wiki.bambulab.com/en/filament-acc/acc/pei-plate-clean-guide
+      title: PEI plate clean guide
+      publisher: Bambu Lab
+      accessed: '2026-12-22'
+      quote: Alcohol might just spread the oils on the print surface instead of removing it
+- id: support-filament
+  item: 支撐專用線材
+  group: filament
+  options:
+  - name: PLA 與 PETG 互當支撐介面
+    fit: 兩者黏不牢，支撐容易整片拆下來，底面較漂亮。
+    limits: 需要多色或雙噴頭機型。只在接觸面用另一種材料，可以少換料、省時間。
+    sources:
+    - url: https://wiki.bambulab.com/en/filament-acc/filament/h2d-pla-and-petg-mutual-support
+      title: Using PLA Basic and PETG as mutual supports
+      publisher: Bambu Lab
+      accessed: '2026-12-22'
+      quote: PLA and PETG don't bond well to each other
+- id: pla-plus
+  item: PLA+ 強化線材
+  group: filament
+  options:
+  - name: PETG
+    fit: 需要耐摔又稍微耐熱的零件。
+    limits: 比 PLA 容易牽絲，要重新調溫度與回抽。
+    sources:
+    - url: https://www.cnckitchen.com/blog/the-difference-of-pla-and-pla-tested-feat-polymaker
+      title: The difference of PLA and PLA+
+      publisher: CNC Kitchen
+      accessed: '2026-12-22'
+      quote: it's worth asking whether PETG isn't the cheaper answer
+- id: filament-dryer
+  item: 線材烘乾機
+  group: storage
+  options:
+  - name: 食物乾燥機
+    fit: 能放進整捲線材的機型。測試中比真空乾燥快，也更有效。
+    limits: 先確認最低與最高溫度，溫度過高會讓線材變形。用過線材後不要再烘食物。
+    where: 家電行、二手市集
+    sources:
+    - url: https://www.cnckitchen.com/blog/filament-drying-methods-dehydrator-vacuum-oven-desiccant
+      title: 'Filament Drying: Vacuum vs Oven vs Dehydrator'
+      publisher: CNC Kitchen
+      accessed: '2026-12-22'
+      quote: The food dehydrator was both quicker and more effective
+- id: ams-desiccant
+  item: AMS 原廠乾燥劑
+  group: storage
+  options:
+  - name: 變色矽膠，變色後烘乾再用
+    fit: 看顏色就知道何時該處理。
+    limits: 不要用氯化鈣除濕劑（常見的集水式除濕盒），吸飽會出水，可能弄壞電路。
+    where: 居家用品、攝影器材行
+    sources:
+    - url: https://wiki.bambulab.com/en/knowledge-sharing/desiccant-status
+      title: AMS Desiccant Status
+      publisher: Bambu Lab
+      accessed: '2026-12-22'
+      quote: the desiccant should be replaced or reactivated by drying before reuse
+    - url: https://wiki.bambulab.com/en/ams/manual/humidity-detection-function
+      title: AMS humidity detection function
+      publisher: Bambu Lab
+      accessed: '2026-12-22'
+      quote: Avoid calcium chloride desiccants
+- id: printer-grease
+  item: 原廠潤滑脂
+  group: motion
+  options:
+  - name: 鋰基白油脂
+    fit: ELEGOO Centauri Carbon 2 的光軸與螺桿，官方手冊就是用這種。
+    limits: 其他機型先查自己的手冊；不同油脂不要混用。
+    where: 五金行、汽車百貨
+    sources:
+    - url: https://wiki.elegoo.com/centauri-carbon-2-combo/printer-maintenance-guide
+      title: Printer maintenance guide
+      publisher: ELEGOO
+      accessed: '2026-12-22'
+      quote: Apply lithium-based white grease to the Z axis optical shaft and lead screw
+- id: brass-nozzle
+  item: 原廠黃銅噴頭
+  group: hotend
+  options:
+  - name: 相容的平價黃銅噴頭
+    fit: 印一般 PLA、PETG，當消耗品更換。
+    limits: 先確認螺牙與長度相同。選出口邊緣銳利、沒有倒角的，否則較容易牽絲。
+    where: 3D 列印材料行、拍賣網站
+    sources:
+    - url: https://www.cnckitchen.com/blog/how-much-abrasive-filaments-damage-your-nozzle
+      title: How much abrasive filaments damage your nozzle
+      publisher: CNC Kitchen
+      accessed: '2026-12-22'
+      quote: if you buy cheap nozzles, make sure they aren't chamfered

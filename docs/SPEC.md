@@ -1,5 +1,7 @@
 # 台灣3D列印資訊網 — Technical & Product Spec (v1)
 
+> **V2 (2026-12-22) changes, which take precedence over the text below:** the site also has a model-sharing platform. One Cloudflare Worker (`worker/`) serves the static build and `/api/*`, with D1 (members, models, comments, favourites, makes, ratings, member reviews) and R2 (files, 9 GB cap). New collections: `troubleshooting`, `substitutes`; `reviews` and `vendors` gained fields (`src/content.config.ts` is the reference). Public pages show a source label for reviews, not a link; URLs and quotes stay in the data files. GitHub Pages remains possible as an information-only build.
+
 Owner: Tech Lead (Claude). Implementation: Codex CLI. Last updated 2026-12-02.
 
 ## 1. Product thesis (from research)

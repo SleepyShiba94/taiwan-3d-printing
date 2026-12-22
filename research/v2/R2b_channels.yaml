@@ -1,0 +1,560 @@
+- id: kindori
+  name: 金正利螺絲
+  url: https://www.kindori.com.tw/
+  kinds:
+  - fasteners
+  - tools
+  city: 新竹市
+  address: 新竹市中華路四段625號
+  good_for: 內六角螺絲、螺帽、華司、間隔柱與套環，可在網站直接下單。
+  search_terms:
+  - 內六角孔螺絲
+  - 螺帽
+  - 間隔柱
+  min_order_note: 滿 3,000 元免運；滿 500 元加收處理費 100 元，500 元以下加收 200 元，運費另計
+  physical_store: true
+  notes: 螺絲專業店，網站有購物車，也可填詢問單。小額訂單的運費與處理費較高，建議一次買齊。
+  evidence: claim
+  sources:
+  - url: https://www.kindori.com.tw/
+    title: 金正利螺絲有限公司
+    accessed: '2026-12-22'
+    quote: 內六角孔螺絲
+  - url: https://www.kindori.com.tw/contact
+    title: 聯絡我們－金正利螺絲
+    accessed: '2026-12-22'
+    quote: 地址：新竹市中華路四段625號
+  last_verified: '2026-12-22'
+- id: dachscrew
+  name: 大成螺絲
+  url: https://www.dachscrew.com.tw/
+  kinds:
+  - fasteners
+  city: 臺北市
+  address: 台北市士林區重慶北路四段71號1樓
+  good_for: 不鏽鋼、銅、鋁與合金鋼螺絲，還有鋼珠、圓球。適合帶樣品去比對尺寸。
+  search_terms:
+  - 機械螺絲
+  - 自攻螺絲
+  - 鋼珠
+  physical_store: true
+  notes: 自述 1982 年成立，批發與零售都有。網站沒有購物車，以電話或到店詢問為主。
+  evidence: claim
+  sources:
+  - url: https://www.dachscrew.com.tw/about-us.html
+    title: 關於我們－大成螺絲
+    accessed: '2026-12-22'
+    quote: 不銹鋼、鐵、銅、鋁、合金鋼、中碳鋼等各項材質
+  - url: https://www.dachscrew.com.tw/contact-us.html
+    title: 聯絡我們－大成螺絲
+    accessed: '2026-12-22'
+    quote: 重慶北路四段71號1樓
+  last_verified: '2026-12-22'
+- id: cifong
+  name: 啟鋒螺絲五金
+  url: https://www.cifong.com.tw/
+  kinds:
+  - fasteners
+  city: 臺中市
+  address: 台中市大雅區建興路 136 號
+  good_for: 螺絲、螺帽、扣環、插銷與心軸，也接受特殊規格訂製。
+  search_terms:
+  - 螺帽
+  - 扣環
+  - 心軸
+  physical_store: true
+  notes: 自述是螺絲工廠開設的螺絲專賣店，以電話或詢問單聯絡。
+  evidence: claim
+  sources:
+  - url: https://www.cifong.com.tw/about-us.html
+    title: 公司簡介－啟鋒螺絲五金
+    accessed: '2026-12-22'
+    quote: 專售各種材質的螺絲、螺帽、鉚釘
+  - url: https://www.cifong.com.tw/contact-us.html
+    title: 聯絡方式－啟鋒螺絲五金
+    accessed: '2026-12-22'
+    quote: 大雅區建興路 136 號
+  last_verified: '2026-12-22'
+- id: icshop
+  name: iCShop 電子材料商城
+  url: https://www.icshop.com.tw/
+  kinds:
+  - electronics
+  - fasteners
+  good_for: 開發板、感測器，加上 M2–M5 小包裝螺絲螺帽，電子零件和螺絲可以一次買齊。
+  search_terms:
+  - 內六角
+  - 螺母
+  - ESP32
+  physical_store: false
+  notes: 以電子零件為主的網路商城，螺絲另有專屬分類。
+  evidence: claim
+  sources:
+  - url: https://www.icshop.com.tw/categories/screws-nuts
+    title: 螺絲螺帽－iCShop
+    accessed: '2026-12-22'
+    quote: 十字圓頭、扁頭、自攻牙、內六角、塑膠螺絲與各式螺母
+  - url: https://www.icshop.com.tw/
+    title: iCShop 電子材料商城
+    accessed: '2026-12-22'
+    quote: 上架 4,000 多種開發板、感測器模組與電子材料
+  last_verified: '2026-12-22'
+- id: taiwaniot
+  name: 台灣物聯科技 TaiwanIOT
+  url: https://www.taiwaniot.com.tw/
+  kinds:
+  - electronics
+  good_for: Arduino、ESP32、Raspberry Pi 與感測器，適合把列印外殼做成智慧小物。
+  search_terms:
+  - ESP32
+  - 感測器
+  - 擴充板
+  physical_store: false
+  notes: 自述台南現貨，並提供學校與機關報價核銷。
+  evidence: claim
+  sources:
+  - url: https://www.taiwaniot.com.tw/shop/
+    title: 產品型錄－台灣物聯科技
+    accessed: '2026-12-22'
+    quote: 台南現貨
+  last_verified: '2026-12-22'
+- id: ald
+  name: 振宇五金
+  url: https://www.ald.com.tw/
+  kinds:
+  - hardware
+  - tools
+  - adhesives
+  - finishing
+  good_for: 住家附近就能買的螺絲、砂紙、膠類與手工具，急用時最方便。
+  search_terms:
+  - 砂紙
+  - AB膠
+  - 螺絲
+  - 游標卡尺
+  physical_store: true
+  notes: 全台連鎖五金賣場，也有線上購物與工具租賃。各店品項不同，特殊小螺絲請先詢問。
+  evidence: claim
+  sources:
+  - url: https://www.ald.com.tw/
+    title: 振宇五金官網
+    accessed: '2026-12-22'
+    quote: 點亮全台101家門市
+  - url: https://www.ald.com.tw/about-zhenyu/
+    title: 關於振宇－振宇五金
+    accessed: '2026-12-22'
+    quote: 全台第一家開放式五金賣場
+  last_verified: '2026-12-22'
+- id: trplus
+  name: 特力屋
+  url: https://www.trplus.com.tw/
+  kinds:
+  - hardware
+  - tools
+  - storage
+  good_for: DIY 修繕用品、收納箱與工具，門市可以直接看尺寸。
+  search_terms:
+  - 密封箱
+  - 砂紙
+  - 噴漆
+  physical_store: true
+  notes: 居家修繕連鎖通路，有線上購物。
+  evidence: claim
+  sources:
+  - url: https://www.trplus.com.tw/
+    title: 特力屋官網
+    accessed: '2026-12-22'
+    quote: 提供DIY修繕、居家裝修及生活機能提升的各項解決方案
+  last_verified: '2026-12-22'
+- id: rs-tw
+  name: RS 台灣（RS Components）
+  url: https://twcn.rs-online.com/web/
+  kinds:
+  - electronics
+  - motion
+  - tools
+  - fasteners
+  good_for: 規格書齊全的電子與機械零件，適合需要確定規格的風扇、電源與感測器。
+  search_terms:
+  - 熱敏電阻
+  - 軸流風扇
+  - 螺紋嵌件
+  physical_store: false
+  notes: 工業零件通路，許多小零件以整包販售，下單前先看包裝數量。
+  evidence: claim
+  sources:
+  - url: https://twcn.rs-online.com/web/
+    title: 工業解決方案和電器組件－RS
+    accessed: '2026-12-22'
+    quote: RS 是工業和電子解決方案領域的領先供應商
+  last_verified: '2026-12-22'
+- id: sciket
+  name: 科研市集 SCiKET
+  url: https://www.sciket.com/
+  kinds:
+  - tools
+  - finishing
+  - fasteners
+  - storage
+  good_for: 卡尺、砂紙、膠帶、溫度計與實驗室容器，學校與公司可開報價單。
+  search_terms:
+  - 數位卡尺
+  - 砂紙
+  - 乾燥劑
+  physical_store: false
+  notes: 以研發採購為主的網站，整合多家供應商。
+  evidence: claim
+  sources:
+  - url: https://www.sciket.com/
+    title: 科研市集 SCiKET
+    accessed: '2026-12-22'
+    quote: 提供用品耗材、儀器設備、工具五金、化學品試劑
+  last_verified: '2026-12-22'
+- id: jikuan
+  name: 集冠科技
+  url: http://www.jikuan.com.tw/
+  kinds:
+  - extrusion
+  - motion
+  city: 新北市
+  address: 新北市鶯歌區二甲里甲五街55號
+  good_for: 2020、3030 等鋁擠型與連接座、端蓋、螺帽，可代客裁切，適合做機架或封箱。
+  search_terms:
+  - JA2020
+  - 連接座
+  - 端蓋
+  physical_store: false
+  notes: 鋁擠型加工與配件批發零售，裁切與運費請先詢價。
+  evidence: claim
+  sources:
+  - url: http://www.jikuan.com.tw/products/info.php?id=16370
+    title: 商品展示－集冠科技
+    accessed: '2026-12-22'
+    quote: 鋁擠架構及鋁擠型配件批發零售
+  last_verified: '2026-12-22'
+- id: maker-inc
+  name: 創客（鋁擠型材料配件）
+  url: https://maker-inc.com/
+  kinds:
+  - extrusion
+  city: 臺南市
+  address: 718台南市關廟區長裕街196號
+  good_for: 鋁擠型材料、配件與客製工作檯。
+  search_terms:
+  - 鋁擠型
+  - 配件
+  physical_store: false
+  notes: 主要承接機械設備，也標示鋁擠型配件零售，請先詢價。
+  evidence: claim
+  sources:
+  - url: https://maker-inc.com/tw/product/%E9%8B%81%E6%93%A0%E5%9E%8B%E6%9D%90%E6%96%99%E9%85%8D%E4%BB%B6.html
+    title: 鋁擠型材料配件－創客
+    accessed: '2026-12-22'
+    quote: 各式鋁擠型材料配件零售
+  last_verified: '2026-12-22'
+- id: artshop-kuotai
+  name: 國泰美術社 Artshop
+  url: https://www.artshop.com.tw/
+  kinds:
+  - crafts
+  - finishing
+  - adhesives
+  - materials
+  city: 臺北市
+  address: 台北市大安區和平東路一段184-2號1樓
+  good_for: 壓克力顏料、畫筆、模型材料、切割與黏貼工具，適合成品上色。
+  search_terms:
+  - 模型材料
+  - 壓克力顏料
+  - 切割墊
+  min_order_note: 滿 3,000 元免運
+  physical_store: true
+  notes: 師大附近的美術用品店，也有網路訂購。
+  evidence: claim
+  sources:
+  - url: https://www.artshop.com.tw/
+    title: Artshop 國泰美術社
+    accessed: '2026-12-22'
+    quote: 實體門市在台北市師範大學旁
+  - url: https://www.artshop.com.tw/index.php?route=information/contact
+    title: 連絡我們－國泰美術社
+    accessed: '2026-12-22'
+    quote: 和平東路一段184-2號1樓
+  last_verified: '2026-12-22'
+- id: mrjoe
+  name: MR.JOE HOBBY 模型專門店
+  url: https://store.mrjoe.com.tw/
+  kinds:
+  - finishing
+  - crafts
+  - adhesives
+  good_for: 補土、底漆噴罐、UV 補土與保護漆，用來填層紋和打底。
+  search_terms:
+  - 補土
+  - 底漆
+  - 保護漆
+  physical_store: false
+  notes: 模型專門網路商店，補土與噴罐各有分類。
+  evidence: claim
+  sources:
+  - url: https://store.mrjoe.com.tw/en/category/6477
+    title: 補土－MR.JOE HOBBY
+    accessed: '2026-12-22'
+    quote: 超速秒硬UV補土
+  - url: https://store.mrjoe.com.tw/en/category/6472
+    title: 噴罐 補土/保護漆－MR.JOE HOBBY
+    accessed: '2026-12-22'
+    quote: 噴罐 補土/保護漆
+  last_verified: '2026-12-22'
+- id: leisuretoy
+  name: 熱血模型
+  url: https://www.leisuretoy.com.tw/
+  kinds:
+  - finishing
+  - crafts
+  - adhesives
+  good_for: 補土、光固化補土與模型膠，適合修補接縫。
+  search_terms:
+  - 光固化補土
+  - 模型膠
+  physical_store: false
+  notes: 模型網路商店，補土有獨立分類。
+  evidence: claim
+  sources:
+  - url: https://www.leisuretoy.com.tw/collections/%E8%A3%9C%E5%9C%9F-%E5%85%89%E5%9B%BA%E5%8C%96%E8%A3%9C%E5%9C%9F
+    title: 補土 / 光固化補土－熱血模型
+    accessed: '2026-12-22'
+    quote: 補土 / 光固化補土
+  last_verified: '2026-12-22'
+- id: bearmama
+  name: 小熊媽媽 DIY
+  url: https://www.bearmama.com.tw/
+  kinds:
+  - crafts
+  - adhesives
+  - tools
+  city: 臺北市
+  address: 台北市大同區重慶北路一段30號地下1樓
+  good_for: 鑰匙圈五金、飾品配件、UV 膠與接著劑，把列印品做成吊飾或飾品。
+  search_terms:
+  - 鑰匙圈
+  - 五金配件
+  - UV膠
+  physical_store: true
+  notes: 手作材料專門店，有實體門市與線上購物。
+  evidence: claim
+  sources:
+  - url: https://www.bearmama.com.tw/
+    title: 小熊媽媽 DIY 購物網
+    accessed: '2026-12-22'
+    quote: 擁有200坪實體門市與線上購物平台
+  - url: https://www.bearmama.com.tw/
+    title: 小熊媽媽 DIY 購物網
+    accessed: '2026-12-22'
+    quote: 店內有萬種DIY手作材料、飾品配件
+  last_verified: '2026-12-22'
+- id: daiso-tw
+  name: DAISO 大創百貨
+  url: https://www.daiso.com.tw/
+  kinds:
+  - storage
+  - crafts
+  - hardware
+  good_for: 密封盒、小收納盒、磁鐵與手工藝小物，適合少量試做。
+  search_terms:
+  - 密封盒
+  - 收納盒
+  - 手工藝
+  physical_store: true
+  notes: 低價生活雜貨連鎖，各店品項不同。密封效果請自己用濕度計確認。
+  evidence: claim
+  sources:
+  - url: https://www.daiso.com.tw/info/news
+    title: 最新消息－DAISO 大創百貨
+    accessed: '2026-12-22'
+    quote: 提供各式收納、廚房、居家清潔、文具、化妝、手工藝
+  last_verified: '2026-12-22'
+- id: ikea-tw
+  name: IKEA 宜家家居
+  url: https://www.ikea.com.tw/zh
+  kinds:
+  - storage
+  good_for: 收納盒、層架與桌子，可當線材櫃或列印機工作桌。
+  search_terms:
+  - 收納盒
+  - 層架
+  - 密封罐
+  physical_store: true
+  notes: 有門市與線上購物。
+  evidence: claim
+  sources:
+  - url: https://www.ikea.com.tw/zh
+    title: IKEA 線上購物
+    accessed: '2026-12-22'
+    quote: 並提供本島運送及超商取貨的服務
+  last_verified: '2026-12-22'
+- id: pchome-dry
+  name: PChome 24h（防潮乾燥劑）
+  url: https://24h.pchome.com.tw/store/DGBK1R
+  kinds:
+  - storage
+  - dryer
+  good_for: 乾燥劑與防潮箱耗材，急用時到貨快。
+  search_terms:
+  - 乾燥劑
+  - 防潮箱
+  - 濕度計
+  physical_store: false
+  notes: 綜合購物網站的防潮分類。請選可重複烘乾、會變色的乾燥劑，較好判斷何時該換。
+  evidence: claim
+  sources:
+  - url: https://24h.pchome.com.tw/store/DGBK1R
+    title: 防潮乾燥劑－PChome 24h 購物
+    accessed: '2026-12-22'
+    quote: 防潮乾燥劑 | 耗材式防潮箱
+  last_verified: '2026-12-22'
+- id: ruten
+  name: 露天市集
+  url: https://www.ruten.com.tw/
+  kinds:
+  - fasteners
+  - electronics
+  - crafts
+  - parts
+  good_for: 個人與小店家的零散小零件，常能只買幾顆。
+  search_terms:
+  - 熱熔螺母
+  - M3 銅柱
+  - 時鐘機芯
+  physical_store: false
+  notes: 拍賣平台，賣家品質不一。下單前看評價、尺寸與退貨條件。
+  evidence: claim
+  sources:
+  - url: https://www.ruten.com.tw/
+    title: 露天市集
+    accessed: '2026-12-22'
+    quote: 全台最大的網路購物市集
+  last_verified: '2026-12-22'
+- id: flashlaser
+  name: 飛瑞翔雷射加工
+  url: https://flashlaser.tw/
+  kinds:
+  - services
+  city: 新北市
+  good_for: 壓克力、木板、泡棉與不鏽鋼的雷射切割雕刻，補上列印做不好的大平板。
+  search_terms:
+  - 壓克力切割
+  - 雷射雕刻
+  physical_store: true
+  notes: 標示單件與少量也可用 Email 附圖詢價。目前不切割鋁與黃銅。
+  evidence: claim
+  sources:
+  - url: https://flashlaser.tw/
+    title: 雷射切割・雷射雕刻代工－飛瑞翔
+    accessed: '2026-12-22'
+    quote: 單件、打樣或少量都可以附圖詢價
+  last_verified: '2026-12-22'
+- id: inhere3d
+  name: 印核工廠 In Here.
+  url: https://inhere3d.com/
+  kinds:
+  - services
+  city: 臺中市
+  address: 台中市大雅區神林南路460號
+  good_for: 自己的機器印不了的材料：金屬、尼龍、透明件，也有 CNC 與雷射切割。
+  search_terms:
+  - 金屬3D列印
+  - CNC
+  - 線上估價
+  physical_store: true
+  notes: 上傳 STL 或 STEP 就能線上估價。
+  evidence: claim
+  sources:
+  - url: https://inhere3d.com/
+    title: 印核工廠 In Here.
+    accessed: '2026-12-22'
+    quote: 24小時線上報價系統
+  - url: https://inhere3d.com/contact
+    title: 聯絡我們－印核工廠
+    accessed: '2026-12-22'
+    quote: 台中市大雅區神林南路460號
+  last_verified: '2026-12-22'
+- id: mizardesign
+  name: 三隻毛毛蟲設計（IR工坊）
+  url: https://www.mizardesign.com/
+  kinds:
+  - services
+  city: 臺北市
+  good_for: 快速打樣與小量生產，沒有列印機也能先做出一件。
+  search_terms:
+  - 代印
+  - 打樣
+  physical_store: false
+  notes: 可線上傳檔估價，自述 24 小時內回覆。
+  evidence: claim
+  sources:
+  - url: https://www.mizardesign.com/
+    title: 3D 列印代工服務－IR工坊
+    accessed: '2026-12-22'
+    quote: 服務台灣各地並可線上傳檔估價
+  last_verified: '2026-12-22'
+- id: jlc3dp
+  name: JLC3DP
+  url: https://jlc3dp.com/
+  kinds:
+  - services
+  region: cross-border
+  good_for: 光固化、MJF 尼龍與金屬列印，適合家用機做不到的材料。
+  search_terms:
+  - MJF
+  - SLA
+  - SLM
+  physical_store: false
+  notes: 海外代工網站。下單前把運費、進口稅與寄送時間一起算進去。
+  evidence: claim
+  sources:
+  - url: https://jlc3dp.com/
+    title: Online 3D Printing Service－JLC3DP
+    accessed: '2026-12-22'
+    quote: professional 3D printing services with SLA, MJF, SLM, FDM, SLS
+  last_verified: '2026-12-22'
+- id: craftcloud
+  name: Craftcloud
+  url: https://craftcloud3d.com/
+  kinds:
+  - services
+  region: cross-border
+  good_for: 一次比較多家代印廠的價格與材料。
+  search_terms:
+  - Nylon
+  - Metal
+  - CNC
+  physical_store: false
+  notes: 海外比價平台，標示沒有最低訂購量。運費與稅金另計。
+  evidence: claim
+  sources:
+  - url: https://craftcloud3d.com/
+    title: Craftcloud
+    accessed: '2026-12-22'
+    quote: Instant quotes
+  last_verified: '2026-12-22'
+- id: lcsc
+  name: LCSC 立創商城（國際站）
+  url: https://www.lcsc.com/
+  kinds:
+  - electronics
+  region: cross-border
+  good_for: 連接器、線材與電子零件，一次買很多種時適合。
+  search_terms:
+  - JST connector
+  - thermistor
+  - MOSFET
+  physical_store: false
+  notes: 海外電子零件通路，網站為英文。少量購買時運費可能比零件貴。
+  evidence: claim
+  sources:
+  - url: https://www.lcsc.com/
+    title: LCSC Electronics
+    accessed: '2026-12-22'
+    quote: LCSC is a global electronic components distributor
+  last_verified: '2026-12-22'

@@ -74,6 +74,23 @@ Not done, by decision: an evidence-level field on every schema (prices and gover
 from the source itself, now shown with their sources); splitting printers/brands into more routes (pages are 15–80 KB,
 Lighthouse performance 96–100); pinning Actions to SHAs (low risk, Dependabot covers majors).
 
+## V2.0 (2026-12-22) — one portal with STLFormosa model sharing
+
+Branch `v2-integration`, local only: **not pushed and not deployed** (pushing `main` publishes the site). How to deploy: docs/DEPLOY.md. Content work: docs/CONTENT.md.
+
+| # | Item | Status |
+|---|---|---|
+| 2.1 | Model sharing merged from the private repo `model-commons` (the only model-sharing project found; assumed to be STLFormosa). Same D1/R2 names and ids, additive migration 0003 | ✅ |
+| 2.2 | Task-first home and 5-item navigation, site-wide search with synonyms, `/reviews/`, `/troubleshooting/` (16 symptoms), `/substitutes/` (13 items) | ✅ |
+| 2.3 | Filament reviews 12 → 101, each with source label, conditions and a machine-checked quote | ✅ |
+| 2.4 | Buying channels 28 → 53, including screw shops, hardware chains, art/model shops, crafts, plastics, extrusion and services | ✅ |
+| 2.5 | Tools: `reviews:import`, `data:quotes`, `backup` (verify/restore), extended audit | ✅ |
+| 2.6 | Information-only build for GitHub Pages still works (`PUBLIC_MODELS=0`) | ✅ |
+
+Open: Taobao/Tmall/Shopee/JD reviews need a person (`reviews:import`); live D1/R2 has never been backed up; `/policies/` text needs owner review.
+Codex research (R1 reviews, R2 channels) produced no file: quota ran out twice (next reset 2026-12-27). Done by Claude instead.
+Not merged: `sinrich.com.tw` (robots disallow). Quotes for taiwaniot, dachscrew, cifong, mrjoe and craftcloud were read by hand; those servers refuse the project's bot (403/406).
+
 ## Log
 - 2026-12-02 — Codex configured model `gpt-6.2-astra` unavailable on account; using `gpt-5.6-sol`.
 - 2026-12-02 — Milestone 3 scaffold completed: Astro 7 static site, validated content collections, all specified routes, Pagefind, tests, link checker, and GitHub Pages workflow. `npm run verify` passed using Node 22.23.4.
