@@ -1,5 +1,28 @@
 [
  {
+  "date": "2026-12-23",
+  "mode": "monthly",
+  "steps": [
+   {
+    "label": "開放地圖店家（Overture）",
+    "ok": true
+   },
+   {
+    "label": "營業登記店家（財政部）",
+    "ok": true
+   },
+   {
+    "label": "實體店",
+    "ok": true
+   },
+   {
+    "label": "官方標誌",
+    "ok": true
+   }
+  ],
+  "changes": []
+ },
+ {
   "date": "2026-12-22",
   "mode": "monthly",
   "steps": [

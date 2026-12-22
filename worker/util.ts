@@ -59,10 +59,12 @@ export function optionalInt(value: unknown, label: string, max: number): number 
   if (!Number.isInteger(n) || n < 1 || n > max) throw new HttpError(400, `${label}需為 1–${max} 的整數。`);
   return n;
 }
+/** Links, phone numbers and contact handles: the usual shape of advertising. Such text waits for the administrator; everything else is published at once. */
+export const looksLikeAd = (s: string) => /https?:|www\.|\b[\w-]+\.(?:com|net|tw|cc|shop|io|me|xyz|top)\b|line\s*(?:id|@|:|：)|加\s*(?:賴|line)|09\d{2}[-\s]?\d{3}[-\s]?\d{3}|t\.me|telegram|(?:折扣|優惠|推薦)碼|(.)\1{9,}/i.test(s);
 export const brandId = (value: unknown) => (typeof value === 'string' && /^[a-z0-9][a-z0-9-]{0,40}$/.test(value) ? value : '');
 export const safeFilename = (v: string) => v.replace(/[\\/:*?"<>|\u0000-\u001f\u007f]/g, '_').trim().slice(-150);
 
-export async function dailyLimit(env: Env, table: 'models' | 'model_comments' | 'model_reports' | 'model_makes' | 'filament_reviews', userId: string, max: number, message: string) {
+export async function dailyLimit(env: Env, table: 'models' | 'model_comments' | 'model_reports' | 'model_makes' | 'filament_reviews' | 'filament_review_reports', userId: string, max: number, message: string) {
   const column = table === 'models' ? 'owner_id' : 'user_id';
   const row = await env.DB.prepare(`SELECT count(*) AS n FROM ${table} WHERE ${column} = ? AND created_at >= ?`).bind(userId, Date.now() - DAY).first<{ n: number }>();
   if ((row?.n ?? 0) >= max) throw new HttpError(429, message);

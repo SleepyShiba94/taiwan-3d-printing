@@ -16,7 +16,8 @@
 |---|:-:|:-:|---|
 | 課程、價格、公司登記、NCC | ✓ | ✓ | 見下方各節 |
 | 商店買家評價 | ✓ | ✓ | 讀取 `review-sources.yaml` 列出的商店，最久沒讀的商品優先；`build-reviews.mjs` 用固定規則整理 |
-| 實體店 | ✓ | ✓ | 重讀官方門市清單；每月另用最新地圖資料，找出新店與消失的店 |
+| 實體店 | ✓ | ✓ | 重讀官方門市清單；每月另用最新的 OpenStreetMap、Overture Maps 與財政部營業登記資料，找出新店與消失的店 |
+| 官方標誌 | | ✓ | `fetch_logos.py` 讀取官網或 Open Filament Database 的標誌，壓縮、去重、檢查失效；同時找出已失效或被盜用的店家網址並移除。新標誌列在報告裡供抽查，不對的寫進 `src/data/logo-sites.yaml` |
 | 線材品牌與產品線 | | ✓ | Open Filament Database 的新品牌與新產品線 |
 | 新的說明頁 | | ✓ | 比對官方說明網站的 sitemap，列出新頁面，由人決定要不要寫成疑難排解或替代方案 |
 | 引文複查 | | ✓ | 疑難排解與替代方案的每一句引文是否還在原頁面 |
@@ -43,7 +44,7 @@ git revert <commit>                              # 或只取消某一次更新
 
 ### 在自己的電腦執行
 
-`npm run data:weekly` 直接可用。每月的地圖步驟需要 Python 套件：`python -m pip install osmium shapely`，並會下載約 340 MB 的台灣地圖檔到 `.cache`。沒有安裝時，只有這一步失敗，店家資料會保留。
+`npm run data:weekly` 直接可用。每月的地圖步驟需要 Python 套件：`python -m pip install osmium shapely duckdb pillow pyyaml`，並會下載約 340 MB 的台灣地圖檔到 `.cache`。沒有安裝時，只有這一步失敗，店家資料會保留。
 
 ### 人工加入資料
 

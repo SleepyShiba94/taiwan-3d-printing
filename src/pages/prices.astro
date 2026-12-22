@@ -2,6 +2,7 @@
 import { fmtDate } from '../lib/dates';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
 import EmptyState from '../components/EmptyState.astro';
 import { latestPricePerSource, previousPrice, pricePerKg } from '../lib/catalog';
 import { href } from '../lib/url';
@@ -52,7 +53,7 @@ const changeLabel = (price: typeof prices[number]) => {
         <h2 id={`material-${material.toLowerCase()}`}>{material}</h2>
         <div class="table-wrap"><table class="responsive-table compact price-table" aria-labelledby={`material-${material.toLowerCase()}`}><thead><tr><th scope="col">商品</th><th scope="col">品牌</th><th scope="col">賣家</th><th scope="col">價格</th><th scope="col">NT$/kg</th><th scope="col">快照日期</th><th scope="col">取得方式</th></tr></thead><tbody>{prices.filter((p) => p.data.material === material).map((price) => <tr>
       <td data-label="商品"><a href={price.data.url}>{price.data.product}</a></td>
-      <td data-label="品牌"><a href={href(`/filaments/${price.data.brand_id}/`)}>{brandMap.get(price.data.brand_id) ?? price.data.brand_id}</a></td>
+      <td data-label="品牌"><span class="with-logo"><Logo of={`brand:${price.data.brand_id}`} name={brandMap.get(price.data.brand_id) ?? price.data.brand_id} size="logo-s" /><a href={href(`/filaments/${price.data.brand_id}/`)}>{brandMap.get(price.data.brand_id) ?? price.data.brand_id}</a></span></td>
       <td data-label="賣家">{price.data.seller}</td>
       <td data-label="價格">NT$ {price.data.price_twd.toLocaleString('zh-TW')}</td>
       <td data-label="NT$/kg"><strong>NT$ {pricePerKg(price.data.price_twd, price.data.weight_g).toLocaleString('zh-TW')}</strong><small class="table-note">{changeLabel(price)}</small></td>

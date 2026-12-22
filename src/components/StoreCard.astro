@@ -1,24 +1,6 @@
 ---
-import { fmtDate } from '../lib/dates';
-import { storeTypes } from '../lib/labels';
-import { mapsNameUrl, mapsUrl, type Store } from '../lib/stores';
-interface Props { store: Store }
-const { store: s } = Astro.props;
-const type = storeTypes[s.type]; const title = `${s.name}${s.branch && !s.name.includes(s.branch) ? ` ${s.branch}` : ''}`;
-const yesNo = (v: boolean | undefined, yes: string, no: string) => (v === undefined ? '尚未確認' : v ? yes : no);
-const byName = mapsNameUrl(s);
-const from = { curated: s.evidence === 'community' ? '黃頁或經銷名單，尚未向店家確認' : '本站人工查證', official: '官方門市清單', osm: 'OpenStreetMap 地圖資料' }[s.origin];
+import { shopCard, type Shop } from '../lib/store-card';
+import { shopMeta } from '../lib/stores';
+interface Props { store: Shop }
 ---
-<article class="card store" data-filter-card data-type={s.type} data-kind={s.type} data-city={s.city} data-district={s.district ?? ''} data-chain={s.chain ? 'chain' : 'single'}>
-  <p class="meta">{type.label}・{s.city}{s.district}</p>
-  <h3>{title}</h3>
-  <dl class="store-facts">
-    <div><dt>地址</dt><dd>{s.address ?? <span class="muted-inline">{s.city}{s.district}，門牌尚未確認（地圖有位置）</span>}</dd></div>
-    <div><dt>電話</dt><dd>{s.phone ? <a href={`tel:${s.phone.replace(/[^\d+]/g, '')}`}>{s.phone}</a> : <span class="muted-inline">尚未確認</span>}</dd></div>
-    <div><dt>時間</dt><dd>{s.hours ?? <span class="muted-inline">尚未確認</span>}</dd></div>
-    <div><dt>商品</dt><dd>{s.goods ?? <>這類店通常有：{type.usual}</>}</dd></div>
-    <div><dt>零買</dt><dd>{yesNo(s.small_qty, '可少量購買', '有最低量')}・網購：{yesNo(s.online, '有', '沒有')}</dd></div>
-  </dl>
-  <p class="store-actions"><a class="button compact" href={mapsUrl(s)} rel="noopener noreferrer" target="_blank" aria-label={`在 Google Maps 查看 ${title}`}>{byName ? 'Google Maps 看位置' : 'Google Maps 查看地圖'}</a>{byName && <a href={byName} rel="noopener noreferrer" target="_blank" aria-label={`在 Google Maps 用店名搜尋 ${title}`}>用店名搜尋</a>}{s.website && <a href={s.website} rel="noopener noreferrer">官方網站</a>}</p>
-  <p class="meta">{from}・{s.origin === 'osm' ? '地圖最後編輯' : '查證'} {fmtDate(s.checked)}</p>
-</article>
+<Fragment set:html={shopCard(Astro.props.store, shopMeta)} />

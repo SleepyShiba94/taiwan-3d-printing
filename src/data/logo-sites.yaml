@@ -1,0 +1,33 @@
+# Used by scripts/fetch_logos.py.
+# official: website that stands for a chain or a shopping platform, when the shop entries have none or several.
+official:
+  chain:101stationery: https://www.101sp.com.tw/
+  chain:showba: https://www.showba.com.tw/
+  chain:sunfar: https://www.isunfar.com.tw/
+  chain:trplus: https://www.trplus.com.tw/
+  chain:jyt: https://www.jytnet.com.tw/
+  chain:ikea: https://www.ikea.com.tw/zh
+  chain:daiso: https://www.daiso.com.tw/
+  chain:kuangnan: https://www.knn.com.tw/
+  chain:rainbow-paint: https://www.rainbowpaint.com.tw/
+  chain:9x9: https://9x9stationery.com.tw/
+  chain:chengyi: https://www.meru.com.tw/
+  chain:homebox: https://www.homebox.com.tw/
+  chain:baojia: https://www.poyahome.com.tw/
+  chain:zhenyu: https://www.ald.com.tw/
+  chain:coolpc: https://www.coolpc.com.tw/
+# reject: pictures a person looked at and found wrong (another company's logo, a banner, a photo). Text that occurs in the picture's address.
+reject: [ataraxiaart.com/cdn]
+# none: websites whose pictures are never used.
+none: [3dpbase.com, tfb-bearing.com, wefunrack.com, xia-laser.com, jioujiang.com, dongshicommercialdistrict.com, dongshicommercialdistrict.com.tw, shinshaw.com.tw, brusat.tech, artstation.com, love.shop2000.com.tw, shop2000.com.tw, xn--estu1hs8yy8k92cht6a.tw]
+# wrong_site: the address in the open data belongs to somebody else (seen by a person), so the shop is listed without a website.
+wrong_site: [msttour.com.tw, vincentartist.com, supermarket.com.tw, t.me, streetvoice.com, archi.net.tw, tw.ttnet.net, ttnet.net, ysfbone.com]
+# image: [picture, page it stands on] chosen by a person for one entry (looked at on 2026-12-23), when the automatic search finds none.
+image:
+  brand:esun: ["https://raw.githubusercontent.com/SimplyPrint/open-filament-database/main/data/esun_3d/logo.png", "https://github.com/SimplyPrint/open-filament-database"]
+  brand:spidermaker: ["https://img.shoplineapp.com/media/image_clips/5a3c7380d4e395df24001f68/original.png?1513911166", "https://www.3dspidermaker.com/"]
+  brand:qts: ["https://img.shoplineapp.com/media/image_clips/5a33804a72fdc09895002741/original.png?1513324617", "https://shop.qts.tw/"]
+  vendor:ruten: ["https://www.ruten.com.tw/images/mobile/shortcut_icon_192.png", "https://www.ruten.com.tw/"]
+  vendor:pchome-dry: ["https://fs-a.ecimg.tw/img/icon/24-64x64.ico", "https://24h.pchome.com.tw/"]
+  vendor:yuncreate: ["https://yuncreate.com.tw/assets/brand/yun-create-logo-header-320.webp", "https://yuncreate.com.tw/"]
+  vendor:kindori: ["https://www.kindori.com.tw/language/tw/img/logo/logo.png", "https://www.kindori.com.tw/"]

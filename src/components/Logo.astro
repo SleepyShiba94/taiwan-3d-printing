@@ -1,0 +1,10 @@
+---
+import { logoFor } from '../lib/logos';
+import { logoHtml } from '../lib/logo-html';
+import { href } from '../lib/url';
+/** `of` is a key such as brand:esun; several keys are tried in order. */
+interface Props { of: string | string[]; name: string; size?: '' | 'logo-s' | 'logo-l' }
+const { of, name, size = '' } = Astro.props;
+const logo = [of].flat().map(logoFor).find(Boolean) ?? null;
+---
+<Fragment set:html={logoHtml(logo, name, href('/'), size)} />

@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import { citySlugs } from '../../lib/labels';
+import { href } from '../../lib/url';
+---
+<Base title="店家資料" description="店家地址、電話、登記販售項目與 Google Maps 連結。" canonicalPath="/stores/shop/" noindex>
+  <div class="container page-shell" id="shop-page" data-base={href('/')} data-cities={JSON.stringify(citySlugs)}>
+    <p class="eyebrow"><a href={href('/stores/')}>附近實體店</a></p>
+    <div id="shop-body"><h1>店家資料</h1><p class="meta" role="status">載入中…</p></div>
+    <noscript><p class="notice">這一頁需要開啟 JavaScript。也可以從<a href={href('/stores/')}>店家清單</a>直接開 Google Maps。</p></noscript>
+  </div>
+</Base>
+<script>
+  import { mapsNameUrl, mapsUrl } from '../../../scripts/lib/stores.mjs';
+  import { esc, logoHtml } from '../../lib/logo-html';
+  import { originNote, paintSaved, retail, shopCard, shopTitle, tradesOf, unpackShops, watchSaved, type Pack, type Shop } from '../../lib/store-card';
+  const root = document.querySelector<HTMLElement>('#shop-page')!; const body = root.querySelector<HTMLElement>('#shop-body')!; const base = root.dataset.base!;
+  const q = new URLSearchParams(location.search); const slug = (JSON.parse(root.dataset.cities!) as Record<string, string>)[q.get('city') ?? '']; const no = '<span class="muted-inline">尚未確認</span>';
+  const fail = (m: string) => { body.innerHTML = `<h1>找不到這家店</h1><p>${m}</p><p><a class="button" href="${base}stores/">回店家清單</a></p>`; };
+  if (!slug || !q.get('id')) fail('網址不完整，請從店家清單重新點選。');
+  else fetch(`${base}data/stores/${slug}.json`).then((r) => { if (!r.ok) throw new Error(); return r.json() as Promise<Pack>; }).then((pack) => {
+    const all = unpackShops(pack); const s = all.find((x) => x.id === q.get('id')); if (!s) { fail('這家店可能已搬遷、停業，或資料已合併。'); return; }
+    const t = pack.types[s.type]; const title = shopTitle(s); const trades = tradesOf(s, pack.trades); const r = retail(s); const row = (k: string, v: string) => `<div><dt>${k}</dt><dd>${v}</dd></div>`; const byName = mapsNameUrl(s);
+    document.title = `${title}｜${s.city}${t.label}｜台灣 3D 列印資訊網`;
+    const at = (x: Shop) => (x.lat ? [x.lat, x.lon!] : pack.centres[`${x.city}${x.district ?? ''}`]); const me = at(s);
+    const near = me ? all.filter((x) => x.id !== s.id && x.type === s.type && at(x)).map((x) => ({ x, d: Math.hypot((at(x)[0] - me[0]) * 110.6, (at(x)[1] - me[1]) * 101.5) })).sort((a, b) => a.d - b.d || Number(b.x.origin !== 'registry') - Number(a.x.origin !== 'registry')).slice(0, 6) : [];
+    // Every value below goes through esc(); the data is our own build output.
+    body.innerHTML = `<header class="page-head shop-head">${logoHtml(s.logo, title, base, 'logo-l', s.type)}<div><h1>${esc(title)}</h1><p class="lead">${t.label}・${esc(s.city)}${esc(s.district)}</p></div></header>
+<p class="store-actions"><a class="button" href="${esc(mapsUrl(s))}" target="_blank" rel="noopener noreferrer">在 Google Maps 開啟</a>${s.phone ? `<a class="button secondary" href="tel:${s.phone.replace(/[^\d+]/g, '')}">打電話 ${esc(s.phone)}</a>` : ''}<button type="button" class="button secondary" id="share-shop">分享這家店</button><button type="button" class="link-button" data-save-shop="${esc(s.id)}"></button></p>
+${s.origin === 'registry' ? '<p class="notice"><strong>這筆只有政府的營業登記。</strong>稅籍仍在營業，但登記地址可能是辦公室或住家。出發前請先看 Google Maps 的街景和評論。</p>' : ''}
+<dl class="store-facts wide">${row('地址', s.address ? `${esc(s.address)}${s.registered ? '（登記地址，可能和店面不同）' : ''}` : `${esc(s.city)}${esc(s.district)}，門牌尚未確認`)}${row('電話', s.phone ? esc(s.phone) : no)}${row('營業時間', s.hours ? esc(s.hours) : no)}${row('販售', s.goods ? esc(s.goods) : trades.length ? `登記項目：${esc(trades.join('、'))}` : `${no}；這類店通常有 ${esc(t.usual)}`)}${row('少量零買', r === true ? '可以' : r === false ? '有最低購買量' : r === 'registered' ? '登記有零售，單買幾個請先問' : no)}${row('網路購物', s.online === true ? '有' : s.online === false ? '沒有' : no)}${row('網站', [s.website && `<a href="${esc(s.website)}" target="_blank" rel="noopener noreferrer nofollow">${esc(new URL(s.website).hostname)}</a>`, s.facebook && `<a href="${esc(s.facebook)}" target="_blank" rel="noopener noreferrer nofollow">Facebook 粉絲專頁</a>`].filter(Boolean).join('、') || no)}${s.tax_id ? row('統一編號', `${esc(s.tax_id)}（<a href="https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do" target="_blank" rel="noopener noreferrer">商工登記查詢</a>）`) : ''}${row('資料來源', `${originNote[s.origin]}，${s.checked}`)}</dl>
+<p class="meta">${byName ? `<a href="${esc(byName)}" target="_blank" rel="noopener noreferrer">用店名在 Google Maps 找評論</a>・` : ''}<a href="https://github.com/SleepyShiba94/taiwan-3d-printing/issues/new?template=correction.yml&title=${encodeURIComponent(`[店家更正] ${title}（${s.id}）`)}" rel="noopener noreferrer">資料有誤或已停業？回報</a></p>
+${near.length ? `<section class="section"><h2>附近同類型的店</h2><div class="card-grid store-grid">${near.map(({ x }) => shopCard(x, pack)).join('')}</div></section>` : ''}`;
+    paintSaved(body); watchSaved(body);
+    body.querySelector<HTMLButtonElement>('#share-shop')!.addEventListener('click', async (e) => { const b = e.currentTarget as HTMLButtonElement; try { if (navigator.share) await navigator.share({ title, url: location.href }); else { await navigator.clipboard.writeText(location.href); b.textContent = '已複製連結'; } } catch { /* closed the share sheet */ } });
+  }).catch(() => fail('資料載入失敗，請重新整理頁面。'));
+</script>

@@ -349,7 +349,7 @@ const stores = defineCollection({
     id: z.string().min(1), name: z.string().min(1), chain: z.string().optional(), branch: z.string().optional(), type: z.enum(keysOf(storeTypes)),
     city: cities, district: z.string().optional(), address: z.string().optional(), phone: z.string().optional(), hours: z.string().optional(), website: url.optional(),
     goods: z.string().optional(), small_qty: z.boolean().optional(), online: z.boolean().optional(), lat: z.number().optional(), lon: z.number().optional(),
-    evidence: z.enum(['verified', 'claim', 'community']), checked: date, origin: z.enum(['curated', 'official', 'osm']), source: Source,
+    evidence: z.enum(['verified', 'claim', 'community']), checked: date, facebook: url.optional(), tax_id: z.string().regex(/^\d{8}$/).optional(), codes: z.array(z.string()).optional(), registered: z.boolean().optional(), wholesale: z.boolean().optional(), maker: z.boolean().optional(), origin: z.enum(['curated', 'official', 'osm', 'overture', 'registry']), source: Source,
   }),
 });
 

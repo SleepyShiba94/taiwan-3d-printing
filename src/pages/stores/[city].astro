@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import FilterBar from '../../components/FilterBar.astro';
 import StoreCard from '../../components/StoreCard.astro';
 import { citySlugs, storeTypes } from '../../lib/labels';
-import { countChannels, usefulness } from '../../lib/stores';
+import { countChannels, toShop, usefulness } from '../../lib/stores';
 import { href } from '../../lib/url';
 export async function getStaticPaths() {
   const stores = (await getCollection('stores')).map((s) => s.data);
@@ -15,11 +15,11 @@ const goods = new Map((await getCollection('shopping')).map((g) => [g.id, g.data
 const types = Object.entries(storeTypes).filter(([t]) => stores.some((s) => s.type === t)).map(([value, i]) => ({ value, label: `${i.label}（${stores.filter((s) => s.type === value).length}）` }));
 const districts = [...new Set(stores.flatMap((s) => s.district ?? []))].sort((a, b) => a.localeCompare(b, 'zh-Hant')).map((d) => ({ value: d, label: `${d}（${stores.filter((s) => s.district === d).length}）` }));
 ---
-<Base title={`${city}五金、螺絲、電子材料與 3D 列印店家`} description={`${city} ${stores.length} 間可買到 3D 列印零件、工具與材料的實體店，附地址、電話與 Google Maps 連結。`} canonicalPath={`/stores/${citySlugs[city]}/`}>
+<Base title={`${city}五金、螺絲、電子材料與 3D 列印店家`} description={`${city}可買到 3D 列印零件、工具與材料的實體店，附地址、電話與 Google Maps 連結。`} canonicalPath={`/stores/${citySlugs[city]}/`}>
   <div class="container page-shell">
-    <header class="page-head"><p class="eyebrow"><a href={href('/stores/')}>附近實體店</a></p><h1>{city}的店家</h1><p class="lead">{stores.length} 間門市：獨立店家 {n.shops} 間、連鎖品牌 {n.chains} 個的 {n.branches} 間分店。</p></header>
-    <FilterBar unit="間" pageSize={24} searchLabel="搜尋店名或路名" filters={[{ name: 'district', label: '行政區', options: districts }, { name: 'type', label: '店家類型', options: types }]}><div class="card-grid store-grid">{stores.map((s) => <StoreCard store={s} />)}</div></FilterBar>
-    <p class="notice">出發前請先打電話確認。標示 OpenStreetMap 的店由志工維護，可能已搬遷或停業。地圖資料 <a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer">© OpenStreetMap 貢獻者</a>。</p>
+    <header class="page-head"><p class="eyebrow"><a href={href('/stores/')}>附近實體店</a></p><h1>{city}的店家</h1><p class="lead">{stores.filter((s) => s.origin !== 'registry').length} 間有地圖或門市資料，另外 {stores.filter((s) => s.origin === 'registry').length} 家只查到營業登記，不一定有店面。合計獨立店家 {n.shops} 間、連鎖品牌 {n.chains} 個的 {n.branches} 間分店。</p></header>
+    <FilterBar shops src={href(`/data/stores/${citySlugs[city]}.json`)} unit="間" pageSize={24} searchLabel="搜尋店名或路名" filters={[{ name: 'has', label: '只看', options: [{ value: 'saved', label: '我收藏的店' }, { value: 'place', label: '有地圖或門市資料' }, { value: 'phone', label: '有電話' }, { value: 'retail', label: '可零買或登記有零售' }] }, { name: 'district', label: '行政區', options: districts }, { name: 'type', label: '店家類型', options: types }]}><div class="card-grid store-grid">{stores.slice(0, 24).map((s) => <StoreCard store={toShop(s)} />)}</div></FilterBar>
+    <p class="notice">出發前請先打電話確認。「政府營業登記」不一定有店面。地圖資料 Overture Maps Foundation、<a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer">© OpenStreetMap 貢獻者</a>。</p>
     <p>想依商品找？{['screw-m3', 'filament', 'magnet', 'fan', 'sandpaper'].filter((id) => goods.has(id)).map((id, i) => <>{i > 0 && '、'}<a href={href(`/stores/?type=${id}&city=${encodeURIComponent(city)}`)}>{goods.get(id)}</a></>)}，或<a href={href(`/stores/?city=${encodeURIComponent(city)}`)}>選其他商品</a>。</p>
   </div>
 </Base>

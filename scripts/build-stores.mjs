@@ -1,10 +1,12 @@
 #!/usr/bin/env node
-// Builds src/data/generated/stores.json from: hand-checked shops (src/data/stores.yaml), official branch lists read here, and OpenStreetMap (.cache/osm.json, see scripts/stores/osm_extract.py).
+// Builds src/data/generated/stores.json from: hand-checked shops (src/data/stores.yaml), official branch lists read here, OpenStreetMap (.cache/osm.json, see scripts/stores/osm_extract.py),
+// Overture Maps places and the government business register (.cache/overture.json, .cache/registry-shops.json, see scripts/stores/open_places.py). A missing file keeps last run's rows of that source.
 // Usage: node scripts/build-stores.mjs [--no-fetch]   A run that loses more than 15% of the stores stops without writing.
 import { readFile, writeFile } from 'node:fs/promises';
 import YAML from 'yaml';
 import { fetchWithRetry } from './lib/http.mjs';
-import { CHAINS, channelKeys, classify, dedupe, hoursZh, normCity, parseAddress, phoneTw } from './lib/stores.mjs';
+import { mapPlace, registryIndex, registryShop } from './lib/open-places.mjs';
+import { CHAINS, channelKeys, classify, coreName, dedupe, hoursZh, normCity, parseAddress, phoneTw } from './lib/stores.mjs';
 
 const today = new Date().toISOString().slice(0, 10); const out = 'src/data/generated/stores.json';
 const previous = JSON.parse(await readFile(out, 'utf8').catch(() => '{"stores":[]}')); const log = [];
@@ -50,20 +52,45 @@ if (osm) {
   }
 } else { rows.push(...previous.stores.filter((s) => s.origin === 'osm')); log.push('osm: no new extract, kept old rows'); }
 
+const load = async (f) => JSON.parse(await readFile(f, 'utf8').catch(() => 'null')); const overture = await load('.cache/overture.json'); const register = await load('.cache/registry-shops.json');
+const keepOld = (origin) => { const old = previous.stores.filter((s) => s.origin === origin); rows.push(...old); log.push(`${origin}: no new extract, kept ${old.length} old rows`); };
+const isBlocked = (name) => blockedNames.has(name) || blockedRule.test(name);
+if (register) {
+  const twinOf = registryIndex(register.rows); const taken = new Set();
+  // A shop on the map that is registered under the same name in the same district is trading today; its registered address fills a gap.
+  for (const r of rows.filter((x) => x.origin === 'osm' && !x.chain)) { const t = twinOf(r.name, r.city, r.district, r.address); if (t) { r.tax_id = t.tax_id; r.codes = t.codes; taken.add(t.tax_id); if (!r.address) { r.address = t.address; r.registered = !t.exact || undefined; } } }
+  if (overture) for (const o of overture.rows) {
+    const t = CHAINS.some(([, , re]) => re.test(o.name)) ? null : twinOf(o.name, o.city, o.district, o.address); const p = mapPlace(o, t); if (!p || isBlocked(p.name) || officialChains.has(p.chain)) continue; if (t) taken.add(t.tax_id);
+    const chain = CHAINS.find(([id]) => id === p.chain); const branch = chain ? p.name.replace(chain[2], '').replace(/^[\s\-–—|｜（(]+|[）)]+$/g, '').match(/[\u4e00-\u9fff\dA-Za-z]{2,12}(?:店|門市|館)$/)?.[0] : undefined;
+    rows.push({ ...p, name: chain ? chain[1] : p.name, branch, evidence: 'community', checked: o.updated, origin: 'overture', source: { url: `https://overturemaps.org/#${o.id}`, title: `Overture Maps（${o.dataset}）`, accessed: today } });
+  }
+  let merged = 0; const day = register.date?.match(/^(\d\d)-([A-Z]{3})-(\d\d)$/); const as = day ? `20${day[3]}-${String('JANFEBMARAPRMAYJUNJULAUGSEPOCTNOVDEC'.indexOf(day[2]) / 3 + 1).padStart(2, '0')}-${day[1]}` : today;
+  const cores = new Map(); for (const r of rows) if (!r.chain && r.district && coreName(r.name).length > 1) cores.set(`${normCity(r.city)}${normCity(r.district)}|${r.type}|${coreName(r.name)}`, r);
+  for (const r of register.rows) { if (taken.has(r.tax)) continue; const s = registryShop(r); if (!s || isBlocked(s.name)) continue;
+    const same = cores.get(`${s.city}${s.district}|${s.type}|${coreName(s.name)}`); if (same) { same.tax_id ??= s.tax_id; same.codes ??= s.codes; if (!same.address) { same.address = s.address; same.registered = true; } merged += 1; continue; }
+    rows.push({ ...s, evidence: 'verified', checked: as, origin: 'registry', source: { url: 'https://data.gov.tw/dataset/9400', title: '財政部 全國營業（稅籍）登記資料集', accessed: today } }); }
+  log.push(`registry ${as}: ${register.total} businesses, ${merged} merged with a map entry of the same name`);
+} else { keepOld('overture'); keepOld('registry'); }
+
 // Two records of one shop under different names (scripts/stores/blocklist.yaml, `same`): the first name is kept and missing facts are filled in.
 for (const [keep, drop] of block.same) {
   const all = rows.filter((r) => r.name === keep || r.name === drop); const first = all.find((r) => r.name === keep); if (!first) continue;
   for (const other of all.filter((r) => r !== first && r.city === first.city && (!r.district || !first.district || r.district === first.district))) { for (const k of ['phone', 'hours', 'website', 'address', 'lat', 'lon', 'district']) first[k] ??= other[k]; rows.splice(rows.indexOf(other), 1); }
 }
+// Websites that no longer belong to the shop: found by scripts/fetch_logos.py (taken over, parked, gone) or by a person (src/data/logo-sites.yaml).
+const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+const gone = new Set([...YAML.parse(await readFile('src/data/logo-sites.yaml', 'utf8')).wrong_site, ...Object.entries((await load('src/data/generated/logos.json'))?.missing ?? {}).filter(([, m]) => /無關網站|網域/.test(m.why)).map(([h]) => h)]);
+let dropped = 0; for (const r of rows) if (r.website && gone.has(hostOf(r.website))) { delete r.website; dropped += 1; } log.push(`websites dropped (gone or taken over): ${dropped}`);
 const { rows: unique, removed } = dedupe(rows.filter((r) => r.city));
-const known = new Map(previous.stores.map((s) => [s.source.url + (s.branch ?? '') + s.name, s.id])); const used = new Set();
+const known = new Map(previous.stores.filter((s) => s.origin !== 'registry').map((s) => [s.source.url + (s.branch ?? '') + s.name, s.id])); const used = new Set();
 const stores = unique.map((s) => {
-  let id = known.get(s.source.url + (s.branch ?? '') + s.name) ?? s.id ?? (s.origin === 'osm' ? `osm-${s.source.url.split('/').slice(-2).join('-').replace('node', 'n').replace('way', 'w')}` : `${s.chain ?? 'shop'}-${[...`${s.branch ?? s.name}${s.address}`].reduce((h, c) => (h * 31 + c.codePointAt(0)) >>> 0, 7).toString(36)}`);
+  let id = known.get(s.source.url + (s.branch ?? '') + s.name) ?? s.id ?? (s.origin === 'overture' ? `ov-${s.source.url.split('#')[1].replaceAll('-', '').slice(0, 14)}` : s.origin === 'registry' ? `tax-${s.tax_id}` : s.origin === 'osm' ? `osm-${s.source.url.split('/').slice(-2).join('-').replace('node', 'n').replace('way', 'w')}` : `${s.chain ?? 'shop'}-${[...`${s.branch ?? s.name}${s.address}`].reduce((h, c) => (h * 31 + c.codePointAt(0)) >>> 0, 7).toString(36)}`);
   while (used.has(id)) id += 'x'; used.add(id); return Object.fromEntries(Object.entries({ ...s, id }).filter(([, v]) => v !== null && v !== undefined && v !== ''));
 }).sort((a, b) => a.city.localeCompare(b.city) || (a.district ?? '').localeCompare(b.district ?? '') || a.id.localeCompare(b.id));
 if (previous.stores.length && stores.length < previous.stores.length * 0.85 && !process.argv.includes('--accept-drop')) { console.error(`STOP: ${previous.stores.length} -> ${stores.length} stores. Check the sources, or pass --accept-drop.`); process.exit(1); }
+const trades = register ? Object.fromEntries([...new Set(stores.flatMap((s) => s.codes ?? []))].sort().map((c) => [c, register.trades[c]])) : previous.trades ?? {};
 const ids = new Set(stores.map((s) => s.id)); const before = new Set(previous.stores.map((s) => s.id));
 const changes = { added: stores.filter((s) => !before.has(s.id)).map((s) => `${s.city} ${s.name}${s.branch ? ` ${s.branch}` : ''}`), removed: previous.stores.filter((s) => !ids.has(s.id)).map((s) => `${s.city} ${s.name}${s.branch ? ` ${s.branch}` : ''}`) };
-await writeFile(out, `${JSON.stringify({ updated: today, stores }, null, 0).replaceAll('},{"', '},\n{"')}\n`); await writeFile('.cache/stores-changes.json', JSON.stringify(changes, null, 1));
+await writeFile(out, `${JSON.stringify({ updated: today, trades, stores }, null, 0).replaceAll('},{"', '},\n{"')}\n`); await writeFile('.cache/stores-changes.json', JSON.stringify(changes, null, 1));
 const count = (f) => Object.fromEntries(Object.entries(Object.groupBy(stores, f)).map(([k, v]) => [k, v.length]).sort((a, b) => b[1] - a[1]));
-console.log(log.join('\n')); console.log(JSON.stringify({ stores: stores.length, independents: stores.filter((s) => !s.chain).length, channels: channelKeys(stores).size, blocked: blocked.length, chains: new Set(stores.flatMap((s) => s.chain ?? [])).size, duplicates_removed: removed, added: changes.added.length, removed: changes.removed.length, type: count((s) => s.type), city: count((s) => s.city), address: stores.filter((s) => s.address).length, phone: stores.filter((s) => s.phone).length, hours: stores.filter((s) => s.hours).length, no_district: stores.filter((s) => !s.district).length }, null, 1));
+console.log(log.join('\n')); console.log(JSON.stringify({ stores: stores.length, independents: stores.filter((s) => !s.chain).length, channels: channelKeys(stores).size, blocked: blocked.length, chains: new Set(stores.flatMap((s) => s.chain ?? [])).size, duplicates_removed: removed, added: changes.added.length, removed: changes.removed.length, origin: count((s) => s.origin), type: count((s) => s.type), city: count((s) => s.city), address: stores.filter((s) => s.address).length, phone: stores.filter((s) => s.phone).length, hours: stores.filter((s) => s.hours).length, website: stores.filter((s) => s.website).length, registered_business: stores.filter((s) => s.tax_id).length, no_district: stores.filter((s) => !s.district).length }, null, 1));

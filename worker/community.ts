@@ -1,7 +1,7 @@
 import { PRINT_MATERIALS, REPORT_REASONS } from '../src/lib/model-options.ts';
 import { sha256 } from './auth.ts';
 import { imageResponse, readable, readImage } from './models.ts';
-import { assertStorage, brandId, type Ctx, dailyLimit, type Env, HttpError, isAdmin, json, oneOf, readJson, requireUser, text, type User } from './util.ts';
+import { assertStorage, brandId, type Ctx, dailyLimit, type Env, HttpError, isAdmin, json, looksLikeAd, oneOf, readJson, requireUser, text, type User } from './util.ts';
 
 export interface Profile { handle: string; name: string; bio: string }
 export async function ensureProfile(env: Env, user: User): Promise<Profile> {
@@ -29,7 +29,7 @@ export async function updateMe(ctx: Ctx): Promise<Response> {
   return json({ handle, name, bio });
 }
 
-const OWN_TABLES = { favorites: 'model_favorites', comments: 'model_comments', ratings: 'model_ratings', makes: 'model_makes', filament_reviews: 'filament_reviews', reports: 'model_reports' } as const;
+const OWN_TABLES = { favorites: 'model_favorites', comments: 'model_comments', ratings: 'model_ratings', makes: 'model_makes', filament_reviews: 'filament_reviews', review_votes: 'filament_review_votes', review_reports: 'filament_review_reports', reports: 'model_reports' } as const;
 export async function exportMe(ctx: Ctx): Promise<Response> {
   const user = requireUser(ctx); const db = ctx.env.DB;
   const [member, profile, models, ...rest] = await db.batch([
@@ -92,17 +92,17 @@ export async function rate(ctx: Ctx, id: string): Promise<Response> {
 
 export async function listComments(ctx: Ctx, id: string): Promise<Response> {
   await readable(ctx, id);
-  const rows = await ctx.env.DB.prepare("SELECT k.id, k.body, k.created_at AS createdAt, c.handle, c.name, k.user_id = ? AS own FROM model_comments k LEFT JOIN creator_profiles c ON c.user_id = k.user_id WHERE k.model_id = ? AND k.status = 'visible' ORDER BY k.created_at DESC LIMIT 100")
+  const rows = await ctx.env.DB.prepare("SELECT k.id, k.body, k.created_at AS createdAt, c.handle, c.name, k.user_id = ?1 AS own, k.status FROM model_comments k LEFT JOIN creator_profiles c ON c.user_id = k.user_id WHERE k.model_id = ?2 AND (k.status = 'visible' OR (k.user_id = ?1 AND k.status = 'pending')) ORDER BY k.created_at DESC LIMIT 100")
     .bind(ctx.user?.userId ?? '', id).all();
   return json({ comments: rows.results });
 }
 export async function addComment(ctx: Ctx, id: string): Promise<Response> {
   const user = requireUser(ctx); await readable(ctx, id);
-  const body = text((await readJson(ctx.request)).body, '留言', 2, 1000);
+  const body = text((await readJson(ctx.request)).body, '留言', 1, 1000);
   await dailyLimit(ctx.env, 'model_comments', user.userId, 30, '今天的留言數已達上限。');
   await ensureProfile(ctx.env, user);
-  await ctx.env.DB.prepare("INSERT INTO model_comments (id, model_id, user_id, body, status, created_at) VALUES (?, ?, ?, ?, 'visible', ?)").bind(crypto.randomUUID(), id, user.userId, body, Date.now()).run();
-  return json({ ok: true }, 201);
+  await ctx.env.DB.prepare("INSERT INTO model_comments (id, model_id, user_id, body, status, created_at) VALUES (?, ?, ?, ?, ?, ?)").bind(crypto.randomUUID(), id, user.userId, body, looksLikeAd(body) ? 'pending' : 'visible', Date.now()).run();
+  return json({ ok: true, status: looksLikeAd(body) ? 'pending' : 'visible' }, 201);
 }
 export async function deleteComment(ctx: Ctx, id: string): Promise<Response> {
   const user = requireUser(ctx);
@@ -114,7 +114,7 @@ export async function deleteComment(ctx: Ctx, id: string): Promise<Response> {
 export async function report(ctx: Ctx, id: string): Promise<Response> {
   const user = requireUser(ctx); await readable(ctx, id);
   const body = await readJson(ctx.request);
-  const reason = oneOf(body.reason, Object.keys(REPORT_REASONS), '檢舉原因'); const detail = text(body.detail, '檢舉說明', 10, 3000);
+  const reason = oneOf(body.reason, Object.keys(REPORT_REASONS), '檢舉原因'); const detail = text(body.detail, '檢舉說明', 0, 3000);
   await dailyLimit(ctx.env, 'model_reports', user.userId, 10, '今天的檢舉數已達上限。');
   await ctx.env.DB.prepare("INSERT INTO model_reports (id, model_id, user_id, reason, detail, status, created_at) VALUES (?, ?, ?, ?, ?, 'open', ?) ON CONFLICT (model_id, user_id) DO UPDATE SET reason = excluded.reason, detail = excluded.detail, status = 'open'")
     .bind(crypto.randomUUID(), id, user.userId, reason, detail, Date.now()).run();
@@ -130,12 +130,14 @@ export async function listMakes(ctx: Ctx, id: string): Promise<Response> {
 export async function addMake(ctx: Ctx, id: string): Promise<Response> {
   const user = requireUser(ctx); await readable(ctx, id);
   const body = await readJson(ctx.request);
-  const values = [text(body.body, '列印心得', 5, 1000), brandId(body.brandId), body.material ? oneOf(body.material, PRINT_MATERIALS, '材料') : '', text(body.printer, '印表機', 0, 60)];
+  const withPhoto = body.photo === true; const words = text(body.body, '列印心得', 0, 1000); if (!withPhoto && !words) throw new HttpError(400, '請加一張照片，或寫一句話。');
+  const values = [words, brandId(body.brandId), body.material ? oneOf(body.material, PRINT_MATERIALS, '材料') : '', text(body.printer, '印表機', 0, 60)];
+  const status = withPhoto || looksLikeAd(words) ? 'pending' : 'approved'; // photos are looked at first; plain words appear at once
   await dailyLimit(ctx.env, 'model_makes', user.userId, 10, '今天分享的列印成果已達上限。');
   await ensureProfile(ctx.env, user);
   const makeId = crypto.randomUUID();
-  await ctx.env.DB.prepare('INSERT INTO model_makes (id, model_id, user_id, body, brand_id, material, printer, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)').bind(makeId, id, user.userId, ...values, Date.now()).run();
-  return json({ id: makeId, status: 'pending' }, 201);
+  await ctx.env.DB.prepare('INSERT INTO model_makes (id, model_id, user_id, body, brand_id, material, printer, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)').bind(makeId, id, user.userId, ...values, status, Date.now()).run();
+  return json({ id: makeId, status }, 201);
 }
 export async function putMakeImage(ctx: Ctx, makeId: string): Promise<Response> {
   const user = requireUser(ctx);
@@ -154,25 +156,4 @@ export async function getMakeImage(ctx: Ctx, makeId: string): Promise<Response> 
   const object = await ctx.env.BUCKET.get(k.image_key);
   if (!object) throw new HttpError(404, '找不到這張圖片。');
   return imageResponse(object, k.image_type, false);
-}
-
-export async function listFilamentReviews(ctx: Ctx): Promise<Response> {
-  const brand = brandId(ctx.url.searchParams.get('brand'));
-  const rows = await ctx.env.DB.prepare(`SELECT f.id, f.brand_id AS brandId, f.product, f.material, f.printer, f.settings, f.score, f.pros, f.cons, f.status, f.created_at AS createdAt, c.handle, c.name
-    FROM filament_reviews f LEFT JOIN creator_profiles c ON c.user_id = f.user_id WHERE (f.status = 'approved' OR f.user_id = ?1) AND (?2 = '' OR f.brand_id = ?2) ORDER BY f.created_at DESC LIMIT 60`).bind(ctx.user?.userId ?? '', brand).all();
-  return json({ reviews: rows.results });
-}
-export async function addFilamentReview(ctx: Ctx): Promise<Response> {
-  const user = requireUser(ctx); const body = await readJson(ctx.request);
-  const brand = brandId(body.brandId);
-  if (!brand || (await ctx.env.ASSETS.fetch(new URL(`/filaments/${brand}/`, ctx.url.origin))).status !== 200) throw new HttpError(400, '請選擇本站收錄的線材品牌。');
-  const score = Number(body.score); if (![1, 2, 3, 4, 5].includes(score)) throw new HttpError(400, '請選擇 1–5 分。');
-  const pros = text(body.pros, '優點', 0, 500); const cons = text(body.cons, '缺點', 0, 500);
-  if (pros.length + cons.length < 10) throw new HttpError(400, '請至少寫 10 個字，說明好用或不好用的地方。');
-  const values = [text(body.product, '產品名稱', 2, 80), oneOf(body.material, PRINT_MATERIALS, '材料'), text(body.printer, '印表機', 0, 60), text(body.settings, '列印條件', 0, 200), score, pros, cons];
-  await dailyLimit(ctx.env, 'filament_reviews', user.userId, 10, '今天的評價數已達上限。');
-  await ensureProfile(ctx.env, user);
-  const id = crypto.randomUUID();
-  await ctx.env.DB.prepare('INSERT INTO filament_reviews (id, brand_id, user_id, product, material, printer, settings, score, pros, cons, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)').bind(id, brand, user.userId, ...values, Date.now()).run();
-  return json({ id, status: 'pending' }, 201);
 }

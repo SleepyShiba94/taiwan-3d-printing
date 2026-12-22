@@ -1,6 +1,7 @@
 import { cleanup, moderate, moderationQueue } from './admin.ts';
 import { currentUser, devLogin, devLoginAllowed, enabledProviders, finishOAuth, logout, type Provider, startOAuth } from './auth.ts';
 import * as community from './community.ts';
+import * as reviews from './reviews.ts';
 import * as models from './models.ts';
 import { creatorPage, modelPage, modelSitemap } from './pages.ts';
 import { type Ctx, crossOrigin, type Env, HttpError, isAdmin, json } from './util.ts';
@@ -49,8 +50,14 @@ const routes: [string, RegExp, Handler][] = ([
     if (!creator) throw new HttpError(404, '找不到這位創作者。');
     return json(creator);
   }],
-  ['GET', '/api/filament-reviews', community.listFilamentReviews],
-  ['POST', '/api/filament-reviews', community.addFilamentReview],
+  ['GET', '/api/filament-reviews', reviews.listFilamentReviews],
+  ['GET', '/api/filament-reviews/stats', reviews.filamentReviewStats],
+  ['POST', '/api/filament-reviews', reviews.addFilamentReview],
+  ['PATCH', `/api/filament-reviews/${ID}`, reviews.editFilamentReview],
+  ['DELETE', `/api/filament-reviews/${ID}`, reviews.deleteFilamentReview],
+  ['POST', `/api/filament-reviews/${ID}/helpful`, (ctx, id) => reviews.voteHelpful(ctx, id, true)],
+  ['DELETE', `/api/filament-reviews/${ID}/helpful`, (ctx, id) => reviews.voteHelpful(ctx, id, false)],
+  ['POST', `/api/filament-reviews/${ID}/report`, reviews.reportFilamentReview],
   ['GET', '/api/admin/moderation', moderationQueue],
   ['POST', '/api/admin/moderation', moderate],
 ] as [string, string, Handler][]).map(([method, path, handler]) => [method, new RegExp(`^${path}$`), handler]);

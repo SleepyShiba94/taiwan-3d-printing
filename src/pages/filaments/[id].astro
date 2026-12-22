@@ -9,9 +9,11 @@ import RegistryPanel from '../../components/RegistryPanel.astro';
 import { registryFor } from '../../lib/registry';
 import { pricePerKg } from '../../lib/catalog';
 import { channelKinds, communitySearchLinks, countryName, countryNames, reviewAspects } from '../../lib/labels';
+import Logo from '../../components/Logo.astro';
 import ReviewCard from '../../components/ReviewCard.astro';
 import { shortReviewCounts } from '../../lib/loaders';
 import { byUsefulness, summarizeReviews } from '../../lib/reviews';
+import { logoFor } from '../../lib/logos';
 import { modelsEnabled } from '../../lib/site';
 import { href } from '../../lib/url';
 
@@ -33,6 +35,7 @@ const short = (await shortReviewCounts()).get(brand.id) ?? 0;
 const basic = brand.data.depth === 'basic'; const lines = [...brand.data.lines].sort((a, b) => a.material.localeCompare(b.material) || a.name.localeCompare(b.name));
 const summary = summarizeReviews(reviews.map((r) => r.data));
 const aspectList = (rows: [keyof typeof reviewAspects, number][]) => rows.map(([a, n]) => `${reviewAspects[a]}（${n}）`).join('、');
+const logo = logoFor(`brand:${brand.id}`);
 const title = `${brand.data.name}${brand.data.name_zh ? `（${brand.data.name_zh}）` : ''}`;
 const groupedChannels = Object.entries(channelKinds).map(([kind, info]) => ({
   kind: kind as keyof typeof channelKinds, info, channels: brand.data.tw_channels.filter((channel) => channel.kind === kind),
@@ -49,9 +52,11 @@ const datasetJsonLd = {
 <Base title={title} description={brand.data.summary} canonicalPath={`/filaments/${brand.id}/`}>
   <script slot="jsonld" type="application/ld+json" set:html={JSON.stringify(datasetJsonLd)} />
   <div class="container page-shell">
-    <header class="page-head"><p class="eyebrow">線材品牌</p><h1>{title}</h1><p class="lead">{brand.data.summary}</p><p class="meta">{basic ? '基本資料，取自開放線材資料庫' : '最後查證'}：{fmtDate(brand.data.last_verified)}・<a href={brand.data.website} rel="noopener noreferrer">官方網站</a></p></header>
+    <header class="page-head"><p class="eyebrow">線材品牌</p>{logo && <span hidden data-pagefind-meta={`logo:${logo.dark ? 'dark:' : ''}${logo.file}`} />}<div class="shop-head"><Logo of={`brand:${brand.id}`} name={brand.data.name} size="logo-l" /><h1>{title}</h1></div><p class="lead">{brand.data.summary}</p><p class="meta">{basic ? '基本資料，取自開放線材資料庫' : '最後查證'}：{fmtDate(brand.data.last_verified)}・<a href={brand.data.website} rel="noopener noreferrer">官方網站</a></p></header>
     <section aria-labelledby="reviews-title" class="anchor-section">
       <h2 id="reviews-title">好不好用？</h2>
+      {modelsEnabled && <div id="member-reviews" data-brand={brand.id} data-name={brand.data.name} data-lines={JSON.stringify(lines.slice(0, 80).map((l) => [l.name, l.material]))}><h3>本站會員評價</h3><p class="meta" data-status>載入中…</p></div>}
+      <h3>外部評價與測試</h3>
       {summary.enough && <div class="review-summary"><p><strong>{summary.total} 則使用經驗與測試：</strong>正面 {summary.positive}、有條件 {summary.mixed}、負面 {summary.negative}。</p>
         <ul>{summary.praised.length > 0 && <li>好評常提到：{aspectList(summary.praised)}</li>}{summary.problems.length > 0 && <li>問題常提到：{aspectList(summary.problems)}</li>}</ul>
         <p class="meta">數字是則數，不是評分。</p></div>}
@@ -60,7 +65,6 @@ const datasetJsonLd = {
       {reviews.length > 4 && <details class="more-reviews"><summary>再看 {Math.min(reviews.length, 24) - 4} 則</summary><div class="card-grid">{reviews.slice(4, 24).map((r) => <ReviewCard review={r.data} />)}</div></details>}
       {short > 0 && <p class="meta">另有 {short} 則商店評價只計數、未列出：只有一句稱讚，或含有保留意見、等待人工閱讀。</p>}
       {reviews.length > 24 && <p><a class="button secondary" href={href(`/reviews/?brand=${brand.id}`)}>篩選全部 {reviews.length} 則評價</a></p>}
-      {modelsEnabled && <div id="member-reviews" data-brand={brand.id} data-name={brand.data.name}><h3>本站會員評價</h3><p class="meta" data-status>載入中…</p></div>}
       <p class="meta">自己查更多討論：{communitySearchLinks(brand.data.name).map((l, i) => <>{i > 0 && '、'}<a href={l.url} rel="noopener noreferrer">{l.label}</a></>)}</p>
     </section>
 
@@ -87,6 +91,7 @@ const datasetJsonLd = {
 
     {registryRecord && <RegistryPanel company={registryRecord} />}
 
+    {logo && <p class="meta">品牌標誌取自{logo.method === 'Open Filament Database' ? ' Open Filament Database' : '官方網站'}（{fmtDate(new Date(logo.accessed))}），商標權屬原公司，只用於辨識，不代表合作或背書。</p>}
     <p class="correction-link"><a href={correctionUrl} rel="noopener noreferrer">回報錯誤</a></p>
   </div>
 </Base>

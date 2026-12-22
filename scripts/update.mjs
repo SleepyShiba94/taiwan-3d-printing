@@ -19,6 +19,7 @@ export const VIEWS = {
   stores: { label: '實體店', list: (d) => d.stores, key: (s) => s.id, name: (s) => `${s.city} ${s.name}${s.branch ? ` ${s.branch}` : ''}` },
   'store-reviews': { label: '買家評價', list: (d) => d.reviews, key: (r) => r.id, name: (r) => `${r.brand_id} ${r.product}（${r.rating} 星）` },
   'filament-db': { label: '線材品牌與產品線', list: (d) => [...d.brands.map((b) => ({ k: b.id, n: b.name })), ...Object.entries(d.lines).flatMap(([b, l]) => l.map((x) => ({ k: `${b}/${x.material}/${x.name}`, n: `${b} ${x.name}` })))], key: (x) => x.k, name: (x) => x.n },
+  logos: { label: '官方標誌', list: (d) => Object.entries(d.ids), key: ([id]) => id, name: ([id, h]) => `${id}（${h}）` },
   prices: { label: '價格來源', list: (d) => (Array.isArray(d) ? d : d.items ?? d.prices ?? []), key: (p) => p.source_id ?? p.id ?? p.url, name: (p) => (p.product ? `${p.product}（${p.seller}）` : p.name ?? p.title ?? p.id) },
 };
 export function diff(view, before, after) {
@@ -31,6 +32,12 @@ async function osm() { // Geofabrik publishes a free daily extract; the public O
   if (age > 5 * 864e5) { const res = await fetchWithRetry('https://download.geofabrik.de/asia/taiwan-latest.osm.pbf', { timeoutMs: 15 * 60e3 }); await pipeline(res.body, createWriteStream(`${pbf}.part`)); if ((await stat(`${pbf}.part`)).size < 50e6) throw new Error('map file too small'); await rename(`${pbf}.part`, pbf); }
   execFileSync(process.env.PYTHON ?? 'python', ['scripts/stores/osm_extract.py', pbf, '.cache/osm.json'], { stdio: 'inherit', timeout: 20 * 60e3, env: { ...process.env, PYTHONIOENCODING: 'utf-8' } });
 }
+const python = (...args) => execFileSync(process.env.PYTHON ?? 'python', args, { stdio: 'inherit', timeout: 40 * 60e3, env: { ...process.env, PYTHONIOENCODING: 'utf-8', PYTHONUTF8: '1' } });
+/** New logos are shown at once but listed as pictures in the report, so that a person can spot a wrong one in a minute. */
+async function logoReport() {
+  const l = JSON.parse(await read('logos')); const day = new Date().toISOString().slice(0, 10); const fresh = Object.entries(l.ids).filter(([, h]) => Math.abs(new Date(day) - new Date(l.items[h].accessed)) <= 864e5);
+  if (fresh.length) sections.push(`## 這次新增或更新的標誌（${fresh.length}）\n\n看到不對的，把網站加進 \`src/data/logo-sites.yaml\` 的 \`none\`。\n\n${fresh.slice(0, 120).map(([id, h]) => `- ${id}：[${h.replace(/^image:/, '')}](${l.items[h].page})，圖檔 \`public/logos/${l.items[h].file}\``).join('\n')}\n`);
+}
 const quotes = (f) => () => { const r = spawnSync(process.execPath, ['scripts/verify-quotes.mjs', `src/data/${f}.yaml`], { encoding: 'utf8', timeout: 40 * 60e3 }); if (r.error) throw r.error; sections.push(`## 引文複查：${f}\n\n${r.stdout.split('\n').filter((l) => /^FAIL|checked/.test(l)).map((l) => `- ${l}`).join('\n')}\n`); };
 const sections = [];
 const STEPS = {
@@ -41,7 +48,10 @@ const STEPS = {
   reviews: { label: '商店買家評價', when: 'weekly', files: ['store-reviews'], run: (m) => { node('scripts/fetch-store-reviews.mjs', '--minutes', m ? '60' : '20', '--gap', '1500'); node('scripts/build-reviews.mjs'); } },
   brands: { label: '線材品牌與產品線', when: 'monthly', files: ['filament-db'], run: () => node('scripts/fetch-filament-db.mjs') },
   map: { label: '地圖店家', when: 'monthly', files: [], run: osm },
+  places: { label: '開放地圖店家（Overture）', when: 'monthly', files: [], run: () => python('scripts/stores/open_places.py', 'overture') },
+  register: { label: '營業登記店家（財政部）', when: 'monthly', files: [], run: () => python('scripts/stores/open_places.py', 'registry') },
   stores: { label: '實體店', when: 'weekly', files: ['stores'], run: () => node('scripts/build-stores.mjs') },
+  logos: { label: '官方標誌', when: 'monthly', files: ['logos'], run: async () => { python('scripts/fetch_logos.py'); node('scripts/build-stores.mjs', '--no-fetch'); await logoReport(); } }, // the second build drops websites found dead or taken over
   guides: { label: '新的疑難排解說明頁', when: 'monthly', files: ['known-pages'], run: async () => { node('scripts/discover.mjs', '--out', '.cache/candidates.md'); sections.push(await readFile('.cache/candidates.md', 'utf8')); } },
   quotes1: { label: '疑難排解來源複查', when: 'monthly', files: [], run: quotes('troubleshooting') },
   quotes2: { label: '替代方案來源複查', when: 'monthly', files: [], run: quotes('substitutes') },

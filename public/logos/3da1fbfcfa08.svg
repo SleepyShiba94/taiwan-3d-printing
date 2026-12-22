@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="24 24 552 552" role="img" aria-label="中興化工 標誌">
+  <defs>
+    <linearGradient id="zx-pill" gradientUnits="userSpaceOnUse" x1="52" y1="0" x2="557" y2="0">
+      <stop offset="0" stop-color="#2BB3CB"/>
+      <stop offset="1" stop-color="#2386A6"/>
+    </linearGradient>
+    <clipPath id="zx-clip"><circle cx="300" cy="300" r="272"/></clipPath>
+  </defs>
+  <circle cx="300" cy="300" r="272" fill="#1F4A5C" stroke="#2FA3BC" stroke-width="7"/>
+  <g clip-path="url(#zx-clip)">
+    <rect x="184" y="86" width="233" height="430" fill="#6CB9D2"/>
+    <g fill="none" stroke="url(#zx-pill)" stroke-width="104" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M269 194 L367 287 L503 287"/>
+      <path d="M105 320 L224 320 L344 412"/>
+    </g>
+  </g>
+</svg>

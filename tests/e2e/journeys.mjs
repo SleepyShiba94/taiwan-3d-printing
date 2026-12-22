@@ -56,14 +56,17 @@ async function visitor() {
     await p.goto(`${base}/reviews/`); await loaded(); const before = await cards.count(); await p.click('[data-filter-more]'); check(await cards.count() > before, 'reviews: show more');
   });
   await step('visitor: shops nearby', async () => {
-    await p.goto(`${base}/stores/`); await p.waitForFunction(() => /共 1,\d{3} 間/.test(document.querySelector('[data-filter-count]')?.textContent ?? ''));
+    await p.goto(`${base}/stores/`); await p.waitForFunction(() => /共 \d{1,2},\d{3} 間/.test(document.querySelector('[data-filter-count]')?.textContent ?? ''));
     check(!await p.locator('[data-filter-select=district]').isVisible(), 'shops: district is hidden until a county is chosen');
     const label = await p.locator('[data-filter-select=type] option').evaluateAll((o) => o.find((x) => x.textContent.includes('螺絲')).textContent); await p.selectOption('[data-filter-select=type]', { label });
     await p.selectOption('[data-filter-select=city]', '臺中市'); await p.waitForTimeout(200); const d = p.locator('[data-filter-select=district]'); check(await d.isVisible(), 'shops: district appears');
     await d.selectOption('西屯區'); await p.waitForTimeout(200); const cards = p.locator('.store:visible'); const n = await cards.count(); const texts = await cards.allTextContents();
     check(n > 0 && texts.every((t) => t.includes('臺中市') && t.includes('西屯區')), `shops: screws in 臺中市西屯區 gives ${n} shops`);
-    const maps = await p.locator('.store:visible .store-actions .button').evaluateAll((a) => a.map((x) => x.href)); check(maps.length === n && maps.every((h) => h.startsWith('https://www.google.com/maps/search/?api=1&query=')), 'shops: every card opens Google Maps');
+    const maps = await p.locator('.store:visible .store-actions .button:not(.secondary)').evaluateAll((a) => a.map((x) => x.href)); check(maps.length === n && maps.every((h) => h.startsWith('https://www.google.com/maps/search/?api=1&query=')), 'shops: every card opens Google Maps');
     await p.goto(`${base}/stores/taipei/`); check(await p.locator('.store:visible').count() > 10, 'shops: county page lists shops without scripts loading data');
+    await p.goto(`${base}/stores/?city=${encodeURIComponent('臺北市')}`); await p.waitForSelector('.store [data-save-shop]'); await p.locator('.store:visible [data-save-shop]').first().click(); await p.reload(); await p.selectOption('[data-filter-select=has]', 'saved'); await p.waitForTimeout(300); check(await p.locator('.store:visible').count() === 1, 'shops: favourite kept on the device and filterable');
+    const title = (await p.locator('.store:visible h3').textContent()).trim(); await p.locator('.store:visible h3 a').click(); await p.waitForSelector('#share-shop'); check((await p.textContent('h1')).includes(title.slice(0, 3)), 'shops: detail page opens');
+    await p.goto(`${base}/search/?q=${encodeURIComponent('振宇五金')}`); await p.waitForSelector('#shop-names .store'); check(true, 'search: finds shops by name');
   });
   await step('visitor: help by group', async () => {
     await p.goto(`${base}/troubleshooting/`); await p.click('button[data-filter-button=clog]'); const all = p.locator('.symptom:visible'); check(await all.count() > 4, 'troubleshooting: group button narrows the list');
@@ -85,7 +88,7 @@ async function creator() {
     await a.goto(base); check(await login(a, `maker-${run}@example.test`), 'creator signs in');
     await a.goto(`${base}/models/upload/`); await a.waitForSelector('#files', { state: 'attached' });
     await a.setInputFiles('#files', [stl]); await a.waitForSelector('#preview canvas'); check(true, 'upload: 3D preview appears before sending');
-    await a.click('#publish'); check(await a.inputValue('#upload-form [name=title]') === '方塊' && /說明/.test(await a.textContent('#message')), 'upload: name suggested from the file, missing description explained', await a.textContent('#message'));
+    await a.click('#publish'); check(await a.inputValue('#upload-form [name=title]') === '方塊' && /勾選/.test(await a.textContent('#message')), 'upload: name filled in from the file, only the rights confirmation is asked for', await a.textContent('#message'));
     await a.fill('#upload-form [name=title]', name); await a.fill('#upload-form [name=description]', '自動測試用的 20 mm 方塊。'); await a.locator('[name=category]').first().check({ force: true });
     await a.check('[name=rightsConfirmed]'); await a.click('#publish'); await a.waitForURL(/account\/\?saved=pending/, { timeout: 20000 });
     await a.waitForSelector('text=已送出審核'); check(true, 'upload: confirms what happens next'); await a.click(`.model-card h3 a:has-text("${name}")`); await a.waitForURL(/models\/[0-9a-f-]{36}/);
@@ -119,12 +122,15 @@ async function creator() {
     await login(v, `fan-${run}@example.test`); await v.reload(); await v.click('.actions button:has-text("收藏")'); await v.waitForSelector('button:has-text("已收藏")');
     await v.click('button:has-text("我要留言"), [name=body]'); await v.fill('.model-page [name=body]', '<b>好用</b>，謝謝'); await v.click('button:has-text("送出留言")'); await v.waitForSelector('.comment-list li');
     check((await v.textContent('.comment-list')).includes('<b>好用</b>'), 'comment: posted, HTML shown as plain text');
-    await v.click('button:has-text("我也印了")'); await v.fill('form.card [name=body]', '0.2 mm 一次成功'); await v.click('button:has-text("送出列印成果")'); await v.waitForSelector('text=審核後公開'); check(true, 'print result: sent for review');
+    await v.click('button:has-text("我也印了")'); await v.fill('form.card [name=body]', '0.2 mm 一次成功'); await v.click('button:has-text("送出列印成果")'); await v.waitForSelector('text=已公開，謝謝分享'); check(true, 'print result: words are public at once');
     await v.goto(`${base}/account/`); await v.waitForSelector(`.model-card:has-text("${name}")`); check(true, 'account: favourite is listed');
   });
   await step('member: filament review', async () => {
-    await v.goto(`${base}/filaments/sunlu/`); await v.click('#member-reviews button'); await v.fill('[name=product]', 'PLA+ 白'); await v.check('#member-reviews [name=score][value="4"]'); await v.fill('#member-reviews [name=pros]', '好印而且表面漂亮，不太牽絲');
-    await v.click('#member-reviews button:has-text("送出評價")'); await v.waitForSelector('#member-reviews .state-pending'); check(true, 'filament review: member can write one, pending until checked');
+    await v.goto(`${base}/filaments/sunlu/`); await v.click('#member-reviews .review-writer button'); await v.click('#member-reviews .star-input label[title="4 顆星"]'); await v.click('#member-reviews button:has-text("送出評價")'); await v.waitForSelector('text=已公開，謝謝你的評價'); check(true, 'filament review: stars alone are published');
+    const mine = v.locator('#member-reviews .card.review', { has: v.locator('button:has-text("修改")') }).first(); await mine.locator('button:has-text("修改")').click(); await v.fill('#member-reviews form [name=body]', '好印'); await v.click('button:has-text("儲存修改")'); await v.waitForSelector('#member-reviews .review-text:has-text("好印")'); check(true, 'filament review: own review edited');
+    const g = await person(390); await g.goto(`${base}/filaments/sunlu/`); await g.waitForSelector('.rating-big'); await g.locator('.rating-bars button').nth(1).click(); await g.waitForSelector('.filter-chip:has-text("4 星 ×")'); check(await g.locator('#member-reviews .card.review').count() > 0, 'filament review: filter by stars');
+    await g.click('#member-reviews .helpful'); check(await g.locator('#member-reviews .login-panel').count(), 'helpful: explains that sign-in is needed');
+    await v.reload(); const again = v.locator('#member-reviews .card.review', { has: v.locator('button:has-text("刪除")') }).first(); await again.locator('button:has-text("刪除")').click(); await again.locator('button:has-text("確定刪除")').click(); await v.waitForSelector('text=已刪除你的評價'); check(true, 'filament review: own review deleted');
   });
   await step('creator: edit and delete', async () => {
     await a.goto(`${base}/models/upload/?edit=${id}`); await a.waitForFunction((n) => document.querySelector('#upload-form [name=title]').value === n, name); await a.fill('#upload-form [name=title]', `${name} 改版`); if (extra) await a.setInputFiles('#files', [extra]);

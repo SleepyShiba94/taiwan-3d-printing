@@ -61,7 +61,7 @@ blank pages after a broken upstream run.
 
 | # | Item | Owner | Status |
 |---|---|---|---|
-| 3.1 | Filament reviews: store reviews via `fetch-store-reviews.mjs` + `build-reviews.mjs` (fixed rules, no AI). Every store review of three stars or fewer that is shown was read by a person; 436 summaries are hand-written in `review-notes.yaml` | 101 → 3,787 (101 editorial + 3,686 store reviews, of which 1,347 very short ones are only counted) |
+| 3.1 | Homepage rebuilt around tasks (8 entry cards with live counts), recent updates, compact Taiwan-brand list; beginner links | Claude | ✅ |
 | 3.2 | Mobile tables: compact two-column cards for prices / parts / price history (~40% shorter); labels no longer overlap or orphan "／個"; CJK headings stop leaving one-character lines | Claude | ✅ |
 | 3.3 | Evidence badge without sources is a plain badge (no empty "＋" panel); printers page collapses all-unknown service/warranty, adds brand jump nav | Claude | ✅ |
 | 3.4 | Guides: 台灣濕度下的線材保存與乾燥 (CWA 1991–2020 humidity table, Bambu Lab + Prusa drying/storage pages) and 新手入門 (try → learn → buy → filament → storage path through existing data); pinned first | Claude | ✅ |
@@ -125,6 +125,23 @@ Figures reported for V2.1 were too high: 912 channels counted 17 businesses twic
 | 4.11 | Good only after tuning ("once I figured out…") waits for a person | found in a random sample of 40 (1 of 40) |
 
 Full monthly run 2026-12-22 23:36 → 00:49, map data fetched fresh: 12 of 12 steps done, 50 new reviews, none of the 77 removed shops came back (1,258 shops before and after). `polymaker-us` answered HTTP 429; its 2,686 stored reviews were kept.
+
+## V2.3 (2026-12-23) — owner's acceptance feedback: easy reviews, logos, many more shops
+
+Local branch only: not pushed, not deployed.
+
+| # | Item | Before → after |
+|---|---|---|
+| 5.1 | Why shops felt few: 83% of them came from OpenStreetMap volunteers (mostly central Taiwan), few specialist trades, small shops without a website were missing. New free sources: Overture Maps places and the tax register of open businesses (`scripts/stores/open_places.py`, rules in `scripts/lib/open-places.mjs`) | shops with map or shop-front data 1,258 → 4,793; plus 6,784 registrations shown apart, ranked last and marked 「只有營業登記，不一定有店面」 |
+| 5.2 | Shop detail page, favourites on the device, 離我最近, shop names in the site search, split totals | |
+| 5.3 | Map links opened in Chrome (20 random): map data 10 of 10 at the right spot; registrations 4 of 10 show the same shop, 2 of 10 another shop, 4 of 10 nothing. So registrations are never added to the headline number | |
+| 5.4 | Member reviews (migration 0004, `worker/reviews.ts`): stars alone are enough, published at once, edit, delete, 有幫助, report (3 reports hide it), filters with real counts that combine. Links and contact details wait for the administrator | |
+| 5.5 | Less to fill in: upload needs only a file and the rights confirmation; comments from 1 character; print results without a photo are public at once | |
+| 5.6 | Official logos (`scripts/fetch_logos.py`, `src/data/logo-sites.yaml`, `public/logos`), initials otherwise; source and date in `logos.json` | 430 files, 2.2 MB, not in R2 |
+| 5.7 | Unread reviews: a narrow rule for "but" that adds praise freed about 20 (every one read against the original); 230 short ones read by hand | unread 853 → 603; cards 1,799 → 2,033 |
+| 5.8 | Updater: monthly steps places, register, logos; run for real on 2026-12-23 with raw files cached the same day | 4 of 4 steps done |
+
+Open: shops with both address and phone are still a minority; 603 reviews wait for a person; substitutes 90.
 
 ## Log
 - 2026-12-02 — Codex configured model `gpt-6.2-astra` unavailable on account; using `gpt-5.6-sol`.

@@ -3,16 +3,17 @@ import type { CollectionEntry } from 'astro:content';
 import { fmtDate } from '../lib/dates';
 import { reviewAspects, reviewAuthorTypes, reviewSentiments, reviewSourceTypes } from '../lib/labels';
 import { href } from '../lib/url';
+import Logo from './Logo.astro';
 interface Props { review: CollectionEntry<'reviews'>['data']; brandName?: string }
 const { review: r, brandName } = Astro.props;
 const type = reviewSourceTypes[r.source_type];
 const disclosure = ['vendor', 'sponsored'].includes(r.author_type) ? reviewAuthorTypes[r.author_type].note : '';
 ---
 <article class="card review" data-filter-card data-brand={r.brand_id} data-material={r.material ?? ''} data-sentiment={r.sentiment} data-type={r.source_type} data-aspect={r.aspects.join(',')}>
-  <p class="review-top"><span class={`mood mood-${r.sentiment}`}>{reviewSentiments[r.sentiment]}</span>{brandName && <a href={href(`/filaments/${r.brand_id}/`)}>{brandName}</a>}<strong>{r.product ?? '未指明產品'}</strong></p>
+  <p class="review-top">{r.rating && <span class="stars" role="img" aria-label={`買家給 ${r.rating} 顆星`}>{'★'.repeat(Math.round(r.rating))}<i>{'★'.repeat(5 - Math.round(r.rating))}</i></span>}<span class={`mood mood-${r.sentiment}`}>{reviewSentiments[r.sentiment]}</span>{brandName && <span class="with-logo"><Logo of={`brand:${r.brand_id}`} name={brandName} size="logo-s" /><a href={href(`/filaments/${r.brand_id}/`)}>{brandName}</a></span>}<strong>{r.product ?? '未指明產品'}</strong></p>
   <p class="review-text">{r.summary}</p>
   {r.conditions && <p class="meta">條件：{r.conditions}</p>}
   <p class="review-tags">{r.aspects.map((a) => <span class="tag">{reviewAspects[a]}</span>)}</p>
-  <p class="meta review-source">來源：{r.source_label}{r.posted && `・${fmtDate(r.posted)}`}<span class="tag" title={type.note}>{type.label}</span>{r.auto && <span class="tag" title="由固定規則從買家評論整理重點，未經人工改寫">自動整理</span>}{r.rating && <span class="meta">買家給 {r.rating} 星</span>}</p>
+  <p class="meta review-source">來源：{r.source_label}{r.posted && `・${fmtDate(r.posted)}`}<span class="tag" title={type.note}>{type.label}</span>{r.auto && <span class="tag" title="由固定規則從買家評論整理重點，未經人工改寫">自動整理</span>}</p>
   {disclosure && <p class="meta">{disclosure}</p>}
 </article>

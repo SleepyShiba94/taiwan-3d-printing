@@ -74,6 +74,7 @@ export const storeTypes = {
   hardware: { label: '五金行', usual: '螺絲、膠水、砂紙、手工具、潤滑油' },
   homecenter: { label: '居家修繕賣場', usual: '板材、工具、收納箱、油漆、五金' },
   electronics: { label: '電子材料行', usual: '風扇、LED、電線、開關、小螺絲、磁鐵' },
+  electrical: { label: '水電電料行', usual: '電線、開關、插座、LED 燈、束帶、絕緣膠帶' },
   computer: { label: '電腦賣場', usual: '風扇、記憶卡、散熱膏，部分有賣印表機' },
   magnets: { label: '磁鐵行', usual: '強力磁鐵、軟磁' },
   motion: { label: '軸承傳動', usual: '軸承、皮帶、油封、滑軌' },

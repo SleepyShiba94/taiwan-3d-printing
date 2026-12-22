@@ -725,3 +725,233 @@ polymaker-us-485060cd9ae947: {"summary": "耐用、品質好；但有時出料�
 polymaker-us-d2b544e465f948: {"summary": "成品品質和強度很好，只是有點貴。", "aspects": ["strength", "print-quality", "value"], "sentiment": "mixed"}
 polymaker-us-9cc4b943728240: {"summary": "好印又堅固，但只有 750 克，價格偏高。", "aspects": ["strength", "print-quality", "value"], "sentiment": "mixed"}
 filaments-ca-b3377f334e4f4f: {"summary": "便宜又好印；但紙捲放進多色換料機不太理想。", "aspects": ["print-quality", "value", "spool"], "conditions": "Creality K2 Plus・噴頭 270°C・熱床 70°C", "sentiment": "positive"}
+filaments-ca-a63053e0fb8741: {"summary": "顏色鮮豔，容易列印。", "aspects": ["color", "print-quality"], "sentiment": "positive"}
+filaments-ca-21d1be91d59549: {"summary": "表現普通但夠用，顏色飽滿均勻。", "aspects": ["color"], "sentiment": "positive"}
+filamentive-204628: {"summary": "好印，牽絲很少。", "aspects": ["print-quality", "stringing"], "sentiment": "positive"}
+3djake-148284: {"summary": "列印沒有問題，材質偏軟。", "aspects": ["print-quality", "strength"], "sentiment": "positive"}
+polymaker-us-d206d25ac1cf46: {"summary": "以 PETG 來說顏色好看。", "aspects": ["color"], "sentiment": "positive"}
+filaments-ca-9a8a42606d4046: {"summary": "列印順利，沒有問題。", "aspects": ["print-quality"], "sentiment": "positive"}
+filaments-ca-caffb5a2b05c47: {"summary": "列印沒有問題，外觀好看。", "aspects": ["print-quality"], "sentiment": "positive"}
+elegoo-us-bdcb9865dea343: {"summary": "列印效果好，沒有問題，也沒有打結。", "aspects": ["print-quality", "spool"], "sentiment": "positive"}
+filaments-ca-3464db2884fe41: {"summary": "品質好，不會卡料。", "aspects": ["clogging"], "sentiment": "positive"}
+polymaker-us-38472d513dbb40: {"summary": "顏色和預期有落差，但還能接受。", "aspects": ["color"], "sentiment": "mixed"}
+elegoo-us-6d0982a1533046: {"summary": "品質穩定，夠用。", "aspects": ["consistency"], "sentiment": "positive"}
+3djake-1545: {"summary": "列印品質好。", "aspects": ["print-quality"], "sentiment": "positive"}
+cubictech-599210398: {"summary": "喜歡這個價格，但不喜歡紙線盤。", "aspects": ["value", "spool"], "sentiment": "mixed"}
+elegoo-us-2eecc6965dda4c: {"summary": "價格不錯，到貨時包裝密封完整。", "aspects": ["value", "support"], "sentiment": "positive"}
+filaments-ca-1593e7db0e8449: null
+filaments-ca-11c16b87264744: {"summary": "列印效果好，價格合理，沒有問題。", "aspects": ["print-quality", "value"], "sentiment": "positive"}
+filaments-ca-56fe036f8e7c42: {"summary": "藍色這款沒有氣味，列印效果好。", "aspects": ["smell", "print-quality"], "sentiment": "positive"}
+3dfuel-795889346: {"summary": "產品好，包裝簡單但牢靠。", "aspects": ["support"], "sentiment": "positive"}
+numakers-650c76b3aae445: {"summary": "好印，但顏色可以再鮮明一點。", "aspects": ["print-quality", "color"], "sentiment": "mixed"}
+3djake-181648: {"summary": "線材好，但紙線盤不能放進 AMS 用。", "aspects": ["spool"], "conditions": "用 AMS", "sentiment": "mixed"}
+filamentive-231681: {"summary": "外觀好看，牽絲少，附著良好。", "aspects": ["print-quality", "stringing", "adhesion"], "sentiment": "positive"}
+3djake-148254: {"summary": "印出來顏色很好看，但翹曲嚴重。", "aspects": ["color", "adhesion"], "sentiment": "mixed"}
+elegoo-us-019b0615494f44: null
+filamentive-291965: {"summary": "表面質感與紋理很好。", "aspects": ["print-quality"], "sentiment": "positive"}
+polymaker-us-d8d11f838df047: {"summary": "好印，但價格偏高。", "aspects": ["print-quality", "value"], "sentiment": "mixed"}
+polymaker-us-4f9333a6012a4a: {"summary": "列印效果好，從不卡料。", "aspects": ["print-quality", "clogging"], "sentiment": "positive"}
+filaments-ca-ec8fa56bb3a84f: {"summary": "不會斷裂，細節準確。", "aspects": ["strength", "print-quality"], "sentiment": "positive"}
+polymaker-us-db4bdbf85df546: {"summary": "好印，牽絲很少，沒有問題。", "aspects": ["print-quality", "stringing"], "sentiment": "positive"}
+3dfuel-219850540: {"summary": "好印，有一點翹曲，但不嚴重。", "aspects": ["print-quality", "adhesion"], "sentiment": "mixed"}
+3djake-57897: {"summary": "和其他品牌相比很難印。", "aspects": ["print-quality"], "sentiment": "negative"}
+elegoo-us-a7584eb58a2044: {"summary": "紋理和顏色很漂亮，但絲綢款比較脆。", "aspects": ["color", "strength"], "sentiment": "mixed"}
+filaments-ca-0f3545937f6848: {"summary": "使用上沒有問題，價格很好。", "aspects": ["print-quality", "value"], "sentiment": "positive"}
+3djake-47080: {"summary": "顏色漂亮，好印。", "aspects": ["color", "print-quality"], "sentiment": "positive"}
+elegoo-us-4a89ba190db24c: {"summary": "列印、出料與繞線都沒有問題。", "aspects": ["print-quality", "clogging", "spool"], "sentiment": "positive"}
+3dfuel-703963565: {"summary": "很好印，但不完全滿意這個顏色。", "aspects": ["print-quality", "color"], "sentiment": "mixed"}
+polymaker-us-2093aaffa98249: {"summary": "列印效果好，品質穩定。", "aspects": ["print-quality", "consistency"], "sentiment": "positive"}
+3dfuel-370444197: {"summary": "產品一直很好，希望原本的 FDE 色能回來。", "aspects": ["consistency", "availability"], "sentiment": "positive"}
+american-filament-3c400fc0f87246: {"summary": "強度好、容易列印，牽絲非常少。", "aspects": ["strength", "print-quality", "stringing"], "sentiment": "positive"}
+elegoo-us-985a533fa5fb48: {"summary": "到貨快；目前只用了紅色，印起來平順。", "aspects": ["print-quality", "support"], "sentiment": "positive"}
+elegoo-us-09eeea16971342: {"summary": "一箱 10 捲裡有 1 捲嚴重打結。", "aspects": ["spool"], "sentiment": "mixed"}
+american-filament-a967a50c717e47: null
+filaments-ca-f7c12fde6de341: {"summary": "好印；綠色偏軍綠，但好看。", "aspects": ["print-quality", "color"], "sentiment": "positive"}
+elegoo-us-6e57800671d845: {"summary": "好用，但有點貴。", "aspects": ["print-quality", "value"], "sentiment": "mixed"}
+3djake-47076: {"summary": "顏色漂亮，列印效果好。", "aspects": ["color", "print-quality"], "sentiment": "positive"}
+elegoo-us-aa66cea4173049: {"summary": "需要一點時間摸索，之後效果很好。", "aspects": ["print-quality"], "sentiment": "mixed"}
+filaments-ca-de715bb23d354a: {"summary": "好印，帶有漂亮光澤，不會斷裂，也沒有爆裂聲。", "aspects": ["print-quality", "strength"], "sentiment": "positive"}
+polymaker-us-22018e14ece149: {"summary": "列印效果完美，比一般 PLA 更強一點。", "aspects": ["print-quality", "strength"], "sentiment": "positive"}
+3djake-131740: {"summary": "即使有點潮濕也好印，比 PA6 容易處理得多。", "aspects": ["print-quality", "moisture"], "sentiment": "positive"}
+elegoo-us-659b77d83f8648: {"summary": "列印效果好，但要花點時間調整設定檔。", "aspects": ["print-quality"], "sentiment": "mixed"}
+3dfuel-252881544: {"summary": "好用，但溫度需要調整。", "aspects": ["print-quality"], "sentiment": "mixed"}
+3dfuel-172959406: {"summary": "品質高、包裝好，自己的客人也喜歡。", "aspects": ["print-quality", "support"], "sentiment": "positive"}
+filaments-ca-3fe9b7c57d6d4a: {"summary": "好用；印的時候有意料之外的木頭味。", "aspects": ["print-quality", "smell"], "sentiment": "positive"}
+3dfuel-793266762: {"summary": "這個顏色非常漂亮，也因此常缺貨。", "aspects": ["color", "availability"], "sentiment": "positive"}
+3djake-69559: {"summary": "容易列印，但顏色不好看。", "aspects": ["print-quality", "color"], "sentiment": "mixed"}
+3djake-178717: {"summary": "堵頭兩次，得拆開整個列印頭。", "aspects": ["clogging"], "sentiment": "negative"}
+numakers-45586a9b30ad40: {"summary": "第一次用就很滿意，打算當作常用線材。", "aspects": ["print-quality"], "sentiment": "positive"}
+cubictech-167997371: {"summary": "容易使用，線徑一致，牽絲非常少。", "aspects": ["print-quality", "diameter", "stringing"], "sentiment": "positive"}
+elegoo-us-846379c5695e48: {"summary": "列印效果非常好，買家只用這款 PETG-CF。", "aspects": ["print-quality"], "sentiment": "positive"}
+polymaker-us-79fa047b16264b: {"summary": "很喜歡這個顏色，希望也能出補充裝。", "aspects": ["color", "availability"], "sentiment": "positive"}
+3dfuel-730040888: {"summary": "很好印，牽絲少，非常堅固，可以取代 PETG。", "aspects": ["print-quality", "stringing", "strength"], "sentiment": "positive"}
+3dfuel-174820061: {"summary": "溫度調高 5°C 後，整體品質非常好。", "aspects": ["print-quality"], "sentiment": "positive"}
+cubictech-905087870: {"summary": "品質一直不錯，但買家原本想買的霧面款缺貨。", "aspects": ["consistency", "availability"], "sentiment": "positive"}
+filaments-ca-ddfd4f3162204e: {"summary": "價格低，但列印品質很好。", "aspects": ["value", "print-quality"], "sentiment": "positive"}
+polymaker-us-a38f9506daac46: null
+polymaker-us-44ad342b467f4e: {"summary": "顏色漂亮，比薰衣草紫再深一點。", "aspects": ["color"], "sentiment": "positive"}
+3dfuel-209180952: null
+filaments-ca-09a074bc62154d: {"summary": "品質好，沒有問題；扣分是因為線盤不能回收。", "aspects": ["print-quality", "spool"], "sentiment": "mixed"}
+filaments-ca-8ca5f1c4148446: {"summary": "好印，成品紮實，但需要稍微烘乾。", "aspects": ["print-quality", "moisture"], "conditions": "需要烘乾", "sentiment": "mixed"}
+3dfuel-846595948: {"summary": "設定調好後印起來非常平順。", "aspects": ["print-quality"], "sentiment": "positive"}
+american-filament-69ce969de8d64d: {"summary": "非常好印，有一點牽絲但不嚴重。", "aspects": ["print-quality", "stringing"], "sentiment": "mixed"}
+polymaker-us-afedfa31a18a49: null
+3dfuel-786348765: {"summary": "適合便宜試色，划不划算要看線盤剩多少。", "aspects": ["value"], "sentiment": "mixed"}
+filamentive-215421: {"summary": "這個顏色用得不多，但每次列印品質都很好。", "aspects": ["print-quality", "consistency"], "sentiment": "positive"}
+3djake-9362: {"summary": "容易上手，成品堅韌，層間黏合好，牽絲很少。", "aspects": ["print-quality", "strength", "stringing"], "sentiment": "positive"}
+cubictech-114353438: {"summary": "包裝好、出貨快，到貨乾燥，繞線整齊。", "aspects": ["support", "moisture", "spool"], "sentiment": "positive"}
+filamentive-204629: {"summary": "好印；前 50 公尺是乾的，之後爆裂聲變多，烘乾後恢復正常。", "aspects": ["print-quality", "moisture"], "conditions": "有烘乾", "sentiment": "mixed"}
+american-filament-189dac33e6074b: {"summary": "摸索出 PLA+ 的用法後，列印一直很順利。", "aspects": ["print-quality"], "sentiment": "positive"}
+elegoo-us-27b33228fce04e: {"summary": "線材沒問題，但線盤彎了，建議用大一點的箱子。", "aspects": ["spool", "support"], "sentiment": "mixed"}
+filaments-ca-b8b89cfac33b4b: {"summary": "深紫色非常漂亮，品質一如以往地好。", "aspects": ["color", "consistency"], "sentiment": "positive"}
+3dfuel-787604355: {"summary": "很好印，印了 30 小時沒有失敗，顏色也漂亮。", "aspects": ["print-quality", "color"], "sentiment": "positive"}
+filaments-ca-df578cbaa88042: {"summary": "容易列印，用在需要強度又不能像 PLA 那麼脆的作品，表現良好。", "aspects": ["print-quality", "strength"], "conditions": "Prusa", "sentiment": "positive"}
+polymaker-us-40750b1f32af49: {"summary": "列印效果好，但當時缺貨。", "aspects": ["print-quality", "availability"], "sentiment": "positive"}
+cr3d-8146: {"summary": "很好印，比一般 ABS 還容易，完全不翹曲，非常穩固，外觀也漂亮。", "aspects": ["print-quality", "adhesion", "strength"], "sentiment": "positive"}
+filaments-ca-e32d844661e94c: {"summary": "很好印的 TPU；會有一些牽絲，降低噴頭溫度可大幅改善。", "aspects": ["print-quality", "stringing"], "sentiment": "positive"}
+3dfuel-238717464: {"summary": "印起來很漂亮，希望能再便宜一點。", "aspects": ["print-quality", "value"], "sentiment": "positive"}
+filaments-ca-2190c4be41af40: {"summary": "好印，但有點透光，約 1 mm 的薄壁會看得到光。", "aspects": ["print-quality", "color"], "sentiment": "mixed"}
+elegoo-us-a1be70e9c6a640: {"summary": "還沒試完所有顏色，但很喜歡表面質感與手感。", "aspects": ["print-quality"], "sentiment": "positive"}
+filaments-ca-c9b36208333141: {"summary": "送料順、列印效果好，附著與表面都好，牽絲少，以價格來說很值得。", "aspects": ["print-quality", "adhesion", "stringing", "value"], "sentiment": "positive"}
+3djake-41204: {"summary": "試過的其他霧面線材常出問題，這款直接就能用，表面也漂亮。", "aspects": ["print-quality"], "sentiment": "positive"}
+3djake-158790: {"summary": "買家試過最好的 PETG，翹曲少，霧面質感好。", "aspects": ["print-quality", "adhesion"], "sentiment": "positive"}
+filamentive-250462: {"summary": "容易列印，幾乎不牽絲；列印溫度比其他 PETG 低，強度似乎一樣好。", "aspects": ["print-quality", "stringing", "strength"], "sentiment": "positive"}
+3dfuel-258177859: {"summary": "列印效果好，但花了一些時間找到適合的溫度。", "aspects": ["print-quality"], "sentiment": "mixed"}
+3djake-62444: {"summary": "調好設定（尤其是橋接）後表現非常好，強度高。", "aspects": ["print-quality", "strength"], "sentiment": "positive"}
+3djake-148281: {"summary": "列印還可以，但有強烈的塑膠臭味，得離印表機遠一點。", "aspects": ["print-quality", "smell"], "sentiment": "mixed"}
+american-filament-bf3a9a8925774a: {"summary": "顏色漂亮，很好印；希望改用可重複使用的線盤。", "aspects": ["color", "print-quality", "spool"], "sentiment": "positive"}
+filaments-ca-42e29c97be0345: {"summary": "明亮但不刺眼的黃色，列印效果好。", "aspects": ["color", "print-quality"], "conditions": "Ender 3", "sentiment": "positive"}
+filaments-ca-559db6ed210944: {"summary": "便宜又好印，剛開封時需要稍微烘乾，之後沒有問題；表面略帶光澤。", "aspects": ["value", "print-quality", "moisture"], "conditions": "有烘乾", "sentiment": "positive"}
+3dfuel-252778396: {"summary": "便宜且穩定，適合用來測試列印。", "aspects": ["value", "consistency"], "sentiment": "positive"}
+polymaker-us-625ea5a3e3d24a: {"summary": "用 PLA 的設定就能印好，校正後仍有極細的牽絲。", "aspects": ["print-quality", "stringing"], "sentiment": "positive"}
+polymaker-us-87d1d6282dbf4b: {"summary": "容易列印，成品堅固，繞線非常整齊，不會打結。", "aspects": ["print-quality", "strength", "spool"], "sentiment": "positive"}
+3dfuel-800122567: {"summary": "整體不錯，但在 H2C 上表面有點粗糙，設定檔還需要改進。", "aspects": ["print-quality"], "conditions": "Bambu Lab H2C", "sentiment": "mixed"}
+filaments-ca-864300c1977a4c: {"summary": "以 PLA 來說列印效果很好，價格不錯。", "aspects": ["print-quality", "value"], "sentiment": "positive"}
+3dfuel-879440660: {"summary": "顏色很棒，印起來平順乾淨。", "aspects": ["color", "print-quality"], "sentiment": "positive"}
+polymaker-us-c4ed9899454c47: {"summary": "列印效果好，外觀接近絲綢 PLA，紫色很漂亮。", "aspects": ["print-quality", "color"], "sentiment": "positive"}
+american-filament-b8cae3f797d554: {"summary": "比一般 PETG 好印一點，而且更強、更耐熱。", "aspects": ["print-quality", "strength", "heat"], "sentiment": "positive"}
+cubictech-55520452: null
+3djake-165109: {"summary": "每次印完，露出的線材會變脆斷裂，造成 AMS 2 每次都卡料。", "aspects": ["strength", "clogging"], "conditions": "用 AMS 2", "sentiment": "negative"}
+filaments-ca-4e5a5ed5e5114f: {"summary": "好印，是真正的白色，不偏灰。", "aspects": ["print-quality", "color"], "sentiment": "positive"}
+elegoo-us-c572be055d224c: {"summary": "列印平順漂亮；建議在平台塗膠比較保險。", "aspects": ["print-quality", "adhesion"], "conditions": "Bambu Lab P2S", "sentiment": "positive"}
+numakers-24ae59245f6141: {"summary": "印出來平滑、有光澤，細節豐富。", "aspects": ["print-quality"], "sentiment": "positive"}
+3dfuel-239270759: {"summary": "列印效果很好，但不如其他顏色不透明。", "aspects": ["print-quality", "color"], "sentiment": "mixed"}
+3djake-62967: {"summary": "有點脆，顏色也暗沉；印出來偏灰，只有特定角度才有些微閃光。", "aspects": ["strength", "color"], "sentiment": "negative"}
+filaments-ca-8a298e2b27f14a: {"summary": "205°C 列印效果很漂亮，以低價線材來說超出預期。", "aspects": ["print-quality", "value"], "conditions": "噴頭 205°C", "sentiment": "positive"}
+3djake-26332: {"summary": "霧面質感很好，可媲美買家用過的較貴線材。", "aspects": ["print-quality", "value"], "sentiment": "positive"}
+cubictech-599681958: {"summary": "買家的常用線材，問題比 Snapmaker 原廠線材少。", "aspects": ["print-quality"], "conditions": "Snapmaker 2.0", "sentiment": "positive"}
+filaments-ca-2dec04d1553445: {"summary": "灰色和黑色列印效果好，但希望有更多顏色可選。", "aspects": ["print-quality", "availability"], "sentiment": "positive"}
+polymaker-us-840070e0806a46: {"summary": "好印；雖然是紙線盤，但很堅固，沒有出過問題。", "aspects": ["print-quality", "spool"], "sentiment": "positive"}
+polymaker-us-6f3b735e64b740: null
+american-filament-bc85adba51b446: {"summary": "純正的白色，不偏黃也不偏藍，使用順利。", "aspects": ["color", "print-quality"], "sentiment": "positive"}
+polymaker-us-385411c0433344: {"summary": "列印效果完美，外觀好看，和 PLA 相比不翹曲；當時缺貨。", "aspects": ["print-quality", "adhesion", "availability"], "sentiment": "positive"}
+polymaker-us-c3c1c9467da948: {"summary": "帶光澤的槍灰色很好看，列印沒有問題。", "aspects": ["color", "print-quality"], "sentiment": "positive"}
+3dfuel-760579683: {"summary": "在較舊、較慢的印表機上也印得很好。", "aspects": ["print-quality"], "conditions": "Ender 3 V2", "sentiment": "positive"}
+polymaker-us-fdc90033ec9e45: {"summary": "價格合理，設定調好後列印效果好。", "aspects": ["value", "print-quality"], "sentiment": "positive"}
+3djake-26705: {"summary": "顏色漂亮，但比網站照片深一點；列印沒有問題。", "aspects": ["color", "print-quality"], "sentiment": "positive"}
+filaments-ca-592e7d278c684f: {"summary": "需要先試印調整，之後容易列印，比 PLA 堅固得多。", "aspects": ["print-quality", "strength"], "sentiment": "positive"}
+3dfuel-294058909: {"summary": "印起來非常平順，層間黏合好，新手也容易上手。", "aspects": ["print-quality", "strength"], "sentiment": "positive"}
+polymaker-us-e56e55c723eb41: {"summary": "剛開始印，第一盤的效果就很好，顏色也漂亮。", "aspects": ["print-quality", "color"], "sentiment": "positive"}
+3dfuel-621784061: {"summary": "買家的常用線材：翹曲比標準款 PLA 少，有技術資料表，還能退火。", "aspects": ["adhesion", "heat"], "sentiment": "positive"}
+american-filament-c4bd8101981048: {"summary": "好印、容易處理，但還不確定耐用度。", "aspects": ["print-quality"], "sentiment": "positive"}
+polymaker-us-a8b4fefdf4d144: {"summary": "容易上手，高速列印也沒問題，外觀好看又堅固。", "aspects": ["print-quality", "strength"], "sentiment": "positive"}
+polymaker-us-c2fa5660b27841: {"summary": "買家用過最好的絲綢線材，比其他絲綢款更強、更不脆。", "aspects": ["strength"], "sentiment": "positive"}
+polymaker-us-19c50531a3ec42: {"summary": "這捲使用正常；先前買的鉻色款印幾個小時就會堵頭。", "aspects": ["clogging", "consistency"], "sentiment": "mixed"}
+3dfuel-217574780: {"summary": "容易列印，品質高，氣味低，客服也好。", "aspects": ["print-quality", "smell", "support"], "sentiment": "positive"}
+3dfuel-355173498: {"summary": "很好印，一捲很快就用完，打算再買 2 捲。", "aspects": ["print-quality"], "sentiment": "positive"}
+3dfuel-797052364: {"summary": "這捲印得很好，但之前買過一捲品質不佳。", "aspects": ["print-quality", "consistency"], "sentiment": "mixed"}
+3dfuel-420887248: {"summary": "能承受佛羅里達的高溫，其他 PLA 在同樣用途多半會變形。", "aspects": ["heat"], "sentiment": "positive"}
+3djake-32063: {"summary": "很好印，但不是純黑，比較像很深的灰色。", "aspects": ["print-quality", "color"], "sentiment": "mixed"}
+3djake-66870: {"summary": "和一般 PLA 一樣好印，但印出來的顏色和線盤上明顯不同，帶奇怪的乳白感。", "aspects": ["print-quality", "color"], "sentiment": "mixed"}
+3dfuel-412751788: {"summary": "經濟實惠；外觀略遜於 Pro 版，但一樣好印。", "aspects": ["value", "print-quality"], "sentiment": "positive"}
+filaments-ca-517d2ae78a2b4e: {"summary": "很好印，是純正的白色，繞線整齊，不易打結。", "aspects": ["print-quality", "color", "spool"], "sentiment": "positive"}
+polymaker-us-81c043a52c564b: {"summary": "可以用稍快的速度列印，是買家的常用霧面線材。", "aspects": ["print-quality"], "conditions": "QIDI", "sentiment": "positive"}
+polymaker-us-6c67ab1d208d45: {"summary": "列印品質一直很好，沒有失敗，幾乎不牽絲；價格不算便宜。", "aspects": ["print-quality", "consistency", "stringing", "value"], "sentiment": "positive"}
+3djake-9260: {"summary": "要用比平常高一點的溫度；可能會翹曲，熱床調到 79°C 明顯改善。", "aspects": ["print-quality", "adhesion"], "conditions": "熱床 79°C", "sentiment": "mixed"}
+polymaker-us-60bd764c211c49: {"summary": "排除印表機本身的問題後，和一般 PLA 一樣好印。", "aspects": ["print-quality"], "sentiment": "positive"}
+filaments-ca-b8fa09a11c9645: {"summary": "深霧黑、略帶光澤，230°C 很好印；線盤可以回收。", "aspects": ["color", "print-quality", "spool"], "conditions": "噴頭 230°C", "sentiment": "positive"}
+filaments-ca-b2cd4c07ce6740: {"summary": "列印效果好；灰色略偏藍，網站照片看不出來。", "aspects": ["print-quality", "color"], "sentiment": "positive"}
+3djake-156726: {"summary": "列印品質沒有問題；顏色比較接近象牙白，不是純白。", "aspects": ["print-quality", "color"], "conditions": "QIDI Q2", "sentiment": "positive"}
+filamentive-211069: {"summary": "顏色漂亮，比較像海藍色；約 235°C 列印效果好。", "aspects": ["color", "print-quality"], "conditions": "噴頭 235°C", "sentiment": "positive"}
+polymaker-us-ddb1f0a860fd43: {"summary": "輕但不脆弱，適合比例模型的配件。", "aspects": ["strength"], "sentiment": "positive"}
+polymaker-us-f169ed000c5442: {"summary": "列印品質好、成品堅固，包裝完整。", "aspects": ["print-quality", "strength", "support"], "sentiment": "positive"}
+numakers-7255348ba5c854: {"summary": "紋理能遮住層紋，很好看；但價格偏高。", "aspects": ["print-quality", "value"], "sentiment": "mixed"}
+3dfuel-217378877: {"summary": "印起來和一般 PLA 一樣平滑，表面好看，在玻璃熱床上也很好印。", "aspects": ["print-quality"], "conditions": "玻璃熱床", "sentiment": "positive"}
+filaments-ca-96b6c72abefc4d: {"summary": "帶一點光澤的炭灰色，不是買家期待的深霧面。", "aspects": ["color"], "sentiment": "mixed"}
+elegoo-us-6b45af82c3be4d: {"summary": "好用，印了印表機的加高座與排煙接頭。", "aspects": ["print-quality"], "conditions": "Elegoo Centauri Carbon", "sentiment": "positive"}
+filaments-ca-b04113f89f0040: {"summary": "喜歡這個藍色，但紙線盤在運送中受損，無法從烘乾機送料。", "aspects": ["color", "spool"], "sentiment": "mixed"}
+polymaker-us-c5ab8d53829d41: {"summary": "花了一點時間調設定，之後好印而且非常耐用。", "aspects": ["print-quality", "strength"], "sentiment": "positive"}
+3dfuel-294398598: {"summary": "每次都好印，上色容易；其他線材分層時，買家會改用這款。", "aspects": ["print-quality", "strength"], "sentiment": "positive"}
+numakers-e55a0c75f07142: {"summary": "印起來平順，每次都完美，出貨也快。", "aspects": ["print-quality", "consistency", "support"], "sentiment": "positive"}
+polymaker-us-77672c2bf9d140: {"summary": "較不容易黏住平台，但好印，古銅色質感很好。", "aspects": ["adhesion", "print-quality", "color"], "sentiment": "mixed"}
+3djake-90087: {"summary": "列印品質好、很堅固；印出來的顏色沒有想像中深。", "aspects": ["print-quality", "strength", "color"], "sentiment": "positive"}
+american-filament-cdde4a0e093c4b: {"summary": "顏色正好符合需要，但之後缺貨。", "aspects": ["color", "availability"], "sentiment": "positive"}
+filamentive-1711: {"summary": "外觀與氣味都像真的木頭，表面完美，沒有堵頭，很好印。", "aspects": ["print-quality", "smell", "clogging"], "sentiment": "positive"}
+3djake-124260: {"summary": "顏色好看；有點貴，但一捲有 1100 g，買家認為值得。", "aspects": ["color", "value"], "sentiment": "positive"}
+polymaker-us-4cfee15b1fab40: {"summary": "好印，藍色很漂亮；需要保持乾燥，最好先烘乾。", "aspects": ["print-quality", "color", "moisture"], "sentiment": "positive"}
+polymaker-us-8c58ea6a639f40: {"summary": "紋理和顏色正適合用來做夾具護墊。", "aspects": ["color"], "sentiment": "positive"}
+polymaker-us-c75dca2f9d6845: {"summary": "不硬但很堅韌；比一般 PETG 好印，但比 PLA 難。", "aspects": ["strength", "print-quality"], "sentiment": "positive"}
+3djake-185910: {"summary": "印得很慢、溫度很高仍會卡料；順利印出來時很漂亮。", "aspects": ["clogging", "color"], "sentiment": "negative"}
+american-filament-3f296f8d719e4a: {"summary": "容易列印，光澤恰到好處，不會反光刺眼。", "aspects": ["print-quality", "color"], "sentiment": "positive"}
+polymaker-us-2501cdb0bc234c: {"summary": "每次都印得很好，買家已從 Bambu 的 ASA-CF 改用這款。", "aspects": ["print-quality", "consistency"], "sentiment": "positive"}
+polymaker-us-d5e3c7346c2945: {"summary": "調整幾項設定後，表面漂亮，沒有問題。", "aspects": ["print-quality"], "sentiment": "positive"}
+polymaker-us-8f3eeb6f451248: {"summary": "用彈性線材預設就能順利列印，會有一點牽絲，但不影響成品。", "aspects": ["print-quality", "stringing"], "conditions": "Prusa", "sentiment": "positive"}
+filamentive-210786: {"summary": "堅固、表現符合預期；底層牽絲在降低熱床溫度後解決。", "aspects": ["strength", "stringing"], "sentiment": "positive"}
+3dfuel-813401033: {"summary": "比下載的設定檔再放慢一點就好印，強度好。", "aspects": ["print-quality", "strength"], "sentiment": "positive"}
+cubictech-276482988: {"summary": "每次列印都很穩定，是買家打樣的常用線材。", "aspects": ["print-quality", "consistency"], "sentiment": "positive"}
+polymaker-us-f32008fdee0d49: {"summary": "好用，但大量列印前要先烘乾，否則容易堵頭。", "aspects": ["print-quality", "moisture", "clogging"], "conditions": "需要烘乾", "sentiment": "mixed"}
+polymaker-us-27995e3c5f6242: {"summary": "堅固、平台附著好，比買家用過的其他線材更少卡料與斷裂。", "aspects": ["strength", "adhesion", "clogging"], "sentiment": "positive"}
+polymaker-us-f6321a70bb5a45: {"summary": "非常好印，翹曲比用過的其他 ASA 少，顏色很好。", "aspects": ["print-quality", "adhesion", "color"], "sentiment": "positive"}
+3djake-137518: {"summary": "好印，似乎比用過的一些 PLA 不脆，繞線也整齊。", "aspects": ["print-quality", "strength", "spool"], "sentiment": "positive"}
+polymaker-us-d317c80991a042: {"summary": "品質穩定，至今沒有出過問題，出貨快。", "aspects": ["consistency", "support"], "sentiment": "positive"}
+3dfuel-451934839: {"summary": "好用、到貨快，但想要的顏色多半缺貨。", "aspects": ["print-quality", "support", "availability"], "sentiment": "positive"}
+3djake-7282: {"summary": "在 PEI、PEX 平台上容易列印；顏色比較像鋼色，不像銀色。", "aspects": ["print-quality", "color"], "sentiment": "positive"}
+3djake-179338: {"summary": "第一次印 TPU，用預設設定就很順利，小幅懸空也沒問題。", "aspects": ["print-quality"], "sentiment": "positive"}
+cubictech-282593414: {"summary": "只印過幾個小東西，效果很好。", "aspects": ["print-quality"], "sentiment": "positive"}
+polymaker-us-35818a5ab54c4f: {"summary": "有點挑設定但很好用，放在車上測試沒有問題。", "aspects": ["print-quality", "heat"], "sentiment": "positive"}
+3dfuel-520037617: {"summary": "非常堅韌，翹曲比同類材料少，印起來平順。", "aspects": ["strength", "adhesion", "print-quality"], "sentiment": "positive"}
+3djake-72405: {"summary": "比其他高光金色深一點，買家更喜歡；容易列印。", "aspects": ["color", "print-quality"], "sentiment": "positive"}
+filaments-ca-94ea0c7ff38244: {"summary": "強度非常高、平台附著好，價格划算。", "aspects": ["strength", "adhesion", "value"], "sentiment": "positive"}
+polymaker-us-bfbe773db2664c: {"summary": "強度高又帶點彈性，適合做電子零件外殼；軟硬取決於壁數與填充率。", "aspects": ["strength"], "sentiment": "positive"}
+american-filament-62051fea9f1b4d: {"summary": "列印效果完美，但新款線盤在 AMS 裡不能用。", "aspects": ["print-quality", "spool"], "conditions": "用 AMS", "sentiment": "mixed"}
+elegoo-us-b2eb7dac77ac4f: {"summary": "線材好，但寄送包裝不夠牢固，線盤受損；客服處理得很好。", "aspects": ["support", "spool"], "sentiment": "mixed"}
+polymaker-us-91503ff55c124d: {"summary": "有光澤、印起來平順，但雙色差異不明顯，看起來幾乎是單色。", "aspects": ["print-quality", "color"], "sentiment": "mixed"}
+polymaker-us-385130aef4834e: {"summary": "列印效果完美，氣味比 ABS 小，比 PETG 堅固得多，價格差不多。", "aspects": ["print-quality", "smell", "strength", "value"], "sentiment": "positive"}
+3djake-126860: {"summary": "便宜、白色好看，適合居家用品；有一些牽絲。", "aspects": ["value", "color", "stringing"], "conditions": "Ender-3 V3 SE・噴頭 215°C・熱床 60°C", "sentiment": "positive"}
+filaments-ca-46420d9e172540: null
+3djake-23696: {"summary": "酒紅色很漂亮，也容易列印。", "aspects": ["color", "print-quality"], "sentiment": "positive"}
+3djake-143067: {"summary": "買家印過最硬的材料之一，很穩定；但不建議放 AMS。", "aspects": ["strength", "print-quality"], "conditions": "Bambu Lab X1C、P1S", "sentiment": "positive"}
+3djake-131746: {"summary": "一定要烘乾；濕度約 12–15% 以上會失敗，乾燥後列印沒有問題。", "aspects": ["moisture", "print-quality"], "conditions": "Bambu Lab P1S・需要烘乾", "sentiment": "mixed"}
+numakers-e9adb589fe9b51: {"summary": "以價格來說品質好、好用、印得快，也能順利放進 Bambu AMS。", "aspects": ["print-quality", "value", "spool"], "conditions": "用 AMS", "sentiment": "positive"}
+3djake-149352: {"summary": "用起來沒有問題；顏色略帶一點藍。", "aspects": ["print-quality", "color"], "sentiment": "positive"}
+american-filament-c8b0717639c54a: {"summary": "買家的常用線材；在潮濕的佛羅里達，PETG 很快受潮，這款不受影響。", "aspects": ["moisture"], "sentiment": "positive"}
+american-filament-4ef84e710d7d4c: {"summary": "比標準 PLA 硬脆一點，但好處理，透光浮雕的效果非常好。", "aspects": ["strength", "print-quality"], "sentiment": "positive"}
+filaments-ca-5779e1353dbf44: {"summary": "不用改設定就印得很好，金色尤其漂亮。", "aspects": ["print-quality", "color"], "sentiment": "positive"}
+3djake-154123: {"summary": "列印溫度稍低，比 ABS 好印得多；顏色接近 Fillamentum 的 ASA 交通黑。", "aspects": ["print-quality", "color"], "sentiment": "positive"}
+polymaker-us-e1e09dc9c8b140: {"summary": "印起來乾淨、容易打磨；希望 3 kg 裝有黑色以外的顏色。", "aspects": ["print-quality", "availability"], "sentiment": "positive"}
+polymaker-us-8a3a7281df1040: {"summary": "非常好印，附著、翹曲、牽絲都沒有問題。", "aspects": ["print-quality", "adhesion", "stringing"], "sentiment": "positive"}
+3dfuel-223048284: {"summary": "像南瓜的橘色很漂亮，好印；在 Prusa 上溫度要比平常印 PLA 高一點。", "aspects": ["color", "print-quality"], "conditions": "Prusa", "sentiment": "positive"}
+3dfuel-873949884: {"summary": "和原本的產品一樣好，折扣價更划算，拿到的顏色也不錯。", "aspects": ["value", "color"], "sentiment": "positive"}
+3dfuel-206343820: {"summary": "便宜又有品質；回收料的顏色還不錯，尤其適合之後要上色的作品。", "aspects": ["value", "color", "print-quality"], "sentiment": "positive"}
+3dfuel-296212155: {"summary": "從平常的 PLA 設定稍微調整後很好印，建議溫度適用，回抽要微調。", "aspects": ["print-quality"], "sentiment": "positive"}
+polymaker-us-5d3e09c4b32b4a: {"summary": "喜歡這些顏色，新手也容易上手。", "aspects": ["color", "print-quality"], "sentiment": "positive"}
+american-filament-acdf55fcefb546: {"summary": "深綠色非常漂亮；其他性能還沒測試。", "aspects": ["color"], "sentiment": "positive"}
+polymaker-us-78b35117d63e4f: {"summary": "和傳統 PLA 不同，強度高，斷裂前能承受不少變形。", "aspects": ["strength"], "sentiment": "positive"}
+3dfuel-828430324: {"summary": "很少出問題，每次都印得好，客服也好。", "aspects": ["consistency", "print-quality", "support"], "sentiment": "positive"}
+american-filament-ebd2c4ac3f8e4b: {"summary": "除了透光浮雕，也適合要上色的科幻模型；好印，品質穩定。", "aspects": ["print-quality", "consistency"], "sentiment": "positive"}
+polymaker-us-eede0cd8ab724c: {"summary": "幾乎不用校正就印得很好；橄欖色比照片深一點。", "aspects": ["print-quality", "color"], "sentiment": "positive"}
+3djake-185904: {"summary": "很好印；不拋光時不太透明，用光滑或全像平台印的平面幾乎像玻璃。", "aspects": ["print-quality", "color"], "sentiment": "positive"}
+filaments-ca-3becb50d5ac74a: {"summary": "從未列印失敗，霧面光澤能遮住層紋，直接用 Prusament PLA 設定。", "aspects": ["print-quality", "color"], "conditions": "Prusa Mini+", "sentiment": "positive"}
+polymaker-us-ecdb55c87a8b4a: null
+3djake-149877: {"summary": "印大型平面物件翹曲很少；但新款線盤似乎太寬，放不進 AMS 2。", "aspects": ["adhesion", "spool"], "conditions": "用 AMS 2", "sentiment": "mixed"}
+cubictech-129397098: {"summary": "好印，沒有收縮或翹曲，穩定度與顏色都好。", "aspects": ["print-quality", "adhesion", "consistency", "color"], "sentiment": "positive"}
+polymaker-us-884f7b3de59d4d: {"summary": "以價格來說不錯，每次到貨都乾燥、包裝好；設備沒準備好時很容易翹曲。", "aspects": ["value", "moisture", "support", "adhesion"], "sentiment": "mixed"}
+filaments-ca-93af7195032e45: {"summary": "好印又好看，買家認為不輸較貴的 PLA。", "aspects": ["print-quality", "value"], "sentiment": "positive"}
+polymaker-us-6cfe157cafe841: {"summary": "試了幾次才調好設定，之後印得漂亮又堅固。", "aspects": ["print-quality", "strength"], "conditions": "QIDI Plus 5・噴頭 280°C・熱床 110°C・腔溫 65°C・80 mm/s", "sentiment": "positive"}
+3djake-133360: {"summary": "很好印，不牽絲，平台附著與層間黏合好，懸空也沒問題；顏色比照片紅一點。", "aspects": ["print-quality", "stringing", "adhesion", "strength", "color"], "sentiment": "positive"}
+3dfuel-69321082: {"summary": "顏色好、不牽絲、容易列印，沒有明顯翹曲；退火不容易，但能明顯提高強度。", "aspects": ["color", "stringing", "print-quality", "adhesion", "strength"], "sentiment": "positive"}
+numakers-a6d5727488bb4a: {"summary": "買了 24 捲，目前印了幾捲，效果很好。", "aspects": ["print-quality"], "sentiment": "positive"}
+3dfuel-718093735: {"summary": "顏色很漂亮；小面積的部位不易黏住平台，把模型放大後就印得很好。", "aspects": ["color", "adhesion"], "conditions": "Bambu Lab P1S", "sentiment": "mixed"}
+filaments-ca-62cba322e19440: {"summary": "新手也容易上手，價格划算。", "aspects": ["print-quality", "value"], "sentiment": "positive"}
+polymaker-us-4e013360f7c44b: {"summary": "溫度塔測試完全沒有分層，列印乾淨穩定，只有 ABS 的氣味是缺點。", "aspects": ["print-quality", "strength", "smell"], "sentiment": "positive"}
+polymaker-us-637d2c3d75cb44: {"summary": "霧面質感和層紋很漂亮，但不適合需要高層間黏合或耐用度的零件。", "aspects": ["print-quality", "strength"], "sentiment": "mixed"}

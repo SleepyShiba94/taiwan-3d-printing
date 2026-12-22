@@ -6,7 +6,7 @@ const brands = (await getCollection('brands')).sort((a, b) => a.data.name.locale
 ---
 <Base title="分享模型" description="上傳 STL、3MF、STEP 或 ZIP，三步驟分享你的 3D 列印模型。" canonicalPath="/models/upload/" noindex>
   <div class="container page-shell upload-page">
-    <header class="page-head"><h1 id="page-title">分享模型</h1><p class="lead" id="page-lead">選檔案、寫名稱、選授權，就完成了。其他欄位都可以跳過。</p></header>
+    <header class="page-head"><h1 id="page-title">分享模型</h1><p class="lead" id="page-lead">選檔案、確認你有權分享，就能送出。名稱會自動帶入，其他都可以之後再補。</p></header>
     <div id="login-slot"></div>
     <form id="upload-form" novalidate>
       <section class="card step"><h2><span>1</span>選擇檔案</h2>
@@ -18,8 +18,8 @@ const brands = (await getCollection('brands')).sort((a, b) => a.data.name.locale
       </section>
       <section class="card step"><h2><span>2</span>介紹作品</h2>
         <label class="field">作品名稱<input name="title" required maxlength="72" placeholder="例如：桌邊耳機掛架" /></label>
-        <label class="field">說明<textarea name="description" required rows="4" maxlength="5000" placeholder="這是做什麼用的？需要哪些螺絲或零件？怎麼組裝？"></textarea></label>
-        <fieldset class="filter-fieldset"><legend>分類</legend><div class="filter-chips">{Object.entries(MODEL_CATEGORIES).map(([value, label]) => <label class="chip-radio"><input type="radio" name="category" value={value} /><span>{label}</span></label>)}</div></fieldset>
+        <label class="field">說明（選填）<textarea name="description" rows="4" maxlength="5000" placeholder="這是做什麼用的？需要哪些螺絲或零件？怎麼組裝？"></textarea></label>
+        <fieldset class="filter-fieldset"><legend>分類（選填，沒選會放在「其他」）</legend><div class="filter-chips">{Object.entries(MODEL_CATEGORIES).map(([value, label]) => <label class="chip-radio"><input type="radio" name="category" value={value} /><span>{label}</span></label>)}</div></fieldset>
         <label class="field">標籤（選填，用逗號分開）<input name="tags" placeholder="例如：收納, 桌面, 免支撐" /></label>
       </section>
       <section class="card step"><h2><span>3</span>別人可以怎麼用？</h2>

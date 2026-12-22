@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
 import EmptyState from '../components/EmptyState.astro';
 import EvidenceBadge from '../components/EvidenceBadge.astro';
 import NccPanel from '../components/NccPanel.astro';
@@ -19,7 +20,7 @@ const checklistSources = [
   <div class="container page-shell"><header class="page-head"><p class="eyebrow">通路與售後</p><h1>印表機通路、維修與保固</h1><p class="lead">有販售不代表取得授權；在原廠經銷名單上，也不必然等於原廠授權維修中心。</p></header>
   {brands.length > 0 && <nav class="jump-nav" aria-label="品牌"><p class="meta">共 {brands.length} 個品牌。跳到：{brands.map((b, i) => <>{i > 0 && '、'}<a href={`#printer-${b.id}`}>{b.data.name}</a></>)}；<a href="#repair-checklist">送修前檢查清單</a></p></nav>}
   {brands.length ? <div class="stack-list">{brands.map((brand) => <article class="card printer-card" id={`printer-${brand.id}`}>
-    <div class="section-head"><h2><a href={brand.data.website}>{brand.data.name}</a></h2>{brand.data.official_support_url && <a class="button secondary compact" href={brand.data.official_support_url}>原廠支援</a>}</div>
+    <div class="section-head"><h2 class="with-logo"><Logo of={[`printer:${brand.id}`, `brand:${brand.id}`]} name={brand.data.name} /><a href={brand.data.website}>{brand.data.name}</a></h2>{brand.data.official_support_url && <a class="button secondary compact" href={brand.data.official_support_url}>原廠支援</a>}</div>
     <section><h3>台灣通路</h3>{Object.entries(channelKinds).map(([kind, info]) => {
       const channels = brand.data.tw_channels.filter((channel) => channel.kind === kind);
       return channels.length ? <div class="channel-block"><h4>{info.label}</h4><p class="meta">{info.explanation}</p>{channels.map((channel) => <div class="channel-item"><a href={channel.url}><strong>{channel.name}</strong></a>{channel.note && <p>{channel.note}</p>}<SourceList sources={channel.sources} collapsed /></div>)}</div> : null;

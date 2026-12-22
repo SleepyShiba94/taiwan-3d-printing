@@ -1,7 +1,7 @@
 // Shared by the Worker (validation) and the pages (labels). Keep ids stable: they are stored in the database.
 export const MODEL_CATEGORIES = {
   home: '居家收納與裝飾', utility: '實用工具與修繕', printer: '印表機配件與測試件', gadgets: '3C 與電子外殼',
-  toys: '玩具與公仔', fidgets: '可動與紓壓', games: '桌遊與遊戲', hobby: '模型、攝影與戶外', education: '教具與輔具', seasonal: '節慶與台灣文化',
+  toys: '玩具與公仔', fidgets: '可動與紓壓', games: '桌遊與遊戲', hobby: '模型、攝影與戶外', education: '教具與輔具', seasonal: '節慶與台灣文化', other: '其他',
 } as const;
 export type ModelCategory = keyof typeof MODEL_CATEGORIES;
 

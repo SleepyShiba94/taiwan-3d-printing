@@ -124,7 +124,7 @@ test('favourites, ratings, comments, makes, reports and filament reviews', async
   const comment = (await maker.get(`/api/models/${id}/comments`)).json.comments[0];
   expect((await maker.del(`/api/comments/${comment.id}`)).status).toBe(404);
   expect((await other.del(`/api/comments/${comment.id}`)).status).toBe(200);
-  const make = (await other.post(`/api/models/${id}/makes`, { body: '用 PETG 印，很牢固', brandId: 'esun', material: 'PETG' })).json;
+  const make = (await other.post(`/api/models/${id}/makes`, { body: '用 PETG 印，很牢固', photo: true, brandId: 'esun', material: 'PETG' })).json;
   expect((await other.put(`/api/makes/${make.id}/image`, new Uint8Array(JPEG))).status).toBe(200);
   expect((await guest.get(`/api/models/${id}/makes`)).json.makes).toHaveLength(0);
   expect((await guest.get(`/api/makes/${make.id}/image`)).status).toBe(404);
@@ -133,12 +133,39 @@ test('favourites, ratings, comments, makes, reports and filament reviews', async
   expect((await guest.get(`/api/makes/${make.id}/image`)).status).toBe(200);
   expect((await other.post(`/api/models/${id}/report`, { reason: 'copyright', detail: '這是別人的作品，被盜用了' })).status).toBe(201);
   expect((await admin.get('/api/admin/moderation')).json.reports.some((r) => r.modelId === id)).toBe(true);
-  const review = { brandId: 'esun', product: 'PLA+', material: 'PLA', score: 4, pros: '顏色均勻，第一層很好黏', cons: '' };
-  expect((await other.post('/api/filament-reviews', { ...review, brandId: 'no-such-brand' })).status).toBe(400);
-  const added = await other.post('/api/filament-reviews', review); expect(added.status, added.text).toBe(201);
-  expect((await guest.get('/api/filament-reviews?brand=esun')).json.reviews).toHaveLength(0);
-  await approve('review', added.json.id);
-  expect((await guest.get('/api/filament-reviews?brand=esun')).json.reviews).toHaveLength(1);
+  expect((await other.post(`/api/models/${id}/makes`, { body: '一次成功' })).json.status).toBe('approved'); // words only: public at once
+  expect((await other.post(`/api/models/${id}/makes`, { body: '' })).status).toBe(400);
+  expect((await other.post(`/api/models/${id}/comments`, { body: '便宜代印加賴 https://spam.example' })).json.status).toBe('pending');
+  expect((await guest.get(`/api/models/${id}/comments`)).json.comments).toHaveLength(0);
+  expect((await other.get(`/api/models/${id}/comments`)).json.comments[0].status).toBe('pending');
+});
+
+test('filament reviews: stars alone are enough, real counts for every filter, edit, delete, helpful, report', async () => {
+  const [a, b, c, d] = await Promise.all(['ra', 'rb', 'rc', 'rd'].map((n) => client(server.origin, `${n}@example.test`))); const url = '/api/filament-reviews'; const get = async (q = '', who = guest) => (await who.get(`${url}?brand=esun${q}`)).json;
+  expect((await guest.post(url, { brandId: 'esun', score: 5 })).status).toBe(401);
+  for (const bad of [{ brandId: 'no-such-brand', score: 5 }, { brandId: 'esun' }, { brandId: 'esun', score: 6 }, { brandId: 'esun', score: 5, temp: 9999 }, { brandId: 'esun', score: 5, body: 'x'.repeat(1001) }]) expect((await a.post(url, bad)).status, JSON.stringify(bad)).toBe(400);
+  const first = await a.post(url, { brandId: 'esun', score: 5 }); expect(first.status, first.text).toBe(201); expect(first.json.status).toBe('approved');
+  const second = (await b.post(url, { brandId: 'esun', score: 2, body: '卡', product: 'PLA+', material: 'PLA', temp: '215', speed: '', dried: 'yes' })).json;
+  await c.post(url, { brandId: 'esun', score: 5, body: '好印' });
+  let r = await get(); expect(r.total).toBe(3); expect(r.average).toBe(4); expect(r.counts).toEqual({ 1: [0, 0], 2: [0, 1], 3: [0, 0], 4: [0, 0], 5: [1, 1] }); // [stars only, with text]
+  expect((await get('&stars=5')).reviews).toHaveLength(2); expect((await get('&stars=5&text=without')).reviews.map((x) => x.id)).toEqual([first.json.id]); expect((await get('&text=with')).reviews).toHaveLength(2);
+  expect(r.reviews.find((x) => x.id === second.id)).toMatchObject({ temp: 215, speed: null, dried: 'yes', own: 0, body: '卡' }); expect(r.mine).toEqual([]);
+  // The same product again changes the earlier review instead of adding stars.
+  expect((await a.post(url, { brandId: 'esun', score: 4 })).json.id).toBe(first.json.id); expect((await get()).total).toBe(3);
+  expect((await b.post(`${url}/${second.id}/helpful`)).status).toBe(403); expect((await guest.post(`${url}/${second.id}/helpful`)).status).toBe(401);
+  await a.post(`${url}/${second.id}/helpful`); expect((await a.post(`${url}/${second.id}/helpful`)).json).toEqual({ voted: true, helpful: 1 });
+  expect((await get('&sort=helpful')).reviews[0].id).toBe(second.id); expect((await get('&sort=new')).reviews[0].body).toBe('好印');
+  expect((await a.del(`${url}/${second.id}/helpful`)).json).toEqual({ voted: false, helpful: 0 });
+  expect((await a.patch(`${url}/${second.id}`, { score: 1 })).status).toBe(404); expect((await b.patch(`${url}/${second.id}`, { score: 3, product: 'PLA+', body: '調過溫度後普通' })).status).toBe(200);
+  r = await get('&stars=3', b); expect(r.reviews[0]).toMatchObject({ body: '調過溫度後普通', own: 1 }); expect(r.reviews[0].updatedAt).toBeGreaterThan(0);
+  // Advertising waits; three separate reports hide a review; the administrator can bring it back.
+  expect((await d.post(url, { brandId: 'esun', score: 5, body: '買一送一 www.shop.example 加賴' })).json.status).toBe('pending'); expect((await get()).total).toBe(3); expect((await get('', d)).mine[0].status).toBe('pending');
+  for (const who of [a, c, d]) expect((await who.post(`${url}/${second.id}/report`, {})).status).toBe(201);
+  expect((await get()).total).toBe(2); const queue = (await admin.get('/api/admin/moderation')).json; expect(queue.reviews.find((x) => x.id === second.id).reports).toBe(3); expect(queue.recent.some((x) => x.id === first.json.id)).toBe(true);
+  await b.patch(`${url}/${second.id}`, { score: 3, product: 'PLA+' }); expect((await get()).total).toBe(2); // editing does not get around the check
+  await approve('review', second.id); expect((await get()).total).toBe(3);
+  expect((await guest.get(`${url}/stats`)).json.brands.esun).toEqual([4, 3]);
+  expect((await a.del(`${url}/${second.id}`)).status).toBe(404); expect((await b.del(`${url}/${second.id}`)).status).toBe(200); expect((await get()).total).toBe(2);
 });
 
 test('writes from other websites are blocked and sign-in cannot redirect away', async () => {

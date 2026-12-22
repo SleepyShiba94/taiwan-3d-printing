@@ -6,7 +6,7 @@ import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import YAML from 'yaml';
 import { materialOf, productLine } from './fetch-store-reviews.mjs';
-import { extract, sentence } from './lib/review-extract.mjs';
+import { extract, sentence, addsPraise, NO_ISSUES } from './lib/review-extract.mjs';
 
 const out = 'src/data/generated/store-reviews.json'; 
 const read = async (p, d) => readFile(p, 'utf8').catch(() => d); const today = new Date().toISOString().slice(0, 10);
@@ -16,6 +16,7 @@ const checked = new Set(YAML.parse(await read('src/data/review-checked.yaml', ''
 const RESERVATION = /\b(?:but|however|although|though|except|unfortunately|sadly|downside|drawback|complaint|gripe|wish|less than (?:desirable|ideal|great|perfect)|not (?:ideal|great)|issues?|problems?|trouble|struggl\w+|(?:once|after|until) (?:i|you|we) (?:\w+ )?(?:figured?|got|get|learn\w*|dial\w*|tun\w+|adjust\w*|chang\w+)|once (?:it's |it is )?(?:dialed|dialled|tuned)|figur\w+ (?:it |this )?out|nuances?|learning curve|trial and error|(?:few|some|several) (?:settings|tweak\w*|tuning|adjust\w*)|a (?:bit|little|tad)|slight\w*|aber|leider|allerdings|jedoch|mais|malheureusement|però|peccato|pero|maar|helaas)\b/i;
 // Phrases that look like a reservation and are not one: "no issues", "without any problems", "not only ... but also".
 const HARMLESS = /(?:\bno|\bzero|\bwithout|\bnever|\bnot|n['’]t|\bnor)\s+(?:(?:a|any|single|had|have|has|having|real|major|other|one|run|into|experienced|encountered|noticed|seen|print|printing|quality|adhesion|bed|or|and|at|all|been|an|yet|with|feeding|ams)\s+){0,5}(?:issues?|problems?|troubles?|complaints?|downsides?|drawbacks?)|\bnot only\b[^.!?]{0,80}\bbut\b|\bnothing but\b|\bcan.?t wait\b|\bbut also\b|\bi wish i (?:had )?(?:found|bought|known|ordered|tried|could)\b/gi;
+const hasReservation = (t) => t.replace(/&#x27;|&#39;|’/g, "'").replace(HARMLESS, ' ').replace(NO_ISSUES, ' ').split(/(?<=[.!?\n])\s+/).some((x) => RESERVATION.test(x) && !addsPraise(x));
 const NOT_FILAMENT = /drying box|dry box|\bdryer\b|polybox|polydryer|filament cleaner|cleaning filament|centauri|neptune|\bnozzle\b|build plate|spool holder|magigoo|gift card|sample (?:swatch|card)/i;
 const ALIAS = { 'anycubic-3d-printer-and-accessories': 'anycubic', 'creality-3d-printers-spare-parts': 'creality', prusa: 'prusament', 'qidi-tech': 'qidi-tech', raise3d: 'raise3d', panchroma: 'polymaker', polyterra: 'polymaker', polylite: 'polymaker', polymax: 'polymaker', polyflex: 'polymaker', fiberon: 'polymaker', proto: 'protopasta', 'proto-pasta': 'protopasta', '3d fuel': '3d-fuel', 'esun 3d': 'esun', west3d: 'ambrosia', bambu: 'bambu-lab', 'x3d': null };
 const norm = (s) => String(s ?? '').toLowerCase().replace(/[^a-z0-9]+/g, ''); const byNorm = new Map(brands.flatMap((b) => [[norm(b.id), b.id], [norm(b.name), b.id]]).filter(([k]) => k.length > 2)); for (const [k, v] of Object.entries(ALIAS)) byNorm.set(norm(k), v);
@@ -45,7 +46,7 @@ for (const file of (await readdir('.cache/reviews').catch(() => [])).filter((f) 
     // thin: one general point of praise and nothing else. Counted in the product-line table, but not shown as a card of its own.
     // unread: counted, not shown until a person writes a note (review-notes.yaml) or marks the automatic summary as right (review-checked.yaml).
     // Everything below five stars, and any five-star text with a reservation or a drawback the rules cannot read, needs a person.
-    const words = `${r.head ?? ''}. ${r.text}`; const unread = !note && !checked.has(id) && (r.rating <= 4 || x.unsure || x.problems.length > 0 || RESERVATION.test(words.replace(HARMLESS, ' '))); if (unread) { x.aspects = []; queue.push({ id, why: x.unsure ? 'unsure' : x.problems.length ? 'problem' : 'reservation', product: r.product, rating: r.rating, summary: sentence(x), conditions: x.conditions, text: words.replace(/\s+/g, ' ').trim() }); }
+    const words = `${r.head ?? ''}. ${r.text}`; const unread = !note && !checked.has(id) && (r.rating <= 4 || x.unsure || x.problems.length > 0 || hasReservation(words)); if (unread) { x.aspects = []; queue.push({ id, why: x.unsure ? 'unsure' : x.problems.length ? 'problem' : 'reservation', product: r.product, rating: r.rating, summary: sentence(x), conditions: x.conditions, text: words.replace(/\s+/g, ' ').trim() }); }
     const thin = unread || !note && r.rating >= 4 && x.points < 2 && !x.problems.length && !x.conditions && !x.use.length;
     fresh.push({ e: { thin: thin || undefined, id, p: person, brand_id, product, material: materialOf(`${r.product}`) ?? undefined, url: r.url, source_id: s.id, rating: r.rating, verified_buyer: r.verified || undefined, posted: r.date, sentiment: note?.sentiment ?? x.sentiment, aspects: note?.aspects ?? x.aspects, conditions: note?.conditions ?? x.conditions, summary: note?.summary ?? sentence(x), written: note ? true : undefined, quote: x.quote, accessed: r.fetched } });
   }

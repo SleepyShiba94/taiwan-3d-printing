@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import FilterBar from '../components/FilterBar.astro';
+import Logo from '../components/Logo.astro';
 import ReviewCard from '../components/ReviewCard.astro';
 import { fmtDate } from '../lib/dates';
 import { reviewAspects, reviewSentiments, reviewSourceTypes } from '../lib/labels';
@@ -15,6 +16,8 @@ const short = [...(await shortReviewCounts()).values()].reduce((a, b) => a + b, 
 const storeRated = reviews.filter((r) => r.rating); const five = storeRated.filter((r) => r.rating === 5).length; const auto = reviews.filter((r) => r.auto).length;
 const sources = [...reviews.reduce((m, r) => m.set(r.source_label, (m.get(r.source_label) ?? 0) + 1), new Map<string, number>())].sort((a, b) => b[1] - a[1]);
 const names = new Map((await getCollection('brands')).map((b) => [b.id, b.data.name]));
+const allBrands = (await getCollection('brands')).map((b) => [b.id, b.data.name]).sort((a, b) => a[1].localeCompare(b[1]));
+const starCount = (n: number) => reviews.filter((r) => r.rating && Math.round(r.rating) === n).length;
 const ids = [...new Set(reviews.map((r) => r.brand_id))];
 const brands = ids.map((id) => ({ id, name: names.get(id) ?? id, s: summarizeReviews(reviews.filter((r) => r.brand_id === id)) })).sort((a, b) => b.s.total - a.s.total || a.name.localeCompare(b.name));
 const summarized = brands.filter((b) => b.s.enough); const thin = brands.filter((b) => !b.s.enough);
@@ -27,10 +30,11 @@ const list = (rows: [keyof typeof reviewAspects, number][]) => rows.map(([a, n])
 <Base title="3D 列印線材評價：好不好印、常見問題" description={`整理 ${reviews.length} 則線材使用經驗與測試，標示來源、列印條件與正反意見，依品牌、材料與問題查找。`} canonicalPath="/reviews/">
   <div class="container page-shell">
     <header class="page-head"><h1>線材評價</h1><p class="lead">{reviews.length.toLocaleString('zh-TW')} 則使用經驗與測試，涵蓋 {brands.length} 個品牌。先看各品牌常被提到的優點與問題，再查細節。</p></header>
-    <section aria-labelledby="by-brand"><h2 id="by-brand">各品牌怎麼說</h2>
+    {modelsEnabled && <section class="section" style="margin-top:0"><h2 id="write">你也用過？點星星就能評價</h2><div id="member-reviews" data-brands={JSON.stringify(allBrands)}><h3>本站會員評價</h3><p class="meta">載入中…</p></div></section>}
+    <section class="section" aria-labelledby="by-brand"><h2 id="by-brand">外部評價：各品牌怎麼說</h2>
       <div class="table-wrap"><table class="responsive-table compact review-table" aria-labelledby="by-brand"><thead><tr><th scope="col">品牌</th><th scope="col">正面／有條件／負面</th><th scope="col">好評常提到</th><th scope="col">問題常提到</th></tr></thead><tbody>
         {summarized.map(({ id, name, s }) => <tr>
-          <td data-label="品牌"><a href={href(`/filaments/${id}/#reviews-title`)}>{name}</a></td>
+          <td data-label="品牌"><span class="with-logo"><Logo of={`brand:${id}`} name={name} size="logo-s" /><a href={href(`/filaments/${id}/#reviews-title`)}>{name}</a></span></td>
           <td data-label="正面／有條件／負面" class="wide"><span class="mood-bar" aria-hidden="true">{(['positive', 'mixed', 'negative'] as const).map((k) => s[k] > 0 && <i class={`bar-${k}`} style={`flex:${s[k]}`} />)}</span>{s.positive}／{s.mixed}／{s.negative}</td>
           <td data-label="好評常提到">{list(s.praised) || '意見分散'}</td><td data-label="問題常提到">{list(s.problems) || '意見分散'}</td>
         </tr>)}
@@ -38,17 +42,19 @@ const list = (rows: [keyof typeof reviewAspects, number][]) => rows.map(([a, n])
       <p class="meta">數字是則數，不是評分。「有條件好用」表示要烘乾、校正或特定機型才好用。論壇裡遇到問題的人比較常發文，官方商店則以好評居多（收錄的商店評價有 {Math.round((five / Math.max(1, storeRated.length)) * 100)}% 是五星），所以不同品牌的比例不能直接相比。</p>
       {thin.length > 0 && <p class="meta">資料太少、只列原始經驗的品牌：{thin.map((b, i) => <>{i > 0 && '、'}<a href={href(`/filaments/${b.id}/#reviews-title`)}>{b.name}</a></>)}。</p>}
     </section>
-    <section class="section" aria-labelledby="all"><h2 id="all">查每一則</h2>
-      <FilterBar pageSize={12} src={href('/data/reviews.json')} unit="則" searchLabel="搜尋產品或問題" placeholder="例如：霧面、AMS、烘乾" filters={[
+    <section class="section" aria-labelledby="all"><h2 id="all">外部評價：查每一則</h2>
+      <FilterBar pageSize={12} sorts src={href('/data/reviews.json')} unit="則" searchLabel="搜尋產品或問題" placeholder="例如：霧面、AMS、烘乾" filters={[
         { name: 'material', label: '材料', control: 'chips', options: materials.slice(0, 8) },
         { name: 'brand', label: '品牌', options: brands.map((b) => ({ value: b.id, label: `${b.name}（${reviews.filter((r) => r.brand_id === b.id).length}）` })) },
         { name: 'aspect', label: '關心的項目', options: Object.entries(reviewAspects).filter(([k]) => reviews.some((r) => (r.aspects as string[]).includes(k))).map(([value, label]) => ({ value, label })) },
         { name: 'sentiment', label: '評價', options: Object.entries(reviewSentiments).filter(([k]) => reviews.some((r) => r.sentiment === k)).map(([value, label]) => ({ value, label })) },
+        { name: 'stars', label: '買家星等', options: [5, 4, 3, 2, 1].filter((n) => starCount(n)).map((n) => ({ value: String(n), label: `${n} 星（${starCount(n)}）` })) },
         { name: 'by', label: '整理方式', options: [{ value: 'editor', label: '編輯撰寫' }, { value: 'auto', label: '自動整理' }] },
         { name: 'type', label: '來源類型', options: Object.entries(reviewSourceTypes).filter(([k]) => types.has(k as keyof typeof reviewSourceTypes)).map(([value, t]) => ({ value, label: `${t.label}（${types.get(value as keyof typeof reviewSourceTypes)}）` })) },
       ]}><div class="card-grid">{reviews.slice(0, 12).map((r) => <ReviewCard review={r} brandName={names.get(r.brand_id)} />)}</div></FilterBar>
     </section>
-    <section class="prose"><h2>你也用過？</h2><p>{modelsEnabled ? '點上方的品牌名稱，在「本站會員評價」就能寫，台灣使用者的經驗最有參考價值。' : '歡迎透過頁尾的錯誤回報提供你的使用經驗。'}</p>
+    <section class="prose"><h2>資料怎麼來的</h2>{!modelsEnabled && <p>歡迎透過頁尾的錯誤回報提供你的使用經驗。</p>}
       <details><summary>這些評價怎麼整理？</summary><p>其中 {(reviews.length - auto).toLocaleString('zh-TW')} 則由編輯重新撰寫；{auto.toLocaleString('zh-TW')} 則標示「自動整理」，是用固定規則從商店的公開買家評論整理出優缺點與列印條件，可能有誤判。另有 {short.toLocaleString('zh-TW')} 則只計數、不逐則列出：只有一句稱讚，或含有保留意見、等待人工閱讀。四星以下的商店評價都由人讀過才會列出。只寫「很棒」「出貨快」的評論不收。同一個人對同一產品只收一則。廠商與賣家的說法另外標示，不列入統計。原始網址、摘錄與查閱日期保存在資料檔，供查證與更新。最近一次整理：{fmtDate(newest)}。</p><details><summary>來源分布（{sources.length} 個來源）</summary><ul>{sources.slice(0, 40).map(([l, n]) => <li>{l}：{n} 則</li>)}</ul></details><p>淘寶、天貓、Reddit 等網站禁止自動讀取，本站不繞過限制，因此目前沒有收錄；不會用其他網站的內容假裝是那裡的評價。</p></details></section>
   </div>
 </Base>
+{modelsEnabled && <script>import '../scripts/member-reviews';</script>}

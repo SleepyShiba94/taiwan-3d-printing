@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
 import EmptyState from '../components/EmptyState.astro';
 import ReviewCard from '../components/ReviewCard.astro';
 import { fmtDate } from '../lib/dates';
@@ -16,10 +17,11 @@ const [brands, eventRecords, generatedCourses, curatedCourses, vendors, makerspa
   getCollection('brands'), getCollection('events'), getCollection('generated_courses'), getCollection('courses'), getCollection('vendors'),
   getCollection('makerspaces'), getCollection('parts'), getCollection('troubleshooting'), getCollection('reviews'), materialPrices(),
 ]);
-const stores = (await getCollection('stores')).length;
+const stores = (await getCollection('stores')).filter((s) => s.data.origin !== 'registry').length; // registrations alone are not counted as shops here
 symptoms.sort((a, b) => a.data.order - b.data.order);
 const brandNames = new Map(brands.map((b) => [b.id, b.data.name]));
 const reviews = reviewRecords.map((r) => r.data);
+const popular = [...reviews.reduce((m, r) => m.set(r.brand_id, (m.get(r.brand_id) ?? 0) + 1), new Map<string, number>())].sort((a, b) => b[1] - a[1]).slice(0, 12);
 // The newest user report of three different brands.
 const recentReviews = [...new Map(reviews.filter((r) => r.source_type === 'customer' && r.posted && !r.auto).sort((a, b) => a.posted!.getTime() - b.posted!.getTime()).map((r) => [r.brand_id, r])).values()]
   .sort((a, b) => b.posted!.getTime() - a.posted!.getTime()).slice(0, 3);
@@ -30,7 +32,7 @@ const tasks = [
   ...(modelsEnabled ? [{ path: '/models/', title: '找模型來印', text: '免費 STL、3MF，先看 3D 預覽再下載。' }] : []),
   { path: '/reviews/', title: '這牌線材好用嗎？', text: `${reviews.length.toLocaleString('zh-TW')} 則使用經驗與測試，含常見問題。` },
   { path: '/prices/', title: '線材哪裡便宜？', text: '每週更新，換算成每公斤價格。' },
-  { path: '/stores/', title: '附近哪裡買得到？', text: `${stores.toLocaleString('zh-TW')} 間實體店，直接開地圖。` },
+  { path: '/stores/', title: '附近哪裡買得到？', text: `${stores.toLocaleString('zh-TW')} 間，螺絲行、五金行到 3D 列印店，直接開地圖。` },
   { path: '/buy/', title: '線上去哪裡買？', text: `${vendors.length} 個通路，含海外平台。` },
   { path: '/troubleshooting/', title: '印壞了怎麼辦？', text: `${symptoms.length} 種症狀，照順序檢查。` },
   { path: '/guides/getting-started/', title: '第一次接觸', text: '從買機器到第一次印成功。' },
@@ -73,6 +75,7 @@ const websiteJsonLd = {
 
   <section class="section section-tight"><div class="container">
     <div class="section-head"><h2>大家怎麼說這些線材</h2><a href={href('/reviews/')}>看全部評價</a></div>
+    <ul class="logo-strip">{popular.map(([id, n]) => <li><a href={href(`/filaments/${id}/`)}><Logo of={`brand:${id}`} name={brandNames.get(id) ?? id} /><span>{brandNames.get(id)}<small>{n} 則</small></span></a></li>)}</ul>
     <div class="card-grid">{recentReviews.map((r) => <ReviewCard review={r} brandName={brandNames.get(r.brand_id)} />)}</div>
   </div></section>
 

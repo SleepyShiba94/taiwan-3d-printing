@@ -11,13 +11,17 @@ interface Props {
   src?: string;
   /** Unit in the result count. */
   unit?: string;
+  /** Offers 最有參考價值 (the given order) and 最新 (rows with d.date). */
+  sorts?: boolean;
+  /** `src` is a shop pack (src/lib/store-card.ts); also offers sorting by distance. */
+  shops?: boolean;
 }
 
-const { filters = [], searchLabel = '搜尋名稱或關鍵字', pageSize = 0, placeholder = '輸入關鍵字', src, unit = '筆' } = Astro.props;
+const { filters = [], searchLabel = '搜尋名稱或關鍵字', pageSize = 0, placeholder = '輸入關鍵字', src, unit = '筆', shops = false, sorts = false } = Astro.props;
 ---
 
-<filter-bar class="filter-bar" data-page-size={pageSize || undefined} data-src={src} data-unit={unit}>
-  <div class="filter-controls">
+<filter-bar class="filter-bar" data-page-size={pageSize || undefined} data-src={src} data-unit={unit} data-shops={shops ? '' : undefined}>
+  <div class={`filter-controls${shops ? ' two-up' : ''}`}>
     <label class="field">
       {searchLabel}
       <input type="search" data-filter-search placeholder={placeholder} autocomplete="off" />
@@ -39,7 +43,9 @@ const { filters = [], searchLabel = '搜尋名稱或關鍵字', pageSize = 0, pl
         </select>
       </label>
     ))}
+    {sorts && <label class="field">排序<select data-sort><option value="">最有參考價值</option><option value="date">最新</option></select></label>}
   </div>
+  {shops && <p class="near-row" data-pagefind-ignore><button type="button" class="button secondary compact" data-near aria-pressed="false">離我最近的排前面</button> <span class="meta" data-near-note>位置只在你的裝置上計算，不會上傳。</span></p>}
   <p class="meta" data-filter-count aria-live="polite"></p>
   <div class="filter-results"><slot /></div>
   <p class="filter-empty" data-filter-empty hidden>沒有符合的資料。試試較短的關鍵字，或把條件改回「全部」。</p>
@@ -56,12 +62,16 @@ const { filters = [], searchLabel = '搜尋名稱或關鍵字', pageSize = 0, pl
       let cards = [...this.querySelectorAll<HTMLElement>('[data-filter-card]')];
       const unit = this.dataset.unit ?? '筆';
       // Long lists come as JSON: thousands of cards stay out of the page, and only the visible ones are added to it.
-      let rows: { d: Record<string, string>; k: string; h: string }[] | null = null;
+      type Row = { d: Record<string, string>; k: string; h: string | ((distance?: string) => string); at?: [number, number]; rough?: boolean };
+      let rows: Row[] | null = null; let here: [number, number] | null = null; let paint = () => {};
+      const km = (r: Row) => (!here || !r.at ? Infinity : Math.hypot((r.at[0] - here[0]) * 110.6, (r.at[1] - here[1]) * 111.3 * Math.cos(here[0] * Math.PI / 180)));
+      const far = (r: Row) => { const d = km(r); return !Number.isFinite(d) ? '' : r.rough ? `同區約 ${Math.max(1, Math.round(d))} 公里` : d < 1 ? `${Math.max(50, Math.round(d * 20) * 50)} 公尺` : `${d.toFixed(1)} 公里`; };
       const grid = cards[0]?.parentElement;
       const count = this.querySelector<HTMLElement>('[data-filter-count]');
 
       const empty = this.querySelector<HTMLElement>('[data-filter-empty]');
       const more = this.querySelector<HTMLButtonElement>('[data-filter-more]');
+      const sort = this.querySelector<HTMLSelectElement>('[data-sort]');
       const pageSize = Number(this.dataset.pageSize) || Infinity;
       let limit = pageSize;
       // Links such as /reviews/?brand=sunlu or /buy/?kind=fasteners open with the filter already set.
@@ -105,9 +115,9 @@ const { filters = [], searchLabel = '搜尋名稱或關鍵字', pageSize = 0, pl
         showChildren();
         const match = matcher(); let visible = 0; const total = rows ? rows.length : cards.length;
         if (rows && grid) {
-          const hits = rows.map((r) => ({ r, at: match(r.d, () => r.k) })).filter((x) => x.at >= 0).sort((a, b) => a.at - b.at).map((x) => x.r); visible = hits.length;
+          const hits = rows.map((r) => ({ r, at: match(r.d, () => r.k) })).filter((x) => x.at >= 0).sort((a, b) => (sort?.value ? (b.r.d[sort.value] ?? '').localeCompare(a.r.d[sort.value] ?? '') : 0) || (here ? rank(a.r) - rank(b.r) : 0) || a.at - b.at).map((x) => x.r); visible = hits.length;
           // The html is our own build output (src/pages/data/), already escaped by Astro.
-          grid.innerHTML = hits.slice(0, limit).map((r) => r.h).join(''); cards = [...grid.querySelectorAll<HTMLElement>('[data-filter-card]')];
+          grid.innerHTML = hits.slice(0, limit).map((r) => (typeof r.h === 'string' ? r.h : r.h(far(r)))).join(''); cards = [...grid.querySelectorAll<HTMLElement>('[data-filter-card]')]; paint();
         } else for (const card of cards) {
           const ok = match(card.dataset, () => `${card.textContent} ${card.dataset.keywords ?? ''}`) >= 0;
           if (ok) visible += 1;
@@ -118,6 +128,16 @@ const { filters = [], searchLabel = '搜尋名稱或關鍵字', pageSize = 0, pl
         if (more) { more.hidden = visible <= limit; more.textContent = `顯示更多（還有 ${visible - limit} ${unit}）`; }
       };
 
+      sort?.addEventListener('change', () => restart());
+      const rank = (r: Row) => km(r) + ((r.d.has ?? '').includes('place') ? 0 : 5); // a registration without a known shop front counts as 5 km further away
+      const near = this.querySelector<HTMLButtonElement>('[data-near]'); const nearNote = this.querySelector<HTMLElement>('[data-near-note]');
+      near?.addEventListener('click', () => {
+        if (here) { here = null; near.setAttribute('aria-pressed', 'false'); near.classList.remove('is-active'); nearNote!.textContent = ''; restart(); return; }
+        if (!navigator.geolocation) { nearNote!.textContent = '這個瀏覽器不支援定位，請改選縣市和行政區。'; return; }
+        near.disabled = true; nearNote!.textContent = '定位中…';
+        navigator.geolocation.getCurrentPosition((p) => { here = [p.coords.latitude, p.coords.longitude]; near.disabled = false; near.setAttribute('aria-pressed', 'true'); near.classList.add('is-active'); nearNote!.textContent = '已依直線距離排序。寫「同區約」的店只知道行政區。'; restart(); },
+          () => { near.disabled = false; nearNote!.textContent = '沒有取得定位權限，請改選縣市和行政區。'; }, { timeout: 12000, maximumAge: 300000 });
+      });
       const restart = () => { limit = pageSize; update(); };
       more?.addEventListener('click', () => {
         const next = cards.filter((c) => !c.hidden).length;
@@ -147,7 +167,7 @@ const { filters = [], searchLabel = '搜尋名稱或關鍵字', pageSize = 0, pl
       if (!this.dataset.src) { update(); reveal(); return; }
       if (count) count.textContent = '載入完整清單…';
       this.setAttribute('aria-busy', 'true');
-      void fetch(this.dataset.src).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).then((list) => { rows = list; update(); if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView(); })
+      void fetch(this.dataset.src).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).then(async (list) => { if (this.dataset.shops === undefined) rows = list; else { const m = await import('../lib/store-card'); rows = m.shopRows(list); paint = () => m.paintSaved(this); m.watchSaved(this); } update(); if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView(); })
         .catch(() => { update(); if (count) count.textContent += '。完整清單載入失敗，請重新整理。'; }).finally(() => this.removeAttribute('aria-busy'));
     }
   }

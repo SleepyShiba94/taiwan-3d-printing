@@ -82,9 +82,7 @@ form.addEventListener('submit', async (e) => {
   const visibility = (e.submitter as HTMLButtonElement)?.value || 'public'; const s = await session();
   if (!s.user) { $('#login-slot').scrollIntoView({ block: 'center' }); return fail('請先登入，再送出。你填的文字會保留，但檔案登入後需要重新選擇。'); }
   if (!files.length && !existing.files.length) return fail('請先選擇模型檔。', $('label[for="files"]'));
-  if (value('title').trim().length < 2) return fail('請填寫作品名稱。', field('title'));
-  if (value('description').trim().length < 5) return fail('請簡單說明這個作品（至少 5 個字）。', field('description'));
-  if (!value('category')) return fail('請選擇分類。', form.querySelector<HTMLElement>('[name="category"]'));
+  if (!value('title').trim()) return fail('請填寫作品名稱。', field('title'));
   if (!editId && !field('rightsConfirmed').checked) return fail('請勾選，確認你有權分享這個作品。', field('rightsConfirmed'));
   const buttons = form.querySelectorAll<HTMLButtonElement>('.publish button'); buttons.forEach((b) => { b.disabled = true; });
   const bar = $<HTMLProgressElement>('#progress'); bar.hidden = false; bar.value = 0; message.classList.add('ok');

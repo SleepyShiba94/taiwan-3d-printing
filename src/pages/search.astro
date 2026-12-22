@@ -20,6 +20,7 @@ const examples = ['PETG 牽絲', '熱熔螺母', '手機架', '霧面 PLA', '新
     {modelsEnabled && <section id="model-results" hidden><div class="section-head"><h2>模型</h2><a id="all-models" href="/models/">看全部模型</a></div><div class="model-grid"></div></section>}
     <section id="shop-result" class="card" style="margin-bottom:1.5rem" hidden></section>
     <script type="application/json" id="shop-data" is:inline set:html={JSON.stringify(shop).replace(/</g, '\\u003c')} />
+    <section id="shop-names" class="section" style="margin-top:0" hidden><h2>符合的店家</h2><div class="card-grid store-grid"></div><p><a class="button secondary" id="all-shops">看全部符合的店家</a></p></section>
     <section id="page-results" hidden><h2>資訊與採購</h2><ol class="result-pages"></ol><button type="button" class="button secondary" id="more-results" hidden>顯示更多</button></section>
     <noscript><p class="notice">搜尋需要開啟 JavaScript；也可以直接使用上方選單。</p></noscript>
   </div>
@@ -28,7 +29,7 @@ const examples = ['PETG 牽絲', '熱熔螺母', '手機架', '霧面 PLA', '新
   import { $, api, h, renderCards, type Card } from '../scripts/app';
   import { alternatives } from '../lib/synonyms';
   import { readShopQuery } from '../lib/goods-search';
-  type Hit = { url: string; meta: { title?: string }; excerpt: string; sub_results?: { title: string; url: string; excerpt: string }[] };
+  type Hit = { url: string; meta: { title?: string; logo?: string }; excerpt: string; sub_results?: { title: string; url: string; excerpt: string }[] };
   type Found = { id: string; data: () => Promise<Hit> };
   const root = $('#search-page'); const input = $<HTMLInputElement>('#q'); const status = $('#search-status'); const list = $('.result-pages', root);
   const models = document.querySelector<HTMLElement>('#model-results'); const pages = $('#page-results'); const more = $<HTMLButtonElement>('#more-results'); const start = $('#search-start');
@@ -37,9 +38,10 @@ const examples = ['PETG 牽絲', '熱熔螺母', '手機架', '霧面 PLA', '新
   // Pagefind excerpts contain only <mark>; everything else is rebuilt as text.
   const excerpt = (html: string) => { const box = document.createElement('p'); html.split(/(<mark>.*?<\/mark>)/).forEach((part) => { const m = part.match(/^<mark>(.*)<\/mark>$/); const text = new DOMParser().parseFromString(m ? m[1] : part, 'text/html').body.textContent ?? ''; box.append(m ? h('mark', {}, text) : text); }); return box; };
   const sectionOf = (url: string) => { const p = new URL(url, location.href).pathname.slice(root.dataset.base!.length - 1); return ([['/reviews', '評價'], ['/filaments', '線材品牌'], ['/troubleshooting', '疑難排解'], ['/parts', '零件單價'], ['/buy', '去哪裡買'], ['/substitutes', '替代方案'], ['/guides', '指南'], ['/prices', '價格'], ['/printers', '印表機'], ['/learn', '課程'], ['/makerspaces', '自造空間'], ['/events', '活動'], ['/tools', '計算工具'], ['/community', '社群']] as const).find(([k]) => p.startsWith(k))?.[1] ?? '網站'; };
+  const logoOf = (d: Hit) => { const m = d.meta.logo?.match(/^(dark:)?([\w.]+)$/); return m ? h('span', { class: `logo logo-s${m[1] ? ' logo-dark' : ''}`, 'aria-hidden': 'true' }, h('img', { src: `${root.dataset.base}logos/${m[2]}`, alt: '', loading: 'lazy' })) : null; };
   async function render(hit: Found) {
     const d = await hit.data(); const sub = (d.sub_results ?? []).filter((s) => s.url !== d.url).slice(0, 3);
-    return h('li', {}, h('p', { class: 'meta' }, sectionOf(d.url)), h('h3', {}, h('a', { href: d.url }, d.meta.title ?? d.url)), excerpt(d.excerpt), sub.length ? h('ul', { class: 'sub-hits' }, sub.map((s) => h('li', {}, h('a', { href: s.url }, s.title)))) : null);
+    return h('li', {}, h('p', { class: 'meta' }, sectionOf(d.url)), h('h3', { class: 'with-logo' }, logoOf(d), h('a', { href: d.url }, d.meta.title ?? d.url)), excerpt(d.excerpt), sub.length ? h('ul', { class: 'sub-hits' }, sub.map((s) => h('li', {}, h('a', { href: s.url }, s.title)))) : null);
   }
   const shop = JSON.parse($('#shop-data').textContent!); const shopBox = $('#shop-result');
   /** "M3 螺絲 台中" is a question about shops: answer it first, with the shops of that county. */
@@ -52,7 +54,16 @@ const examples = ['PETG 牽絲', '熱熔螺母', '手機架', '霧面 PLA', '新
     shopBox.replaceChildren(h('p', { class: 'meta' }, '附近實體店'), h('h2', { class: 'small-title' }, h('a', { href: url }, `${hit.city ?? '全台'}可能有賣「${goods.label}」的店（${total} 間）`)), h('p', {}, `${kinds.map((k) => `${shop.types[k.t]} ${k.n} 間`).join('、')}。依店家類型推測，出發前請先打電話確認。`));
     return true;
   }
+  /** Shops whose name or road contains the words ("金華電子"). The list is loaded after the other results, once per visit. */
+  let shopList: Promise<{ d: Record<string, string>; k: string; name: string; h: () => string }[]> | undefined; const names = $('#shop-names');
+  async function findShops(q: string, mine: number) {
+    const words = q.toLocaleLowerCase('zh-Hant-TW').split(/\s+/).filter(Boolean); if (!words.some((w) => /[\u4e00-\u9fff]{2}|[a-z]{4}/.test(w))) return 0;
+    shopList ??= Promise.all([fetch(`${root.dataset.base}data/stores.json`).then((r) => r.json()), import('../lib/store-card')]).then(([p, m]) => { const all = m.unpackShops(p); return m.shopRows(p).map((r, i) => ({ ...r, k: '', name: `${m.shopTitle(all[i])} ${all[i].address ?? all[i].city} ${all[i].city.replace('臺', '台')}`.toLocaleLowerCase('zh-Hant-TW'), h: () => r.h() })); });
+    const hits = (await shopList.catch(() => { shopList = undefined; return []; })).filter((r) => words.every((w) => r.name.includes(w))); if (mine !== ticket || !hits.length) return 0;
+    $('.store-grid', names).innerHTML = hits.slice(0, 3).map((r) => r.h()).join(''); const all = $<HTMLAnchorElement>('#all-shops'); all.href = `${root.dataset.base}stores/?q=${encodeURIComponent(q)}`; all.textContent = `看全部 ${hits.length} 間符合的店家`; names.hidden = false; return hits.length;
+  }
   async function search(q: string) {
+    names.hidden = true;
     const mine = ++ticket; start.hidden = Boolean(q); const shops = showShops(q); if (models) models.hidden = true; pages.hidden = true; status.textContent = q ? '搜尋中…' : ''; if (!q) return;
     document.title = `${q}｜搜尋｜台灣 3D 列印資訊網`;
     const tries = [q, ...alternatives(q)];
@@ -66,8 +77,9 @@ const examples = ['PETG 牽絲', '熱熔螺母', '手機架', '霧面 PLA', '新
     const next = async () => { const batch = await Promise.all((found ?? []).slice(shown, shown + 8).map(render)); if (mine !== ticket) return; list.append(...batch); shown += batch.length; more.hidden = shown >= (found?.length ?? 0); };
     list.replaceChildren(); if (found?.length) { await next(); pages.hidden = false; } more.onclick = () => void next();
     const total = (found?.length ?? 0) + (cards?.total ?? 0);
-    status.textContent = found === null ? '站內搜尋暫時無法載入，請重新整理頁面。' : total ? `找到 ${found.length} 個頁面${cards?.total ? `、${cards.total} 個模型` : ''}`   : shops ? '沒有其他頁面，請看上面的實體店。' : `找不到「${q}」。試試較短的詞，或從上方選單瀏覽。`;
-    if (!total && !shops) start.hidden = false;
+    const named = await findShops(q, mine); if (mine !== ticket) return;
+    status.textContent = found === null ? '站內搜尋暫時無法載入，請重新整理頁面。' : total ? `找到 ${found.length} 個頁面${cards?.total ? `、${cards.total} 個模型` : ''}`   : shops || named ? '沒有其他頁面，請看上面的實體店。' : `找不到「${q}」。試試較短的詞，或從上方選單瀏覽。`;
+    if (!total && !shops && !named) start.hidden = false;
   }
   const read = () => { const q = new URLSearchParams(location.search).get('q')?.trim() ?? ''; input.value = q; void search(q); };
   $('#search-form').addEventListener('submit', (e) => { e.preventDefault(); const q = input.value.trim(); history.pushState(null, '', q ? `?q=${encodeURIComponent(q)}` : location.pathname); input.blur(); void search(q); });

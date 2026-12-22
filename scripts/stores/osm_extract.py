@@ -46,6 +46,14 @@ def find(tree_rows, p):
 # Counties with far-off islands can be incomplete in the extract; their districts still are complete, so use those.
 FALLBACK = {'高雄市': '楠梓區 左營區 鼓山區 三民區 鹽埕區 前金區 新興區 苓雅區 前鎮區 旗津區 小港區 鳳山區 林園區 大寮區 大樹區 大社區 仁武區 鳥松區 岡山區 橋頭區 燕巢區 田寮區 阿蓮區 路竹區 湖內區 茄萣區 永安區 彌陀區 梓官區 旗山區 美濃區 六龜區 甲仙區 杉林區 內門區 茂林區 桃源區 那瑪夏區', '連江縣': '南竿鄉 北竿鄉 莒光鄉 東引鄉'}
 missing = {d: c for c, ds in FALLBACK.items() if c not in {n for n, _ in county} for d in ds.split()}
+# Boundaries for scripts/stores/open_places.py, simplified to about 20 m.
+json.dump({'county': [(n, g.simplify(0.0002).wkb_hex) for n, g in county], 'district': [(n, g.simplify(0.0002).wkb_hex) for n, g in district], 'missing': missing}, open('.cache/areas.json', 'w', encoding='utf8'), ensure_ascii=False)
+# Middle of each district: used to sort shops without a map point by rough distance.
+centres = {}
+for n, g in district:
+    q = g.representative_point(); c = next((k for k, w in county if w.contains(q)), None) or missing.get(n)
+    if c: centres[c + n] = [round(q.y, 3), round(q.x, 3)]
+if len(centres) > 300: json.dump(dict(sorted(centres.items())), open('src/data/generated/districts.json', 'w', encoding='utf8'), ensure_ascii=False)
 shops = Shops(); shops.apply_file(src, locations=True)
 rows = []
 for r in shops.rows:

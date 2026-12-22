@@ -15,8 +15,9 @@
 - { id: plate, name: 列印鋼板、PEI 板, words: 平台 build plate, types: [printing], ask: 說印表機型號和尺寸, part: pei-sheet }
 - { id: fan, name: 小風扇, words: 4010 5015 散熱 fan, types: [electronics, computer, printing], ask: 確認尺寸和電壓（5V、12V、24V）, part: cooling-fan }
 - { id: heater, name: 加熱棒、熱敏電阻, words: thermistor heater, types: [printing, electronics], ask: 電壓和瓦數一定要和原本相同 }
-- { id: led, name: LED 燈條、燈珠, words: 燈光 WS2812 燈串 led, types: [electronics, lighting, variety, hardware], ask: 確認電壓；做小夜燈可直接買 USB 燈條 }
-- { id: bulb, name: 燈座、燈泡、電線, words: E27 燈具 開關, types: [lighting, hardware, homecenter], ask: 接 110V 要買有商品檢驗標識的燈座 }
+- { id: led, name: LED 燈條、燈珠, words: 燈光 WS2812 燈串 led, types: [electronics, lighting, electrical, variety, hardware], ask: 確認電壓；做小夜燈可直接買 USB 燈條 }
+- { id: bulb, name: 燈座、燈泡、電線, words: E27 燈具 開關, types: [lighting, electrical, hardware, homecenter], ask: 接 110V 要買有商品檢驗標識的燈座 }
+- { id: wire, name: 電線、束帶、絕緣膠帶, words: 理線 魔鬼氈 插座 延長線 cable, types: [electrical, hardware, electronics, homecenter], ask: 說用途和電壓；接市電請找合格電工 }
 - { id: battery, name: 電池盒、開關、接頭, words: 杜邦線 按鈕 USB 充電, types: [electronics, variety], ask: 帶著電路圖或照片去 }
 - { id: board, name: 開發板、感測器, words: Arduino ESP32 樹莓派 馬達 伺服, types: [electronics, computer], ask: 先查型號再問現貨 }
 - { id: solder, name: 烙鐵、焊錫、熱縮管, words: 焊接 電烙鐵, types: [electronics, tools, hardware], ask: 裝銅嵌件可選可調溫的烙鐵 }

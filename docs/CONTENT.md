@@ -10,11 +10,12 @@
 | 改寫自動整理的評價 | `review-notes.yaml` 以評價代號加上 `summary`、`sentiment`、`aspects`；不該收錄的寫 `null`。再執行 `node scripts/build-reviews.mjs` |
 | 看哪些商店評價在等人閱讀 | 執行 `node scripts/build-reviews.mjs` 後開 `.cache/reviews-unread.json`。四星以下、提到缺點或規則讀不懂的評價不會自動顯示，寫進 `review-notes.yaml` 才會上架 |
 | 移除不相關的店、合併重複的店 | `scripts/stores/blocklist.yaml`，再執行 `npm run data:stores`；每月更新也會套用 |
+| 標誌不對、想指定或移除 | `src/data/logo-sites.yaml`（`none` 不使用、`image` 指定圖檔、`wrong_site` 網址不是這家店），再執行 `python scripts/fetch_logos.py` |
 | 新增線上通路、替代方案、疑難排解 | `vendors.yaml`、`substitutes.yaml`、`troubleshooting.yaml` |
 | 想買的東西對應哪種店 | `shopping.yaml` |
 | 檢查連結失效與過期資料 | `npm run data:audit -- --out report.md`（每月自動執行，見 AUTOMATION.md） |
 | 更新價格、課程、公司登記、NCC | 每週自動執行；手動用 `npm run data:prices` 等 |
-| 審核會員模型、成果、評價 | 登入管理者帳號，開 `/admin/` |
+| 審核會員模型與照片，處理被檢舉或含廣告的評價與留言 | 登入管理者帳號，開 `/admin/`。評價與留言平常直接公開，最近的內容列在同一頁，可一鍵下架 |
 | 備份會員資料與模型 | `npm run backup`（線上資料加 `-- --remote`） |
 
 ## 匯入評價

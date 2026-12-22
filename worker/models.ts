@@ -117,8 +117,8 @@ function fields(body: Record<string, unknown>) {
     .map((t) => String(t).replace(/[,，#%]/g, '').trim().toLowerCase().slice(0, 20)).filter(Boolean))].slice(0, 10);
   const size = Array.isArray(body.size) && body.size.length === 3 && body.size.every((n) => typeof n === 'number' && n > 0 && n < 100_000) ? body.size.map((n) => Math.round(Number(n) * 10) / 10) : [null, null, null];
   return {
-    title: text(body.title, '作品名稱', 2, 72), description: text(body.description, '說明', 5, 5000),
-    category: oneOf(body.category, Object.keys(MODEL_CATEGORIES), '分類'), license: oneOf(body.license, Object.keys(LICENSES), '授權方式'),
+    title: text(body.title, '作品名稱', 1, 72), description: text(body.description, '說明', 0, 5000),
+    category: oneOf(body.category || 'other', Object.keys(MODEL_CATEGORIES), '分類'), license: oneOf(body.license, Object.keys(LICENSES), '授權方式'),
     testPrinted: body.testPrinted === true ? 1 : 0,
     details: [
       tags.length ? `,${tags.join(',')},` : '', body.material ? oneOf(body.material, PRINT_MATERIALS, '建議材料') : '', brandId(body.brandId),

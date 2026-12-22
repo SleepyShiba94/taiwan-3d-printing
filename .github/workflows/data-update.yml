@@ -1,7 +1,7 @@
 name: Data update
 
 # Weekly: prices, courses, registry, NCC, official branch lists, store reviews.
-# Monthly (1st): also new brands and product lines, shops from OpenStreetMap, new help pages, quote and link checks, and a report issue.
+# Monthly (1st): also new brands and product lines, shops from OpenStreetMap, Overture Maps and the government business register, official logos, new help pages, quote and link checks, and a report issue.
 # Needs no PC, no AI service and no paid API. Rolling back: git revert, or restore one of the monthly data-YYYY-MM tags (docs/AUTOMATION.md).
 on:
   schedule:
@@ -44,11 +44,14 @@ jobs:
           path: |
             .cache/reviews
             .cache/osm.json
+            .cache/areas.json
+            .cache/overture.json
+            .cache/registry-shops.json
           key: data-cache-${{ github.run_id }}
           restore-keys: data-cache-
       - name: Map tools
         if: env.MODE == 'monthly'
-        run: python3 -m venv .cache/venv && .cache/venv/bin/pip install --quiet osmium==4.0.2 shapely==2.0.6
+        run: python3 -m venv .cache/venv && .cache/venv/bin/pip install --quiet osmium==4.4.0 shapely==2.2.0 duckdb==2.0.1 pillow==13.0.0 pyyaml==6.0.5
       - name: Update
         id: update
         continue-on-error: true
@@ -61,7 +64,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data/generated
+          git add src/data/generated public/logos
           git diff --cached --quiet || git commit -m "chore(data): $MODE update $(TZ=Asia/Taipei date +%F)"
           git push
           if [ "$MODE" = monthly ]; then tag="data-$(TZ=Asia/Taipei date +%Y-%m)"; git tag -f "$tag" && git push -f origin "$tag"; fi

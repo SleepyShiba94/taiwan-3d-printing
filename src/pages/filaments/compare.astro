@@ -3,6 +3,7 @@
 // is there a registered factory, where does the brand say it manufactures, and what does it cost in Taiwan.
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Logo from '../../components/Logo.astro';
 import { latestPricePerSource, pricePerKg } from '../../lib/catalog';
 import { countryName, countryNames } from '../../lib/labels';
 import { capitalSummary, factorySummary, registry, registryFor } from '../../lib/registry';
@@ -58,7 +59,7 @@ const twCount = rows.filter((r) => r.segment === 'tw-company').length;
         <thead><tr><th scope="col">品牌</th><th scope="col">營運公司</th><th scope="col">母公司／所有權</th><th scope="col">陸資／僑外資紀錄</th><th scope="col">登記工廠</th><th scope="col">製造地</th><th scope="col">PLA 最低 NT$/kg</th><th scope="col">社群經驗</th></tr></thead>
         <tbody>
           {rows.map((r) => <tr>
-            <th scope="row" data-label="品牌"><a href={href(`/filaments/${r.id}/`)}>{r.name}</a>{r.nameZh && <span class="muted-inline">{r.nameZh}</span>}<span class="tag">{r.segment === 'tw-company' ? '台灣公司' : '國際'}</span></th>
+            <th scope="row" data-label="品牌"><span class="with-logo"><Logo of={`brand:${r.id}`} name={r.name} size="logo-s" /><a href={href(`/filaments/${r.id}/`)}>{r.name}</a></span>{r.nameZh && <span class="muted-inline">{r.nameZh}</span>}<span class="tag">{r.segment === 'tw-company' ? '台灣公司' : '國際'}</span></th>
             <td data-label="營運公司"><span>{r.company}<br /><small>{r.hq}</small></span><span class={`badge badge-${r.companyEvidence}`}>{evidenceLabel[r.companyEvidence]}</span></td>
             <td data-label="母公司／所有權"><span>{r.parent}</span><span class={`badge badge-${r.parentEvidence}`}>{evidenceLabel[r.parentEvidence]}</span></td>
             <td data-label="陸資／僑外資紀錄">{r.capital ? <span class:list={['flag', `flag-${r.capital.tone}`]}>{r.capital.label}</span> : <span class="muted-inline">{r.segment === 'tw-company' ? '未取得統一編號，無法比對' : '非台灣登記公司，見品牌頁'}</span>}</td>
