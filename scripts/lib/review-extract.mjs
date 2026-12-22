@@ -58,7 +58,7 @@ export function extract(review) {
   for (const [aspect, zh, absent, re] of PROBLEMS) {
     const m = text.match(re); if (!m) continue; const before = text.slice(Math.max(0, m.index - 45), m.index);
     if (/if it (?:was|were)n't for\W+(?:\w+\W+){0,2}$/i.test(before) || /(?:stand|handle|take|tolerate|bear|get rid of|avoid|eliminate|stop|fix|figure out|mind|only)\W+(?:\w+\W+){0,2}$/i.test(before)) { if (review.rating >= 4) continue; } // "could not stand the smell" is not "no smell"
-    else if (NEG.test(before) || /^[^.!?]{0,12}(?:-free|free\b)/i.test(text.slice(m.index + m[0].length))) { if (absent) { good.set(absent, aspect); mark(m); } continue; }
+    else if (NEG.test(before.split(/[:;]|\s-(?=\s?[A-Z])/).pop()) || /^[^.!?]{0,12}(?:-free|free\b)/i.test(text.slice(m.index + m[0].length))) { if (absent) { good.set(absent, aspect); mark(m); } continue; }
     if (review.rating >= 4 && /\b(?:minor|slight(?:ly)?|tiny|bit of|some|occasional(?:ly)?|very little)\W+(?:\w+\W+)?$/i.test(before)) continue; // a small remark in a good review
     const near = text.slice(Math.max(0, m.index - 80), m.index + m[0].length + 45);
     if (review.rating >= 4 && /\b(?:never|used to|others?|another|different brands?|unlike|than|if|compared|instead|usually|typically|normally|most|prevent|avoid|reduce|worried|known for|supposed|neither|nor|free|not a single|cheaper|name brands?|previous|before this|until i|hasn't|haven't|didn't|don't have|first printer|years ago)\b/i.test(near)) continue; // probably about something else

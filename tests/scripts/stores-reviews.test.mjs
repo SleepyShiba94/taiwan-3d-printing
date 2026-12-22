@@ -59,3 +59,13 @@ describe('update report', () => {
     expect(diff(v, a, b)).toEqual({ before: 2, total: 2, added: ['臺南市 丙'], removed: ['臺北市 甲'] });
   });
 });
+
+describe('low ratings are not misrepresented', () => {
+  it('does not read a list item after a negation as "no smell"', () => {
+    expect(sentence(review(2, 'The colour is nice but i will not buy it again: -It smells a lot. -Tangled spool.'))).not.toContain('幾乎沒有氣味');
+  });
+  it('never lists a review of three stars or fewer with automatic praise only', () => {
+    const good = /^(?:容易列印|顏色好看|表面質感好|平台附著好|每捲品質穩定|價格划算|、)+。$/;
+    expect(json('store-reviews').reviews.filter((r) => !r.thin && !r.written && r.rating <= 3 && good.test(r.summary))).toEqual([]);
+  });
+});

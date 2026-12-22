@@ -1,6 +1,33 @@
 [
  {
   "date": "2026-12-22",
+  "mode": "monthly",
+  "steps": [
+   {
+    "label": "線材品牌與產品線",
+    "ok": true
+   },
+   {
+    "label": "地圖店家",
+    "ok": true
+   },
+   {
+    "label": "實體店",
+    "ok": true
+   },
+   {
+    "label": "新的疑難排解說明頁",
+    "ok": true
+   },
+   {
+    "label": "失效連結與過期資料",
+    "ok": true
+   }
+  ],
+  "changes": []
+ },
+ {
+  "date": "2026-12-22",
   "mode": "weekly",
   "steps": [
    {

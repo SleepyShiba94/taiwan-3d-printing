@@ -61,7 +61,7 @@ blank pages after a broken upstream run.
 
 | # | Item | Owner | Status |
 |---|---|---|---|
-| 3.1 | Homepage rebuilt around tasks (8 entry cards with live counts), recent updates, compact Taiwan-brand list; beginner links | Claude | ✅ |
+| 3.1 | Filament reviews: store reviews via `fetch-store-reviews.mjs` + `build-reviews.mjs` (fixed rules, no AI). Every store review of three stars or fewer that is shown was read by a person; 436 summaries are hand-written in `review-notes.yaml` | 101 → 3,787 (101 editorial + 3,686 store reviews, of which 1,347 very short ones are only counted) |
 | 3.2 | Mobile tables: compact two-column cards for prices / parts / price history (~40% shorter); labels no longer overlap or orphan "／個"; CJK headings stop leaving one-character lines | Claude | ✅ |
 | 3.3 | Evidence badge without sources is a plain badge (no empty "＋" panel); printers page collapses all-unknown service/warranty, adds brand jump nav | Claude | ✅ |
 | 3.4 | Guides: 台灣濕度下的線材保存與乾燥 (CWA 1991–2020 humidity table, Bambu Lab + Prusa drying/storage pages) and 新手入門 (try → learn → buy → filament → storage path through existing data); pinned first | Claude | ✅ |
@@ -98,12 +98,12 @@ Local branch `v2-integration` only, **not pushed, not deployed**. The update sch
 | # | Item | Before → after |
 |---|---|---|
 | 3.1 | Filament reviews: store reviews via `fetch-store-reviews.mjs` + `build-reviews.mjs` (fixed rules, no AI), low-star and problem reviews read and rewritten by hand in `review-notes.yaml` | see `npm run data:weekly` report; 101 before |
-| 3.2 | Shops: `/stores/` with county and district filters and a Google Maps button on every card (`build-stores.mjs`: hand-checked + official branch lists + OpenStreetMap) | 53 channels → 53 + ~800 independents + 23 chains |
+| 3.2 | Shops: `/stores/` with county and district filters and a Google Maps button on every card (`build-stores.mjs`: hand-checked + official branch lists + OpenStreetMap) | 53 channels → 53 + 836 independent shops + 23 chains (499 branches); 1,335 shops on the map |
 | 3.3 | Brands: Open Filament Database, `depth: basic` | 35 → 129, 2,183 product lines |
 | 3.4 | Troubleshooting 16 → 114, substitutes 13 → 90 items / 108 options, all 417 quotes re-read on the live pages | |
 | 3.5 | `scripts/update.mjs weekly|monthly`, `.github/workflows/data-update.yml`, history on `/updates/` | docs/AUTOMATION.md |
 
-Known limits: store reviews are English/German and mostly five-star; Taobao/Tmall/Shopee/JD/Amazon/Reddit/PTT need a person (`reviews:import`). Shops named only in OpenStreetMap were not phoned. Wikis of Creality, Elegoo, Snapmaker, QIDI, Flashforge and Sovol could not be read. Few specialist shops for springs, magnets and bearings were found.
+Known limits: store reviews are English/German and mostly five-star; Taobao/Tmall/Shopee/JD/Amazon/Reddit/PTT need a person (`reviews:import`). Shops named only in OpenStreetMap were not phoned. Wikis of Creality, Elegoo, Snapmaker, QIDI, Flashforge and Sovol could not be read. `small_qty` is only set when the shop's own page says so (22 shops); do not infer it from the shop type.
 Next: company/origin research for the 94 basic brands; `ziro, coex, eolas, sovol, flashforge, ambrosia, x3d-au` returned no reviews (perhaps rate-limited) and are retried by the weekly job.
 
 ## Log

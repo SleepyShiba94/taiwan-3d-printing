@@ -30,7 +30,7 @@ for (const file of (await readdir('.cache/reviews').catch(() => [])).filter((f) 
   const s = sources.get(file.slice(0, -6)); if (!s) continue;
   for (const line of (await read(`.cache/reviews/${file}`)).split('\n')) {
     if (!line) continue; const r = JSON.parse(line); stats.fetched += 1; const id = `${s.id}-${String(r.rid).toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 14)}`; const note = notes[id];
-    if (note === null || note?.skip) { entries.delete(id); continue; }
+    if (note === null || note?.skip) { entries.delete(id); texts.add(norm(r.text).slice(0, 160)); continue; } // copies of a left-out review stay out too
     if (NOT_FILAMENT.test(r.product)) { stats.not_filament = (stats.not_filament ?? 0) + 1; continue; }
     const brand_id = brandOf(r, s); if (!brand_id) { const k = r.vendor || r.slug || r.product.split(' ')[0]; stats.no_brand[k] = (stats.no_brand[k] ?? 0) + 1; continue; }
     if (!note && `${r.head} ${r.text}`.trim().length < 25) { stats.too_short += 1; continue; }
@@ -39,7 +39,9 @@ for (const file of (await readdir('.cache/reviews').catch(() => [])).filter((f) 
     const product = lineOf(brand_id, r.product); const person = short(`${s.id}|${r.who}|${brand_id}|${product.toLowerCase()}`); if (people.has(person) && people.get(person) !== id) { stats.same_person += 1; entries.delete(id); continue; } people.set(person, id);
     const text = norm(r.text).slice(0, 160); if (texts.has(text)) { stats.same_text += 1; entries.delete(id); continue; } texts.add(text);
     // thin: one general point of praise and nothing else. Counted in the product-line table, but not shown as a card of its own.
-    const thin = !note && r.rating >= 4 && x.points < 2 && !x.problems.length && !x.conditions && !x.use.length;
+    // unread: three stars or fewer, but the rules only recognised praise. Showing that praise would misrepresent the customer, so it is counted and not shown until a person writes a note.
+    const unread = !note && r.rating <= 3 && !x.problems.length; if (unread) x.aspects = [];
+    const thin = unread || !note && r.rating >= 4 && x.points < 2 && !x.problems.length && !x.conditions && !x.use.length;
     fresh.push({ e: { thin: thin || undefined, id, p: person, brand_id, product, material: materialOf(`${r.product}`) ?? undefined, url: r.url, source_id: s.id, rating: r.rating, verified_buyer: r.verified || undefined, posted: r.date, sentiment: note?.sentiment ?? x.sentiment, aspects: note?.aspects ?? x.aspects, conditions: note?.conditions ?? x.conditions, summary: note?.summary ?? sentence(x), written: note ? true : undefined, quote: x.quote, accessed: r.fetched } });
   }
 }
