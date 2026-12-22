@@ -10,7 +10,7 @@ import { href } from '../lib/url';
 
 const vendors = (await getCollection('vendors')).sort((a, b) => a.data.name.localeCompare(b.data.name));
 const cities = [...new Set(vendors.flatMap((vendor) => vendor.data.city ? [vendor.data.city] : []))].sort();
-const kindOptions = Object.entries(vendorKinds).map(([value, label]) => ({ value, label }));
+const kindOptions = Object.entries(vendorKinds).filter(([k]) => vendors.some((v) => (v.data.kinds as string[]).includes(k))).map(([value, label]) => ({ value, label }));
 const crossBorderSources = [
   { url: 'https://web.customs.gov.tw/singlehtml/1207?cntId=cus1_93437_1207&source=convert', title: '財政部關務署 — 快遞貨物', publisher: '財政部關務署', accessed: new Date('2026-12-02') },
   { url: 'https://www.bsmi.gov.tw/wSite/public/Data/f1793865669836.pdf#page=22', title: '經濟部標準檢驗局 — 電氣商品檢驗時機（輸入進口）', publisher: '經濟部標準檢驗局', accessed: new Date('2026-12-02') },
@@ -19,14 +19,17 @@ const crossBorderSources = [
 ---
 
 <Base title="3D 列印零件、耗材與設備採購" description="按品類與縣市查找台灣 3D 列印線材、零件、電子、五金、烘乾設備、列印機與維修商家。" canonicalPath="/buy/">
-  <div class="container page-shell"><header class="page-head"><p class="eyebrow">採購目錄</p><h1>零件、耗材與設備去哪裡買</h1><p class="lead">依品類與縣市縮小清單；實體門市、維修與代理資訊都只按來源能證明的程度呈現。想比較熱熔螺母、磁鐵、噴頭等單品規格與單價，請看<a href={href('/parts/')}>零件與耗材</a>。</p></header>
-  {vendors.length ? <FilterBar filters={[{ name: 'kind', label: '供應品類', control: 'chips', options: kindOptions }, { name: 'city', label: '縣市', options: cities.map((city) => ({ value: city, label: city })) }]} searchLabel="搜尋店家、商品或備註">
-    <div class="card-grid vendor-grid">{vendors.map((vendor) => <article class="card" data-filter-card data-kind={vendor.data.kinds.join(',')} data-city={vendor.data.city ?? ''}>
-      <div class="card-topline"><span class:list={['badge', vendor.data.physical_store ? 'badge-verified' : 'badge-unknown']}>{vendor.data.physical_store ? '有實體門市' : '未標示實體門市'}</span><span class="meta">{vendor.data.city ?? '線上通路'}</span></div>
+  <div class="container page-shell"><header class="page-head"><h1>要買什麼？</h1><p class="lead">不只 3D 列印店：螺絲行、電子材料行、美術社和工業通路常常更便宜、選擇更多。先選品項，再看哪裡買得到。</p><p><a href={href('/parts/')}>比較規格與單價</a>・<a href={href('/substitutes/')}>買不到時的替代方案</a></p></header>
+  {vendors.length ? <FilterBar filters={[{ name: 'kind', label: '供應品類', control: 'chips', options: kindOptions }, { name: 'city', label: '縣市', options: cities.map((city) => ({ value: city, label: city })) }, { name: 'way', label: '購買方式', options: [{ value: 'store', label: '有實體門市' }, { value: 'tw', label: '台灣線上' }, { value: 'cross-border', label: '跨境／海外' }] }]} pageSize={18} placeholder="例如：M3 螺絲、磁鐵、砂紙" searchLabel="搜尋店家、商品或備註">
+    <div class="card-grid vendor-grid">{vendors.map((vendor) => <article class="card" data-filter-card data-kind={vendor.data.kinds.join(',')} data-city={vendor.data.city ?? ''} data-way={[vendor.data.physical_store && 'store', vendor.data.region].filter(Boolean).join(',')} data-keywords={vendor.data.search_terms?.join(' ')}>
+      <div class="card-topline"><span class:list={['badge', vendor.data.physical_store ? 'badge-verified' : 'badge-unknown']}>{vendor.data.physical_store ? '有實體門市' : '未標示實體門市'}</span><span class="meta">{vendor.data.region === 'cross-border' ? '跨境／海外' : vendor.data.city ?? '線上通路'}</span></div>
       <h2><a href={vendor.data.url}>{vendor.data.name}</a></h2>
       {vendor.data.address && <p><strong>地址：</strong>{vendor.data.address}</p>}
       <ul class="tag-list" aria-label="供應品類">{vendor.data.kinds.map((kind) => <li class="tag">{vendorKinds[kind]}</li>)}</ul>
-      <p>{vendor.data.notes}</p>
+      {vendor.data.good_for && <p><strong>適合買：</strong>{vendor.data.good_for}</p>}
+      {vendor.data.notes && <p>{vendor.data.notes}</p>}
+      {vendor.data.search_terms && <p class="meta">站內搜尋：{vendor.data.search_terms.join('、')}</p>}
+      {vendor.data.min_order_note && <p class="meta">{vendor.data.min_order_note}</p>}
       {vendor.data.repair_claim && <p class="claim-box"><strong>店家宣稱的維修服務</strong><span>{vendor.data.repair_claim}</span></p>}
       <EvidenceBadge evidence={vendor.data.evidence} sources={vendor.data.sources} />
     </article>)}</div>

@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS members (id TEXT PRIMARY KEY NOT NULL,email TEXT NOT NULL UNIQUE,name TEXT NOT NULL,created_at INTEGER NOT NULL,updated_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS oauth_identities (id TEXT PRIMARY KEY NOT NULL,member_id TEXT NOT NULL,provider TEXT NOT NULL,provider_subject TEXT NOT NULL,created_at INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS oauth_identities_member_idx ON oauth_identities (member_id);
+CREATE UNIQUE INDEX IF NOT EXISTS oauth_identities_provider_subject_uidx ON oauth_identities (provider, provider_subject);
+CREATE TABLE IF NOT EXISTS member_sessions (token_hash TEXT PRIMARY KEY NOT NULL,member_id TEXT NOT NULL,expires_at INTEGER NOT NULL,created_at INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS member_sessions_member_idx ON member_sessions (member_id);
+CREATE INDEX IF NOT EXISTS member_sessions_expiry_idx ON member_sessions (expires_at);
+CREATE TABLE IF NOT EXISTS oauth_states (state_hash TEXT PRIMARY KEY NOT NULL,provider TEXT NOT NULL,verifier TEXT NOT NULL,nonce TEXT NOT NULL,ip_key TEXT NOT NULL,return_to TEXT NOT NULL,expires_at INTEGER NOT NULL,created_at INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS oauth_states_expiry_idx ON oauth_states (expires_at);
+CREATE INDEX IF NOT EXISTS oauth_states_rate_idx ON oauth_states (ip_key, created_at);

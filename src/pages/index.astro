@@ -1,133 +1,104 @@
 ---
-import { fmtDate } from '../lib/dates';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import EmptyState from '../components/EmptyState.astro';
-import EvidenceBadge from '../components/EvidenceBadge.astro';
-import SearchBox from '../components/SearchBox.astro';
-import { latestPricePerSource } from '../lib/catalog';
-import { countryNames, courseStatuses } from '../lib/labels';
+import ReviewCard from '../components/ReviewCard.astro';
+import { fmtDate } from '../lib/dates';
+import { courseStatuses } from '../lib/labels';
+import { materialPrices } from '../lib/material-prices';
+import { modelsEnabled, SITE_NAME } from '../lib/site';
 import { href } from '../lib/url';
 import { loadUpdates } from '../lib/updates-data';
-import { kindLabels } from '../lib/updates';
 
 const today = new Date();
 today.setHours(0, 0, 0, 0);
-const [brands, priceRecords, eventRecords, generatedCourses, curatedCourses, printerBrands, vendors, makerspaces, communities, guides, parts, partListings] = await Promise.all([
-  getCollection('brands'), getCollection('prices'), getCollection('events'), getCollection('generated_courses'),
-  getCollection('courses'), getCollection('printer_brands'), getCollection('vendors'), getCollection('makerspaces'),
-  getCollection('communities'), getCollection('guides'), getCollection('parts'), getCollection('part_listings'),
+const [brands, eventRecords, generatedCourses, curatedCourses, vendors, makerspaces, parts, symptoms, reviewRecords, materials] = await Promise.all([
+  getCollection('brands'), getCollection('events'), getCollection('generated_courses'), getCollection('courses'), getCollection('vendors'),
+  getCollection('makerspaces'), getCollection('parts'), getCollection('troubleshooting'), getCollection('reviews'), materialPrices(),
 ]);
+symptoms.sort((a, b) => a.data.order - b.data.order);
+const brandNames = new Map(brands.map((b) => [b.id, b.data.name]));
+const reviews = reviewRecords.map((r) => r.data);
+// The newest user report of three different brands.
+const recentReviews = [...new Map(reviews.filter((r) => r.source_type === 'customer' && r.posted).sort((a, b) => a.posted!.getTime() - b.posted!.getTime()).map((r) => [r.brand_id, r])).values()]
+  .sort((a, b) => b.posted!.getTime() - a.posted!.getTime()).slice(0, 3);
+const recentUpdates = (await loadUpdates(today)).slice(0, 4);
 
-const twBrands = brands.filter((brand) => brand.data.segment === 'tw-company').sort((a, b) => a.data.name.localeCompare(b.data.name));
-const currentPrices = latestPricePerSource(priceRecords);
-const recentUpdates = (await loadUpdates(today)).slice(0, 5);
-// Task-first entry points: what people come to do, with live counts so the card says what is behind it.
+// What people come here to do. Counts come from the data, so they never go stale.
 const tasks = [
-  { path: '/prices/', title: '比線材價格', text: `${currentPrices.length} 筆每週更新的 NT$/kg 快照，依材料分表。` },
-  { path: '/tools/', title: '算列印成本', text: '材料、電費、失敗率與機器折舊；也能換算線材剩幾公尺。' },
-  { path: '/parts/', title: '買零件耗材', text: `熱熔螺母、磁鐵、噴頭等 ${parts.length} 類，${partListings.length} 筆台灣賣場單價比較。` },
-  { path: '/filaments/compare/', title: '查品牌公司與產地', text: `${brands.length} 個線材品牌的營運公司、所有權與製造地證據。` },
-  { path: '/printers/', title: '買印表機前', text: '台灣通路、保固、維修與 NCC 審驗型號。' },
-  { path: '/learn/', title: '上課與補助', text: '產投補助課程每週更新，附自付金額估算。' },
-  { path: '/makerspaces/', title: '找自造空間', text: `${makerspaces.length} 個可以使用機器的地方與開放條件。` },
-  { path: '/buy/', title: '找店家', text: `${vendors.length} 家線材、零件、電子與維修店家，可依縣市篩選。` },
+  ...(modelsEnabled ? [{ path: '/models/', title: '找模型來印', text: '免費 STL、3MF，先看 3D 預覽再下載。' }] : []),
+  { path: '/reviews/', title: '這牌線材好用嗎？', text: `${reviews.length} 則使用經驗與測試，含常見問題。` },
+  { path: '/prices/', title: '線材哪裡便宜？', text: '每週更新，換算成每公斤價格。' },
+  { path: '/buy/', title: '零件去哪裡買？', text: `${vendors.length} 個管道，不只 3D 列印店。` },
+  { path: '/troubleshooting/', title: '印壞了怎麼辦？', text: `${symptoms.length} 種症狀，照順序檢查。` },
+  { path: '/guides/getting-started/', title: '第一次接觸', text: '從買機器到第一次印成功。' },
+  { path: '/makerspaces/', title: '沒有印表機', text: `${makerspaces.length} 個自造空間可以詢問使用。` },
+  { path: '/tools/', title: '印一個要多少錢？', text: '材料、電費、失敗率一次算好。' },
 ];
-const events = eventRecords
-  .filter((event) => event.data.start && event.data.start >= today)
-  .sort((a, b) => (a.data.start?.getTime() ?? 0) - (b.data.start?.getTime() ?? 0))
-  .slice(0, 3);
-const autoGovernment = generatedCourses
-  .filter((course) => course.data.start >= today || (course.data.start <= today && course.data.end >= today))
-  .map((course) => ({
-    name: course.data.name, provider: course.data.provider, city: course.data.city, start: course.data.start,
-    url: course.data.url, status: course.data.start <= today ? 'in-progress' as const : 'upcoming' as const,
-  }));
-const curatedGovernment = curatedCourses
-  .filter((course) => course.data.kind === 'government' && ['registering', 'upcoming'].includes(course.data.status))
-  .map((course) => ({
-    name: course.data.name, provider: course.data.provider, city: course.data.city ?? '未標示', start: course.data.start,
-    url: course.data.url, status: course.data.status,
-  }));
-const governmentCourses = [...autoGovernment, ...curatedGovernment]
-  .sort((a, b) => (a.start?.getTime() ?? Infinity) - (b.start?.getTime() ?? Infinity))
-  .slice(0, 4);
-
-const sourceUrls = new Set<string>();
-const addSources = (sources: { url: string }[]) => sources.forEach((source) => sourceUrls.add(source.url));
-brands.forEach((brand) => {
-  [brand.data.company, brand.data.parent, brand.data.manufacturing, brand.data.hq_country, brand.data.materials].forEach((fact) => addSources(fact.sources));
-  brand.data.tw_channels.forEach((channel) => addSources(channel.sources));
-});
-printerBrands.forEach((brand) => {
-  addSources(brand.data.service.sources); addSources(brand.data.warranty.sources);
-  brand.data.tw_channels.forEach((channel) => addSources(channel.sources));
-});
-vendors.forEach((vendor) => addSources(vendor.data.sources));
-makerspaces.forEach((space) => { addSources(space.data.public_use.sources); if (space.data.fees) addSources(space.data.fees.sources); });
-curatedCourses.forEach((course) => addSources(course.data.sources));
-eventRecords.forEach((event) => addSources(event.data.sources));
-communities.forEach((community) => addSources(community.data.sources));
-guides.forEach((guide) => addSources(guide.data.sources));
-generatedCourses.forEach((course) => sourceUrls.add(course.data.source.url));
-priceRecords.forEach((price) => sourceUrls.add(price.data.source.url));
-
-const buildDate = new Intl.DateTimeFormat('zh-TW', { dateStyle: 'long', timeZone: 'Asia/Taipei' }).format(new Date());
+const events = eventRecords.filter((e) => e.data.start && e.data.start >= today).sort((a, b) => a.data.start!.getTime() - b.data.start!.getTime()).slice(0, 3);
+const courses = [
+  ...generatedCourses.filter((c) => c.data.start >= today).map((c) => ({ name: c.data.name, provider: c.data.provider, city: c.data.city as string, start: c.data.start as Date | undefined, url: c.data.url, status: 'upcoming' as const })),
+  ...curatedCourses.filter((c) => c.data.kind === 'government' && ['registering', 'upcoming'].includes(c.data.status)).map((c) => ({ name: c.data.name, provider: c.data.provider, city: (c.data.city ?? '未標示') as string, start: c.data.start, url: c.data.url, status: c.data.status })),
+].sort((a, b) => (a.start?.getTime() ?? Infinity) - (b.start?.getTime() ?? Infinity)).slice(0, 3);
+const mainMaterials = materials.filter((m) => m.count >= 2).sort((a, b) => b.count - a.count).slice(0, 4);
 const websiteJsonLd = {
-  '@context': 'https://schema.org', '@type': 'WebSite', name: '台灣 3D 列印資訊網',
-  url: new URL(href('/'), Astro.site).href, inLanguage: 'zh-Hant-TW',
-  potentialAction: { '@type': 'SearchAction', target: `${new URL(href('/'), Astro.site).href}?q={search_term_string}`, 'query-input': 'required name=search_term_string' },
+  '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: new URL(href('/'), Astro.site).href, inLanguage: 'zh-Hant-TW',
+  potentialAction: { '@type': 'SearchAction', target: `${new URL(href('/search/'), Astro.site).href}?q={search_term_string}`, 'query-input': 'required name=search_term_string' },
 };
 ---
 
-<Base title="台灣 3D 列印資訊網" description="有來源、有證據等級、有查證日期的台灣 FDM 3D 列印品牌、價格、採購、課程與活動資訊。" canonicalPath="/">
+<Base title={SITE_NAME} description="台灣 3D 列印入口：線材評價與價格、零件採購、疑難排解、免費模型下載與分享、課程和自造空間。" canonicalPath="/">
   <script slot="jsonld" type="application/ld+json" set:html={JSON.stringify(websiteJsonLd)} />
-  <section class="hero">
-    <div class="container hero-inner">
-      <p class="eyebrow">來源優先，不靠猜測</p>
-      <h1>台灣 3D 列印資訊網</h1>
-      <p class="lead">比線材價格、算列印成本、找零件單價、查品牌公司與產地；每筆資料都附來源與查證日期。</p>
-      <SearchBox />
-    </div>
-  </section>
+  <section class="hero"><div class="container hero-inner">
+    <h1>3D 列印，從這裡開始</h1>
+    <p class="lead">選線材、買零件、找模型、解決列印問題，都為台灣使用者整理好了。</p>
+    <form class="site-search-form big-search" action={href('/search/')} method="get" role="search" aria-label="搜尋整個網站（首頁）"><label for="home-q" class="visually-hidden">搜尋整個網站</label><input id="home-q" name="q" type="search" placeholder={modelsEnabled ? '例如：PETG 牽絲、M3 螺絲、手機架' : '例如：PETG 牽絲、M3 螺絲、霧面 PLA'} enterkeyhint="search" /><button class="button">搜尋</button></form>
+  </div></section>
 
   <section class="section section-tight" aria-labelledby="tasks-title"><div class="container">
-    <h2 id="tasks-title" class="visually-hidden">你想做什麼？</h2>
+    <h2 id="tasks-title">你想做什麼？</h2>
     <ul class="task-grid">{tasks.map((t) => <li><a class="card card-link task" href={href(t.path)}><h3>{t.title}</h3><p>{t.text}</p></a></li>)}</ul>
-    <p class="meta starter">第一次接觸 3D 列印？先看<a href={href('/guides/getting-started/')}>新手入門：在台灣開始的順序</a>，或<a href={href('/guides/humidity-storage/')}>台灣溼度下的線材保存</a>。</p>
   </div></section>
 
-  <section class="section"><div class="container">
-    <div class="section-head"><div><p class="eyebrow">每週自動更新</p><h2>最近更新</h2></div><a href={href('/updates/')}>查看全部更新</a></div>
-    {recentUpdates.length ? <ul class="update-list compact-updates">{recentUpdates.map((u) => <li>
-      <p class="meta"><span class="status-text">{kindLabels[u.kind]}</span> · {fmtDate(u.date)}</p>
-      <p class="update-title">{u.path ? <a href={href(u.path)}>{u.title}</a> : u.title}</p>
-    </li>)}</ul> : <EmptyState title="目前沒有新的資料變動" />}
-    <p class="meta">價格、NCC 新機型與社群經驗有變動時會列在這裡；也可以用 RSS 閱讀器<a href={href('/feed.xml')}>訂閱更新</a>。</p>
+  {modelsEnabled && <section class="section section-tight" id="home-models" hidden><div class="container">
+    <div class="section-head"><h2>最新模型</h2><a href="/models/">看全部模型</a></div><div class="model-grid"></div>
+  </div></section>}
+
+  <section class="section section-tight"><div class="container">
+    <div class="section-head"><h2>印出來怪怪的？</h2><a href={href('/troubleshooting/')}>看全部症狀</a></div>
+    <ul class="tag-list symptom-links">{symptoms.slice(0, 10).map((s) => <li><a class="tag" href={href(`/troubleshooting/#${s.id}`)}>{s.data.title}</a></li>)}</ul>
   </div></section>
 
-  <section class="section"><div class="container">
-    <div class="section-head"><div><p class="eyebrow">台灣公司品牌 ≠ 台灣製造</p><h2>台灣公司線材品牌</h2></div><a href={href('/filaments/')}>查看全部品牌</a></div>
-    {twBrands.length ? <ul class="brand-list">{twBrands.map((brand) => <li>
-      <a href={href(`/filaments/${brand.id}/`)}>{brand.data.name}</a>{brand.data.name_zh && <small class="secondary-name">{brand.data.name_zh}</small>}
-      <div class="brand-made"><span>製造地：{brand.data.manufacturing.value?.length ? countryNames(brand.data.manufacturing.value) : ''}</span><EvidenceBadge evidence={brand.data.manufacturing.evidence} sources={brand.data.manufacturing.sources} note={brand.data.manufacturing.note} /></div>
-    </li>)}</ul> : <EmptyState />}
-    <p class="meta">製造地的證據等級與來源請點進品牌頁查看；判斷方法見<a href={href('/guides/origin-check/')}>公司與產地方法說明</a>。</p>
+  <section class="section section-tight"><div class="container">
+    <div class="section-head"><h2>大家怎麼說這些線材</h2><a href={href('/reviews/')}>看全部評價</a></div>
+    <div class="card-grid">{recentReviews.map((r) => <ReviewCard review={r} brandName={brandNames.get(r.brand_id)} />)}</div>
   </div></section>
 
-  <section class="section"><div class="container">
-    <div class="section-head"><div><p class="eyebrow">出發前再確認官網</p><h2>即將舉辦的活動</h2></div><a href={href('/events/')}>查看全部活動</a></div>
-    {events.length ? <div class="card-grid">{events.map((event) => <article class="card"><p class="meta">{(event.data.start ? fmtDate(event.data.start) : '')} · {event.data.city}</p><h3><a href={event.data.url}>{event.data.name}</a></h3><p>{event.data.venue}</p></article>)}</div> : <EmptyState title="暫無已公告日期的近期活動" />}
+  {mainMaterials.length > 0 && <section class="section section-tight"><div class="container">
+    <div class="section-head"><h2>台灣線材行情</h2><a href={href('/prices/')}>比較每個賣場</a></div>
+    <ul class="price-strip">{mainMaterials.map((m) => <li><span>{m.material}</span><strong>NT$ {m.median.toLocaleString('zh-TW')}</strong><small>每公斤中位數，{m.count} 個賣場，{fmtDate(m.newest)}</small></li>)}</ul>
+  </div></section>}
+
+  <section class="section section-tight"><div class="container two-columns">
+    <div><div class="section-head"><h2>近期課程</h2><a href={href('/learn/')}>課程與補助</a></div>
+      {courses.length ? <ul class="line-list">{courses.map((c) => <li><p class="meta">{c.start ? fmtDate(c.start) : courseStatuses[c.status]}・{c.city}</p><a href={c.url}>{c.name}</a><small>{c.provider}</small></li>)}</ul> : <EmptyState title="目前沒有即將開課的政府課程" />}</div>
+    <div><div class="section-head"><h2>近期活動</h2><a href={href('/events/')}>全部活動</a></div>
+      {events.length ? <ul class="line-list">{events.map((e) => <li><p class="meta">{fmtDate(e.data.start!)}・{e.data.city}</p><a href={e.data.url}>{e.data.name}</a><small>{e.data.venue}</small></li>)}</ul> : <EmptyState title="暫無已公告日期的活動" />}</div>
   </div></section>
 
-  <section class="section"><div class="container">
-    <div class="section-head"><div><p class="eyebrow">自動資料加人工查證</p><h2>近期政府補助課程</h2></div><a href={href('/learn/')}>了解補助與課程</a></div>
-    {governmentCourses.length ? <div class="card-grid">{governmentCourses.map((course) => <article class="card"><p class="meta"><span class="status-text">{courseStatuses[course.status]}</span> · {(course.start ? fmtDate(course.start) : '日期見官網')} · {course.city}</p><h3><a href={course.url}>{course.name}</a></h3><p>{course.provider}</p></article>)}</div> : <EmptyState title="目前沒有符合條件的近期政府課程" />}
-  </div></section>
-
-  <section class="stats-strip" aria-label="資料統計"><div class="container stats-grid">
-    <div><strong>{brands.length}</strong><span>個線材品牌</span></div>
-    <div><strong>{sourceUrls.size}</strong><span>個不重複來源</span></div>
-    <div><strong>{buildDate}</strong><span>本站建置日期</span></div>
+  <section class="section section-tight"><div class="container">
+    <div class="section-head"><h2>最近更新</h2><a href={href('/updates/')}>全部更新</a></div>
+    <ul class="line-list">{recentUpdates.map((u) => <li><p class="meta">{fmtDate(u.date)}</p>{u.path ? <a href={href(u.path)}>{u.title}</a> : u.title}</li>)}</ul>
+    <p class="meta">另有 {brands.length} 個<a href={href('/filaments/')}>線材品牌</a>的公司、產地與台灣通路資料，{parts.length} 類<a href={href('/parts/')}>零件規格與單價</a>。資料來源與方法見<a href={href('/about/')}>說明</a>。</p>
   </div></section>
 </Base>
+<script>
+  // Old links and bookmarks used "/?q=": send them to the search page.
+  const q = new URLSearchParams(location.search).get('q');
+  if (q) location.replace(`${document.querySelector<HTMLFormElement>('.hero form')!.action}?q=${encodeURIComponent(q)}`);
+  const latest = document.querySelector<HTMLElement>('#home-models');
+  if (latest) void import('../scripts/app').then(async ({ api, renderCards, h }) => {
+    const { models } = await api('/api/models'); if (!models.length) return;
+    renderCards(latest.querySelector('.model-grid')!, models.slice(0, 4), h('span')); latest.hidden = false;
+  }).catch(() => { /* the section stays hidden */ });
+</script>

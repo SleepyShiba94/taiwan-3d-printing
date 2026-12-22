@@ -7,3 +7,10 @@ dist/
 .env
 .env.*
 !.env.example
+
+codex_briefs/
+.wrangler/
+.dev.vars
+backups/
+.tools/
+wrangler.production.jsonc

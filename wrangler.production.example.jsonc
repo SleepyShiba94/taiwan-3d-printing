@@ -1,0 +1,27 @@
+{
+  // Copy to wrangler.production.jsonc (git-ignored) and fill in. See docs/DEPLOY.md.
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "taiwan-3d-printing",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-05-20",
+  "assets": {
+    "directory": "dist",
+    "binding": "ASSETS",
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*", "/models/*", "/creators/*", "/sitemap-models.xml"]
+  },
+  "d1_databases": [
+    // The EXISTING Model Commons database, so members and models are kept.
+    { "binding": "DB", "database_name": "model-commons-db", "database_id": "<existing D1 id>", "migrations_dir": "migrations" }
+  ],
+  "r2_buckets": [{ "binding": "BUCKET", "bucket_name": "model-commons-files" }],
+  "triggers": { "crons": ["20 19 * * *"] },
+  "vars": {
+    "PUBLIC_ORIGIN": "https://<final-domain>",
+    "AUTH_SIGNUP_ENABLED": "false",
+    "STORAGE_LIMIT_BYTES": "9000000000"
+    // Optional while Cloudflare Access is still in front: ACCESS_TEAM_DOMAIN, ACCESS_AUD
+  },
+  "observability": { "enabled": true }
+}

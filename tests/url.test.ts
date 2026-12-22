@@ -13,6 +13,8 @@ describe('href', () => {
 
   it('returns the base for the site root', () => {
     expect(href('/', '/taiwan-3d-printing/')).toBe('/taiwan-3d-printing/');
+    expect(href('/', '/')).toBe('/');
+    expect(href('/reviews/', '/')).toBe('/reviews/');
   });
 
   it('leaves external URLs and fragments unchanged', () => {

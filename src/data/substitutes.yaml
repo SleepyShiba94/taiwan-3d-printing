@@ -1,0 +1,27 @@
+# What to use when the usual product is unavailable or too expensive. Every option has a quoted source.
+- id: bed-adhesive
+  item: 專用平台膠
+  group: bed
+  options:
+    - name: 一般口紅膠
+      fit: 薄塗在冷的鋼板上，能增加附著，也能當隔離層保護鋼板。
+      limits: 只塗薄薄一層；鋼板要先放涼再塗。
+      where: 文具店、超商
+      sources:
+        - { url: https://help.prusa3d.com/article/warping_2011, title: Warping, publisher: Prusa Research, accessed: 2026-12-22, quote: 'Adding a layer of glue stick, applied thinly on the steel sheet when cold, can both help adhesion and act as a separation layer' }
+- id: filament-dry-storage
+  item: 線材專用防潮箱
+  group: storage
+  options:
+    - name: 密封箱加乾燥劑
+      fit: 任何能密閉的箱子或盒子都可以，優先放尼龍、PVA、TPU。
+      limits: 用來保存；已經受潮的線材要先烘乾再收。
+      where: 居家五金、量販店
+      sources:
+        - { url: https://help.prusa3d.com/article/drying-filament_332086, title: Drying filament, publisher: Prusa Research, accessed: 2026-12-22, quote: 'It is best to store your filaments in a closed space or box, with some desiccant material in it.' }
+    - name: 一般真空收納袋加乾燥劑
+      fit: 裝得下整捲就能用，不必買線材專用款。
+      limits: 每次取用都要重新抽氣。
+      where: 居家用品、量販店
+      sources:
+        - { url: https://help.prusa3d.com/article/drying-filament_332086, title: Drying filament, publisher: Prusa Research, accessed: 2026-12-22, quote: 'There are bags specific for filaments, but you can use any that will fit a filament inside.' }

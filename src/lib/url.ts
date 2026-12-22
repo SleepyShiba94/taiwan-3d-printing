@@ -6,7 +6,7 @@ export function href(path: string, base = import.meta.env.BASE_URL): string {
   const normalizedBase = `/${base.replace(/^\/+|\/+$/g, '')}/`;
   const normalizedPath = path.replace(/^\/+/, '');
 
-  if (!normalizedPath) return normalizedBase;
+  if (!normalizedPath) return normalizedBase.replace(/\/{2,}/g, '/');
   if (normalizedPath === normalizedBase.slice(1) || normalizedPath.startsWith(normalizedBase.slice(1))) {
     return `/${normalizedPath}`.replace(/\/{2,}/g, '/');
   }

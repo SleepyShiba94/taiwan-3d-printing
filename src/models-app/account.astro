@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="我的模型與收藏" description="管理你的模型、收藏與個人頁。" canonicalPath="/account/" noindex>
+  <div class="container page-shell"><header class="page-head"><h1>我的</h1></header><div id="account"><p class="meta">載入中…</p></div></div>
+</Base>
+<script>
+  import { $, api, done, h, loginPanel, renderCards, run, session } from '../scripts/app';
+  const box = $('#account'); const q = new URLSearchParams(location.search);
+  const saved: Record<string, string> = { pending: '已送出審核。通過後就會公開，你可以在這裡看到狀態。', private: '已儲存，只有你看得到。', public: '已更新。', deleted: '模型已刪除。' };
+  async function start() {
+    const s = await session();
+    if (!s.user) { box.replaceChildren(q.get('error') ? h('p', { class: 'form-message', role: 'alert' }, '登入沒有完成，請再試一次。') : '', loginPanel(s, '登入後可以分享模型、收藏與留言'), h('p', {}, h('a', { href: '/models/' }, '不登入，直接逛模型'))); return; }
+    const u = s.user; const [mine, liked] = await Promise.all([api('/api/models?mine=1'), api('/api/models?saved=1')]);
+    const a = h('div', { class: 'model-grid' }), b = h('div', { class: 'model-grid' });
+    const profile = h('form', { class: 'card stack', onsubmit: (e: Event) => { e.preventDefault(); const f = e.target as HTMLFormElement; void run(f.querySelector('button')!, async () => { await api('/api/me', 'PUT', Object.fromEntries(new FormData(f))); done(f, '已儲存'); }); } },
+      h('label', { class: 'field' }, '顯示名稱', h('input', { name: 'name', value: u.name, required: true, maxlength: 48 })),
+      h('label', { class: 'field' }, '個人頁網址代稱（小寫英文、數字）', h('input', { name: 'handle', value: u.handle, required: true, minlength: 3, maxlength: 24, pattern: '[a-z][a-z0-9_\\-]{2,23}', autocapitalize: 'none' })),
+      h('label', { class: 'field' }, '自我介紹', h('textarea', { name: 'bio', rows: 3, maxlength: 500 }, u.bio)), h('button', { class: 'button' }, '儲存個人資料'));
+    const remove = h('form', { class: 'stack', onsubmit: (e: Event) => { e.preventDefault(); const f = e.target as HTMLFormElement; void run(f.querySelector('button')!, async () => { await api('/api/me', 'DELETE', { confirm: new FormData(f).get('confirm') }); location.href = '/'; }); } },
+      h('p', {}, '會刪除你的模型、留言、評分、收藏與個人資料，無法復原。'), h('label', { class: 'field' }, '輸入「刪除我的帳號」確認', h('input', { name: 'confirm', autocomplete: 'off' })), h('button', { class: 'button secondary' }, '永久刪除帳號'));
+    box.replaceChildren(q.get('saved') ? h('p', { class: 'notice', role: 'status' }, saved[q.get('saved')!] ?? '') : '',
+      h('div', { class: 'button-row' }, h('a', { class: 'button', href: '/models/upload/' }, '分享新模型'), h('a', { class: 'button secondary', href: `/creators/${u.handle}/` }, '看我的個人頁'), u.admin && h('a', { class: 'button secondary', href: '/admin/' }, '審核管理'), h('button', { class: 'button secondary', onclick: async () => { await api('/api/auth/logout', 'POST', {}); location.href = '/'; } }, '登出')),
+      h('section', { class: 'section' }, h('h2', {}, `我的模型（${mine.total}）`), a), h('section', { class: 'section' }, h('h2', {}, `我的收藏（${liked.total}）`), b),
+      h('section', { class: 'section' }, h('h2', {}, '個人資料'), profile), h('section', { class: 'section' }, h('h2', {}, '我的資料'), h('p', {}, h('a', { href: '/api/me/export' }, '下載我的所有資料（JSON）')), h('details', {}, h('summary', {}, '刪除帳號'), remove)));
+    renderCards(a, mine.models, h('p', { class: 'meta' }, '你還沒有上傳模型。'), true); renderCards(b, liked.models, h('p', { class: 'meta' }, '在模型頁按「收藏」，就會出現在這裡。'));
+  }
+  start().catch((e) => box.replaceChildren(h('p', { class: 'form-message' }, e.message)));
+</script>

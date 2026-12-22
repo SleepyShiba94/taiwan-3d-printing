@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import { MODEL_CATEGORIES, PRINT_MATERIALS } from '../lib/model-options';
+---
+<Base title="找 3D 列印模型：STLFormosa 模型分享" description="台灣創作者分享的 STL、3MF 模型。先看 3D 預覽、尺寸、授權與列印設定，再免費下載。" canonicalPath="/models/">
+  <div class="container page-shell">
+    <header class="page-head compact-head"><div><p class="eyebrow">STLFormosa</p><h1>找模型</h1><p class="lead">先看 3D 預覽和授權，再下載列印。瀏覽和下載不用登入。</p></div><a class="button" href="/models/upload/">分享我的模型</a></header>
+    <form class="gallery-controls" id="gallery-form" role="search">
+      <label class="field grow">想印什麼？<input type="search" name="q" placeholder="例如：手機架、收納、掛勾" enterkeyhint="search" /></label>
+      <label class="field">排序<select name="sort"><option value="">最新</option><option value="downloads">最多下載</option><option value="likes">最多收藏</option><option value="rating">評分最高</option></select></label>
+      <fieldset class="filter-fieldset"><legend>分類</legend><div class="filter-chips">
+        <label class="chip-radio"><input type="radio" name="category" value="" checked /><span>全部</span></label>
+        {Object.entries(MODEL_CATEGORIES).map(([value, label]) => <label class="chip-radio"><input type="radio" name="category" value={value} /><span>{label}</span></label>)}
+      </div></fieldset>
+      <details class="more-filters"><summary>更多條件</summary><div class="tool-grid">
+        <label class="field">建議材料<select name="material"><option value="">不限</option>{PRINT_MATERIALS.map((m) => <option>{m}</option>)}</select></label>
+        <label class="check"><input type="checkbox" name="nosupport" value="1" />不需要支撐</label>
+        <label class="check"><input type="checkbox" name="sellable" value="1" />授權允許販售列印品</label>
+      </div></details>
+    </form>
+    <p class="meta" id="gallery-count" aria-live="polite">載入中…</p>
+    <div class="model-grid" id="gallery"></div>
+    <nav class="pager" id="pager" aria-label="分頁"></nav>
+    <noscript><p class="notice">瀏覽模型需要開啟 JavaScript。</p></noscript>
+  </div>
+</Base>
+<script>
+  import { $, api, h, renderCards } from '../scripts/app';
+  const form = $<HTMLFormElement>('#gallery-form'); const grid = $('#gallery'); const count = $('#gallery-count'); const pager = $('#pager');
+  let ticket = 0;
+  const readUrl = () => {
+    const q = new URLSearchParams(location.search);
+    for (const el of form.elements as unknown as (HTMLInputElement | HTMLSelectElement)[]) {
+      if (!el.name) continue;
+      if (el instanceof HTMLInputElement && ['checkbox', 'radio'].includes(el.type)) el.checked = (q.get(el.name) ?? '') === el.value; else el.value = q.get(el.name) ?? '';
+    }
+    if (['material', 'nosupport', 'sellable'].some((k) => q.get(k))) $<HTMLDetailsElement>('.more-filters').open = true;
+    return q;
+  };
+  async function load() {
+    const q = readUrl(); const mine = ++ticket; grid.setAttribute('aria-busy', 'true');
+    try {
+      const r = await api(`/api/models?${q}`); if (mine !== ticket) return;
+      const filtered = [...q.keys()].some((k) => !['sort', 'page'].includes(k));
+      const tag = q.get('tag');
+      count.textContent = r.total ? `${tag ? `標籤「${tag}」：` : ''}共 ${r.total} 個模型` : '';
+      renderCards(grid, r.models, filtered
+        ? h('div', { class: 'empty-state' }, h('h2', {}, '找不到符合的模型'), h('p', {}, '試試較短的關鍵字，或清除條件。'), h('a', { class: 'button secondary', href: '/models/' }, '清除所有條件'))
+        : h('div', { class: 'empty-state' }, h('h2', {}, '這裡還沒有公開的模型'), h('p', {}, '第一個分享的人可以是你：選檔案、寫名稱、選授權，三步驟完成。'), h('a', { class: 'button', href: '/models/upload/' }, '分享第一個模型')));
+      const link = (page: number, label: string) => { const p = new URLSearchParams(q); p.set('page', String(page)); return h('a', { class: 'button secondary', href: `?${p}` }, label); };
+      pager.replaceChildren(...(r.pages > 1 ? [r.page > 1 ? link(r.page - 1, '上一頁') : '', h('span', { class: 'meta' }, `第 ${r.page}／${r.pages} 頁`), r.page < r.pages ? link(r.page + 1, '下一頁') : ''] : []));
+    } catch (e) { grid.replaceChildren(h('div', { class: 'empty-state' }, h('p', {}, (e as Error).message), h('button', { class: 'button', onclick: load }, '重試'))); count.textContent = ''; }
+    grid.removeAttribute('aria-busy');
+  }
+  const apply = () => { const p = new URLSearchParams([...new FormData(form)].filter(([, v]) => v).map(([k, v]) => [k, String(v)])); history.pushState(null, '', p.size ? `?${p}` : location.pathname); void load(); };
+  form.addEventListener('submit', (e) => { e.preventDefault(); apply(); });
+  form.addEventListener('change', (e) => { if ((e.target as HTMLInputElement).name !== 'q') apply(); });
+  let timer = 0; $<HTMLInputElement>('[name=q]', form).addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(apply, 450); });
+  addEventListener('popstate', load); void load();
+</script>

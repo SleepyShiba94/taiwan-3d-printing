@@ -1,0 +1,18 @@
+CREATE TABLE IF NOT EXISTS creator_profiles (user_id TEXT PRIMARY KEY NOT NULL,handle TEXT NOT NULL UNIQUE,name TEXT NOT NULL,bio TEXT NOT NULL DEFAULT '',created_at INTEGER NOT NULL,updated_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS model_publications (model_id TEXT PRIMARY KEY NOT NULL,requested_public INTEGER NOT NULL DEFAULT 0,status TEXT NOT NULL DEFAULT 'pending',note TEXT NOT NULL DEFAULT '',reviewed_at INTEGER,created_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS model_favorites (id TEXT PRIMARY KEY NOT NULL,model_id TEXT NOT NULL,user_id TEXT NOT NULL,created_at INTEGER NOT NULL);
+CREATE UNIQUE INDEX IF NOT EXISTS favorites_pair_uidx ON model_favorites (model_id,user_id);
+CREATE INDEX IF NOT EXISTS favorites_model_idx ON model_favorites (model_id);
+CREATE INDEX IF NOT EXISTS favorites_user_idx ON model_favorites (user_id);
+CREATE TABLE IF NOT EXISTS model_comments (id TEXT PRIMARY KEY NOT NULL,model_id TEXT NOT NULL,user_id TEXT NOT NULL,body TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'visible',created_at INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS comments_model_idx ON model_comments (model_id);
+CREATE INDEX IF NOT EXISTS comments_user_idx ON model_comments (user_id);
+CREATE TABLE IF NOT EXISTS model_ratings (id TEXT PRIMARY KEY NOT NULL,model_id TEXT NOT NULL,user_id TEXT NOT NULL,score INTEGER NOT NULL,updated_at INTEGER NOT NULL);
+CREATE UNIQUE INDEX IF NOT EXISTS ratings_pair_uidx ON model_ratings (model_id,user_id);
+CREATE INDEX IF NOT EXISTS ratings_model_idx ON model_ratings (model_id);
+CREATE INDEX IF NOT EXISTS ratings_user_idx ON model_ratings (user_id);
+CREATE TABLE IF NOT EXISTS model_reports (id TEXT PRIMARY KEY NOT NULL,model_id TEXT NOT NULL,user_id TEXT NOT NULL,reason TEXT NOT NULL,detail TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'open',resolved_at INTEGER,created_at INTEGER NOT NULL);
+CREATE UNIQUE INDEX IF NOT EXISTS reports_pair_uidx ON model_reports (model_id,user_id);
+CREATE INDEX IF NOT EXISTS reports_status_idx ON model_reports (status);
+CREATE INDEX IF NOT EXISTS reports_model_idx ON model_reports (model_id);
+CREATE TABLE IF NOT EXISTS model_stats (model_id TEXT PRIMARY KEY NOT NULL,downloads INTEGER NOT NULL DEFAULT 0);

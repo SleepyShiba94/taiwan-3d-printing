@@ -8,7 +8,10 @@ import SourceList from '../../components/SourceList.astro';
 import RegistryPanel from '../../components/RegistryPanel.astro';
 import { registryFor } from '../../lib/registry';
 import { pricePerKg } from '../../lib/catalog';
-import { channelKinds, communitySearchLinks, countryName, countryNames, reviewAspects, reviewAuthorTypes, reviewSentiments } from '../../lib/labels';
+import { channelKinds, communitySearchLinks, countryName, countryNames, reviewAspects } from '../../lib/labels';
+import ReviewCard from '../../components/ReviewCard.astro';
+import { summarizeReviews } from '../../lib/reviews';
+import { modelsEnabled } from '../../lib/site';
 import { href } from '../../lib/url';
 
 export async function getStaticPaths() {
@@ -25,6 +28,8 @@ const registryRecord = registryFor(company?.registry_id);
 const reviews = (await getCollection('reviews'))
   .filter((r) => r.data.brand_id === brand.id)
   .sort((a, b) => (b.data.posted?.getTime() ?? 0) - (a.data.posted?.getTime() ?? 0));
+const summary = summarizeReviews(reviews.map((r) => r.data));
+const aspectList = (rows: [keyof typeof reviewAspects, number][]) => rows.map(([a, n]) => `${reviewAspects[a]}（${n}）`).join('、');
 const title = `${brand.data.name}${brand.data.name_zh ? `（${brand.data.name_zh}）` : ''}`;
 const groupedChannels = Object.entries(channelKinds).map(([kind, info]) => ({
   kind: kind as keyof typeof channelKinds, info, channels: brand.data.tw_channels.filter((channel) => channel.kind === kind),
@@ -41,16 +46,18 @@ const datasetJsonLd = {
 <Base title={title} description={brand.data.summary} canonicalPath={`/filaments/${brand.id}/`}>
   <script slot="jsonld" type="application/ld+json" set:html={JSON.stringify(datasetJsonLd)} />
   <div class="container page-shell">
-    <header class="page-head"><p class="eyebrow">線材品牌查證</p><h1>{title}</h1><p class="lead">{brand.data.summary}</p><p class="meta">最後查證：{fmtDate(brand.data.last_verified)}</p></header>
-    <section aria-labelledby="facts-title"><h2 id="facts-title">品牌事實</h2><dl class="fact-list">
-      <FactRow label="公司（法律名稱、登記地、統一編號／登記號）" fact={brand.data.company} display={company ? `${company.legal_name}｜${company.location}${company.registry_id ? `｜${company.registry_id}` : ''}` : undefined} />
-      <FactRow label="母公司／所有權" fact={brand.data.parent} />
-      <FactRow label="製造地" fact={brand.data.manufacturing} display={countryNames(brand.data.manufacturing.value)} />
-      <FactRow label="總部／公司所在地" fact={brand.data.hq_country} display={brand.data.hq_country.value ? countryName(brand.data.hq_country.value) : undefined} />
-      <FactRow label="材料" fact={brand.data.materials} display={brand.data.materials.value?.join('、')} />
-    </dl></section>
-
-    {registryRecord && <RegistryPanel company={registryRecord} />}
+    <header class="page-head"><p class="eyebrow">線材品牌</p><h1>{title}</h1><p class="lead">{brand.data.summary}</p><p class="meta">最後查證：{fmtDate(brand.data.last_verified)}</p></header>
+    <section aria-labelledby="reviews-title" class="anchor-section">
+      <h2 id="reviews-title">好不好用？</h2>
+      {summary.enough && <div class="review-summary"><p><strong>{summary.total} 則使用經驗與測試：</strong>正面 {summary.positive}、有條件 {summary.mixed}、負面 {summary.negative}。</p>
+        <ul>{summary.praised.length > 0 && <li>好評常提到：{aspectList(summary.praised)}</li>}{summary.problems.length > 0 && <li>問題常提到：{aspectList(summary.problems)}</li>}</ul>
+        <p class="meta">數字是則數，不是評分。</p></div>}
+      {!summary.enough && reviews.length > 0 && <p class="meta">資料太少，不做歸納，只列出原始經驗。</p>}
+      {reviews.length ? <div class="card-grid">{reviews.slice(0, 4).map((r) => <ReviewCard review={r.data} />)}</div> : <p>目前沒有可查證的公開使用經驗。</p>}
+      {reviews.length > 4 && <details class="more-reviews"><summary>再看 {reviews.length - 4} 則</summary><div class="card-grid">{reviews.slice(4).map((r) => <ReviewCard review={r.data} />)}</div></details>}
+      {modelsEnabled && <div id="member-reviews" data-brand={brand.id} data-name={brand.data.name}><h3>本站會員評價</h3><p class="meta" data-status>載入中…</p></div>}
+      <p class="meta">自己查更多討論：{communitySearchLinks(brand.data.name).map((l, i) => <>{i > 0 && '、'}<a href={l.url} rel="noopener noreferrer">{l.label}</a></>)}</p>
+    </section>
 
     <section class="section"><h2>台灣購買管道</h2>{groupedChannels.length ? <div class="channel-groups">{groupedChannels.map((group) => <section class="channel-group">
       <div class="subsection-head"><h3>{group.info.label}</h3><p>{group.info.explanation}</p></div>
@@ -62,23 +69,17 @@ const datasetJsonLd = {
       <td data-label="價格">NT$ {price.data.price_twd.toLocaleString('zh-TW')}</td><td data-label="NT$/kg">NT$ {pricePerKg(price.data.price_twd, price.data.weight_g).toLocaleString('zh-TW')}</td>
       <td data-label="快照日期">{fmtDate(price.data.captured_at)}</td>
     </tr>)}</tbody></table></div> : <EmptyState title="尚無價格快照" />}</section>
-    <section class="section" aria-labelledby="reviews-title">
-      <div class="subsection-head"><h2 id="reviews-title">社群使用經驗</h2>
-        <p>逐篇連到原文，摘要由本站改寫。這些是個人在特定機器、設定與環境下的經驗，不是品質評分，也不代表本站推薦。</p></div>
-      {reviews.length ? <ul class="review-list">{reviews.map((r) => {
-        const who = reviewAuthorTypes[r.data.author_type];
-        return <li class="card review">
-          <p class="meta">{r.data.platform}{r.data.posted && `・${fmtDate(r.data.posted)}`}{r.data.product && `・${r.data.product}`}</p>
-          <h3><a href={r.data.url} rel="noopener noreferrer">{r.data.title}</a></h3>
-          <p>{r.data.summary}</p>
-          <p class="review-tags"><span class="badge badge-community">社群回報</span><span class="tag">{reviewSentiments[r.data.sentiment]}</span><span class="tag">{who.label}</span>{r.data.aspects.map((a) => <span class="tag">{reviewAspects[a]}</span>)}</p>
-          {who.note && <p class="muted-inline">{who.note}</p>}
-          <p class="muted-inline">查閱日期：{fmtDate(r.data.accessed)}</p>
-        </li>;
-      })}</ul> : <p>本站尚未整理到可逐篇查證的台灣公開使用心得。</p>}
-      <p>自己查更多討論：{communitySearchLinks(brand.data.name).map((l, i) => <>{i > 0 && '、'}<a href={l.url} rel="noopener noreferrer">{l.label}</a></>)}（外部搜尋結果，本站未審閱內容）。</p>
-    </section>
+    <section class="section" aria-labelledby="facts-title"><h2 id="facts-title">公司與產地</h2><dl class="fact-list">
+      <FactRow label="公司（法律名稱、登記地、統一編號／登記號）" fact={brand.data.company} display={company ? `${company.legal_name}｜${company.location}${company.registry_id ? `｜${company.registry_id}` : ''}` : undefined} />
+      <FactRow label="母公司／所有權" fact={brand.data.parent} />
+      <FactRow label="製造地" fact={brand.data.manufacturing} display={countryNames(brand.data.manufacturing.value)} />
+      <FactRow label="總部／公司所在地" fact={brand.data.hq_country} display={brand.data.hq_country.value ? countryName(brand.data.hq_country.value) : undefined} />
+      <FactRow label="材料" fact={brand.data.materials} display={brand.data.materials.value?.join('、')} />
+    </dl></section>
+
+    {registryRecord && <RegistryPanel company={registryRecord} />}
 
     <p class="correction-link"><a href={correctionUrl} rel="noopener noreferrer">回報錯誤</a></p>
   </div>
 </Base>
+{modelsEnabled && <script>import '../../scripts/member-reviews';</script>}

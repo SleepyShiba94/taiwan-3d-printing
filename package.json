@@ -1,6 +1,6 @@
 {
   "name": "taiwan-3d-printing",
-  "version": "0.1.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -8,27 +8,38 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "check": "astro check",
+    "check": "astro check && tsc -p worker",
     "build": "astro build && pagefind --site dist",
     "preview": "astro preview",
     "test": "vitest run",
-    "verify": "astro check && npm run build && node scripts/check-links.mjs && npm test",
+    "verify": "npm run check && npm run build && node scripts/check-links.mjs && npm test",
     "data:courses": "node scripts/fetch-courses.mjs",
     "data:prices": "node scripts/fetch-prices.mjs",
     "data:registry": "node scripts/fetch-registry.mjs",
     "data:ncc": "node scripts/fetch-ncc.mjs",
     "data:audit": "node scripts/audit.mjs",
-    "test:scripts": "vitest run tests/scripts"
+    "test:e2e": "node tests/e2e/journeys.mjs",
+    "data:quotes": "node scripts/verify-quotes.mjs",
+    "test:scripts": "vitest run tests/scripts",
+    "start": "npm run build && npm run db:local && wrangler dev",
+    "dev:worker": "wrangler dev",
+    "db:local": "wrangler d1 migrations apply model-commons-db --local"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.7",
-    "astro": "7.4.14"
+    "astro": "7.4.14",
+    "jose": "^6.3.1",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "@types/three": "^0.188.0",
     "pagefind": "1.6.0",
+    "playwright-core": "^1.66.1",
     "typescript": "^5.9.3",
     "vitest": "5.1.2",
+    "wrangler": "^4.176.2",
     "yaml": "^2.9.1"
   }
 }

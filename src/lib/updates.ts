@@ -15,12 +15,12 @@ export const kindLabels: Record<UpdateItem['kind'], string> = {
   'price-change': '價格變動',
   'price-new': '新增價格來源',
   ncc: 'NCC 新審驗型號',
-  review: '新增社群經驗',
+  review: '新增線材評價',
 };
 
 interface PriceLike { source_id: string; brand_id: string; product: string; seller: string; price_twd: number; weight_g: number; captured_at: Date; url: string }
 interface NccLike { brand_id: string; model: string | null; device: string | null; applicant: string | null; approved: string | null; certificate: string | null }
-interface ReviewLike { id: string; brand_id: string; title: string; platform: string; accessed: Date; url: string }
+interface ReviewLike { id: string; brand_id: string; title: string; platform: string; accessed: Date; url: string; source_label?: string }
 
 const day = 86_400_000;
 
@@ -76,8 +76,17 @@ export function buildUpdates(input: {
     items.push({ id: `ncc-${a.certificate ?? a.model}`, date: d, kind: 'ncc', title: `${input.printerBrandName(a.brand_id)} ${a.device ?? ''} ${a.model ?? ''} 通過 NCC 審驗`.replace(/\s+/g, ' ').trim(), summary: `申請廠商：${a.applicant ?? '未列'}。審驗日期 ${a.approved}。`, path: '/printers/' });
   }
 
-  for (const r of input.reviews) {
-    items.push({ id: `review-${r.id}`, date: r.accessed, kind: 'review', title: `${input.brandName(r.brand_id)}：${r.title}`, summary: `${r.platform} 的使用經驗，已收錄到品牌頁。`, path: `/filaments/${r.brand_id}/`, url: r.url });
+  // Reviews: one item per collection day, so a research batch does not flood the list.
+  const reviewsByDay = new Map<string, ReviewLike[]>();
+  for (const r of input.reviews) { const iso = r.accessed.toISOString().slice(0, 10); reviewsByDay.set(iso, [...(reviewsByDay.get(iso) ?? []), r]); }
+  for (const [iso, list] of reviewsByDay) {
+    if (list.length === 1) {
+      const [r] = list;
+      items.push({ id: `review-${r.id}`, date: r.accessed, kind: 'review', title: `${input.brandName(r.brand_id)}：新增一則使用經驗`, summary: `來源：${r.source_label ?? r.platform}。`, path: `/filaments/${r.brand_id}/` });
+    } else {
+      const brands = [...new Set(list.map((r) => input.brandName(r.brand_id)))];
+      items.push({ id: `reviews-${iso}`, date: list[0].accessed, kind: 'review', title: `新增 ${list.length} 則線材評價`, summary: `涵蓋 ${brands.slice(0, 8).join('、')}${brands.length > 8 ? ` 等 ${brands.length} 個品牌` : ''}。`, path: '/reviews/' });
+    }
   }
 
   return items.sort((a, b) => b.date.getTime() - a.date.getTime() || a.id.localeCompare(b.id));

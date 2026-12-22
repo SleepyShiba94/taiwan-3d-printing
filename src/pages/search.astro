@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import { modelsEnabled } from '../lib/site';
+import { href } from '../lib/url';
+const examples = ['PETG 牽絲', '熱熔螺母', '手機架', '霧面 PLA', '新手入門', '維修'].filter((e) => modelsEnabled || e !== '手機架');
+---
+<Base title="搜尋" description="搜尋線材評價、零件、店家、指南與 3D 模型。" canonicalPath="/search/" noindex>
+  <div class="container page-shell" id="search-page" data-pagefind-js={href('/pagefind/pagefind.js')} data-base={href('/')} data-models={modelsEnabled ? '1' : ''}>
+    <h1>搜尋</h1>
+    <form class="site-search-form big-search" role="search" id="search-form"><label for="q" class="visually-hidden">搜尋整個網站</label><input id="q" name="q" type="search" placeholder="想找什麼？" enterkeyhint="search" autocomplete="off" /><button class="button">搜尋</button></form>
+    <p class="meta" id="search-status" role="status"></p>
+    <div id="search-start"><p>試試看：</p><ul class="tag-list">{examples.map((e) => <li><a class="tag" href={`?q=${encodeURIComponent(e)}`}>{e}</a></li>)}</ul></div>
+    <section id="model-results" hidden><div class="section-head"><h2>模型</h2><a id="all-models" href="/models/">看全部模型</a></div><div class="model-grid"></div></section>
+    <section id="page-results" hidden><h2>資訊與採購</h2><ol class="result-pages"></ol><button type="button" class="button secondary" id="more-results" hidden>顯示更多</button></section>
+    <noscript><p class="notice">搜尋需要開啟 JavaScript；也可以直接使用上方選單。</p></noscript>
+  </div>
+</Base>
+<script>
+  import { $, api, h, renderCards, type Card } from '../scripts/app';
+  import { alternatives } from '../lib/synonyms';
+  type Hit = { url: string; meta: { title?: string }; excerpt: string; sub_results?: { title: string; url: string; excerpt: string }[] };
+  type Found = { id: string; data: () => Promise<Hit> };
+  const root = $('#search-page'); const input = $<HTMLInputElement>('#q'); const status = $('#search-status'); const list = $('.result-pages', root);
+  const models = $('#model-results'); const pages = $('#page-results'); const more = $<HTMLButtonElement>('#more-results'); const start = $('#search-start');
+  let engine: Promise<any> | undefined; let ticket = 0;
+  const load = () => (engine ??= import(/* @vite-ignore */ root.dataset.pagefindJs!));
+  // Pagefind excerpts contain only <mark>; everything else is rebuilt as text.
+  const excerpt = (html: string) => { const box = document.createElement('p'); html.split(/(<mark>.*?<\/mark>)/).forEach((part) => { const m = part.match(/^<mark>(.*)<\/mark>$/); const text = new DOMParser().parseFromString(m ? m[1] : part, 'text/html').body.textContent ?? ''; box.append(m ? h('mark', {}, text) : text); }); return box; };
+  const sectionOf = (url: string) => { const p = new URL(url, location.href).pathname.slice(root.dataset.base!.length - 1); return ([['/reviews', '評價'], ['/filaments', '線材品牌'], ['/troubleshooting', '疑難排解'], ['/parts', '零件單價'], ['/buy', '去哪裡買'], ['/substitutes', '替代方案'], ['/guides', '指南'], ['/prices', '價格'], ['/printers', '印表機'], ['/learn', '課程'], ['/makerspaces', '自造空間'], ['/events', '活動'], ['/tools', '計算工具'], ['/community', '社群']] as const).find(([k]) => p.startsWith(k))?.[1] ?? '網站'; };
+  async function render(hit: Found) {
+    const d = await hit.data(); const sub = (d.sub_results ?? []).filter((s) => s.url !== d.url).slice(0, 3);
+    return h('li', {}, h('p', { class: 'meta' }, sectionOf(d.url)), h('h3', {}, h('a', { href: d.url }, d.meta.title ?? d.url)), excerpt(d.excerpt), sub.length ? h('ul', { class: 'sub-hits' }, sub.map((s) => h('li', {}, h('a', { href: s.url }, s.title)))) : null);
+  }
+  async function search(q: string) {
+    const mine = ++ticket; start.hidden = Boolean(q); models.hidden = pages.hidden = true; status.textContent = q ? '搜尋中…' : ''; if (!q) return;
+    document.title = `${q}｜搜尋｜台灣 3D 列印資訊網`;
+    const tries = [q, ...alternatives(q)];
+    const [found, cards] = await Promise.all([
+      load().then(async (p) => { const out: Found[] = []; const seen = new Set<string>(); for (const t of tries) { if (out.length > 5) break; for (const r of (await p.search(t)).results as Found[]) if (!seen.has(r.id)) { seen.add(r.id); out.push(r); } } return out; }).catch(() => null),
+      root.dataset.models ? api<{ models: Card[]; total: number }>(`/api/models?q=${encodeURIComponent(q)}`).catch(() => null) : null,
+    ]);
+    if (mine !== ticket) return;
+    if (cards?.models.length) { renderCards($('.model-grid', models), cards.models.slice(0, 4), h('span')); $<HTMLAnchorElement>('#all-models').href = `/models/?q=${encodeURIComponent(q)}`; $('#all-models').textContent = `看全部 ${cards.total} 個模型`; models.hidden = false; }
+    let shown = 0;
+    const next = async () => { const batch = await Promise.all((found ?? []).slice(shown, shown + 8).map(render)); if (mine !== ticket) return; list.append(...batch); shown += batch.length; more.hidden = shown >= (found?.length ?? 0); };
+    list.replaceChildren(); if (found?.length) { await next(); pages.hidden = false; } more.onclick = () => void next();
+    const total = (found?.length ?? 0) + (cards?.total ?? 0);
+    status.textContent = found === null ? '站內搜尋暫時無法載入，請重新整理頁面。' : total ? `找到 ${found.length} 個頁面${cards?.total ? `、${cards.total} 個模型` : ''}` : `找不到「${q}」。試試較短的詞，或從上方選單瀏覽。`;
+    if (!total) start.hidden = false;
+  }
+  const read = () => { const q = new URLSearchParams(location.search).get('q')?.trim() ?? ''; input.value = q; void search(q); };
+  $('#search-form').addEventListener('submit', (e) => { e.preventDefault(); const q = input.value.trim(); history.pushState(null, '', q ? `?q=${encodeURIComponent(q)}` : location.pathname); input.blur(); void search(q); });
+  addEventListener('popstate', read); read(); if (!input.value) input.focus();
+</script>

@@ -32,14 +32,30 @@ export const courseStatuses = {
 } as const;
 
 export const vendorKinds = {
-  printers: '列印機',
   filament: '線材',
-  parts: '零件',
-  electronics: '電子',
-  extrusion: '鋁擠型',
-  hardware: '五金／磁鐵',
+  fasteners: '螺絲／螺母',
+  magnets: '磁鐵',
+  electronics: '電子零件',
+  motion: '軸承／皮帶／線軌',
+  parts: '印表機零件',
+  hardware: '五金',
+  adhesives: '膠水／樹脂',
+  finishing: '打磨／上色',
+  tools: '工具',
+  storage: '防潮／收納',
   dryer: '烘乾設備',
+  extrusion: '鋁擠型',
+  materials: '板材／原料',
+  crafts: '美術／模型',
+  printers: '列印機',
   repair: '維修',
+  services: '代印／加工',
+} as const;
+export const vendorKindKeys = Object.keys(vendorKinds) as [keyof typeof vendorKinds, ...(keyof typeof vendorKinds)[]];
+
+export const substituteGroups = {
+  fastener: '螺絲與固定', magnet: '磁鐵', motion: '軸承與傳動', hotend: '噴頭', bed: '平台', adhesive: '膠水',
+  storage: '防潮收納', finishing: '後處理', filament: '線材', tool: '工具', electronics: '電子',
 } as const;
 
 const countryDisplayNames = new Intl.DisplayNames('zh-TW', { type: 'region' });
@@ -62,14 +78,23 @@ export const reviewAuthorTypes = {
 
 export const reviewSentiments = {
   positive: '整體正面',
-  mixed: '有好有壞',
+  mixed: '有條件好用',
   negative: '整體負面',
   question: '提問與回覆',
 } as const;
 
 export const reviewAspects = {
   'print-quality': '列印品質', consistency: '品質穩定度', diameter: '線徑', moisture: '受潮', smell: '氣味',
-  spool: '線盤／繞線', color: '顏色', strength: '強度', value: '價格', support: '售後', availability: '供貨',
+  spool: '線盤／繞線', color: '顏色／外觀', strength: '強度', value: '價格', support: '售後', availability: '供貨',
+  adhesion: '平台附著', stringing: '牽絲', clogging: '堵頭／出料', heat: '耐熱',
+} as const;
+export const reviewAspectKeys = Object.keys(reviewAspects) as [keyof typeof reviewAspects, ...(keyof typeof reviewAspects)[]];
+
+export const reviewSourceTypes = {
+  customer: { label: '使用者經驗', note: '個人在自己的機器與環境下的經驗。' },
+  'independent-test': { label: '獨立測試', note: '同條件比較或實測，樣本通常只有一捲。' },
+  editorial: { label: '媒體試用', note: '媒體或部落格的試用文章。' },
+  manufacturer: { label: '廠商說法', note: '品牌或賣家自己的說法，不是獨立評價。' },
 } as const;
 
 /** Community search entry points: links only (reference use), we do not scrape or summarise these sites. */

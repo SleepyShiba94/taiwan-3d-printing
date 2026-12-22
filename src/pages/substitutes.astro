@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import FilterBar from '../components/FilterBar.astro';
+import SourceList from '../components/SourceList.astro';
+import { substituteGroups } from '../lib/labels';
+import { href } from '../lib/url';
+const items = (await getCollection('substitutes')).map((s) => s.data);
+const groups = Object.entries(substituteGroups).filter(([g]) => items.some((i) => i.group === g)).map(([value, label]) => ({ value, label }));
+---
+<Base title="3D 列印零件與耗材的替代方案" description={`${items.length} 種常用零件與耗材，買不到或太貴時可以改用什麼、適合什麼情況、有什麼限制。`} canonicalPath="/substitutes/">
+  <div class="container page-shell">
+    <header class="page-head"><h1>買不到，可以用什麼代替？</h1><p class="lead">常用零件與耗材的替代做法，附上適用情況與限制。</p></header>
+    <FilterBar searchLabel="你缺什麼？" placeholder="例如：熱熔螺母、平台膠" filters={[{ name: 'group', label: '類別', control: 'chips', options: groups }]}>
+      <div class="card-grid sub-grid">{items.map((i) => <article class="card substitute" id={i.id} data-filter-card data-group={i.group}>
+        <p class="meta">{substituteGroups[i.group]}</p><h2>沒有{i.item}</h2>
+        {i.options.map((o) => <div class="option"><h3>{o.name}</h3><p>{o.fit}</p><p class="limit"><strong>限制：</strong>{o.limits}</p>{o.where && <p class="meta">去哪找：{o.where}</p>}</div>)}
+        <SourceList sources={[...new Map(i.options.flatMap((o) => o.sources).map((s) => [s.url, { url: s.url, title: s.title, publisher: s.publisher, accessed: s.accessed }])).values()]} collapsed />
+      </article>)}</div>
+    </FilterBar>
+    <p>想直接買原本的零件，請看<a href={href('/parts/')}>規格與單價</a>或<a href={href('/buy/')}>去哪裡買</a>。</p>
+  </div>
+</Base>

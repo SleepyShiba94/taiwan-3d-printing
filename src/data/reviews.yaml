@@ -1,6 +1,7 @@
 # Community reports (evidence: community). One item per post; summaries in our own words. No usernames.
 # Source: research/A4_community_reviews.yaml, URLs and brand mentions re-checked by Tech Lead 2026-12-02.
 # Batch 2 (research/A5, Codex R5b): quotes and titles machine-checked 2026-12-02; diman.tw item dropped (article body not readable).
+# Batch 3 (2026-12-22): public Bambu Lab / Creality forum posts and a same-printer test; every quote machine-checked on the exact post.
 - id: spidermaker-petg-pliers
   brand_id: spidermaker
   product: PETG
@@ -15,6 +16,9 @@
   - print-quality
   summary: 免費試料做尖嘴鉗測試：反覆彎折較未具名 PLA 耐用，但夾手指時仍提前斷裂。
   accessed: '2026-12-02'
+  source_type: customer
+  source_label: 部落格試用心得
+  material: PETG
 - id: spidermaker-pacf-p90
   brand_id: spidermaker
   product: PA-CF
@@ -30,6 +34,9 @@
   - strength
   summary: 成品表面能遮層紋、手感偏軟韌；牽絲與吸濕是主要困擾，建議近端擠出並持續烘料。
   accessed: '2026-12-02'
+  source_type: customer
+  source_label: YouTube 使用者實作
+  material: PA-CF
 - id: botfeeder-pla-face-shield-master
   brand_id: botfeeder
   product: 透白 PLA
@@ -43,6 +50,9 @@
   - print-quality
   summary: 台灣經銷商以透白 PLA 列印面罩母模，後續成功用真空成型反覆製作面罩。
   accessed: '2026-12-02'
+  source_type: manufacturer
+  source_label: 經銷商案例分享
+  material: PLA
 - id: phrozen-pla-moisture-spool
   brand_id: phrozen
   product: PLA
@@ -61,6 +71,9 @@
   - value
   summary: 收尾繞線較亂且第三天受潮後斷、卡線；重烘即改善，多次烘乾後成品仍穩定，售後回應積極。
   accessed: '2026-12-02'
+  source_type: customer
+  source_label: 部落格使用心得
+  material: PLA
 - id: polymaker-multi-material-vendor-test
   brand_id: polymaker
   product: PolyLite PLA、PolySmooth、PolyFlex、PolyWood、PolyLite PETG
@@ -77,6 +90,8 @@
   - strength
   summary: 台灣機台商合作測試多款線材，回報 PLA 長印無堵頭、PETG 僅輕微牽絲；屬合作推薦內容。
   accessed: '2026-12-02'
+  source_type: manufacturer
+  source_label: 賣家測試文
 - id: esun-lwpla-comparison
   brand_id: esun
   product: LW-PLA
@@ -91,6 +106,8 @@
   - strength
   summary: 同設定比較時，eSUN 較輕但更軟，斜面下垂與焦痕較明顯，手撕強度不如 colorFabb。
   accessed: '2026-12-02'
+  source_type: customer
+  source_label: 部落格使用心得
 - id: colorfabb-lwpla-comparison
   brand_id: colorfabb
   product: LW-PLA
@@ -105,6 +122,8 @@
   - strength
   summary: 同設定重印遙控飛機零件，作者認為成形較 eSUN 穩定，手撕測試也明顯較難破壞。
   accessed: '2026-12-02'
+  source_type: customer
+  source_label: 部落格使用心得
 - id: esun-rc-aircraft-materials
   brand_id: esun
   product: PLA+、PLA-ST、PolyAir
@@ -120,6 +139,8 @@
   - value
   summary: 單層航模測試中 PLA+ 品質佳但層黏稍弱；PLA-ST 強硬卻偏重，PolyAir 品質接近且略輕。
   accessed: '2026-12-02'
+  source_type: customer
+  source_label: 部落格使用心得
 - id: qts-high-temp-pla-demo
   brand_id: qts
   product: 高溫 PLA
@@ -133,6 +154,8 @@
   - print-quality
   summary: 廠商比較一般與高溫 PLA，回報高溫款沿用一般參數、不易翹曲，熱處理後耐熱提升。
   accessed: '2026-12-02'
+  source_type: manufacturer
+  source_label: YouTube 使用者影片
 - id: prusament-diameter-qr
   brand_id: prusament
   product: null
@@ -147,6 +170,8 @@
   - consistency
   summary: 作者掃描線軸 QR 資料，該捲直徑上下限為 ±0.009 mm，認為整捲品管嚴謹。
   accessed: '2026-12-02'
+  source_type: customer
+  source_label: 部落格使用心得
 - id: prusament-petg-tension-gauge
   brand_id: prusament
   product: Prusament PETG
@@ -161,6 +186,8 @@
   - diameter
   summary: 作者以 Prusament PETG 製作皮帶張力計，稱讚線材品質穩定及每捲可查製程數據。
   accessed: '2026-12-02'
+  source_type: customer
+  source_label: 部落格使用心得
 - id: kexcelled-pla-kaohsiung-class
   brand_id: kexcelled
   product: PLA
@@ -173,3 +200,1506 @@
   aspects: []
   summary: 高雄科工館課程使用 Kexcelled PLA；作者只簡短回報「還不錯用」，未提供更多細節。
   accessed: '2026-12-02'
+  source_type: customer
+  source_label: 部落格課堂心得
+  material: PLA
+- id: sunlu-petg-hf-dry-routine
+  brand_id: sunlu
+  product: PETG HF
+  material: PETG
+  url: https://forum.bambulab.com/t/new-user-sunlu-petg-problems/229255/5
+  title: New user Sunlu Petg Problems
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2026-01-28'
+  author_type: individual
+  sentiment: positive
+  aspects:
+  - moisture
+  - print-quality
+  conditions: E3D 0.4 mm 高流量噴頭；列印前烘 10–12 小時
+  summary: 每次先烘 10–12 小時、只校正流量動態，用內建 Sunlu 設定高速列印一直很穩。
+  quote: I dry my filament before for 10-12 hours
+  accessed: '2026-12-22'
+- id: sunlu-pla-pink-fuzzy
+  brand_id: sunlu
+  product: PLA（粉、灰）
+  material: PLA
+  url: https://forum.bambulab.com/t/sunlu-pla-issues/138427/1
+  title: Sunlu PLA issues?
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2025-01-22'
+  author_type: individual
+  sentiment: negative
+  aspects:
+  - print-quality
+  - consistency
+  conditions: X1C；205–220°C；烘乾並校正過
+  summary: 粉色與灰色 PLA 表面都起毛，烘乾、校正、調溫都沒改善；同牌絲光銀與其他品牌正常。
+  quote: straight out of the box and again after 6 hours drying but its as bad as the pink
+  accessed: '2026-12-22'
+- id: sunlu-plaplus2-beginner
+  brand_id: sunlu
+  product: PLA+ 2.0（黃）
+  material: PLA+
+  url: https://forum.bambulab.com/t/beginner-problem-with-sunlu-pla-2-0/144062/1
+  title: Beginner problem with SUNLU PLA+ 2.0
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2025-02-08'
+  author_type: individual
+  sentiment: negative
+  aspects:
+  - print-quality
+  conditions: P1S；新手，已做溫度塔
+  summary: 第一台機器的新手：附贈線材與另一牌都正常，換這捲後表面持續變醜，調整設定仍無法解決。
+  quote: I do not understand why the prints look so ugly
+  accessed: '2026-12-22'
+- id: sunlu-plaplus-surface-ams
+  brand_id: sunlu
+  product: PLA+
+  material: PLA+
+  url: https://forum.bambulab.com/t/which-pla-can-you-recommend-for-bambu-x1cc/6923/3
+  title: Which PLA can you recommend for Bambu X1CC?
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2023-03-10'
+  author_type: individual
+  sentiment: mixed
+  aspects:
+  - print-quality
+  conditions: X1C + AMS；通用 PLA 設定
+  summary: AMS 進退料沒問題，但用通用設定印出的表面不佳，看起來略帶透明。
+  quote: bad surface, looks slightly transparent
+  accessed: '2026-12-22'
+- id: sunlu-plaplus-ender3
+  brand_id: sunlu
+  product: PLA+
+  material: PLA+
+  url: https://forum.creality.com/t/creality-hyper-pla-grey-issues/8351/6
+  title: Creality Hyper PLA Grey issues
+  platform: Creality 論壇
+  source_type: customer
+  source_label: Creality 論壇使用者
+  posted: '2024-03-28'
+  author_type: individual
+  sentiment: positive
+  aspects:
+  - print-quality
+  conditions: Ender 3 V2（非高速）
+  summary: 在 Ender 3 上完全沒遇到問題，很喜歡；但還不確定高速機能否跑同樣速度。
+  quote: I was using Sunlu PLA+ on my Ender 3, also with zero issues
+  accessed: '2026-12-22'
+- id: sunlu-petg-k2-good
+  brand_id: sunlu
+  product: PETG
+  material: PETG
+  url: https://forum.creality.com/t/will-not-print-petg/43018/10
+  title: Will not print PETG
+  platform: Creality 論壇
+  source_type: customer
+  source_label: Creality 論壇使用者
+  posted: '2025-08-03'
+  author_type: individual
+  sentiment: positive
+  aspects:
+  - print-quality
+  conditions: Creality K2 Plus
+  summary: 在同一台機器上印得漂亮又省事，相較之下另一牌 PETG 常翹起結塊。
+  quote: SUNLU PETG printed very nicely and without issues
+  accessed: '2026-12-22'
+- id: sunlu-petg-matte-weak
+  brand_id: sunlu
+  product: 霧面高速 PETG
+  material: PETG
+  url: https://forum.bambulab.com/t/petg-gloss-finish-comparison/263237/4
+  title: PETG Gloss (Finish) Comparison
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2026-11-23'
+  author_type: individual
+  sentiment: negative
+  aspects:
+  - strength
+  - color
+  summary: 霧面效果漂亮，但沿層紋方向很弱，成品會直接斷開。
+  quote: is very weak along the layer lines
+  accessed: '2026-12-22'
+- id: sunlu-petg2-calibrate
+  brand_id: sunlu
+  product: PETG 2.0
+  material: PETG
+  url: https://forum.bambulab.com/t/petg-gloss-finish-comparison/263237/6
+  title: PETG Gloss (Finish) Comparison
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2026-11-23'
+  author_type: individual
+  sentiment: mixed
+  aspects:
+  - print-quality
+  - strength
+  - color
+  conditions: H2D；完整校正後
+  summary: 內建與通用設定印得很糟，完整校正後變得好印又堅固，霧面效果明顯。
+  quote: I had absolutely horrible results before full calibration
+  accessed: '2026-12-22'
+- id: sunlu-petghf-hygroscopic
+  brand_id: sunlu
+  product: PETG HF（黑）
+  material: PETG
+  url: https://forum.bambulab.com/t/ks-filaments-was-testing-matte-petg-this-weekend/258615/4
+  title: 'K''s Filaments (was: Testing matte PETG this weekend)'
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2026-08-28'
+  author_type: individual
+  sentiment: mixed
+  aspects:
+  - moisture
+  - print-quality
+  conditions: 60°C 烘一晚後放置一天；改 65°C 再烘
+  summary: 烘乾後放一天就啪啪作響、表面起毛；65°C 重烘一晚後恢復正常，黑色款吸濕很快。
+  quote: it is very aggressively hygroscopic
+  accessed: '2026-12-22'
+- id: sunlu-petg2-popping
+  brand_id: sunlu
+  product: PETG 2.0
+  material: PETG
+  url: https://forum.bambulab.com/t/ks-filaments-was-testing-matte-petg-this-weekend/258615/8
+  title: 'K''s Filaments (was: Testing matte PETG this weekend)'
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2026-09-03'
+  author_type: individual
+  sentiment: mixed
+  aspects:
+  - moisture
+  - color
+  conditions: 65°C 烘 10 小時
+  summary: 標榜低吸濕，開封直接印仍有爆裂聲；烘 10 小時、減重約 0.3% 後正常，外觀滿意。
+  quote: dried 10hrs 65C .3% loss and then it was OK
+  accessed: '2026-12-22'
+- id: sunlu-qc-doubt
+  brand_id: sunlu
+  product: PLA、PETG
+  material: PLA
+  url: https://forum.bambulab.com/t/ks-filaments-was-testing-matte-petg-this-weekend/258615/12
+  title: 'K''s Filaments (was: Testing matte PETG this weekend)'
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2026-09-21'
+  author_type: individual
+  sentiment: negative
+  aspects:
+  - consistency
+  summary: 試過多款 PLA 與 PETG，認為原料品管不穩定，因此改試其他品牌。
+  quote: Same QC issues with the raw material
+  accessed: '2026-12-22'
+- id: sunlu-petg-dried-ok
+  brand_id: sunlu
+  product: PETG
+  material: PETG
+  url: https://forum.bambulab.com/t/petg-insanely-brittle/114260/3
+  title: PETG insanely brittle
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2024-11-19'
+  author_type: individual
+  sentiment: positive
+  aspects:
+  - moisture
+  - strength
+  conditions: 65°C 烘 8 小時
+  summary: 大量使用者：只要確實烘乾就沒遇過脆裂；認為 50°C 對 PETG 不夠。
+  quote: Never had that problem with DRIED filament
+  accessed: '2026-12-22'
+- id: sunlu-petg-high-flow
+  brand_id: sunlu
+  product: 高速 PETG
+  material: PETG
+  url: https://forum.bambulab.com/t/good-inexpensive-filament-brands/230890/6
+  title: Good inexpensive filament brands?
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2026-02-03'
+  author_type: individual
+  sentiment: positive
+  aspects:
+  - print-quality
+  conditions: H2D 0.4 mm；自測流量
+  summary: 自測最大流量 38 mm³/s，是用過最快的高速 PETG；缺點是常只買得到霧面版。
+  quote: I’ve measured it at 38mm^3/sec from a standard 0.4mm H2D nozzle
+  accessed: '2026-12-22'
+- id: sunlu-pla-dozens-winding
+  brand_id: sunlu
+  product: PLA
+  material: PLA
+  url: https://forum.bambulab.com/t/im-looking-at-2-different-brands-to-use-instead-bambu-pla-basic-sunlu-elegoo/259036/10
+  title: I'm looking at 2 different brands to use instead bambu pla basic sunlu & elegoo
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2026-09-01'
+  author_type: individual
+  sentiment: positive
+  aspects:
+  - spool
+  - value
+  summary: 用掉數十捲，從沒遇過繞線問題；多數附可重複使用的塑膠線盤。
+  quote: Never had a single issue with SUNLUs spool winding
+  accessed: '2026-12-22'
+- id: sunlu-tangled-italy
+  brand_id: sunlu
+  product: null
+  url: https://forum.bambulab.com/t/best-3rd-party-pla-filament/222205/10
+  title: Best 3rd Party PLA Filament
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2026-01-06'
+  author_type: individual
+  sentiment: negative
+  aspects:
+  - spool
+  conditions: 義大利買家
+  summary: 用過許多牌子，出廠就打結的只遇過這一牌。
+  quote: the only spools tangled from the factory
+  accessed: '2026-12-22'
+- id: sunlu-bulk-ams-value
+  brand_id: sunlu
+  product: PLA、PLA+、PETG
+  material: PLA
+  url: https://forum.bambulab.com/t/preis-leistung-filamente/67113/8
+  title: Preis/Leistung Filamente
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2024-03-27'
+  author_type: individual
+  sentiment: positive
+  aspects:
+  - value
+  - spool
+  conditions: 大量用於 AMS（德國）
+  summary: PLA、PLA+、PETG 大量跑 AMS 都沒問題，是個人心中性價比首選。
+  quote: mein Preis-Leistungs-Favorit
+  accessed: '2026-12-22'
+- id: jayo-matte-black-pla
+  brand_id: jayo
+  product: 霧黑 PLA
+  material: PLA
+  url: https://forum.bambulab.com/t/preis-leistung-filamente/67113/2
+  title: Preis/Leistung Filamente
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2024-03-27'
+  author_type: individual
+  sentiment: positive
+  aspects:
+  - adhesion
+  - spool
+  - strength
+  - value
+  conditions: PEI 板；紙線盤加自製外圈
+  summary: 紙線盤先卡關，加外圈後很滿意：附著好、外觀佳、堅固又不脆。
+  quote: Haftet gut (PEI), druckt sich gut
+  accessed: '2026-12-22'
+- id: jayo-petg-brittle
+  brand_id: jayo
+  product: PETG（Sunlu／Jayo）
+  material: PETG
+  url: https://forum.bambulab.com/t/petg-insanely-brittle/114260/1
+  title: PETG insanely brittle
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2024-11-19'
+  author_type: individual
+  sentiment: negative
+  aspects:
+  - strength
+  - print-quality
+  conditions: A1；245–260°C；50°C 烘 24 小時
+  summary: 功能件一掰就斷，提高強度又失去細節，反而不如 PLA 耐彎。
+  quote: all the prints are extremly brittle OR lack detail
+  accessed: '2026-12-22'
+- id: jayo-matte-petg-cfs
+  brand_id: jayo
+  product: 霧面高速 PETG
+  material: PETG
+  url: https://forum.creality.com/t/petg-filament-comparison/35647/6
+  title: PETG filament comparison
+  platform: Creality 論壇
+  source_type: customer
+  source_label: Creality 論壇使用者
+  posted: '2025-04-18'
+  author_type: individual
+  sentiment: positive
+  aspects:
+  - spool
+  - value
+  - color
+  conditions: Creality CFS；245–275°C 依速度變溫
+  summary: 塑膠線盤在 CFS 內順暢安靜，每捲 1.1 kg 較划算，之後會優先選購。
+  quote: they are the most silent spools in CFS I ever had
+  accessed: '2026-12-22'
+- id: jayo-mostly-bad
+  brand_id: jayo
+  product: null
+  url: https://forum.bambulab.com/t/best-3rd-party-pla-filament/222205/10
+  title: Best 3rd Party PLA Filament
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2026-01-06'
+  author_type: individual
+  sentiment: negative
+  aspects:
+  - consistency
+  conditions: 義大利買家
+  summary: 比較多個平價品牌後，認為對這一牌的經驗大多不好。
+  quote: Mostly bad experiences with Jayo
+  accessed: '2026-12-22'
+- id: elegoo-rapid-pla-best
+  brand_id: elegoo
+  product: Rapid PLA+
+  material: PLA+
+  url: https://forum.bambulab.com/t/im-impressed-elegoo-rapid-pla-plus/130523/1
+  title: I'm Impressed - Elegoo Rapid PLA Plus
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2025-01-04'
+  author_type: individual
+  sentiment: positive
+  aspects:
+  - print-quality
+  - value
+  conditions: 通用 PLA 設定；流量 17 mm³/s
+  summary: 同一模型比三個品牌，這款表面最乾淨、瑕疵最少，成為首選。
+  quote: I think the hands-down winner is the Elegoo Rapid PLA plus
+  accessed: '2026-12-22'
+- id: elegoo-matte-pla-switch
+  brand_id: elegoo
+  product: 霧面 PLA
+  material: PLA
+  url: https://forum.bambulab.com/t/im-impressed-elegoo-rapid-pla-plus/130523/7
+  title: I'm Impressed - Elegoo Rapid PLA Plus
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2025-01-07'
+  author_type: individual
+  sentiment: positive
+  aspects:
+  - print-quality
+  - value
+  conditions: 德國；大量收納盒
+  summary: 原本用其他平價牌印收納盒，試用後改用這款，好印又便宜。
+  quote: the filament is really nice and prints wonderfully
+  accessed: '2026-12-22'
+- id: elegoo-rapid-black-adhesion
+  brand_id: elegoo
+  product: Rapid PLA+（黑）
+  material: PLA+
+  url: https://forum.bambulab.com/t/im-impressed-elegoo-rapid-pla-plus/130523/13
+  title: I'm Impressed - Elegoo Rapid PLA Plus
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2025-03-19'
+  author_type: individual
+  sentiment: negative
+  aspects:
+  - adhesion
+  - strength
+  - consistency
+  conditions: A1；線材已乾燥、平台已清潔
+  summary: 黑色款黏不住平台、層間也弱，放慢與關風扇都沒用；白色款較少問題。
+  quote: just won’t stick to the plate and layer adhesion is poor
+  accessed: '2026-12-22'
+- id: elegoo-pla-cardboard
+  brand_id: elegoo
+  product: PLA
+  material: PLA
+  url: https://forum.bambulab.com/t/im-looking-at-2-different-brands-to-use-instead-bambu-pla-basic-sunlu-elegoo/259036/2
+  title: I'm looking at 2 different brands to use instead bambu pla basic sunlu & elegoo
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2026-08-31'
+  author_type: individual
+  sentiment: positive
+  aspects:
+  - print-quality
+  - spool
+  summary: 大量使用後很喜歡，唯一抱怨是附紙線盤。
+  quote: My only complaint is it came on cardboard spools
+  accessed: '2026-12-22'
+- id: elegoo-pro-pla-large
+  brand_id: elegoo
+  product: PLA Pro
+  material: PLA
+  url: https://forum.bambulab.com/t/good-inexpensive-filament-brands/230890/1
+  title: Good inexpensive filament brands?
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2026-02-03'
+  author_type: individual
+  sentiment: positive
+  aspects:
+  - strength
+  - value
+  conditions: 超大尺寸列印
+  summary: 硬度高、印超大件不翹，是用過最好的 PLA，10 kg 組合較划算。
+  quote: Far more rigid than regular PLA
+  accessed: '2026-12-22'
+- id: elegoo-petg-winding
+  brand_id: elegoo
+  product: PETG、PLA
+  material: PETG
+  url: https://forum.bambulab.com/t/good-inexpensive-filament-brands/230890/4
+  title: Good inexpensive filament brands?
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2026-02-03'
+  author_type: individual
+  sentiment: positive
+  aspects:
+  - spool
+  - print-quality
+  summary: PETG 效果很好，PLA 的繞線是見過最整齊的之一。
+  quote: their PLA was some of the best wrapped I’ve seen
+  accessed: '2026-12-22'
+- id: creality-hyper-pla-k1max
+  brand_id: creality
+  product: Hyper PLA
+  material: PLA
+  url: https://forum.creality.com/t/hyper-pla-is-rubbish/50817/15
+  title: Hyper PLA is rubbish
+  platform: Creality 論壇
+  source_type: customer
+  source_label: Creality 論壇使用者
+  posted: '2026-04-27'
+  author_type: individual
+  sentiment: positive
+  aspects:
+  - print-quality
+  - consistency
+  conditions: K1 Max；300 mm/s、23 mm³/s
+  summary: 用了兩年多，高速列印沒問題；建議換新線材先做校正。
+  quote: for over 2 years at 23mm^3/s and 300mm/s without problems
+  accessed: '2026-12-22'
+- id: creality-hyper-pla-k2se-click
+  brand_id: creality
+  product: Hyper PLA
+  material: PLA
+  url: https://forum.creality.com/t/hyper-pla-is-rubbish/50817/1
+  title: Hyper PLA is rubbish
+  platform: Creality 論壇
+  source_type: customer
+  source_label: Creality 論壇使用者
+  posted: '2026-04-26'
+  author_type: individual
+  sentiment: negative
+  aspects:
+  - clogging
+  conditions: K2 SE；正確設定檔
+  summary: 用了約三捲，擠出機一直喀喀響；換成另一牌 PLA 就正常。
+  quote: my extruder just clicks and the pipe thing jumps
+  accessed: '2026-12-22'
+- id: creality-hyper-pla-rfid
+  brand_id: creality
+  product: Hyper PLA（RFID）
+  material: PLA
+  url: https://forum.creality.com/t/hyper-pla-is-rubbish/50817/20
+  title: Hyper PLA is rubbish
+  platform: Creality 論壇
+  source_type: customer
+  source_label: Creality 論壇使用者
+  posted: '2026-05-01'
+  author_type: individual
+  sentiment: positive
+  aspects:
+  - consistency
+  conditions: 也用於 Snapmaker U1
+  summary: 用了很多捲都沒問題，在其他廠牌機器上也正常。
+  quote: I’ve used many many spools of RFID Hyper PLA with no issues at all
+  accessed: '2026-12-22'
+- id: creality-hyper-pla-grey
+  brand_id: creality
+  product: Hyper PLA（白、灰）
+  material: PLA
+  url: https://forum.creality.com/t/creality-hyper-pla-grey-issues/8351/1
+  title: Creality Hyper PLA Grey issues
+  platform: Creality 論壇
+  source_type: customer
+  source_label: Creality 論壇使用者
+  posted: '2024-03-28'
+  author_type: individual
+  sentiment: mixed
+  aspects:
+  - consistency
+  - adhesion
+  conditions: K1 Max；220°C／60°C；50°C 烘 4 小時
+  summary: 兩捲白色開封就很好印，灰色卻反覆在前幾層失敗，烘乾、清潔、調溫都無效。
+  quote: Both the whites have been amazing straight out the pack
+  accessed: '2026-12-22'
+- id: creality-hyper-pla-bambu-profile
+  brand_id: creality
+  product: Hyper PLA
+  material: PLA
+  url: https://forum.bambulab.com/t/creality-hyper-pla/72170/1
+  title: Creality Hyper PLA
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2024-04-24'
+  author_type: individual
+  sentiment: positive
+  aspects:
+  - value
+  - print-quality
+  conditions: 拓竹機器；通用高速 PLA 設定
+  summary: 一次買 10 kg，用通用高速 PLA 設定檔就很好印。
+  quote: Works great with the standard generic high speed PLA profile
+  accessed: '2026-12-22'
+- id: creality-hyper-petg-linewidth
+  brand_id: creality
+  product: Hyper PETG
+  material: PETG
+  url: https://forum.creality.com/t/will-not-print-petg/43018/16
+  title: Will not print PETG
+  platform: Creality 論壇
+  source_type: customer
+  source_label: Creality 論壇使用者
+  posted: '2026-01-25'
+  author_type: individual
+  sentiment: mixed
+  aspects:
+  - print-quality
+  - clogging
+  conditions: K2 Plus 與 H2D 對照
+  summary: K2 Plus 上一直失敗，H2D 卻正常；把首層線寬由 0.5 改為 0.42 後解決。
+  quote: Set it to 0.42 (the default is 0.5)
+  accessed: '2026-12-22'
+- id: creality-tpu-fail
+  brand_id: creality
+  product: TPU
+  material: TPU
+  url: https://forum.creality.com/t/hyper-pla-questions/6152/9
+  title: Hyper PLA questions
+  platform: Creality 論壇
+  source_type: customer
+  source_label: Creality 論壇使用者
+  posted: '2024-02-23'
+  author_type: individual
+  sentiment: negative
+  aspects:
+  - clogging
+  conditions: K1 Max
+  summary: 同牌 PLA 幾乎沒問題，TPU 卻試了約 15 次，常印到一半停止出料。
+  quote: Creality TPU has been a disaster for me
+  accessed: '2026-12-22'
+- id: bambu-petghf-layer-weak
+  brand_id: bambu-lab
+  product: PETG HF
+  material: PETG
+  url: https://forum.bambulab.com/t/your-experience-with-petg-hf/98058/1
+  title: Your Experience with PETG-HF
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2024-09-11'
+  author_type: individual
+  sentiment: mixed
+  aspects:
+  - strength
+  - print-quality
+  - color
+  conditions: 預設溫度；綠色改為 265°C
+  summary: 很快、表面質感好，但層間比一般 PETG 弱也較脆；升到 265°C 後有改善。
+  quote: much weaker than standard PETG at the default settings
+  accessed: '2026-12-22'
+- id: bambu-petghf-overhang
+  brand_id: bambu-lab
+  product: PETG HF（綠）
+  material: PETG
+  url: https://forum.bambulab.com/t/your-experience-with-petg-hf/98058/2
+  title: Your Experience with PETG-HF
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2024-10-24'
+  author_type: individual
+  sentiment: mixed
+  aspects:
+  - print-quality
+  - strength
+  - value
+  conditions: 256°C；多加一層外牆
+  summary: 外觀漂亮、價格划算，但強度較低，某些懸垂角度特別難印。
+  quote: strength, toughness and inter-layer adhesion seems much lower than std PETG
+  accessed: '2026-12-22'
+- id: bambu-petghf-outdoor
+  brand_id: bambu-lab
+  product: PETG HF
+  material: PETG
+  url: https://forum.bambulab.com/t/your-experience-with-petg-hf/98058/6
+  title: Your Experience with PETG-HF
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2024-10-25'
+  author_type: individual
+  sentiment: positive
+  aspects:
+  - heat
+  - value
+  conditions: 戶外零件
+  summary: 戶外小零件原本用 PLA 每年都要換，改用後因較耐熱而覺得值得。
+  quote: For me PETG HF was definitely worth it
+  accessed: '2026-12-22'
+- id: bambu-petg-brittle-spool
+  brand_id: bambu-lab
+  product: PETG
+  material: PETG
+  url: https://forum.bambulab.com/t/bl-petg-filament-so-britlle-it-is-useless-even-after-drying/50579/5
+  title: BL PETG Filament So Britlle, It Is Useless, Even After Drying
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2024-01-30'
+  author_type: individual
+  sentiment: negative
+  aspects:
+  - strength
+  - moisture
+  - availability
+  conditions: 已烘 24 小時
+  summary: 整捲從外到內都脆，烘 24 小時仍一彎就斷，最後在列印中斷裂報廢。
+  quote: it seems to be brittle all the way through
+  accessed: '2026-12-22'
+- id: bambu-petg-infill-overlap
+  brand_id: bambu-lab
+  product: PETG（白）
+  material: PETG
+  url: https://forum.bambulab.com/t/brittle-bambu-petg/26312/4
+  title: Brittle Bambu Petg
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2023-09-02'
+  author_type: individual
+  sentiment: mixed
+  aspects:
+  - strength
+  conditions: X1；65°C 烘 8 小時
+  summary: 白色扣件一折就斷，烘乾無效；把填充與外牆重疊由 15% 提高到 20% 後解決。
+  quote: I’ve increased the infill/wall overlap from Bambu’s setting of 15% to 20%
+  accessed: '2026-12-22'
+- id: bambu-petg-long-calibration
+  brand_id: bambu-lab
+  product: PETG
+  material: PETG
+  url: https://forum.bambulab.com/t/brittle-bambu-petg/26312/6
+  title: Brittle Bambu Petg
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2023-09-02'
+  author_type: individual
+  sentiment: mixed
+  aspects:
+  - print-quality
+  conditions: X1C、P1S
+  summary: 預設值兩台都印不好，花很多時間校正後，成品比常用的品牌更好。
+  quote: the default settings have been so far off it’s absurd
+  accessed: '2026-12-22'
+- id: bambu-pla-refill-tangle
+  brand_id: bambu-lab
+  product: PLA Basic 補充裝
+  material: PLA
+  url: https://forum.bambulab.com/t/best-3rd-party-pla-filament/222205/1
+  title: Best 3rd Party PLA Filament
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2026-01-05'
+  author_type: individual
+  sentiment: negative
+  aspects:
+  - spool
+  conditions: AMS、AMS Lite
+  summary: 多次訂購的補充裝都有繞線打結，一直讓 AMS 停機，決定換品牌。
+  quote: too many issue with tangled spools that just keep stopping in AMS
+  accessed: '2026-12-22'
+- id: bambu-petg-matte
+  brand_id: bambu-lab
+  product: PETG Matte
+  material: PETG
+  url: https://forum.bambulab.com/t/petg-gloss-finish-comparison/263237/2
+  title: PETG Gloss (Finish) Comparison
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2026-11-23'
+  author_type: individual
+  sentiment: positive
+  aspects:
+  - color
+  - print-quality
+  conditions: 原本只用 PETG HF
+  summary: 找了半年霧面 PETG，最後全面改用這款；速度較慢但更喜歡成品。
+  quote: I actually like it better (slower but better)
+  accessed: '2026-12-22'
+- id: bambu-wet-from-bag
+  brand_id: bambu-lab
+  product: null
+  url: https://forum.bambulab.com/t/please-share-you-thoughts-on-cardboard-spools-pla/42320/6
+  title: Please share you thoughts on Cardboard spools, PLA
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2023-12-17'
+  author_type: individual
+  sentiment: negative
+  aspects:
+  - moisture
+  conditions: AMS
+  summary: 幾乎每捲都偏濕，開封後一律先烘，否則幾小時就讓 AMS 乾燥劑飽和。
+  quote: nearly every spool has been so wet
+  accessed: '2026-12-22'
+- id: overture-19-spools
+  brand_id: overture
+  product: null
+  url: https://forum.bambulab.com/t/please-share-you-thoughts-on-cardboard-spools-pla/42320/6
+  title: Please share you thoughts on Cardboard spools, PLA
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2023-12-17'
+  author_type: individual
+  sentiment: positive
+  aspects:
+  - moisture
+  - spool
+  conditions: AMS；全年 855 小時
+  summary: 一年用 19 捲以上，紙線盤直接進 AMS、不用先烘；快用完時太輕會空轉。
+  quote: it’s straight from the box into the AMS
+  accessed: '2026-12-22'
+- id: overture-turbo-default
+  brand_id: overture
+  product: PLA Turbo
+  material: PLA
+  url: https://forum.bambulab.com/t/in-case-youre-wondering-overture-pla-turbo-works-great/109154/1
+  title: In case you're wondering - Overture PLA Turbo Works Great!
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2024-11-01'
+  author_type: individual
+  sentiment: positive
+  aspects:
+  - print-quality
+  conditions: 通用高速 PLA 設定
+  summary: 不改任何設定，直接用通用高速 PLA 就很好印，也不再出現條紋。
+  quote: No layer, speed, fan, walls etc adjustments
+  accessed: '2026-12-22'
+- id: overture-no-tangle
+  brand_id: overture
+  product: PLA
+  material: PLA
+  url: https://forum.bambulab.com/t/best-3rd-party-pla-filament/222205/7
+  title: Best 3rd Party PLA Filament
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2026-01-06'
+  author_type: individual
+  sentiment: positive
+  aspects:
+  - spool
+  - value
+  conditions: 美國買家
+  summary: 最喜歡的平價牌，品質不錯，從沒遇過打結。
+  quote: ive never had a tangled roll
+  accessed: '2026-12-22'
+- id: overture-pla-pro-surface
+  brand_id: overture
+  product: PLA Pro
+  material: PLA
+  url: https://forum.bambulab.com/t/which-pla-can-you-recommend-for-bambu-x1cc/6923/3
+  title: Which PLA can you recommend for Bambu X1CC?
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2023-03-10'
+  author_type: individual
+  sentiment: positive
+  aspects:
+  - print-quality
+  conditions: X1C + AMS；通用設定
+  summary: 用通用設定在 AMS 列印，表面很好、過程順利。
+  quote: Overture PLA Pro - Generic profile - very nice surface
+  accessed: '2026-12-22'
+- id: overture-petg-slow
+  brand_id: overture
+  product: Rock White PETG
+  material: PETG
+  url: https://forum.creality.com/t/petg-filament-comparison/35647/6
+  title: PETG filament comparison
+  platform: Creality 論壇
+  source_type: customer
+  source_label: Creality 論壇使用者
+  posted: '2025-04-18'
+  author_type: individual
+  sentiment: mixed
+  aspects:
+  - print-quality
+  conditions: Creality 機器
+  summary: 能正常使用，但一般 PETG 的流量上限較低，約 16 mm³/s，明顯比高速款慢。
+  quote: prints much slower at max 16mm³/s
+  accessed: '2026-12-22'
+- id: polymaker-polyterra-ams
+  brand_id: polymaker
+  product: PolyTerra PLA
+  material: PLA
+  url: https://forum.bambulab.com/t/which-pla-can-you-recommend-for-bambu-x1cc/6923/3
+  title: Which PLA can you recommend for Bambu X1CC?
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2023-03-10'
+  author_type: individual
+  sentiment: positive
+  aspects:
+  - print-quality
+  conditions: X1C + AMS；專用設定
+  summary: 用專用設定檔列印，表面很好、過程順利。
+  quote: Polyterra profile - very nice surface
+  accessed: '2026-12-22'
+- id: polymaker-polyterra-sticks
+  brand_id: polymaker
+  product: PolyTerra PLA
+  material: PLA
+  url: https://forum.bambulab.com/t/which-pla-can-you-recommend-for-bambu-x1cc/6923/12
+  title: Which PLA can you recommend for Bambu X1CC?
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2023-07-19'
+  author_type: individual
+  sentiment: mixed
+  aspects:
+  - adhesion
+  - print-quality
+  conditions: X1C
+  summary: 列印品質完美，但黏得太牢，幾乎拆不下來。
+  quote: Quality is perfect, but it sticks
+  accessed: '2026-12-22'
+- id: polymaker-polyterra-prototype
+  brand_id: polymaker
+  product: PolyTerra PLA（灰）
+  material: PLA
+  url: https://forum.bambulab.com/t/polyterra-pla-experience-and-problems/78554/2
+  title: PolyTerra PLA experience and problems
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2024-05-31'
+  author_type: individual
+  sentiment: positive
+  aspects:
+  - consistency
+  conditions: 拓竹機器
+  summary: 所有打樣都用這款，是用量最大的線材，沒遇過發文者的問題。
+  quote: it’s my most used filament
+  accessed: '2026-12-22'
+- id: polymaker-cope-pei-damage
+  brand_id: polymaker
+  product: Panchroma CoPE（藍）
+  material: CoPE
+  url: https://forum.bambulab.com/t/panchroma-cope-warning/172811/1
+  title: Panchroma COPE warning
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2025-06-14'
+  author_type: individual
+  sentiment: negative
+  aspects:
+  - adhesion
+  - clogging
+  - color
+  conditions: PEI 板
+  summary: 顏色與表面極美，但黏太牢弄壞 PEI 板，還塞住噴頭；這不是 PLA，要當成不同材料處理。
+  quote: the main issue is its extremely strong adhesion
+  accessed: '2026-12-22'
+- id: polymaker-cope-smooth-glue
+  brand_id: polymaker
+  product: Panchroma CoPE
+  material: CoPE
+  url: https://forum.bambulab.com/t/panchroma-cope-warning/172811/2
+  title: Panchroma COPE warning
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2025-08-14'
+  author_type: individual
+  sentiment: mixed
+  aspects:
+  - adhesion
+  - print-quality
+  - value
+  conditions: H2D；光面 PEI 加膠；官方設定
+  summary: 依經銷商建議避開紋理板並塗膠，效果很好也更快，但噴頭殘料較多。
+  quote: no textured PEI, I used the smooth PEI
+  accessed: '2026-12-22'
+- id: polymaker-petg-cfs-jam
+  brand_id: polymaker
+  product: PETG（藍）
+  material: PETG
+  url: https://forum.creality.com/t/will-not-print-petg/43018/15
+  title: Will not print PETG
+  platform: Creality 論壇
+  source_type: customer
+  source_label: Creality 論壇使用者
+  posted: '2025-12-26'
+  author_type: individual
+  sentiment: mixed
+  aspects:
+  - clogging
+  conditions: Creality CFS 與外掛料架對照
+  summary: 經由 CFS 送料時常在前幾層卡住，改掛外部料架、同樣設定就正常。
+  quote: I moved the filament to the external holder
+  accessed: '2026-12-22'
+- id: esun-plaplus-stringing-start
+  brand_id: esun
+  product: PLA+
+  material: PLA+
+  url: https://forum.bambulab.com/t/beginner-problem-with-sunlu-pla-2-0/144062/1
+  title: Beginner problem with SUNLU PLA+ 2.0
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2025-02-08'
+  author_type: individual
+  sentiment: positive
+  aspects:
+  - stringing
+  - print-quality
+  conditions: P1S；新手
+  summary: 一開始有些牽絲，之後就正常，成品不算完美但可接受。
+  quote: not perfect but ok
+  accessed: '2026-12-22'
+- id: esun-petg-lifting
+  brand_id: esun
+  product: PETG
+  material: PETG
+  url: https://forum.creality.com/t/will-not-print-petg/43018/10
+  title: Will not print PETG
+  platform: Creality 論壇
+  source_type: customer
+  source_label: Creality 論壇使用者
+  posted: '2025-08-03'
+  author_type: individual
+  sentiment: mixed
+  aspects:
+  - adhesion
+  - print-quality
+  conditions: Creality K2 Plus
+  summary: 常翹起、結塊；抬高 Z-hop 0.1 mm、加噴膠與裙邊後大致解決。
+  quote: I had a lot of issues with eSUN PETG
+  accessed: '2026-12-22'
+- id: esun-cardboard-ams
+  brand_id: esun
+  product: （紙線盤）
+  url: https://forum.bambulab.com/t/please-share-you-thoughts-on-cardboard-spools-pla/42320/8
+  title: Please share you thoughts on Cardboard spools, PLA
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2024-08-11'
+  author_type: individual
+  sentiment: negative
+  aspects:
+  - spool
+  conditions: AMS
+  summary: 改成紙線盤後在 AMS 問題不斷：快用完時太輕而打滑，紙盤內徑也不一致。
+  quote: I’ve had endless problems running them through the AMS
+  accessed: '2026-12-22'
+- id: esun-pla-snaps-idle
+  brand_id: esun
+  product: PLA
+  material: PLA
+  url: https://forum.bambulab.com/t/good-inexpensive-filament-brands/230890/4
+  title: Good inexpensive filament brands?
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2026-02-03'
+  author_type: individual
+  sentiment: negative
+  aspects:
+  - strength
+  conditions: CR-10 V2；遠端送料
+  summary: 線材留在機器上約一週就會自己斷在管內，每次都要拆管清除。
+  quote: the PLA would snap
+  accessed: '2026-12-22'
+- id: esun-matte-petg-flat
+  brand_id: esun
+  product: Matte PETG
+  material: PETG
+  url: https://forum.bambulab.com/t/ks-filaments-was-testing-matte-petg-this-weekend/258615/2
+  title: 'K''s Filaments (was: Testing matte PETG this weekend)'
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2026-08-24'
+  author_type: individual
+  sentiment: positive
+  aspects:
+  - color
+  conditions: 五款霧面 PETG 並排
+  summary: 五款霧面 PETG 並排比較，這款反光最少、最霧。
+  quote: it’s close the eSun is the most matte
+  accessed: '2026-12-22'
+- id: esun-bulk-ams
+  brand_id: esun
+  product: PLA+、ABS
+  material: PLA+
+  url: https://forum.bambulab.com/t/preis-leistung-filamente/67113/8
+  title: Preis/Leistung Filamente
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2024-03-27'
+  author_type: individual
+  sentiment: positive
+  aspects:
+  - spool
+  - value
+  conditions: 大量用於 AMS（德國）
+  summary: 大量使用沒有列印問題，但當地售價偏高，且常附紙線盤。
+  quote: teuer & Pappspule (häufig, nicht immer)
+  accessed: '2026-12-22'
+- id: kexcelled-matte-petg
+  brand_id: kexcelled
+  product: 霧面 PETG
+  material: PETG
+  url: https://forum.bambulab.com/t/ks-filaments-was-testing-matte-petg-this-weekend/258615/2
+  title: 'K''s Filaments (was: Testing matte PETG this weekend)'
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2026-08-24'
+  author_type: individual
+  sentiment: positive
+  aspects:
+  - color
+  - availability
+  conditions: 五款霧面 PETG 並排
+  summary: 霧度幾乎與最霧的一款相同，評價高，但當地不易買到合理價格。
+  quote: 'Very flat matte (ultra-matte): eSun Kexcelled'
+  accessed: '2026-12-22'
+- id: kingroon-petg-aliexpress
+  brand_id: kingroon
+  product: 高速 PETG
+  material: PETG
+  url: https://forum.bambulab.com/t/good-inexpensive-filament-brands/230890/1
+  title: Good inexpensive filament brands?
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2026-02-03'
+  author_type: individual
+  sentiment: positive
+  aspects:
+  - value
+  conditions: 速賣通 10 kg 組合
+  summary: 原本擔心買到瑕疵或仿冒品，實際使用到目前沒有問題。
+  quote: but so far no problems
+  accessed: '2026-12-22'
+- id: kingroon-pla-surface
+  brand_id: kingroon
+  product: PLA（黑、白）
+  material: PLA
+  url: https://forum.bambulab.com/t/in-case-youre-wondering-overture-pla-turbo-works-great/109154/2
+  title: In case you're wondering - Overture PLA Turbo Works Great!
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2024-11-02'
+  author_type: individual
+  sentiment: positive
+  aspects:
+  - print-quality
+  - value
+  conditions: 19 mm³/s
+  summary: 大量列印黑白件時使用，便宜且是用過表面最好的 PLA。
+  quote: it’s highest surface quality I’ve ever had with PLA
+  accessed: '2026-12-22'
+- id: kingroon-above-average
+  brand_id: kingroon
+  product: PLA、PETG
+  material: PLA
+  url: https://forum.bambulab.com/t/bulk-pla-best-price/136467/2
+  title: Bulk PLA Best Price
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2025-01-19'
+  author_type: individual
+  sentiment: mixed
+  aspects:
+  - value
+  - print-quality
+  conditions: 大量購買
+  summary: 便宜，品質在平均以上，但稱不上頂級。
+  quote: Quality is above average, but not top of the line
+  accessed: '2026-12-22'
+- id: eryone-many-types
+  brand_id: eryone
+  product: 尼龍、絲光 PLA、PETG-GF 等
+  url: https://forum.bambulab.com/t/eryone-filament-someone-printed/4279/19
+  title: Eryone Filament? someone printed?
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2025-05-26'
+  author_type: individual
+  sentiment: positive
+  aspects:
+  - print-quality
+  summary: 尼龍、絲光、夜光、透明 PLA 與玻纖 PETG 都得到很好的結果。
+  quote: I definitely recommend eryone as a brand
+  accessed: '2026-12-22'
+- id: eryone-silk-slow
+  brand_id: eryone
+  product: 絲光 PLA
+  material: PLA
+  url: https://forum.bambulab.com/t/eryone-filament-someone-printed/4279/5
+  title: Eryone Filament? someone printed?
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2023-02-19'
+  author_type: individual
+  sentiment: positive
+  aspects:
+  - print-quality
+  conditions: 拓竹機器；降低最大體積流量
+  summary: 使用沒有問題，但絲光款要放慢並提高溫度，建議直接調低最大體積流量。
+  quote: For silks in particular you should lower print speed and raise temperature
+  accessed: '2026-12-22'
+- id: eryone-matte-ams
+  brand_id: eryone
+  product: 霧面 PLA
+  material: PLA
+  url: https://forum.bambulab.com/t/which-pla-can-you-recommend-for-bambu-x1cc/6923/3
+  title: Which PLA can you recommend for Bambu X1CC?
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2023-03-10'
+  author_type: individual
+  sentiment: positive
+  aspects:
+  - print-quality
+  conditions: X1C + AMS；通用設定
+  summary: 用通用設定列印，表面很好、過程順利。
+  quote: Eryone Matte Pla - Generic profile - very nice surface
+  accessed: '2026-12-22'
+- id: eryone-slow-germany
+  brand_id: eryone
+  product: PLA、PLA-CF
+  material: PLA
+  url: https://forum.bambulab.com/t/preis-leistung-filamente/67113/8
+  title: Preis/Leistung Filamente
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2024-03-27'
+  author_type: individual
+  sentiment: mixed
+  aspects:
+  - print-quality
+  - value
+  conditions: 少量使用（德國）
+  summary: 效果很棒、價格可以，但列印速度較慢。
+  quote: toll, preislich ok, aber langsamer Druck
+  accessed: '2026-12-22'
+- id: geeetech-pla-two-printers
+  brand_id: geeetech
+  product: PLA
+  material: PLA
+  url: https://forum.bambulab.com/t/im-impressed-elegoo-rapid-pla-plus/130523/14
+  title: I'm Impressed - Elegoo Rapid PLA Plus
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2025-03-23'
+  author_type: individual
+  sentiment: positive
+  aspects:
+  - print-quality
+  conditions: P1S、Neptune 4
+  summary: 在封閉式與推床式兩台機器上都表現很好。
+  quote: GeeTech PLA has been absolutely awesome
+  accessed: '2026-12-22'
+- id: geeetech-gridfinity
+  brand_id: geeetech
+  product: PLA
+  material: PLA
+  url: https://forum.bambulab.com/t/im-impressed-elegoo-rapid-pla-plus/130523/7
+  title: I'm Impressed - Elegoo Rapid PLA Plus
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2025-01-07'
+  author_type: individual
+  sentiment: positive
+  aspects:
+  - value
+  - print-quality
+  conditions: 德國；大量收納盒
+  summary: 用來印大量收納盒，好印又夠便宜。
+  quote: which prints well and is cheap enough
+  accessed: '2026-12-22'
+- id: anycubic-avoid
+  brand_id: anycubic
+  product: null
+  url: https://forum.bambulab.com/t/good-inexpensive-filament-brands/230890/6
+  title: Good inexpensive filament brands?
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2026-02-03'
+  author_type: individual
+  sentiment: negative
+  aspects:
+  - consistency
+  summary: 各種材料都讓人失望，因此刻意避開；也承認近期可能已改善。
+  quote: I’ve had nothing but disappointments with that brand of filament
+  accessed: '2026-12-22'
+- id: anycubic-pla-fine
+  brand_id: anycubic
+  product: PLA
+  material: PLA
+  url: https://forum.bambulab.com/t/good-inexpensive-filament-brands/230890/4
+  title: Good inexpensive filament brands?
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2026-02-03'
+  author_type: individual
+  sentiment: positive
+  aspects:
+  - print-quality
+  summary: 試過多個平價牌，這款 PLA 也正常可用。
+  quote: Anycubic PLA was also fine
+  accessed: '2026-12-22'
+- id: anycubic-italy
+  brand_id: anycubic
+  product: PLA
+  material: PLA
+  url: https://forum.bambulab.com/t/best-3rd-party-pla-filament/222205/10
+  title: Best 3rd Party PLA Filament
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2026-01-06'
+  author_type: individual
+  sentiment: positive
+  aspects:
+  - value
+  conditions: 義大利買家
+  summary: 認為一般 PLA 表現不錯，填充類線材便宜又好看。
+  quote: Anycubic also very good. Decent regular PLA
+  accessed: '2026-12-22'
+- id: r3d-pla-favourite
+  brand_id: r3d
+  product: PLA、霧面 PLA
+  material: PLA
+  url: https://forum.bambulab.com/t/best-3rd-party-pla-filament/222205/10
+  title: Best 3rd Party PLA Filament
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2026-01-06'
+  author_type: individual
+  sentiment: positive
+  aspects:
+  - value
+  conditions: 義大利買家
+  summary: 一般 PLA 的首選，霧面款常有低價。
+  quote: R3D is my favourite for regular PLA
+  accessed: '2026-12-22'
+- id: r3d-pla-ams
+  brand_id: r3d
+  product: PLA
+  material: PLA
+  url: https://forum.bambulab.com/t/which-pla-can-you-recommend-for-bambu-x1cc/6923/3
+  title: Which PLA can you recommend for Bambu X1CC?
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2023-03-10'
+  author_type: individual
+  sentiment: positive
+  aspects:
+  - print-quality
+  conditions: X1C + AMS；通用設定
+  summary: AMS 進退料正常，不用專用設定檔也有很好的表面。
+  quote: R3D Pla - Generic profile - very nice surface
+  accessed: '2026-12-22'
+- id: flashforge-brittle
+  brand_id: flashforge
+  product: null
+  url: https://forum.creality.com/t/filament-consistency-issue-thoughts-please/5989/2
+  title: Filament consistency issue. Thoughts please
+  platform: Creality 論壇
+  source_type: customer
+  source_label: Creality 論壇使用者
+  posted: '2024-02-07'
+  author_type: individual
+  sentiment: negative
+  aspects:
+  - strength
+  - adhesion
+  summary: 偏脆、也不容易黏住平台，因此不推薦。
+  quote: troublesome with being brittle and bed adhesion
+  accessed: '2026-12-22'
+- id: prusament-pla-ams-spool
+  brand_id: prusament
+  product: PLA
+  material: PLA
+  url: https://forum.bambulab.com/t/preis-leistung-filamente/67113/8
+  title: Preis/Leistung Filamente
+  platform: Bambu Lab 論壇
+  source_type: customer
+  source_label: Bambu Lab 論壇使用者
+  posted: '2024-03-27'
+  author_type: individual
+  sentiment: mixed
+  aspects:
+  - print-quality
+  - value
+  - spool
+  conditions: 少量使用（德國）
+  summary: 品質很棒，但價格高，而且部分線盤放不進 AMS。
+  quote: toll, teuer und nicht alle Spulen passen ins AMS
+  accessed: '2026-12-22'
+- id: zelpio-pla-bambu-lab
+  brand_id: bambu-lab
+  product: PLA Basic（粉紅）
+  material: PLA
+  url: https://zelpio.com/zh-tw/blog/best-pla-filament-brands-3d-printing/
+  title: 3D 列印 PLA 線材品牌推薦：六款熱門產品實測
+  platform: Zelpio
+  source_type: independent-test
+  source_label: Zelpio 六品牌同機測試
+  posted: '2026-06-28'
+  author_type: unknown
+  sentiment: positive
+  aspects:
+  - print-quality
+  - stringing
+  conditions: X1C，同一校準模型；每款一捲
+  summary: 80 度懸垂與橋接表現乾淨、牽絲極少，屬六款中最好的一組；線盤可重複使用。
+  quote: 橋接效果乾淨且僅有極少量的拉絲
+  accessed: '2026-12-22'
+- id: zelpio-pla-polymaker
+  brand_id: polymaker
+  product: PolyLite PLA（藍）
+  material: PLA
+  url: https://zelpio.com/zh-tw/blog/best-pla-filament-brands-3d-printing/
+  title: 3D 列印 PLA 線材品牌推薦：六款熱門產品實測
+  platform: Zelpio
+  source_type: independent-test
+  source_label: Zelpio 六品牌同機測試
+  posted: '2026-06-28'
+  author_type: unknown
+  sentiment: positive
+  aspects:
+  - print-quality
+  - stringing
+  - value
+  conditions: X1C，同一校準模型；每款一捲
+  summary: 橋接與牽絲表現和最好的一款相當，但六款中售價最高，且使用紙線盤。
+  quote: 與 Bambu Lab 一樣乾淨且拉絲極少
+  accessed: '2026-12-22'
+- id: zelpio-pla-sunlu
+  brand_id: sunlu
+  product: High-speed PLA（橘）
+  material: PLA
+  url: https://zelpio.com/zh-tw/blog/best-pla-filament-brands-3d-printing/
+  title: 3D 列印 PLA 線材品牌推薦：六款熱門產品實測
+  platform: Zelpio
+  source_type: independent-test
+  source_label: Zelpio 六品牌同機測試
+  posted: '2026-06-28'
+  author_type: unknown
+  sentiment: mixed
+  aspects:
+  - print-quality
+  - stringing
+  conditions: X1C，同一校準模型；每款一捲
+  summary: 懸垂表現良好，牽絲略多，橋接時有一條線下垂；差異不大，仍可接受。
+  quote: 但拉絲略多，且在橋接時出現了一條下垂的線材
+  accessed: '2026-12-22'
+- id: zelpio-pla-esun
+  brand_id: esun
+  product: PLA Plus（黃）
+  material: PLA+
+  url: https://zelpio.com/zh-tw/blog/best-pla-filament-brands-3d-printing/
+  title: 3D 列印 PLA 線材品牌推薦：六款熱門產品實測
+  platform: Zelpio
+  source_type: independent-test
+  source_label: Zelpio 六品牌同機測試
+  posted: '2026-06-28'
+  author_type: unknown
+  sentiment: mixed
+  aspects:
+  - print-quality
+  - stringing
+  conditions: X1C，同一校準模型；每款一捲
+  summary: 通過 80 度懸垂，橋接有一條線下垂、略有牽絲；尺寸誤差與其他品牌相近。
+  quote: 同樣出現一條下垂線材且拉絲程度相當
+  accessed: '2026-12-22'
+- id: zelpio-pla-elegoo
+  brand_id: elegoo
+  product: PLA Plus（黑）
+  material: PLA+
+  url: https://zelpio.com/zh-tw/blog/best-pla-filament-brands-3d-printing/
+  title: 3D 列印 PLA 線材品牌推薦：六款熱門產品實測
+  platform: Zelpio
+  source_type: independent-test
+  source_label: Zelpio 六品牌同機測試
+  posted: '2026-06-28'
+  author_type: unknown
+  sentiment: mixed
+  aspects:
+  - print-quality
+  - stringing
+  conditions: X1C，同一校準模型；每款一捲
+  summary: 懸垂與橋接都好，但牽絲比多數受測線材稍多。
+  quote: 但拉絲情況比其他測試線材稍多
+  accessed: '2026-12-22'

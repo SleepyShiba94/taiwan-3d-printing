@@ -4,16 +4,19 @@ interface FilterDefinition { name: string; label: string; options: FilterOption[
 interface Props {
   filters?: FilterDefinition[];
   searchLabel?: string;
+  /** Show this many matches first, with a button for more. 0 shows everything. */
+  pageSize?: number;
+  placeholder?: string;
 }
 
-const { filters = [], searchLabel = '搜尋名稱或關鍵字' } = Astro.props;
+const { filters = [], searchLabel = '搜尋名稱或關鍵字', pageSize = 0, placeholder = '輸入關鍵字' } = Astro.props;
 ---
 
-<filter-bar class="filter-bar">
+<filter-bar class="filter-bar" data-page-size={pageSize || undefined}>
   <div class="filter-controls">
     <label class="field">
       {searchLabel}
-      <input type="search" data-filter-search placeholder="輸入關鍵字" autocomplete="off" />
+      <input type="search" data-filter-search placeholder={placeholder} autocomplete="off" />
     </label>
     {filters.map((filter) => filter.control === 'chips' ? (
       <fieldset class="filter-fieldset" data-filter-buttons={filter.name}>
@@ -35,6 +38,8 @@ const { filters = [], searchLabel = '搜尋名稱或關鍵字' } = Astro.props;
   </div>
   <p class="meta" data-filter-count aria-live="polite"></p>
   <div class="filter-results"><slot /></div>
+  <p class="filter-empty" data-filter-empty hidden>沒有符合的資料。試試較短的關鍵字，或把條件改回「全部」。</p>
+  <button type="button" class="button secondary" data-filter-more hidden>顯示更多</button>
 </filter-bar>
 
 <script>
@@ -46,11 +51,25 @@ const { filters = [], searchLabel = '搜尋名稱或關鍵字' } = Astro.props;
       const cards = [...this.querySelectorAll<HTMLElement>('[data-filter-card]')];
       const count = this.querySelector<HTMLElement>('[data-filter-count]');
 
+      const empty = this.querySelector<HTMLElement>('[data-filter-empty]');
+      const more = this.querySelector<HTMLButtonElement>('[data-filter-more]');
+      const pageSize = Number(this.dataset.pageSize) || Infinity;
+      let limit = pageSize;
+      // Links such as /reviews/?brand=sunlu or /buy/?kind=fasteners open with the filter already set.
+      const params = new URLSearchParams(location.search);
+      if (search && params.get('q')) search.value = params.get('q')!;
+      selects.forEach((select) => { const v = params.get(select.dataset.filterSelect ?? ''); if (v && [...select.options].some((o) => o.value === v)) select.value = v; });
+      buttonGroups.forEach((group) => {
+        const wanted = [...group.querySelectorAll<HTMLButtonElement>('[data-filter-button]')].find((b) => b.dataset.filterButton && b.dataset.filterButton === params.get(group.dataset.filterButtons ?? ''));
+        if (wanted) group.querySelectorAll<HTMLButtonElement>('[data-filter-button]').forEach((b) => { b.setAttribute('aria-pressed', String(b === wanted)); b.classList.toggle('is-active', b === wanted); });
+      });
+
       const update = () => {
-        const query = search?.value.trim().toLocaleLowerCase('zh-Hant-TW') ?? '';
+        const words = (search?.value.trim().toLocaleLowerCase('zh-Hant-TW') ?? '').split(/\s+/).filter(Boolean);
         let visible = 0;
         for (const card of cards) {
-          const matchesText = !query || (card.textContent ?? '').toLocaleLowerCase('zh-Hant-TW').includes(query);
+          const text = words.length ? `${card.textContent} ${card.dataset.keywords ?? ''}`.toLocaleLowerCase('zh-Hant-TW') : '';
+          const matchesText = words.every((word) => text.includes(word));
           const matchesSelects = selects.every((select) => {
             if (!select.value) return true;
             const key = select.dataset.filterSelect ?? '';
@@ -62,14 +81,23 @@ const { filters = [], searchLabel = '搜尋名稱或關鍵字' } = Astro.props;
             const key = group.dataset.filterButtons ?? '';
             return !value || (card.dataset[key] ?? '').split(',').includes(value);
           });
-          card.hidden = !(matchesText && matchesSelects && matchesButtons);
-          if (!card.hidden) visible += 1;
+          const match = matchesText && matchesSelects && matchesButtons;
+          if (match) visible += 1;
+          card.hidden = !match || visible > limit;
         }
-        if (count) count.textContent = cards.length ? `顯示 ${visible} 筆，共 ${cards.length} 筆` : '';
+        if (count) count.textContent = cards.length ? `符合 ${visible} 筆，共 ${cards.length} 筆` : '';
+        if (empty) empty.hidden = visible > 0 || !cards.length;
+        if (more) { more.hidden = visible <= limit; more.textContent = `顯示更多（還有 ${visible - limit} 筆）`; }
       };
 
-      search?.addEventListener('input', update);
-      selects.forEach((select) => select.addEventListener('change', update));
+      const restart = () => { limit = pageSize; update(); };
+      more?.addEventListener('click', () => {
+        const next = cards.filter((c) => !c.hidden).length;
+        limit += pageSize; update();
+        const target = cards.filter((c) => !c.hidden)[next]; target?.setAttribute('tabindex', '-1'); target?.focus({ preventScroll: true });
+      });
+      search?.addEventListener('input', restart);
+      selects.forEach((select) => select.addEventListener('change', restart));
       buttonGroups.forEach((group) => group.addEventListener('click', (event) => {
         const button = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-filter-button]');
         if (!button) return;
@@ -78,7 +106,7 @@ const { filters = [], searchLabel = '搜尋名稱或關鍵字' } = Astro.props;
           item.setAttribute('aria-pressed', String(active));
           item.classList.toggle('is-active', active);
         });
-        update();
+        restart();
       }));
       update();
     }

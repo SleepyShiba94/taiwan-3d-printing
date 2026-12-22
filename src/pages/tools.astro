@@ -1,21 +1,13 @@
 ---
 import { fmtDate } from '../lib/dates';
 // Practical calculators. All maths runs in the browser (src/lib/tools.ts); inputs never leave the page.
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import SourceList from '../components/SourceList.astro';
-import { latestPricePerSource, pricePerKg } from '../lib/catalog';
+import { materialPrices as getMaterialPrices } from '../lib/material-prices';
 import { DENSITY_PRESETS, MATERIAL_ROWS, MATERIAL_SOURCES } from '../lib/materials';
-import { median } from '../lib/tools';
 import { href } from '../lib/url';
 
-const latest = latestPricePerSource(await getCollection('prices')).map((p) => p.data);
-// Median NT$/kg per material from our own dated snapshots, offered as a starting value.
-const materialPrices = [...new Set(latest.map((p) => p.material))].sort().map((material) => {
-  const rows = latest.filter((p) => p.material === material);
-  const newest = rows.map((p) => p.captured_at.getTime()).sort().at(-1)!;
-  return { material, median: Math.round(median(rows.map((p) => pricePerKg(p.price_twd, p.weight_g)))!), count: rows.length, date: fmtDate(new Date(newest)) };
-});
+const materialPrices = (await getMaterialPrices()).map((m) => ({ ...m, date: fmtDate(m.newest) }));
 const defaultPrice = materialPrices.find((m) => m.material === 'PLA') ?? materialPrices[0];
 ---
 

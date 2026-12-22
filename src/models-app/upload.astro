@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { LICENSES, MODEL_CATEGORIES, PRINT_MATERIALS, SUPPORT_OPTIONS } from '../lib/model-options';
+const brands = (await getCollection('brands')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+---
+<Base title="分享模型" description="上傳 STL、3MF、STEP 或 ZIP，三步驟分享你的 3D 列印模型。" canonicalPath="/models/upload/" noindex>
+  <div class="container page-shell upload-page">
+    <header class="page-head"><h1 id="page-title">分享模型</h1><p class="lead" id="page-lead">選檔案、寫名稱、選授權，就完成了。其他欄位都可以跳過。</p></header>
+    <div id="login-slot"></div>
+    <form id="upload-form" novalidate>
+      <section class="card step"><h2><span>1</span>選擇檔案</h2>
+        <div class="drop" id="drop"><input type="file" id="files" multiple accept=".stl,.3mf,.zip,.step,.stp" class="visually-hidden" /><label for="files" class="button">選擇模型檔</label><p>或把檔案拖到這裡</p><p class="meta">STL、3MF、STEP、ZIP，單檔 50 MB 內，最多 10 個。不確定選哪種？選 STL 就可以。</p></div>
+        <ul id="file-list" class="upload-list"></ul>
+        <div class="preview-wrap" id="preview-wrap" hidden><div class="model-stage" id="preview"></div><p class="meta" id="preview-info" role="status"></p></div>
+        <div class="photo-row"><div><strong>圖片</strong><p class="meta" id="photo-hint">會自動用 3D 預覽產生封面。有實際列印的照片更好。</p></div><input type="file" id="photos" multiple accept="image/*" class="visually-hidden" /><label for="photos" class="button secondary">加照片</label></div>
+        <ul id="photo-list" class="photo-list"></ul>
+      </section>
+      <section class="card step"><h2><span>2</span>介紹作品</h2>
+        <label class="field">作品名稱<input name="title" required maxlength="72" placeholder="例如：桌邊耳機掛架" /></label>
+        <label class="field">說明<textarea name="description" required rows="4" maxlength="5000" placeholder="這是做什麼用的？需要哪些螺絲或零件？怎麼組裝？"></textarea></label>
+        <fieldset class="filter-fieldset"><legend>分類</legend><div class="filter-chips">{Object.entries(MODEL_CATEGORIES).map(([value, label]) => <label class="chip-radio"><input type="radio" name="category" value={value} /><span>{label}</span></label>)}</div></fieldset>
+        <label class="field">標籤（選填，用逗號分開）<input name="tags" placeholder="例如：收納, 桌面, 免支撐" /></label>
+      </section>
+      <section class="card step"><h2><span>3</span>別人可以怎麼用？</h2>
+        <fieldset class="choice"><legend>可以販售印出來的成品嗎？</legend><label><input type="radio" name="sell" value="no" checked />不行，限個人使用</label><label><input type="radio" name="sell" value="yes" />可以</label></fieldset>
+        <fieldset class="choice"><legend>可以修改後再分享嗎？</legend><label><input type="radio" name="remix" value="yes" checked />可以</label><label><input type="radio" name="remix" value="same" />可以，但要用同樣的授權</label><label><input type="radio" name="remix" value="no" />不行</label></fieldset>
+        <p class="notice licence-result" aria-live="polite"><strong>適用授權：<span id="licence-code"></span></strong><br /><span id="licence-text"></span></p>
+        <details><summary>直接指定授權</summary><label class="field">授權<select name="license">{Object.entries(LICENSES).map(([code, l]) => <option value={code}>{code}：{l.short}</option>)}</select></label></details>
+        <details class="optional"><summary>列印設定（選填，能幫別人一次印成功）</summary><div class="tool-grid">
+          <label class="field">建議材料<select name="material"><option value="">不填</option>{PRINT_MATERIALS.map((m) => <option>{m}</option>)}</select></label>
+          <label class="field">使用的線材品牌<select name="brandId"><option value="">不填</option>{brands.map((b) => <option value={b.id}>{b.data.name}</option>)}</select></label>
+          <label class="field">支撐<select name="supports"><option value="">不填</option>{Object.entries(SUPPORT_OPTIONS).map(([v, l]) => <option value={v}>{l}</option>)}</select></label>
+          <label class="field">層高<input name="layerHeight" maxlength="20" placeholder="0.2 mm" /></label>
+          <label class="field">噴頭<input name="nozzle" maxlength="20" placeholder="0.4 mm" /></label>
+          <label class="field">列印時間（分鐘）<input name="minutes" type="number" min="1" inputmode="numeric" /></label>
+          <label class="field">用料（公克）<input name="grams" type="number" min="1" inputmode="numeric" /></label>
+          <label class="field">改作自（作品名稱或本站模型網址）<input name="remixOf" maxlength="200" /></label>
+        </div><label class="field">列印建議<textarea name="printNotes" rows="3" maxlength="2000" placeholder="擺放方向、填充、需要注意的地方"></textarea></label></details>
+        <label class="check"><input type="checkbox" name="testPrinted" />我實際印過，可以使用</label>
+        <label class="check" id="rights-row"><input type="checkbox" name="rightsConfirmed" />這是我的作品，或原作授權允許我分享（<a href="/policies/#content" target="_blank">規範</a>）</label>
+      </section>
+      <section class="step publish"><div class="button-row"><button type="submit" class="button" value="public" id="publish">送出審核並公開</button><button type="submit" class="button secondary" value="private" id="keep">只存給自己</button></div><p class="meta" id="publish-hint">公開前會由管理者確認沒有盜用或危險內容。</p><progress id="progress" max="1" value="0" hidden></progress><p class="form-message" id="message" role="alert"></p></section>
+    </form>
+    <section class="danger" id="danger" hidden><h2>刪除模型</h2><p>刪除後其他人立即看不到；檔案會在 30 天後永久清除。</p><button type="button" class="button secondary" id="delete">刪除這個模型</button></section>
+  </div>
+</Base>
+<script>import '../scripts/upload-page';</script>

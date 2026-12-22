@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="創作者" description="3D 列印創作者" canonicalPath="/creators/view/" noindex>
+  <div class="container page-shell" id="creator"><div data-server-content><h1>創作者</h1></div><p class="meta">載入中…</p></div>
+</Base>
+<script>
+  import { $, api, h, renderCards } from '../scripts/app';
+  const box = $('#creator'); const handle = location.pathname.split('/')[2]; const page = Number(new URLSearchParams(location.search).get('page')) || 1;
+  Promise.all([api(`/api/creators/${handle}`), api(`/api/models?creator=${handle}&page=${page}`)]).then(([c, r]) => {
+    const grid = h('div', { class: 'model-grid' });
+    box.replaceChildren(h('header', { class: 'page-head' }, h('p', { class: 'crumbs' }, h('a', { href: '/creators/' }, '← 所有創作者')), h('h1', {}, c.name), h('p', { class: 'meta' }, `@${c.handle}・${c.models} 個模型・下載 ${c.downloads}`), c.bio && h('p', { class: 'user-text' }, c.bio)), grid,
+      h('nav', { class: 'pager' }, page > 1 && h('a', { class: 'button secondary', href: `?page=${page - 1}` }, '上一頁'), page < r.pages && h('a', { class: 'button secondary', href: `?page=${page + 1}` }, '下一頁')));
+    renderCards(grid, r.models, h('p', { class: 'meta' }, '還沒有公開的模型。'));
+  }).catch((e) => box.replaceChildren(h('div', { class: 'empty-state' }, h('h1', {}, '找不到這位創作者'), h('p', {}, e.message), h('a', { class: 'button', href: '/creators/' }, '看所有創作者'))));
+</script>

@@ -2,6 +2,7 @@ import { defineCollection } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { Evidence, Fact, Source } from './lib/evidence';
+import { reviewAspectKeys, substituteGroups, vendorKindKeys } from './lib/labels';
 
 const id = z.string().min(1).regex(/^[a-z0-9][a-z0-9-]*$/);
 const date = z.coerce.date();
@@ -74,7 +75,13 @@ const vendors = defineCollection({
       id,
       name: z.string().min(1),
       url,
-      kinds: z.array(z.enum(['filament', 'parts', 'electronics', 'extrusion', 'hardware', 'printers', 'repair', 'dryer'])).min(1),
+      kinds: z.array(z.enum(vendorKindKeys)).min(1),
+      /** Where the shop is based or ships from. Omitted means Taiwan. */
+      region: z.enum(['tw', 'cross-border']).default('tw'),
+      /** What it is useful for in 3D printing, in plain words. */
+      good_for: z.string().min(1).max(120).optional(),
+      search_terms: z.array(z.string().min(1)).optional(),
+      min_order_note: z.string().min(1).optional(),
       city: cities.optional(),
       address: z.string().min(1).optional(),
       repair_claim: z.string().min(1).optional(),
@@ -264,22 +271,60 @@ const partListings = defineCollection({
   }),
 });
 
-// Individual community reports, each linked to the exact post. Never aggregated into ratings.
+// Individual usage reports and tests. One item per person/test and product; summaries are our own words.
+// Pages show source_label; url, quote and accessed stay in the data so every item can be re-checked (npm run data:quotes).
 const reviews = defineCollection({
   loader: file('src/data/reviews.yaml'),
   schema: z.object({
     id,
     brand_id: id,
     product: z.string().min(1).nullable().optional(),
+    material: z.string().min(1).optional(),
     url,
     title: z.string().min(1),
-    platform: z.enum(['PTT', 'Mobile01', 'blog', 'YouTube', 'other']),
+    platform: z.string().min(1),
+    /** customer: someone who used it; independent-test: measured or side-by-side test; editorial: media hands-on; manufacturer: maker or seller. */
+    source_type: z.enum(['customer', 'independent-test', 'editorial', 'manufacturer']),
+    /** Shown as 「來源：…」. */
+    source_label: z.string().min(2),
     posted: date.optional(),
     author_type: z.enum(['individual', 'vendor', 'sponsored', 'unknown']),
     sentiment: z.enum(['positive', 'mixed', 'negative', 'question']),
-    aspects: z.array(z.enum(['print-quality', 'consistency', 'diameter', 'moisture', 'smell', 'spool', 'color', 'strength', 'value', 'support', 'availability'])),
+    aspects: z.array(z.enum(reviewAspectKeys)),
+    conditions: z.string().min(1).max(100).optional(),
     summary: z.string().min(1).max(120),
+    /** Short verbatim excerpt for verification only; never displayed. */
+    quote: z.string().min(4).max(300).optional(),
     accessed: date,
+  }),
+});
+
+const QuotedSource = z.object({ url, title: z.string().min(1), publisher: z.string().min(1).optional(), accessed: date, quote: z.string().min(4).max(400) });
+
+// Symptom-first help. Every step carries its own source and quote.
+const troubleshooting = defineCollection({
+  loader: file('src/data/troubleshooting.yaml'),
+  schema: z.object({
+    id,
+    title: z.string().min(1),
+    short: z.string().min(1),
+    order: z.number().int(),
+    keywords: z.array(z.string().min(1)).min(1),
+    cause: z.string().min(1),
+    steps: z.array(z.object({ text: z.string().min(1), source: QuotedSource })).min(2),
+    parts: z.array(id),
+    caution: z.string().min(1).nullable(),
+  }),
+});
+
+// What to use when the usual product is unavailable or too expensive.
+const substitutes = defineCollection({
+  loader: file('src/data/substitutes.yaml'),
+  schema: z.object({
+    id,
+    item: z.string().min(1),
+    group: z.enum(Object.keys(substituteGroups) as [keyof typeof substituteGroups, ...(keyof typeof substituteGroups)[]]),
+    options: z.array(z.object({ name: z.string().min(1), fit: z.string().min(1), limits: z.string().min(1), where: z.string().min(1).optional(), sources: z.array(QuotedSource).min(1) })).min(1),
   }),
 });
 
@@ -288,6 +333,8 @@ export const collections = {
   parts,
   part_listings: partListings,
   reviews,
+  troubleshooting,
+  substitutes,
   printer_brands: printerBrands,
   vendors,
   makerspaces,

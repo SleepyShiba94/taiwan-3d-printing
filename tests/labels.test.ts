@@ -6,7 +6,8 @@ describe('shared labels', () => {
     expect(channelKinds['brand-listed-reseller'].label).toBe('原廠名單列出的經銷商');
     expect(makerspaceAccess.certification.label).toBe('需完成認證或申請');
     expect(courseStatuses['in-progress']).toBe('進行中');
-    expect(vendorKinds.hardware).toBe('五金／磁鐵');
+    expect(vendorKinds.hardware).toBe('五金');
+    expect(vendorKinds.magnets).toBe('磁鐵');
   });
 
   it('formats ISO country codes in zh-TW', () => {

@@ -1,0 +1,21 @@
+{
+  // Local development and tests only. Production ids live in wrangler.production.jsonc (git-ignored),
+  // copied from wrangler.production.example.jsonc, so nothing can be deployed by accident from this file.
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "taiwan-3d-printing",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-05-20",
+  "assets": {
+    "directory": "dist",
+    "binding": "ASSETS",
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*", "/models/*", "/creators/*", "/sitemap-models.xml"]
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "model-commons-db", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }
+  ],
+  "r2_buckets": [{ "binding": "BUCKET", "bucket_name": "model-commons-files" }],
+  "triggers": { "crons": ["20 19 * * *"] },
+  "vars": { "AUTH_SIGNUP_ENABLED": "false", "STORAGE_LIMIT_BYTES": "9000000000" }
+}

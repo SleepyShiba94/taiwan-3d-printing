@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="3D 列印創作者" description="在 STLFormosa 分享 3D 列印模型的創作者。" canonicalPath="/creators/">
+  <div class="container page-shell"><header class="page-head"><h1>創作者</h1><p class="lead">看看誰在分享模型。上傳並公開一個模型後，你也會出現在這裡。</p></header><div id="creators" class="card-grid"><p class="meta">載入中…</p></div></div>
+</Base>
+<script>
+  import { $, api, h } from '../scripts/app';
+  const box = $('#creators');
+  api('/api/creators').then(({ creators }) => box.replaceChildren(...(creators.length ? creators.map((c: any) => h('a', { class: 'card card-link', href: `/creators/${c.handle}/` }, h('h2', {}, c.name), h('p', { class: 'meta' }, `@${c.handle}・${c.models} 個模型・下載 ${c.downloads}`), c.bio && h('p', {}, c.bio))) : [h('div', { class: 'empty-state' }, h('p', {}, '還沒有公開作品的創作者。'), h('a', { class: 'button', href: '/models/upload/' }, '成為第一位'))])))
+    .catch((e) => box.replaceChildren(h('p', {}, e.message)));
+</script>

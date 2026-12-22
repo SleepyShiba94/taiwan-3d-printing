@@ -17,6 +17,11 @@ concurrency:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+    # GitHub Pages has no server, so this build leaves out the model platform.
+    env:
+      SITE_URL: https://sleepyshiba94.github.io
+      BASE_PATH: /taiwan-3d-printing
+      PUBLIC_MODELS: '0'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

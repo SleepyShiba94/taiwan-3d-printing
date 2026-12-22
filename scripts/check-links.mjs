@@ -1,11 +1,12 @@
 import { access, readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { BASE_PATH, SITE_URL } from '../site.config.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
-const base = '/taiwan-3d-printing';
-const productionOrigin = 'https://sleepyshiba94.github.io';
+const base = BASE_PATH.replace(/\/$/, '');
+const productionOrigin = new URL(SITE_URL).origin;
 
 async function walk(directory) {
   const entries = await readdir(directory, { withFileTypes: true });

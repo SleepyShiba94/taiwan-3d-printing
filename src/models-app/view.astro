@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { materialPrices } from '../lib/material-prices';
+const brands = (await getCollection('brands')).map((b) => [b.id, b.data.name]).sort((a, b) => a[1].localeCompare(b[1]));
+const prices = Object.fromEntries((await materialPrices()).map((m) => [m.material, m.median]));
+---
+<Base title="模型" description="3D 列印模型" canonicalPath="/models/view/" noindex>
+  <div class="container page-shell model-page" id="model-page" data-brands={JSON.stringify(brands)} data-prices={JSON.stringify(prices)}>
+    <p class="crumbs"><a href="/models/">← 所有模型</a></p>
+    <div data-server-content><h1>模型</h1></div>
+    <p class="meta" id="loading">載入中…</p>
+  </div>
+</Base>
+<script>import '../scripts/model-page';</script>

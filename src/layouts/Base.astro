@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { modelsEnabled, navGroups, SITE_NAME as siteName } from '../lib/site';
 import { href } from '../lib/url';
 
 interface Props {
@@ -11,15 +12,11 @@ interface Props {
 }
 
 const { title, description, canonicalPath, ogType = 'website', noindex = false } = Astro.props;
-const siteName = '台灣 3D 列印資訊網';
 const fullTitle = title === siteName ? title : `${title}｜${siteName}`;
 const canonical = canonicalPath ? new URL(href(canonicalPath), Astro.site) : new URL(Astro.url.pathname, Astro.site);
 const buildDate = new Intl.DateTimeFormat('zh-TW', { dateStyle: 'long', timeZone: 'Asia/Taipei' }).format(new Date());
-const navItems = [
-  ['首頁', '/'], ['線材品牌', '/filaments/'], ['價格', '/prices/'], ['工具', '/tools/'], ['印表機與保固', '/printers/'],
-  ['零件耗材', '/parts/'], ['店家目錄', '/buy/'], ['學習資源', '/learn/'], ['自造空間', '/makerspaces/'], ['活動展覽', '/events/'],
-  ['社群', '/community/'], ['指南', '/guides/'],
-];
+const here = Astro.url.pathname.replace(/\/?$/, '/');
+const current = (path: string) => (here === href(path) ? 'page' as const : undefined);
 ---
 
 <!doctype html>
@@ -27,7 +24,7 @@ const navItems = [
   <head>
     <meta charset="UTF-8" />
     <!-- Static site, no third-party code: only same-origin scripts/styles (Astro inlines small bundles; Pagefind needs WebAssembly). -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
@@ -62,20 +59,26 @@ const navItems = [
           <span>台灣 3D 列印資訊網</span>
         </a>
         <nav class="desktop-nav" aria-label="主要導覽">
-          <ul>{navItems.map(([label, path]) => <li><a href={href(path)}>{label}</a></li>)}</ul>
+          {navGroups.map((group) => <details class="nav-group" name="nav">
+            <summary class:list={{ 'is-current': group.items.some(([, path]) => current(path)) }}>{group.label}</summary>
+            <ul>{group.items.map(([label, path, hint]) => <li><a href={href(path)} aria-current={current(path)}>{label}<small>{hint}</small></a></li>)}</ul>
+          </details>)}
+          <a class="nav-link" href={href('/tools/')} aria-current={current('/tools/')}>計算工具</a>
+          <form class="header-search" action={href('/search/')} method="get" role="search" aria-label="站內搜尋"><label for="header-q" class="visually-hidden">搜尋整個網站</label><input id="header-q" name="q" type="search" placeholder="搜尋" enterkeyhint="search" /></form>
         </nav>
         <details class="mobile-menu">
           <summary>選單</summary>
           <div class="mobile-panel">
-            <form class="site-search-form" action={href('/')} method="get" role="search" aria-label="站內搜尋（選單）"><label for="menu-q" class="visually-hidden">搜尋站內資料</label><input id="menu-q" name="q" type="search" placeholder="搜尋站內資料" enterkeyhint="search" /><button type="submit" class="button compact">搜尋</button></form>
+            <form class="site-search-form" action={href('/search/')} method="get" role="search" aria-label="站內搜尋（選單）"><label for="menu-q" class="visually-hidden">搜尋整個網站</label><input id="menu-q" name="q" type="search" placeholder="搜尋線材、零件、模型、問題" enterkeyhint="search" /><button type="submit" class="button compact">搜尋</button></form>
             <nav class="mobile-nav" aria-label="行動版導覽">
-              <ul>{navItems.map(([label, path]) => <li><a href={href(path)}>{label}</a></li>)}</ul>
+              {navGroups.map((group) => <section><h2>{group.label}</h2><ul>{group.items.map(([label, path]) => <li><a href={href(path)} aria-current={current(path)}>{label}</a></li>)}</ul></section>)}
+              <section><h2>工具</h2><ul><li><a href={href('/tools/')} aria-current={current('/tools/')}>計算工具</a></li></ul></section>
             </nav>
           </div>
         </details>
       </div>
     </header>
-    <main id="main-content" data-pagefind-body>
+    <main id="main-content" data-pagefind-body={noindex ? undefined : true}>
       <slot />
     </main>
     <footer class="site-footer">
@@ -84,15 +87,22 @@ const navItems = [
           <strong>台灣 3D 列印資訊網</strong>
           <p class="meta">用來源、證據等級與查證日期，整理台灣 FDM 3D 列印資訊。</p>
         </div>
-        <form class="site-search-form footer-search" action={href('/')} method="get" role="search" aria-label="站內搜尋（頁尾）"><label for="footer-q" class="visually-hidden">搜尋站內資料</label><input id="footer-q" name="q" type="search" placeholder="搜尋站內資料" enterkeyhint="search" /><button type="submit" class="button compact">搜尋</button></form>
+        <form class="site-search-form footer-search" action={href('/search/')} method="get" role="search" aria-label="站內搜尋（頁尾）"><label for="footer-q" class="visually-hidden">搜尋站內資料</label><input id="footer-q" name="q" type="search" placeholder="搜尋站內資料" enterkeyhint="search" /><button type="submit" class="button compact">搜尋</button></form>
         <nav class="footer-links" aria-label="頁尾導覽">
           <a href={href('/updates/')}>最近更新</a>
           <a href={href('/feed.xml')}>RSS／Atom 訂閱</a>
           <a href={href('/about/')}>資料方法與免責聲明</a>
+          {modelsEnabled && <a href={href('/policies/')}>使用條款、隱私與社群規範</a>}
           <a href="https://github.com/SleepyShiba94/taiwan-3d-printing/issues/new/choose" rel="noopener noreferrer">錯誤回報</a>
         </nav>
         <p class="disclaimer">本站資料僅供資訊整理與查找，不構成購買、法律或專業建議。價格是特定日期的快照，實際價格、庫存、課程與活動狀態請以來源網站為準。本站最後建置日期：{buildDate}。</p>
       </div>
     </footer>
+    <script>
+      // Menus are plain <details>: they work without JavaScript. This only closes them on outside click and Escape.
+      const menus = [...document.querySelectorAll<HTMLDetailsElement>('.nav-group')];
+      document.addEventListener('click', (e) => menus.forEach((m) => { if (!m.contains(e.target as Node)) m.open = false; }));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') menus.forEach((m) => { if (m.open) { m.open = false; m.querySelector('summary')?.focus(); } }); });
+    </script>
   </body>
 </html>
