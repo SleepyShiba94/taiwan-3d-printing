@@ -37,7 +37,7 @@ export function classify(status, error) {
   if (error) return 'failed';
   if (status >= 200 && status < 300) return 'ok';
   if (status >= 300 && status < 400) return 'redirect';
-  if (status === 403 || status === 429) return 'blocked';
+  if (status === 403 || status === 406 || status === 429) return 'blocked';
   return 'client-error';
 }
 
@@ -147,7 +147,7 @@ async function main() {
     `# 資料健檢報告（${today}）`,
     '',
     `- 檢查來源網址：${urls.length} 個（共 ${refs.length} 次引用）`,
-    `- 正常：${count('ok')}；重新導向：${count('redirect')}；拒絕自動存取（403/429，需人工確認）：${count('blocked')}；錯誤：${count('client-error')}；連線失敗：${count('failed')}`,
+    `- 正常：${count('ok')}；重新導向：${count('redirect')}；拒絕自動存取（403/406/429，需人工確認）：${count('blocked')}；錯誤：${count('client-error')}；連線失敗：${count('failed')}`,
     `- 待重新查證的資料：${stale.length} 筆（last_verified 超過 ${staleDays} 天，或零件人工查價超過 ${snapshotStaleDays} 天）`,
     `- 台灣公司登記檢查（經濟部商工行政資料開放平臺）：${registry.length} 家，異常 ${registryProblems.length} 家`,
     '',
