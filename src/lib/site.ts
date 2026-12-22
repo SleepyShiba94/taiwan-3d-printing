@@ -9,7 +9,7 @@ export const navGroups: { label: string; items: [string, string, string][] }[] =
     ['品牌目錄', '/filaments/', '公司、材料、台灣通路'], ['品牌產地比較', '/filaments/compare/', '誰的品牌、在哪裡做'],
   ] },
   { label: '買東西', items: [
-    ['去哪裡買', '/buy/', '螺絲、磁鐵、電子、工具、上色'], ['零件規格與單價', '/parts/', '選購重點與單價比較'],
+    ['去哪裡買', '/buy/', '螺絲、磁鐵、電子、工具、上色'], ['附近實體店', '/stores/', '依縣市找店、看地圖'], ['零件規格與單價', '/parts/', '選購重點與單價比較'],
     ['替代方案', '/substitutes/', '買不到或太貴時可以用什麼'], ['印表機與保固', '/printers/', '通路、維修、NCC 型號'],
   ] },
   ...(modelsEnabled ? [{ label: '模型', items: [

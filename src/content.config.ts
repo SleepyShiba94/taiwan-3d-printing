@@ -1,8 +1,9 @@
 import { defineCollection } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { loadBrands, loadReviews, loadStores } from './lib/loaders';
 import { Evidence, Fact, Source } from './lib/evidence';
-import { reviewAspectKeys, substituteGroups, vendorKindKeys } from './lib/labels';
+import { partGroups, reviewAspectKeys, storeTypes, substituteGroups, troubleGroups, vendorKindKeys } from './lib/labels';
 
 const id = z.string().min(1).regex(/^[a-z0-9][a-z0-9-]*$/);
 const date = z.coerce.date();
@@ -13,6 +14,8 @@ const cities = z.enum([
   '臺中市', '彰化縣', '南投縣', '雲林縣', '嘉義市', '嘉義縣', '臺南市',
   '高雄市', '屏東縣', '宜蘭縣', '花蓮縣', '臺東縣', '澎湖縣', '金門縣', '連江縣',
 ]);
+
+const keysOf = <T extends object>(o: T) => Object.keys(o) as [Extract<keyof T, string>, ...Extract<keyof T, string>[]];
 
 const channel = z.object({
   name: z.string().min(1),
@@ -28,7 +31,7 @@ const channel = z.object({
 });
 
 const brands = defineCollection({
-  loader: file('src/data/brands.yaml'),
+  loader: loadBrands,
   schema: z.object({
     id,
     name: z.string().min(1),
@@ -49,6 +52,9 @@ const brands = defineCollection({
     tw_channels: z.array(channel),
     notes: z.string().min(1).optional(),
     last_verified: date,
+    /** basic: only listed in the Open Filament Database; company, origin and Taiwan channels not checked yet. */
+    depth: z.enum(['checked', 'basic']).default('checked'),
+    lines: z.array(z.object({ name: z.string().min(1), material: z.string().min(1), colors: z.number().int().nullable().optional(), nozzle: z.string().nullable().optional(), bed: z.string().nullable().optional(), density: z.number().nullable().optional() })).default([]),
   }),
 });
 
@@ -245,7 +251,7 @@ const parts = defineCollection({
   schema: z.object({
     id,
     name: z.string().min(1),
-    group: z.enum(['fastener', 'magnet', 'motion', 'hotend', 'bed', 'adhesive', 'storage']),
+    group: z.enum(keysOf(partGroups)),
     use: z.string().min(1),
     tips: z.array(z.object({ text: z.string().min(1), sources: z.array(Source).min(1) })),
     order: z.number().int(),
@@ -274,7 +280,7 @@ const partListings = defineCollection({
 // Individual usage reports and tests. One item per person/test and product; summaries are our own words.
 // Pages show source_label; url, quote and accessed stay in the data so every item can be re-checked (npm run data:quotes).
 const reviews = defineCollection({
-  loader: file('src/data/reviews.yaml'),
+  loader: loadReviews,
   schema: z.object({
     id,
     brand_id: id,
@@ -296,6 +302,9 @@ const reviews = defineCollection({
     /** Short verbatim excerpt for verification only; never displayed. */
     quote: z.string().min(4).max(300).optional(),
     accessed: date,
+    /** Organised by fixed rules from a shop's public buyer reviews (scripts/build-reviews.mjs), not written by an editor. */
+    auto: z.boolean().default(false),
+    rating: z.number().min(1).max(5).optional(),
   }),
 });
 
@@ -308,6 +317,7 @@ const troubleshooting = defineCollection({
     id,
     title: z.string().min(1),
     short: z.string().min(1),
+    group: z.enum(keysOf(troubleGroups)),
     order: z.number().int(),
     keywords: z.array(z.string().min(1)).min(1),
     cause: z.string().min(1),
@@ -323,12 +333,30 @@ const substitutes = defineCollection({
   schema: z.object({
     id,
     item: z.string().min(1),
-    group: z.enum(Object.keys(substituteGroups) as [keyof typeof substituteGroups, ...(keyof typeof substituteGroups)[]]),
+    group: z.enum(keysOf(substituteGroups)),
     options: z.array(z.object({ name: z.string().min(1), fit: z.string().min(1), limits: z.string().min(1), where: z.string().min(1).optional(), sources: z.array(QuotedSource).min(1) })).min(1),
   }),
 });
 
+// Physical shops: hand-checked, official branch lists and OpenStreetMap (scripts/build-stores.mjs). Missing fields are shown as 尚未確認.
+const stores = defineCollection({
+  loader: loadStores,
+  schema: z.object({
+    id: z.string().min(1), name: z.string().min(1), chain: z.string().optional(), branch: z.string().optional(), type: z.enum(keysOf(storeTypes)),
+    city: cities, district: z.string().optional(), address: z.string().optional(), phone: z.string().optional(), hours: z.string().optional(), website: url.optional(),
+    goods: z.string().optional(), small_qty: z.boolean().optional(), online: z.boolean().optional(), lat: z.number().optional(), lon: z.number().optional(),
+    evidence: z.enum(['verified', 'claim', 'community']), checked: date, origin: z.enum(['curated', 'official', 'osm']), source: Source,
+  }),
+});
+
+const shopping = defineCollection({
+  loader: file('src/data/shopping.yaml'),
+  schema: z.object({ id, name: z.string().min(1), words: z.string(), types: z.array(z.enum(keysOf(storeTypes))).min(1), ask: z.string().min(1), part: id.optional() }),
+});
+
 export const collections = {
+  stores,
+  shopping,
   brands,
   parts,
   part_listings: partListings,

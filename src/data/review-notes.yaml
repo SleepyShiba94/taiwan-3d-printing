@@ -1,0 +1,346 @@
+# Hand-written summaries of customer reviews, keyed by entry id. null = read and left out (about delivery, a different product, not tried, or a repeat).
+3dfuel-148792529: {"summary": "麻纖維線材每次使用都會堵噴頭。", "aspects": ["clogging"], "sentiment": "negative"}
+3dfuel-180926604: {"summary": "列印品質好，但線材表面很粗糙，送料管阻力大，長 PTFE 管路幾乎推不動。", "aspects": ["print-quality", "clogging"], "conditions": "反向遠端送料管", "sentiment": "mixed"}
+3dfuel-192083476: {"summary": "四台印表機都試過，不是送不進去就是堵頭。", "aspects": ["clogging"], "sentiment": "negative"}
+3dfuel-200136772: null
+3dfuel-249765626: {"summary": "成品很脆、各層不均勻，180–230°C 都試過仍無法改善。", "aspects": ["strength", "print-quality"], "conditions": "噴頭 180–230°C", "sentiment": "negative"}
+3dfuel-302073714: {"summary": "翹曲、黏不住平台，過不了首層。", "aspects": ["adhesion"], "conditions": "Prusa MK3", "sentiment": "negative"}
+3dfuel-305704334: {"summary": "顏色不錯，但印到第 6 小時因線徑差異過大而失敗。", "aspects": ["color", "diameter"], "sentiment": "negative"}
+3dfuel-315944050: null
+3dfuel-325118627: {"summary": "照建議參數印，剛拆封就持續牽絲，改了多次設定仍無法消除。", "aspects": ["stringing"], "sentiment": "mixed"}
+3dfuel-326156159: {"summary": "外觀漂亮，但層間黏合差，用手就能拉開。", "aspects": ["print-quality", "strength"], "sentiment": "mixed"}
+3dfuel-330481266: {"summary": "顏色和預期的 FDE（沙色）不同，客服處理得很好。", "aspects": ["color", "support"], "sentiment": "mixed"}
+3dfuel-331548876: {"summary": "附著好、很好印，但顏色偏桃色，不是標示的 FDE（沙色）。", "aspects": ["print-quality", "color"], "sentiment": "negative"}
+3dfuel-347747133: {"summary": "顏色好、強韌，但線徑偏細，有一大段只有 1.68 mm。", "aspects": ["color", "strength", "diameter"], "sentiment": "mixed"}
+3dfuel-365049149: {"summary": "這批不如以前：前兩捲正常，第三捲開始隨機附著不良、有縫隙。", "aspects": ["consistency", "adhesion"], "sentiment": "mixed"}
+3dfuel-371177364: {"summary": "各捲顏色略有差異，比全新料稍脆、黏合稍差，適合快速打樣。", "aspects": ["consistency", "strength"], "sentiment": "mixed"}
+3dfuel-372337301: {"summary": "容易堵噴頭，成品也偏脆，不打算再買。", "aspects": ["clogging", "strength"], "sentiment": "mixed"}
+3dfuel-381175638: {"summary": "好印，但螢光黃不如其他牌子鮮明。", "aspects": ["print-quality", "color"], "sentiment": "mixed"}
+3dfuel-428612058: {"summary": "啤酒渣線材每次都堵頭：0.6 mm 噴嘴最久撐 15 分鐘，0.4 mm 只要一兩分鐘。", "aspects": ["clogging"], "conditions": "0.4／0.6 mm 噴嘴", "sentiment": "negative"}
+3dfuel-430544337: {"summary": "前 100 克正常，之後線材裡有氣泡，造成堵頭。", "aspects": ["clogging", "consistency"], "sentiment": "negative"}
+3dfuel-446941649: null
+3dfuel-449246770: {"summary": "回收線材每次都失敗，大小件都沒有成功過。", "aspects": ["print-quality"], "sentiment": "negative"}
+3dfuel-482677744: null
+3dfuel-544751323: {"summary": "偏脆、常斷，列印效果不如同牌的 PLA Pro。", "aspects": ["strength", "print-quality"], "sentiment": "mixed"}
+3dfuel-559842166: {"summary": "顏色漂亮，但包裝沒封好、線材偏脆，很難印出像樣的成品。", "aspects": ["color", "moisture", "strength", "print-quality"], "sentiment": "negative"}
+3dfuel-559842326: {"summary": "拆封就能印、不脆，顏色符合預期，但沒有附夾鏈袋。", "aspects": ["print-quality", "strength", "color"], "sentiment": "mixed"}
+3dfuel-644981672: {"summary": "列印途中線材一直斷，一般保養都做了仍沒用。", "aspects": ["strength"], "sentiment": "negative"}
+3dfuel-671668711: {"summary": "線盤運送時損壞，全部都得重新捲到舊盤上才能用。", "aspects": ["spool"], "sentiment": "negative"}
+3dfuel-683583682: {"summary": "試過各種溫度和設定，仍一直印成麵條，損失不少線材。", "aspects": ["print-quality"], "sentiment": "negative"}
+3dfuel-703007233: {"summary": "產品不錯，但包裝袋又一次沒有封好。", "aspects": ["moisture"], "sentiment": "negative"}
+3dfuel-730963990: {"summary": "沒有宣稱的那麼好印，而且比 PETG 脆很多。", "aspects": ["print-quality", "strength"], "sentiment": "negative"}
+3dfuel-732963588: null
+3dfuel-755044871: {"summary": "看不出金屬感，套用原廠設定檔仍大量牽絲。", "aspects": ["color", "stringing"], "conditions": "Bambu Lab H2D", "sentiment": "negative"}
+3dfuel-771866713: {"summary": "調了很久仍無法完全消除牽絲；能減少牽絲的設定又會讓表面變差。", "aspects": ["stringing", "print-quality"], "sentiment": "mixed"}
+3dfuel-771868093: {"summary": "首層很不穩定：調好 Z 軸後，下一次又可能黏不住 PEI 板。", "aspects": ["adhesion"], "conditions": "Qidi", "sentiment": "negative"}
+3dfuel-789742764: null
+3dfuel-795825996: null
+3dfuel-797774808: {"summary": "顏色好看，但反覆烘乾仍會隨機牽絲、層間黏合差；同樣的模型用一般 PETG 沒問題。", "aspects": ["color", "stringing", "strength"], "conditions": "有烘乾", "sentiment": "mixed"}
+3dfuel-804425387: {"summary": "65°C 烘 24 小時仍牽絲、漏料，認為原廠設定檔需要改善。", "aspects": ["stringing"], "conditions": "Bambu Lab X1C・0.6 mm 高流量噴嘴・有烘乾", "sentiment": "negative"}
+3dfuel-804930028: {"summary": "用掉兩捲仍沒有一次成功：附著不良、積料，牽絲嚴重。", "aspects": ["adhesion", "stringing"], "sentiment": "negative"}
+3dfuel-806172801: {"summary": "新線盤邊緣有缺口，AMS 帶不動；尺寸也和 Bambu 不同，現成加環裝不上。", "aspects": ["spool"], "conditions": "用 AMS", "sentiment": "mixed"}
+3dfuel-824507407: {"summary": "怎麼烘乾都牽絲，大件還會分層；用的是原廠設定。", "aspects": ["stringing", "strength"], "conditions": "有烘乾", "sentiment": "negative"}
+3dfuel-834325385: null
+3dfuel-854258824: {"summary": "列印正常，但照了 15–20 分鐘黑光燈，亮度仍很快消失。", "aspects": ["print-quality", "color"], "sentiment": "mixed"}
+3dfuel-860540671: {"summary": "好印，但顏色只是偏黃，缺少光澤和金色感。", "aspects": ["print-quality", "color"], "sentiment": "negative"}
+3dfuel-868103388: {"summary": "夜光效果很弱，和其他品牌的夜光線材擺在一起差很多。", "aspects": ["color"], "sentiment": "negative"}
+3dfuel-872455117: {"summary": "回收線材顏色隨機：第一次 5 捲各有不同，第二次 11 捲全是同一種紫色。", "aspects": ["color", "consistency"], "sentiment": "negative"}
+3dfuel-879492950: null
+3dfuel-879508615: {"summary": "列印表現尚可，但盒子寫玻纖版，線盤標籤卻和一般版一樣，難以確認內容。", "aspects": ["print-quality", "support"], "sentiment": "mixed"}
+3dfuel-884028938: {"summary": "能印，但夜光不明顯，不如用過的其他夜光 PLA。", "aspects": ["color", "print-quality"], "sentiment": "negative"}
+3dfuel-886789479: {"summary": "首層常有不規則瑕疵；原廠設定的體積流量太高，降到 8 後改善。", "aspects": ["print-quality"], "conditions": "體積流量降到 8", "sentiment": "mixed"}
+3dfuel-890090871: {"summary": "成品可能很好，但首層極難調，試了上百次才印完一捲。", "aspects": ["adhesion", "print-quality"], "sentiment": "mixed"}
+3dfuel-929723318: {"summary": "到貨時線盤有一部分已經破損。", "aspects": ["spool"], "sentiment": "negative"}
+3dfuel-930066790: {"summary": "只成功一次，之後一直結塊，用原廠設定調了好幾小時也沒改善。", "aspects": ["clogging", "print-quality"], "conditions": "Bambu Lab H2D", "sentiment": "negative"}
+3djake-10017: {"summary": "很容易翹曲、開裂，多次烘乾也沒改善；線盤中心孔是三角形，容易打結。", "aspects": ["adhesion", "strength", "spool"], "conditions": "有烘乾", "sentiment": "negative"}
+3djake-107461: {"summary": "用到線盤尾端時會纏在一起。", "aspects": ["spool"], "sentiment": "negative"}
+3djake-11155: {"summary": "顏色可以，但出料不足、表面不夠平滑，可能是烘乾不夠久。", "aspects": ["color", "print-quality"], "conditions": "噴頭 240°C・熱床 60°C・90 mm/s", "sentiment": "negative"}
+3djake-117970: {"summary": "雙色中的紅色變成很淡的粉紅，被藍色蓋過。", "aspects": ["color"], "sentiment": "negative"}
+3djake-120227: {"summary": "線材本身不差，但線盤中段打結，17 小時的列印只好取消。", "aspects": ["spool"], "sentiment": "negative"}
+3djake-121977: {"summary": "完全印不出東西。", "aspects": ["print-quality"], "sentiment": "negative"}
+3djake-122898: {"summary": "顏色和成品都漂亮，但繞線不整齊，在 ACE 多色機裡會打結。", "aspects": ["color", "spool"], "conditions": "Anycubic ACE", "sentiment": "mixed"}
+3djake-125121: null
+3djake-125758: {"summary": "圖片是柔和的蜜桃橘，實際是很鮮明的工程橘。", "aspects": ["color"], "sentiment": "negative"}
+3djake-126935: {"summary": "回收材質的線盤有臭味，列印時整個房間都聞得到；成品沒有味道。", "aspects": ["smell", "spool"], "sentiment": "negative"}
+3djake-127802: {"summary": "紙線盤，而且常打結。", "aspects": ["spool"], "sentiment": "negative"}
+3djake-129355: {"summary": "好看但很難印，到處牽絲和積料；感覺沒比 PLA 堅固多少。", "aspects": ["color", "stringing", "strength"], "sentiment": "negative"}
+3djake-131776: {"summary": "沒有一次印完：不是有縫隙就是停止送料，換別的 PLA 就正常。", "aspects": ["clogging"], "sentiment": "negative"}
+3djake-132763: null
+3djake-138076: {"summary": "校正後仍牽絲、常失敗。", "aspects": ["stringing", "print-quality"], "sentiment": "negative"}
+3djake-148278: {"summary": "少數會莫名其妙印失敗的 PLA。", "aspects": ["print-quality"], "sentiment": "negative"}
+3djake-148842: {"summary": "成功時很漂亮，但漏料、牽絲多，215°C 也一樣，調了好幾天。", "aspects": ["color", "stringing"], "conditions": "Prusa MK4・噴頭 215°C", "sentiment": "mixed"}
+3djake-159276: {"summary": "預設 PLA 設定會有些牽絲；外觀偏霧面，沒有期待的木紋感。", "aspects": ["stringing", "color"], "conditions": "Bambu Lab A1", "sentiment": "mixed"}
+3djake-159933: {"summary": "線材尚可，但線盤太大，在 AMS 2 Pro 裡轉不順。", "aspects": ["spool"], "conditions": "AMS 2 Pro", "sentiment": "mixed"}
+3djake-166744: {"summary": "線材沒問題，但線盤稍大，放不進 AMS，繞線也很亂。", "aspects": ["spool"], "conditions": "用 AMS", "sentiment": "mixed"}
+3djake-169564: {"summary": "顏色比較像帶絲光的深棕色，不是金色。", "aspects": ["color"], "sentiment": "negative"}
+3djake-169579: {"summary": "銀色還可以，但這捲烘乾後出料仍不均勻。", "aspects": ["print-quality"], "conditions": "有烘乾", "sentiment": "negative"}
+3djake-17075: {"summary": "繞線不佳造成打結失敗，線材很脆、會堵頭；線盤也不能拆開換補充包。", "aspects": ["spool", "strength", "clogging"], "sentiment": "negative"}
+3djake-171353: null
+3djake-17726: {"summary": "表面平滑、不牽絲，適合外觀件；但比其他 ASA、ABS 軟，不適合受力零件。", "aspects": ["print-quality", "strength"], "sentiment": "mixed"}
+3djake-17821: null
+3djake-180445: {"summary": "第一次正常，之後常在最後幾層堵頭；烘乾後好一次又復發。", "aspects": ["clogging"], "conditions": "有烘乾", "sentiment": "negative"}
+3djake-181957: {"summary": "用了兩公斤，噴嘴多次被棕色硬塊堵住，換了兩次噴嘴。", "aspects": ["clogging"], "sentiment": "negative"}
+3djake-20389: {"summary": "顏色比圖片淡很多，參數也一直調不好；用過的其他 PLA 只需微調幾度。", "aspects": ["color", "print-quality"], "sentiment": "negative"}
+3djake-21868: null
+3djake-22692: {"summary": "印表機已經封閉，成品仍嚴重變形。", "aspects": ["adhesion"], "conditions": "封閉機箱", "sentiment": "negative"}
+3djake-23724: {"summary": "能印，但比圖片偏橘，也沒那麼鮮豔。", "aspects": ["print-quality", "color"], "sentiment": "mixed"}
+3djake-24799: {"summary": "繞線非常亂、會從線盤彈開；能印，但顏色偏紅，不像銅色。", "aspects": ["spool", "color"], "sentiment": "negative"}
+3djake-25350: {"summary": "能印，但繞線很糟，擔心之後會出問題。", "aspects": ["spool"], "sentiment": "negative"}
+3djake-2653: null
+3djake-28451: {"summary": "偶爾會在送料齒輪打滑，調緊也沒用，懷疑是品質控管問題。", "aspects": ["clogging", "consistency"], "sentiment": "mixed"}
+3djake-28452: null
+3djake-32476: {"summary": "一直堵頭，升到 240°C 也一樣，可能是批次問題。", "aspects": ["clogging"], "conditions": "Prusa MINI・0.4 mm 噴嘴・噴頭 240°C", "sentiment": "negative"}
+3djake-33232: null
+3djake-37213: {"summary": "只適合打樣，以這個用途來說太貴。", "aspects": ["value"], "sentiment": "negative"}
+3djake-43384: {"summary": "好印，但用掉四分之一前送料不順，垂直孔縮小 5–11%，顏色也比圖片深。", "aspects": ["print-quality", "spool", "color"], "sentiment": "mixed"}
+3djake-46089: null
+3djake-46631: null
+3djake-47055: {"summary": "新版比舊版更軟，原本印得乾淨的模型開始牽絲。", "aspects": ["consistency", "stringing"], "sentiment": "negative"}
+3djake-49740: {"summary": "沒有星光效果，也黏不住玻璃平台。", "aspects": ["color", "adhesion"], "sentiment": "negative"}
+3djake-50836: {"summary": "層間黏合差，單層薄壁會翹曲，超過 4–5 公分的飛機零件都印不成。", "aspects": ["strength", "adhesion"], "sentiment": "negative"}
+3djake-51537: {"summary": "線材不錯，但捲得太滿、超出線盤邊緣，要先拉掉不少才能用在多色送料機。", "aspects": ["spool"], "sentiment": "mixed"}
+3djake-54060: {"summary": "第一公尺很脆、一動就斷；之後收縮明顯，模型會變形。", "aspects": ["strength", "adhesion"], "sentiment": "negative"}
+3djake-56115: {"summary": "層間黏合和平台附著都比用過的其他品牌差，品質也不穩定。", "aspects": ["strength", "adhesion", "consistency"], "conditions": "Voron", "sentiment": "negative"}
+3djake-56149: null
+3djake-56305: null
+3djake-56663: {"summary": "拆封就很潮，50°C 烘 48 小時只稍微改善，仍牽絲、出料不足；以前買的同款沒問題。", "aspects": ["moisture", "stringing", "consistency"], "conditions": "有烘乾・50°C 48 小時", "sentiment": "negative"}
+3djake-61053: {"summary": "照片好看，印出來的金色卻暗沉。", "aspects": ["color"], "sentiment": "negative"}
+3djake-61551: {"summary": "怎麼調參數都會牽絲，用過的其他 PLA 沒有這個問題。", "aspects": ["stringing"], "sentiment": "negative"}
+3djake-62980: null
+3djake-63313: {"summary": "剛拆封正常，但吸濕快；烘乾兩次後更難印，0.4 mm 噴嘴堵了 6 次。", "aspects": ["moisture", "clogging"], "conditions": "0.4 mm 噴嘴・有烘乾", "sentiment": "negative"}
+3djake-63452: {"summary": "拆封就偏潮、容易牽絲，要 245°C 以上才擠得出來，線圈之間還有點黏住。", "aspects": ["moisture", "stringing", "spool"], "conditions": "噴頭 245°C 以上", "sentiment": "negative"}
+3djake-63458: null
+3djake-63814: {"summary": "印幾層後就翹曲、邊角翹起，各種溫度組合都試過。", "aspects": ["adhesion"], "conditions": "Prusa MINI", "sentiment": "negative"}
+3djake-64098: {"summary": "圖片是塑膠盤，收到的是紙盤，繞線又差；AMS 在一次 550 克的列印中卡了 17 次。", "aspects": ["spool"], "conditions": "用 AMS", "sentiment": "negative"}
+3djake-64462: {"summary": "兩捲拆封就很潮、嚴重牽絲，烘乾後有改善。", "aspects": ["moisture", "stringing"], "conditions": "有烘乾", "sentiment": "mixed"}
+3djake-65045: {"summary": "好印又漂亮，但越靠近內圈打結越多，沒人看顧時失敗過幾次。", "aspects": ["print-quality", "spool"], "sentiment": "mixed"}
+3djake-65144: {"summary": "比其他 ASA 容易翹，小零件也要噴頭 260°C、熱床 110°C 才壓得住。", "aspects": ["adhesion"], "conditions": "噴頭 260°C・熱床 110°C・預熱封閉機箱", "sentiment": "mixed"}
+3djake-67684: {"summary": "感覺很強韌，但溫度、速度、風扇、黏膠都試過，還是會翹。", "aspects": ["strength", "adhesion"], "sentiment": "negative"}
+3djake-68838: {"summary": "收到兩週後就變脆，多次斷在 AMS 送料管裡，很難取出。", "aspects": ["strength"], "conditions": "用 AMS", "sentiment": "negative"}
+3djake-68839: null
+3djake-69885: {"summary": "用通用 PETG 設定，薄層之間黏合不佳，表面比用過的其他 PETG 粗糙。", "aspects": ["print-quality"], "conditions": "PrusaSlicer 通用 PETG 設定", "sentiment": "mixed"}
+3djake-70094: null
+3djake-70763: {"summary": "調了好幾小時，平台附著和層間黏合都不好。", "aspects": ["adhesion", "strength"], "conditions": "Ultimaker 3", "sentiment": "negative"}
+3djake-72186: {"summary": "好印，但紅色其實是橘色。", "aspects": ["print-quality", "color"], "sentiment": "negative"}
+3djake-7398: null
+3djake-83338: {"summary": "翹曲非常嚴重，常從平台脫落，尺寸也跟著不準。", "aspects": ["adhesion"], "sentiment": "negative"}
+3djake-85020: {"summary": "只有很小的成品不會翹起或脫落；封閉機箱、換溫度都沒用。", "aspects": ["adhesion"], "conditions": "封閉機箱", "sentiment": "negative"}
+3djake-86814: {"summary": "好印，但紫色偏淡紫粉彩，不是深紫色。", "aspects": ["print-quality", "color"], "sentiment": "mixed"}
+3djake-87252: {"summary": "品質好，但綠色比以前的軍綠色亮，不是想要的顏色。", "aspects": ["color"], "sentiment": "mixed"}
+3djake-9026: null
+cubictech-385208110: null
+cubictech-441204133: {"summary": "彩虹效果不明顯，看起來幾乎都是金色，層間黏合也普通。", "aspects": ["color", "strength"], "sentiment": "mixed"}
+cubictech-599172553: {"summary": "很難預測：校正過、烘乾 24 小時仍會冒泡、有爆裂聲。", "aspects": ["print-quality", "moisture"], "conditions": "有烘乾・24 小時", "sentiment": "negative"}
+cubictech-599295232: null
+cubictech-599681966: {"summary": "顏色應該叫萊姆綠，不夠綠。", "aspects": ["color"], "sentiment": "mixed"}
+cubictech-599681972: {"summary": "收到的是紙線盤，和商品說明不同，自己的印表機不能用。", "aspects": ["spool"], "sentiment": "negative"}
+cubictech-678843355: {"summary": "補充包改版後裝不進舊線盤，手動重捲時整捲散開打結。", "aspects": ["spool"], "sentiment": "negative"}
+cubictech-779854466: {"summary": "載入原廠設定仍印不好，拆封後要烘 10 小時以上才能用；Bambu PETG 不用烘就能印。", "aspects": ["print-quality", "moisture"], "conditions": "Bambu Lab X1C・烘乾 10 小時以上", "sentiment": "negative"}
+elegoo-us-0317d3235f8146: null
+elegoo-us-096b988883da4f: {"summary": "六盒邊角壓壞、線盤彎曲，得重捲到塑膠盤才能放進 AMS。", "aspects": ["spool", "support"], "conditions": "用 AMS", "sentiment": "negative"}
+elegoo-us-1386dc43e1744d: {"summary": "裝在塑膠袋寄送，紙盤邊緣受損；一般料架可用，在 AMS 會卡。", "aspects": ["spool"], "conditions": "用 AMS", "sentiment": "negative"}
+elegoo-us-15e202f063df41: null
+elegoo-us-164e44e9a71947: null
+elegoo-us-1b601038e8984c: {"summary": "真空包裝把紙線盤吸到變形：一般料架可用，但在 AMS 這類滾輪式料盒轉不動。", "aspects": ["spool"], "conditions": "用 AMS", "sentiment": "negative"}
+elegoo-us-1e192632724a48: null
+elegoo-us-23d637620b9c48: {"summary": "線材很棒，但五盒只用膠帶捆著寄，盒子破損。", "aspects": ["print-quality", "support"], "sentiment": "mixed"}
+elegoo-us-25025089706640: {"summary": "列印品質好，但比其他品牌軟，容易捲進送料齒輪。", "aspects": ["print-quality", "clogging"], "sentiment": "mixed"}
+elegoo-us-284d5932f0c944: null
+elegoo-us-28f07421d16745: null
+elegoo-us-36201592115e4d: {"summary": "這批常打結，前段、中段、尾端都發生過，毀了幾次整天的列印。", "aspects": ["spool"], "sentiment": "negative"}
+elegoo-us-3ca52068f7924c: {"summary": "彩色線材都很好，只有黑色拆封後要先烘乾才印得好。", "aspects": ["moisture", "consistency"], "conditions": "有烘乾", "sentiment": "mixed"}
+elegoo-us-41e2ab663b3b4d: {"summary": "平常沒問題，但這批偶爾打結，毀了兩次 11 小時的列印。", "aspects": ["spool", "consistency"], "sentiment": "mixed"}
+elegoo-us-45008889724441: {"summary": "成品很好，但有三捲繞線不良、互相壓住，AMS lite 一直送料錯誤。", "aspects": ["print-quality", "spool"], "conditions": "Bambu Lab A1・AMS lite", "sentiment": "mixed"}
+elegoo-us-4e571ba649db47: {"summary": "大多數很好，但有一捲會黏在一起、一直送料失敗；客服來回詢問很久。", "aspects": ["consistency", "spool", "support"], "sentiment": "mixed"}
+elegoo-us-4e76c18d419845: {"summary": "各種設定都試過，幾乎黏不住平台，表面也不平滑。", "aspects": ["adhesion", "print-quality"], "sentiment": "negative"}
+elegoo-us-51b8db03a7d84e: {"summary": "同牌其他顏色都好，只有太空灰一直堵 0.4 mm 噴嘴，冷拔十次仍沒解決。", "aspects": ["clogging"], "conditions": "0.4 mm 噴嘴", "sentiment": "mixed"}
+elegoo-us-521cf71a4ef143: {"summary": "線材好，但四盒只用膠帶捆著寄，大多壓壞。", "aspects": ["spool", "support"], "sentiment": "negative"}
+elegoo-us-52a80196ee704d: null
+elegoo-us-5c4b21a2338543: {"summary": "紙線盤到貨時彎曲壓壞，得換到別牌的塑膠盤。", "aspects": ["spool"], "sentiment": "mixed"}
+elegoo-us-68c172f8075b47: {"summary": "換了溫度和速度仍印不好，不建議新手，PLA+ 容易得多。", "aspects": ["print-quality"], "sentiment": "mixed"}
+elegoo-us-6addafaa056244: {"summary": "線材可以，但外側線盤每次都在運送中損壞，換貨後仍一樣。", "aspects": ["spool", "support"], "sentiment": "negative"}
+elegoo-us-6c591ec20e9d4f: null
+elegoo-us-6f53e36f8eb04d: null
+elegoo-us-7137d5787d5b42: {"summary": "預設設定印不好，似乎需要更高溫，還在測試。", "aspects": ["print-quality"], "conditions": "Bambu Lab X2D", "sentiment": "negative"}
+elegoo-us-7aee21d4c53e43: {"summary": "12 捲裡只有黑色出問題：線材在深處打結，毀了印到一半的大型面具。", "aspects": ["spool"], "sentiment": "mixed"}
+elegoo-us-7d0492966c184d: null
+elegoo-us-7d9cb59a651345: null
+elegoo-us-7f58d6a0351d4b: {"summary": "線材很好，但紙線盤太差，一個月內有兩捲拆袋時就散開。", "aspects": ["spool"], "sentiment": "negative"}
+elegoo-us-87096fee212744: {"summary": "曾是最喜歡的 PETG，但 10 捲中有 6 捲線盤嚴重受損，客服也幫不上忙。", "aspects": ["spool", "support"], "sentiment": "negative"}
+elegoo-us-8d21bc9fbddc42: {"summary": "用同牌印表機和內建設定，白色仍有很多積料等問題。", "aspects": ["stringing", "print-quality"], "conditions": "Elegoo Centauri Carbon", "sentiment": "negative"}
+elegoo-us-912834c12f8d4b: {"summary": "多數真空袋到貨時已破或沒封好，線材受潮，濕度降不下來。", "aspects": ["moisture"], "sentiment": "negative"}
+elegoo-us-917e54652ce043: {"summary": "六捲中有四捲嚴重牽絲、積料，60°C 烘一晚也沒用；另外兩捲正常。", "aspects": ["stringing", "consistency"], "conditions": "有烘乾・60°C 一晚", "sentiment": "negative"}
+elegoo-us-91d66a3d5f7d49: {"summary": "整體很好，但線尾有彎鉤，用完時會卡在擠出機入口，毀掉多日列印。", "aspects": ["spool", "clogging"], "sentiment": "mixed"}
+elegoo-us-9706560798314f: null
+elegoo-us-9c11a82f908e4a: {"summary": "線材好，但盒子只用膠帶捆在一起，線盤壓壞，得全部重捲。", "aspects": ["spool", "support"], "sentiment": "mixed"}
+elegoo-us-9fc87e5e9d5440: {"summary": "平常表現可以，但 22 捲只是疊起來用膠帶捆著寄。", "aspects": ["support"], "sentiment": "negative"}
+elegoo-us-a13bbd278e2648: {"summary": "裝上 Canvas 多色系統後，拉料阻力太大，印一條線就報錯。", "aspects": ["clogging"], "conditions": "Elegoo Centauri Carbon＋Canvas", "sentiment": "mixed"}
+elegoo-us-a546bb9137e141: {"summary": "便宜，但牽絲多，也不容易黏住加熱的 PEI 板。", "aspects": ["value", "stringing", "adhesion"], "sentiment": "negative"}
+elegoo-us-ae72b2bd88b548: {"summary": "部分紙線盤到貨受損；黑色還堵住擠出機，後來得更換零件。", "aspects": ["spool", "clogging"], "sentiment": "mixed"}
+elegoo-us-b14767fdcbba48: {"summary": "印了五十多小時的結構件，發現韌性很差，覺得還不如 PLA。", "aspects": ["strength"], "sentiment": "negative"}
+elegoo-us-b45afbadef3142: {"summary": "包裝粗糙，盒子全受損、部分線盤壓壞，但還能用。", "aspects": ["support", "spool"], "sentiment": "mixed"}
+elegoo-us-b89edb7768d949: {"summary": "期待的是紫羅蘭色，實際比較像淡薰衣草色。", "aspects": ["color"], "sentiment": "negative"}
+elegoo-us-bc9451b3569848: {"summary": "以為是中深灰，實際偏淺灰。", "aspects": ["color"], "sentiment": "mixed"}
+elegoo-us-be9107aaa14a47: {"summary": "材料沒問題，但官網寄來的線盤超過一半邊角壓壞；向別家買同款則完好。", "aspects": ["spool", "support"], "sentiment": "mixed"}
+elegoo-us-c468a8b4f0c84d: {"summary": "線材好，但至少三捲的紙盤到貨時已彎曲。", "aspects": ["spool"], "sentiment": "mixed"}
+elegoo-us-d35832de8e224d: {"summary": "每月用 30 多捲量產，約 15% 會堵住 0.4 mm 噴嘴，清理很花時間。", "aspects": ["consistency", "clogging"], "conditions": "Bambu Lab（未寫機型）・0.4 mm 噴嘴・量產", "sentiment": "mixed"}
+elegoo-us-d7eb1f5eb57f41: null
+elegoo-us-dab66df2ab9840: null
+elegoo-us-dafadcce1eba42: {"summary": "線盤到貨時已捲曲變形。", "aspects": ["spool"], "sentiment": "negative"}
+elegoo-us-e60cf46f13a741: {"summary": "四捲裝在沒有緩衝的大箱子裡，全部壓壞，在 AMS 裡很難轉動。", "aspects": ["spool", "support"], "conditions": "用 AMS", "sentiment": "negative"}
+elegoo-us-f067e57d54a14c: {"summary": "顏色好看，但收到時似乎已受潮。", "aspects": ["color", "moisture"], "sentiment": "negative"}
+elegoo-us-f10dc6200f074d: {"summary": "拆封時就很潮。", "aspects": ["moisture"], "sentiment": "negative"}
+elegoo-us-fd12ae3ab81c41: {"summary": "白色偏透明，不夠遮蓋。", "aspects": ["color"], "sentiment": "negative"}
+filamentive-206360: {"summary": "和 Prusament 對照測試，較常堵頭或出料不足，認為是線徑不夠穩定。", "aspects": ["diameter", "clogging", "consistency"], "sentiment": "mixed"}
+filaments-ca-04c38432895b42: {"summary": "紅色比同牌的橘色、藍色難印，還在試不同設定。", "aspects": ["consistency"], "sentiment": "mixed"}
+filaments-ca-07fd72c7c9504b: {"summary": "照片是綠色，實際偏藍綠。", "aspects": ["color"], "sentiment": "negative"}
+filaments-ca-0bbfa3d23cae4d: {"summary": "不論溫度怎麼調，都會中途停止出料；同一台機器用別的線材沒問題。", "aspects": ["clogging"], "sentiment": "negative"}
+filaments-ca-1e053aab2e0145: {"summary": "木質線材非常脆，進料、出料甚至移動時都會斷。", "aspects": ["strength"], "conditions": "Prusa MK4", "sentiment": "negative"}
+filaments-ca-262b604cedb44d: {"summary": "霧面很好看，但容易翹，是唯一需要加邊裙（brim）的 PLA。", "aspects": ["color", "adhesion"], "conditions": "加 brim", "sentiment": "mixed"}
+filaments-ca-2703f758699d4a: {"summary": "線材很好，但因為打結毀了幾次列印。", "aspects": ["spool"], "sentiment": "mixed"}
+filaments-ca-2a0c639985e34c: {"summary": "好印，但線圈互相沾黏，送料一頓一頓，需要常去鬆開。", "aspects": ["print-quality", "spool"], "sentiment": "mixed"}
+filaments-ca-2a6954af8f844e: {"summary": "成品接近完美、只有少許牽絲，但線盤寬度和紙材質不適合自己的機器。", "aspects": ["print-quality", "stringing", "spool"], "sentiment": "mixed"}
+filaments-ca-2c8bce19657141: {"summary": "開印不久就停止出料，擠出馬達打滑。", "aspects": ["clogging"], "conditions": "Creality Ender", "sentiment": "negative"}
+filaments-ca-30ea0d941ba34d: {"summary": "PETG 很好，但改回塑膠線盤，不如紙盤容易回收。", "aspects": ["print-quality", "spool"], "sentiment": "mixed"}
+filaments-ca-4816c1dc843e40: {"summary": "好印又好看，但線盤上的線材很脆，在 CFS 幾乎每次進料都斷成小段卡住。", "aspects": ["print-quality", "strength", "clogging"], "conditions": "Creality K2・CFS", "sentiment": "mixed"}
+filaments-ca-4871de2daac940: {"summary": "照規格調溫、也烘乾過，仍一直堵頭導致失敗。", "aspects": ["clogging"], "conditions": "Prusa MK3・有烘乾", "sentiment": "negative"}
+filaments-ca-488a830f640a4b: null
+filaments-ca-4981c0f0fcec4a: {"summary": "拆封時偏潮、吸濕也快，烘乾後表現不錯。", "aspects": ["moisture"], "conditions": "有烘乾", "sentiment": "mixed"}
+filaments-ca-520dbb1dcfa342: {"summary": "不好印，對新手不友善。", "aspects": ["print-quality"], "sentiment": "negative"}
+filaments-ca-5635a1dd6b7645: {"summary": "花了些時間才調好：首層要放慢、熱床溫度要更高。", "aspects": ["print-quality", "adhesion"], "sentiment": "mixed"}
+filaments-ca-56d2207bbf4548: {"summary": "同時買的透明款很好印，但銀色拆封就很潮、會發泡膨脹，烘乾效果有限。", "aspects": ["moisture", "consistency"], "conditions": "有烘乾", "sentiment": "mixed"}
+filaments-ca-5c2068b7471946: {"summary": "有些段落粗到將近 2 mm，完全無法列印。", "aspects": ["diameter"], "sentiment": "negative"}
+filaments-ca-5fc29fbecf2146: {"summary": "好印、附著好，但比用過的其他牌多一點牽絲、較硬較脆，綠色偏濁。", "aspects": ["adhesion", "stringing", "strength", "color"], "conditions": "紋理鋼板", "sentiment": "mixed"}
+filaments-ca-68ea57f494d948: {"summary": "外觀和強度不錯，但缺少使用說明；到貨時偏潮，需要長時間烘乾。", "aspects": ["strength", "moisture", "support"], "conditions": "70°C 烘 20 小時", "sentiment": "mixed"}
+filaments-ca-83c2bc80cb3949: {"summary": "比圖片暗、光澤少，像深金色而不是絲綢質感。", "aspects": ["color"], "sentiment": "mixed"}
+filaments-ca-8793c55c72d543: {"summary": "還沒拆真空袋，紙線盤就已經斷了。", "aspects": ["spool"], "sentiment": "negative"}
+filaments-ca-8fbb618d3af348: {"summary": "線材很好，但要升到 240°C 才印得好。", "aspects": ["print-quality"], "conditions": "Prusa（未寫機型）・硬化鋼噴嘴・噴頭 240°C", "sentiment": "mixed"}
+filaments-ca-9392e94e7c1446: {"summary": "顏色漂亮，但牽絲多、層間不易黏合，調了很多設定仍很少成功。", "aspects": ["color", "stringing", "strength"], "sentiment": "negative"}
+filaments-ca-94f3b845581340: {"summary": "不像紫色，比較像洋紅或粉紅。", "aspects": ["color"], "sentiment": "negative"}
+filaments-ca-9bc904d186bb45: {"summary": "名稱讓人以為是白色，其實是半透明原色，專案不能用。", "aspects": ["color"], "sentiment": "negative"}
+filaments-ca-a08f2615d9db44: null
+filaments-ca-a9f52c26dcf145: {"summary": "很好印，但線盤直徑太大，放進 AMS 蓋不上蓋子。", "aspects": ["print-quality", "spool"], "conditions": "用 AMS", "sentiment": "mixed"}
+filaments-ca-b0ca1818417f46: {"summary": "好印、好打磨，但綠色接近螢光，而且半透明。", "aspects": ["print-quality", "color"], "sentiment": "mixed"}
+filaments-ca-b30e3a4bb06949: {"summary": "叫珍珠金，實際像焦糖色，沒有金色感。", "aspects": ["color"], "sentiment": "negative"}
+filaments-ca-b7b59e1e977340: {"summary": "和多數 ABS 一樣難印，層間黏合不太強。", "aspects": ["print-quality", "strength"], "sentiment": "mixed"}
+filaments-ca-c430c781f06e4f: {"summary": "霧面好看、支撐好拆，但很容易翹。", "aspects": ["color", "clogging", "adhesion"], "sentiment": "mixed"}
+filaments-ca-c4cd350515da4f: {"summary": "照建議設定印不出來，寫信求助一週多沒有回覆。", "aspects": ["print-quality", "support"], "sentiment": "negative"}
+filaments-ca-c70fc0ce057643: {"summary": "顏色和之前買的同款不同。", "aspects": ["color", "consistency"], "sentiment": "mixed"}
+filaments-ca-c7f27d55369e4d: {"summary": "好印，但紙線盤很緊，裝到 A1 的旋轉料架很吃力。", "aspects": ["print-quality", "spool"], "conditions": "Bambu Lab A1", "sentiment": "negative"}
+filaments-ca-c9f47a4d3d1044: {"summary": "前四分之一捲常堵住，得拆開整個列印頭。", "aspects": ["clogging"], "sentiment": "negative"}
+filaments-ca-da2b8c4f7d3945: {"summary": "從上面看有光澤，從側面看是灰色；多個零件方向不同時，顏色會看起來不一致。", "aspects": ["color"], "sentiment": "mixed"}
+filaments-ca-f2a97586fce845: null
+filaments-ca-f3144185b99b4f: {"summary": "印小士兵公仔不容易調好，支撐也難拆。", "aspects": ["print-quality", "clogging"], "conditions": "噴頭 212°C・熱床 55°C・層高 0.12 mm", "sentiment": "negative"}
+filaments-ca-f363dc6333b440: {"summary": "線材和其他牌一樣好，但繞線交錯，曾把防潮箱整個拉倒。", "aspects": ["print-quality", "spool"], "sentiment": "mixed"}
+numakers-049b0a2e0d4752: {"summary": "多色之間看得出明顯分界，光澤也不如預期。", "aspects": ["color"], "sentiment": "mixed"}
+numakers-4ffdfcca27eb43: {"summary": "一開始牽絲、堵頭，烘了三天才能用。", "aspects": ["stringing", "clogging", "moisture"], "conditions": "有烘乾・3 天", "sentiment": "negative"}
+numakers-552df5910c575d: {"summary": "十捲裡有五捲打結，得重新捲過。", "aspects": ["spool"], "sentiment": "mixed"}
+numakers-6132fee7bd1c5a: null
+numakers-9e9244fa27b953: {"summary": "包裝沒有真空，使用前需要烘乾。", "aspects": ["moisture"], "conditions": "有烘乾", "sentiment": "mixed"}
+numakers-daf7cacfbe115a: {"summary": "十捲裡有七捲打結，重捲後才能用。", "aspects": ["spool"], "sentiment": "mixed"}
+polymaker-us-031daebe889643: {"summary": "買了 30 捲，烘乾後仍很脆，斷在噴嘴裡造成堵塞，多台機器都一樣。", "aspects": ["strength", "clogging"], "conditions": "Bambu Lab H2S・有烘乾", "sentiment": "negative"}
+polymaker-us-051318eaad5447: null
+polymaker-us-061d456101024e: {"summary": "一直印成鳥巢，在 X1C 上完全印不成。", "aspects": ["print-quality"], "conditions": "Bambu Lab X1C", "sentiment": "negative"}
+polymaker-us-09a9c347472047: {"summary": "好印、外觀無瑕，但層間黏合不夠，不適合單層壁的飛機零件。", "aspects": ["print-quality", "strength"], "conditions": "花瓶模式", "sentiment": "negative"}
+polymaker-us-0ae60244c1514e: null
+polymaker-us-117b197b079d4b: {"summary": "好印，但綠色不好看。", "aspects": ["print-quality", "color"], "sentiment": "mixed"}
+polymaker-us-1850c5a420f143: null
+polymaker-us-1b67a61fb8dd4d: {"summary": "從 PETG、ASA 換成這款時，五六次裡有四次卡在噴嘴上方的齒輪。", "aspects": ["clogging"], "conditions": "與 PETG、ASA 換料", "sentiment": "mixed"}
+polymaker-us-203c9f92937445: {"summary": "好印、夜光很亮，但收到的這捲像是退貨重新包裝。", "aspects": ["print-quality", "color", "support"], "sentiment": "mixed"}
+polymaker-us-2131834ed6fd48: {"summary": "很脆又難印，換 0.6 mm 噴嘴、徹底烘乾也沒改善。", "aspects": ["strength", "print-quality"], "conditions": "0.6 mm 噴嘴・有烘乾", "sentiment": "negative"}
+polymaker-us-221d1c6656cd49: null
+polymaker-us-29f532c3926346: {"summary": "是最愛用的線材，但最近這捲烘了 24 小時仍嚴重翹曲。", "aspects": ["consistency", "adhesion"], "conditions": "有烘乾・24 小時", "sentiment": "mixed"}
+polymaker-us-2d4c981afc2b4a: {"summary": "外箱完好，紙線盤卻已經受損。", "aspects": ["spool"], "sentiment": "mixed"}
+polymaker-us-2e6fbb3550c642: {"summary": "印過 130 多公斤 PETG，完整校正並確認乾燥後仍有問題，懷疑是批次不良。", "aspects": ["consistency", "print-quality"], "conditions": "有烘乾", "sentiment": "negative"}
+polymaker-us-2f4953dde8724d: {"summary": "標示會發出和本色相同的光，粉紅色實際卻發黃光。", "aspects": ["color"], "sentiment": "negative"}
+polymaker-us-31b3dba693f149: {"summary": "金屬感只在特定光線下看得到，其實只是亮粉。", "aspects": ["color"], "sentiment": "negative"}
+polymaker-us-32df41a2c02449: {"summary": "成品很漂亮，但一開始附著不佳，換成磁性軟板才黏得住。", "aspects": ["print-quality", "adhesion"], "conditions": "Artillery Sidewinder X1", "sentiment": "mixed"}
+polymaker-us-33a4b1ed88c145: {"summary": "第一批模型有些翹曲，硬度不如 PLA+，想補貨時又缺貨。", "aspects": ["adhesion", "strength", "availability"], "sentiment": "mixed"}
+polymaker-us-33b6ecc896fc4b: {"summary": "當介面層時和 Bambu 霧面 PLA 黏太緊，當支撐本體時又會散開。", "aspects": ["clogging"], "conditions": "搭配 Bambu Matte PLA", "sentiment": "negative"}
+polymaker-us-367d560676a94b: null
+polymaker-us-3bafbf38eefe49: null
+polymaker-us-3c2773ed43824b: null
+polymaker-us-3f093101cba14b: {"summary": "九捲中用過的三捲都互相壓線、一直卡住，得自己重捲。", "aspects": ["spool"], "sentiment": "negative"}
+polymaker-us-410b47cb9b0a48: {"summary": "第三捲和之前完全不同：金屬光澤消失，顏色平淡偏棕。", "aspects": ["color", "consistency"], "sentiment": "negative"}
+polymaker-us-415ec248d10f49: {"summary": "以為不用改設定，但兩個平常好印的模型都在第三層變成鳥巢。", "aspects": ["print-quality"], "sentiment": "negative"}
+polymaker-us-42dcb709c8074a: null
+polymaker-us-468522d914bb4b: {"summary": "需要和一般 PLA+ 不同的回抽設定，調整後仍不夠穩定。", "aspects": ["print-quality", "consistency"], "sentiment": "mixed"}
+polymaker-us-49410ab4d9e144: null
+polymaker-us-498e889870c04e: {"summary": "調設定失敗了將近兩捲，最近才開始有成功的成品。", "aspects": ["print-quality"], "sentiment": "mixed"}
+polymaker-us-4ccb4882b62b47: null
+polymaker-us-53923942fe3d4b: null
+polymaker-us-53e31a4c7ee949: null
+polymaker-us-53f9cf9a84ed48: {"summary": "外掛料架很順，但在 AMS 2 裡一直送料失敗。", "aspects": ["spool"], "conditions": "AMS 2", "sentiment": "negative"}
+polymaker-us-5509aded0b8846: null
+polymaker-us-5b1b358bbeab48: {"summary": "適合小物件，需要調整設定。", "aspects": ["print-quality"], "sentiment": "mixed"}
+polymaker-us-5d8dcf5f5b7e48: {"summary": "烘乾後懸空處仍捲翹、牽絲；同牌其他款都很好。", "aspects": ["print-quality", "stringing"], "conditions": "有烘乾", "sentiment": "negative"}
+polymaker-us-5f3ebc3e9a5c4e: {"summary": "外箱受損，線盤邊緣彎折。", "aspects": ["spool"], "sentiment": "mixed"}
+polymaker-us-5f56bdb9c6e043: {"summary": "新配方表現好壞參半，第一捲就造成一次嚴重堵塞。", "aspects": ["clogging", "consistency"], "sentiment": "mixed"}
+polymaker-us-6110b73ec95f43: null
+polymaker-us-6447617e4ce146: {"summary": "列印時翹曲，成品在陽光下也變形。", "aspects": ["adhesion", "heat"], "conditions": "Bambu Lab A1・熱床 35°C", "sentiment": "mixed"}
+polymaker-us-6489d031df034f: {"summary": "這捲不再附可重複使用的夾鏈袋，保存較不方便。", "aspects": ["moisture"], "sentiment": "mixed"}
+polymaker-us-660a60845d5d47: {"summary": "看不出金屬感，和同牌其他金屬色不同。", "aspects": ["color"], "sentiment": "negative"}
+polymaker-us-66597e38461042: {"summary": "上次很完美，這次同樣烘乾、同樣設定，卻都是牽絲和積料。", "aspects": ["consistency", "stringing"], "conditions": "有烘乾", "sentiment": "mixed"}
+polymaker-us-6b160e1048e546: {"summary": "顏色漂亮，但繞線不良，多次跳出纏料警告；只有深灰色如此。", "aspects": ["color", "spool"], "sentiment": "mixed"}
+polymaker-us-6d3f758853b44d: {"summary": "實品和產品頁的圖片、色碼差很多。", "aspects": ["color"], "sentiment": "negative"}
+polymaker-us-70df2dda12714d: {"summary": "薄零件在 65°C 放一小時後，沿層線很容易折斷。", "aspects": ["strength", "heat"], "conditions": "成品 65°C 1 小時", "sentiment": "mixed"}
+polymaker-us-736aac5fbf1847: {"summary": "很喜歡，但線盤不適合 AMS，還要另外買或印轉接環。", "aspects": ["spool"], "conditions": "用 AMS", "sentiment": "mixed"}
+polymaker-us-73b5b6850cd847: null
+polymaker-us-7921be61460341: null
+polymaker-us-7b50f9d179f943: null
+polymaker-us-7fc691713c6d4e: {"summary": "好印，但顏色像芥末黃，不是金色。", "aspects": ["print-quality", "color"], "sentiment": "mixed"}
+polymaker-us-874c204110c643: null
+polymaker-us-8b49e4b968864d: {"summary": "好印，但太脆、不耐衝擊。", "aspects": ["print-quality", "strength"], "sentiment": "negative"}
+polymaker-us-92576370a67a46: {"summary": "外觀乾淨好印，但在氣炸鍋 70°C 放 10 分鐘就變形，不如預期耐熱。", "aspects": ["print-quality", "heat"], "conditions": "成品 70°C 10 分鐘", "sentiment": "negative"}
+polymaker-us-9281a10d874e4f: {"summary": "線材交錯纏繞，8 小時的列印在第 1 小時就出問題。", "aspects": ["spool"], "sentiment": "mixed"}
+polymaker-us-94f5c9883ec942: null
+polymaker-us-973dbff0dae140: {"summary": "四捲紙線盤都受損、擋住線材，全部得重捲。", "aspects": ["spool"], "sentiment": "mixed"}
+polymaker-us-977498b2eb2843: {"summary": "紙線盤在 ACE Pro 裡卡住，一層都印不完。", "aspects": ["spool"], "conditions": "Anycubic ACE Pro", "sentiment": "negative"}
+polymaker-us-9e8724fbd72b42: null
+polymaker-us-a5549acb579a49: {"summary": "線材堆積包住噴嘴並進入列印頭，兩次弄壞熱端和前蓋。", "aspects": ["clogging"], "conditions": "Bambu Lab X1C・有烘乾", "sentiment": "negative"}
+polymaker-us-a9c7bcb4722c4d: {"summary": "小測試件正常，但 19 小時的列印在線盤上卡了四次。", "aspects": ["spool"], "sentiment": "negative"}
+polymaker-us-ac68404aa3ec46: {"summary": "一直是最愛的品牌，但近幾個月約有一半的線盤會打結。", "aspects": ["spool", "consistency"], "sentiment": "mixed"}
+polymaker-us-b1132a98d18944: {"summary": "用通用 PLA 設定可以印，尺寸也沒問題，但不喜歡紅黃雙色的效果。", "aspects": ["print-quality", "color"], "conditions": "PrusaSlicer 通用 PLA 設定", "sentiment": "mixed"}
+polymaker-us-b1861b8d1b1545: {"summary": "在兩塊不同的平台上都留下去不掉的黑色痕跡。", "aspects": ["adhesion"], "conditions": "Bambu Lab H2D・PEI 板與 CryoGrip 板", "sentiment": "negative"}
+polymaker-us-b2377f3b9aaa4e: {"summary": "成品非常耐用，套用 Bambu PLA Silk 設定就很好印；但包裝太薄，兩捲線盤都受損。", "aspects": ["strength", "print-quality", "spool"], "conditions": "Bambu PLA Silk 設定", "sentiment": "mixed"}
+polymaker-us-b23a6f78add34b: {"summary": "九捲中只有灰燼色附著很差，每次都要清潔平台才黏得住。", "aspects": ["adhesion", "consistency"], "sentiment": "negative"}
+polymaker-us-b35dfd984c5849: null
+polymaker-us-b93ee920b0d847: {"summary": "調了好幾小時，仍會結塊、缺料。", "aspects": ["print-quality", "stringing"], "sentiment": "negative"}
+polymaker-us-ba1bf369dfc440: null
+polymaker-us-bc65cae2e59445: null
+polymaker-us-bd061332066c4f: null
+polymaker-us-bf2ec52bb26a4c: {"summary": "遇到好幾次線材纏在一起。", "aspects": ["spool"], "sentiment": "mixed"}
+polymaker-us-c1afe877d1ab4f: {"summary": "好印，但金色不太像真的金。", "aspects": ["print-quality", "color"], "sentiment": "mixed"}
+polymaker-us-c48d5e4cab7447: null
+polymaker-us-c6b571ee8bec43: {"summary": "每捲會纏住三四次，印表機暫停後，接續處的層間黏合變差。", "aspects": ["spool", "strength"], "sentiment": "negative"}
+polymaker-us-c8121df7fafc43: {"summary": "多色列印時會染到其他顏色，不適合搭配使用。", "aspects": ["color"], "sentiment": "negative"}
+polymaker-us-ca5b51acab2643: null
+polymaker-us-d061cde829394d: {"summary": "好印，但小模型看不到顏色變化；一次印多個效果較好。", "aspects": ["print-quality", "color"], "sentiment": "mixed"}
+polymaker-us-d3383613d0784c: {"summary": "成品脆到拆支撐時碎裂，照建議退火後又變形。", "aspects": ["strength", "heat"], "conditions": "有退火", "sentiment": "mixed"}
+polymaker-us-d37b1d77250d43: {"summary": "線材太靠近線盤邊緣，在 AMS 2 Pro 裡會卡。", "aspects": ["spool"], "conditions": "Bambu Lab P2S・AMS 2 Pro", "sentiment": "negative"}
+polymaker-us-d521072f538e42: {"summary": "進料和退料都很困難，退料時得用手拉出來。", "aspects": ["clogging"], "conditions": "Prusa CORE One", "sentiment": "negative"}
+polymaker-us-d60b8abae21a4f: null
+polymaker-us-d8168e8a7cf74d: {"summary": "退火有幫助，但高溫下的結構件仍不如不必後處理的玻纖 ASA。", "aspects": ["heat", "strength"], "conditions": "有退火", "sentiment": "mixed"}
+polymaker-us-da8d1dd7190743: {"summary": "顏色很美、在 A1 上表現好，但要自己印 AMS 轉接環。", "aspects": ["color", "spool"], "conditions": "Bambu Lab A1・用 AMS", "sentiment": "mixed"}
+polymaker-us-dbaebb2284284b: {"summary": "流量上限很高，但實際列印體驗不如原本用的高流量 ABS。", "aspects": ["print-quality"], "sentiment": "mixed"}
+polymaker-us-dcbfc4dab73a4a: null
+polymaker-us-ddac494eda9747: {"summary": "原以為是發泡型，實際不會發泡，填不滿；烘乾 24 小時也沒改善。", "aspects": ["print-quality"], "conditions": "有烘乾・遙控飛機", "sentiment": "negative"}
+polymaker-us-df7f59afb43145: {"summary": "印成功時很漂亮，但幾乎每次都有進料阻力，退料也不順。", "aspects": ["color", "clogging"], "sentiment": "negative"}
+polymaker-us-e1506ca66b7041: {"summary": "印得不錯，但預設檔要改：流量降到 0.9、速度減半；顏色偏磚紅。", "aspects": ["print-quality", "color"], "conditions": "Bambu Lab P1S・流量 0.9・半速", "sentiment": "negative"}
+polymaker-us-e4e045715fab42: {"summary": "用外掛線盤仍會出現擠出錯誤，發現是線材不易從線盤拉出。", "aspects": ["spool", "clogging"], "conditions": "Bambu Lab P2S・外掛線盤", "sentiment": "negative"}
+polymaker-us-e5f1b4b6cfab43: {"summary": "列印還可以，但橘色比照片淡、沒那麼鮮豔。", "aspects": ["color"], "sentiment": "mixed"}
+polymaker-us-e74a7513fa9247: {"summary": "非常好印的尼龍碳纖，但用到約三成時，線材常被紙盤內壁夾住。", "aspects": ["print-quality", "spool"], "sentiment": "negative"}
+polymaker-us-eb2864e6c1e547: {"summary": "找不到適合的設定檔，還沒印成功。", "aspects": ["print-quality"], "conditions": "Bambu Lab P2S", "sentiment": "negative"}
+polymaker-us-ec3f324655ab4f: {"summary": "成品太脆。", "aspects": ["strength"], "sentiment": "negative"}
+polymaker-us-ec7bd3595ec746: null
+polymaker-us-ed90f38b86824d: null
+polymaker-us-ee022a841f664e: {"summary": "兩台 A1 都擠不出料。", "aspects": ["clogging"], "conditions": "Bambu Lab A1", "sentiment": "negative"}
+polymaker-us-f0d07e05235046: {"summary": "縮圖上的紅色和實際顏色不同，要看預覽照片才準。", "aspects": ["color"], "sentiment": "mixed"}
+polymaker-us-f17742b2be8346: {"summary": "線材打結、附著差，照建議設定仍翹曲，不像一般 PLA 好印。", "aspects": ["spool", "adhesion"], "sentiment": "negative"}
+polymaker-us-f1bbc03a27134f: {"summary": "印了三次都不會發光，同一處的其他夜光成品則正常。", "aspects": ["color"], "sentiment": "negative"}
+polymaker-us-f2168748f39146: {"summary": "比 PLA 輕，但很難印得乾淨；希望有發泡型可選。", "aspects": ["print-quality"], "sentiment": "mixed"}
+polymaker-us-f344688ea0a24f: {"summary": "顏色很棒，但建議設定印得一團糟；改成 220°C、風扇 35% 就很好。", "aspects": ["color", "print-quality"], "conditions": "噴頭 220°C・風扇 35%", "sentiment": "negative"}
+polymaker-us-f91d1cff87254e: {"summary": "線材好，但紙線盤受損，得重捲到塑膠盤。", "aspects": ["spool"], "sentiment": "mixed"}
+polymaker-us-fe28f93a151646: {"summary": "是帶紫色亮點的深棕色，不是金色。", "aspects": ["color"], "sentiment": "mixed"}
+polymaker-us-fecd782db3f841: {"summary": "漸層柔和漂亮，但要很大的模型才看得到完整彩虹。", "aspects": ["color"], "sentiment": "mixed"}
+polymaker-us-ff729e952d704b: {"summary": "用了膠水仍翹曲，兩次都失敗。", "aspects": ["adhesion"], "conditions": "Bambu Lab P2S・塗膠", "sentiment": "negative"}

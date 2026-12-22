@@ -1,0 +1,55 @@
+# "I need X" -> which kinds of shop usually carry it. General guidance written by the editors, not a stock claim for any shop.
+# types: keys of storeTypes in src/lib/labels.ts, best first. part: id in parts.yaml when there is a price table.
+- { id: filament, name: 線材, words: PLA PETG TPU ABS 耗材, types: [printing, computer], ask: 先問有沒有現貨和材質、線徑 1.75 mm }
+- { id: screw-m3, name: M2–M5 小螺絲, words: M3 內六角 螺釘 screw, types: [fasteners, hardware, electronics, homecenter], ask: 說規格「M3×10 內六角」，問能不能零買, part: screw-m3-socket }
+- { id: insert, name: 熱熔螺母（銅嵌件）, words: 銅柱 埋入 insert, types: [fasteners, electronics, printing], ask: 量好外徑和長度，實體店不一定有，可先打電話, part: heat-set-insert-m3 }
+- { id: nut, name: 螺帽、墊片、華司, words: 六角螺帽 防鬆 washer, types: [fasteners, hardware, homecenter], ask: 帶一顆螺絲去比對 }
+- { id: tap, name: 螺絲攻、鑽頭, words: 攻牙 tap drill, types: [tools, fasteners, hardware], ask: 告知螺紋規格，問搭配幾 mm 的鑽頭 }
+- { id: magnet, name: 強力磁鐵, words: 釹鐵硼 磁石 吸鐵 magnet, types: [magnets, electronics, craft, hardware, variety], ask: 問直徑×厚度；磁鐵遇熱會退磁, part: magnet-6x3 }
+- { id: bearing, name: 軸承, words: 培林 608 線性軸承 bearing, types: [motion, hardware], ask: 報型號，例如 608ZZ, part: bearing-608zz }
+- { id: belt, name: 同步皮帶、皮帶輪, words: GT2 齒輪 belt, types: [motion, electronics, printing], ask: 量寬度和齒距, part: gt2-belt-6mm }
+- { id: rod, name: 光軸、導螺桿、滑軌, words: 線軌 T8 rod, types: [motion, metal, printing], ask: 量直徑和長度，問能不能代切 }
+- { id: spring, name: 彈簧, words: 壓簧 拉簧 扭簧 spring, types: [springs, hardware, fasteners], ask: 量線徑、外徑、長度，或帶樣品 }
+- { id: nozzle, name: 噴頭, words: 噴嘴 nozzle MK8 V6, types: [printing, electronics], ask: 帶舊噴頭或說印表機型號, part: nozzle-brass-04 }
+- { id: ptfe, name: 鐵氟龍管, words: PTFE 特氟龍 導管 氣動接頭, types: [printing, electronics, plastics, motion], ask: 量內徑和外徑, part: ptfe-tube-2x4 }
+- { id: plate, name: 列印鋼板、PEI 板, words: 平台 build plate, types: [printing], ask: 說印表機型號和尺寸, part: pei-sheet }
+- { id: fan, name: 小風扇, words: 4010 5015 散熱 fan, types: [electronics, computer, printing], ask: 確認尺寸和電壓（5V、12V、24V） }
+- { id: heater, name: 加熱棒、熱敏電阻, words: thermistor heater, types: [printing, electronics], ask: 電壓和瓦數一定要和原本相同 }
+- { id: led, name: LED 燈條、燈珠, words: 燈光 WS2812 燈串 led, types: [electronics, lighting, variety, hardware], ask: 確認電壓；做小夜燈可直接買 USB 燈條 }
+- { id: bulb, name: 燈座、燈泡、電線, words: E27 燈具 開關, types: [lighting, hardware, homecenter], ask: 接 110V 要買有商品檢驗標識的燈座 }
+- { id: battery, name: 電池盒、開關、接頭, words: 杜邦線 按鈕 USB 充電, types: [electronics, variety], ask: 帶著電路圖或照片去 }
+- { id: board, name: 開發板、感測器, words: Arduino ESP32 樹莓派 馬達 伺服, types: [electronics, computer], ask: 先查型號再問現貨 }
+- { id: solder, name: 烙鐵、焊錫、熱縮管, words: 焊接 電烙鐵, types: [electronics, tools, hardware], ask: 裝銅嵌件可選可調溫的烙鐵 }
+- { id: clock, name: 時鐘機芯, words: 指針 掛鐘 時鐘 clock, types: [clock, craft, electronics, variety], ask: 量面板厚度，決定軸心長度；也可拆便宜時鐘 }
+- { id: keyring, name: 鑰匙圈、吊飾五金, words: 鑰匙扣 龍蝦扣 鏈條 keychain, types: [craft, hardware, variety, stationery], ask: 手工藝行通常可以少量買 }
+- { id: pin, name: 別針、胸針、耳環配件, words: 飾品 徽章 髮夾, types: [craft, variety], ask: 問有沒有附黏貼底座 }
+- { id: hinge, name: 小鉸鏈、扣具, words: 合頁 蝴蝶 hinge, types: [hardware, homecenter, craft], ask: 量開孔位置 }
+- { id: caster, name: 輪子、腳墊、防滑貼, words: 橡膠腳 吸盤, types: [hardware, homecenter, rubber, variety], ask: 腳墊可買自黏款 }
+- { id: glue-ca, name: 快乾膠, words: 瞬間膠 三秒膠 CA, types: [stationery, hardware, variety, model], ask: 黏 PLA 常用；凝膠型不會流, part: ca-glue }
+- { id: epoxy, name: AB 膠、環氧樹脂, words: epoxy 樹脂 水晶膠, types: [craft, hardware, adhesives, chemical, art], ask: 問固化時間；要裝食物一定要問認證 }
+- { id: gluestick, name: 口紅膠（平台用）, words: 平台膠 附著, types: [stationery, variety], ask: 一般文具口紅膠就可以, part: bed-adhesive }
+- { id: ipa, name: 異丙醇（IPA）、酒精, words: 清潔 isopropyl 平台清潔, types: [chemical, electronics, hardware], ask: 問濃度，90% 以上；易燃，遠離火源 }
+- { id: acetone, name: 丙酮, words: ABS 拋光 acetone, types: [chemical, paint, hardware], ask: 易燃又刺激，少量買、保持通風 }
+- { id: silicone, name: 翻模矽膠, words: 模具 矽利康 mold, types: [craft, chemical, art, rubber], ask: 說要翻什麼材料，問軟硬度 }
+- { id: grease, name: 潤滑脂、潤滑油, words: 黃油 鋰基 WD-40, types: [hardware, tools, motion, homecenter], ask: 先看印表機說明書；碳纖桿不能上油 }
+- { id: sandpaper, name: 砂紙、砂紙棒, words: 打磨 水砂紙 sandpaper, types: [hardware, paint, model, art, variety], ask: 買可水磨的，150 到 1000 號 }
+- { id: putty, name: 補土, words: 填縫 塑鋼土 putty, types: [model, art, paint, hardware], ask: 模型補土較細，AB 補土較硬 }
+- { id: primer, name: 噴漆、底漆、透明漆, words: 上色 水補土 保護漆, types: [model, paint, hardware, art], ask: 先在小塊測試，會不會溶解塑膠 }
+- { id: acrylic-paint, name: 壓克力顏料、畫筆, words: 彩繪 塗裝, types: [art, stationery, model, variety], ask: 先上底漆比較好附著 }
+- { id: heatinsert-tool, name: 斜口鉗、尖嘴鉗、鑷子, words: 剪鉗 拆支撐 工具, types: [tools, hardware, electronics, model, variety], ask: 模型用斜口鉗剪支撐最順手 }
+- { id: caliper, name: 游標卡尺, words: 量尺 測量, types: [tools, hardware, electronics, variety], ask: 數位款最好用，準到 0.1 mm 就夠 }
+- { id: scale, name: 電子秤, words: 秤重 剩料, types: [variety, homecenter, hardware], ask: 量程 2 公斤以上，才能秤整捲 }
+- { id: desiccant, name: 乾燥劑, words: 矽膠 分子篩 除濕, types: [chemical, packaging, variety, homecenter], ask: 問能不能烘乾再用, part: desiccant }
+- { id: drybox, name: 密封箱、真空袋, words: 防潮箱 收納 夾鏈袋, types: [variety, homecenter, packaging], ask: 先量料捲：約直徑 20 公分、寬 7 公分 }
+- { id: hygrometer, name: 溫濕度計, words: 濕度, types: [variety, electronics, homecenter, hardware], ask: 選小型電子款，可放進乾燥箱 }
+- { id: aluminium, name: 鋁擠型、鋁板, words: 2020 機架 鋁材 extrusion, types: [metal, motion, hardware], ask: 準備裁切長度表，問裁切費和最低金額 }
+- { id: acrylic, name: 壓克力板、塑膠板, words: 透明板 PC 板 壓克力, types: [plastics, laser, art, homecenter], ask: 問能不能代切或雷射切割 }
+- { id: wood, name: 木板、夾板, words: 層板 木材 密集板, types: [homecenter, hardware, laser], ask: 賣場常可代裁直線 }
+- { id: foam, name: 保麗龍、泡棉、EVA, words: 道具 緩衝 cosplay, types: [plastics, art, packaging, craft], ask: 問厚度和是否能裁切 }
+- { id: rubber, name: 橡膠墊、O 環, words: 止水 墊片 防震, types: [rubber, motion, hardware], ask: O 環量內徑和線徑 }
+- { id: box, name: 紙箱、氣泡袋、OPP 袋, words: 包裝 寄件 出貨, types: [packaging, stationery, variety], ask: 賣成品前先算好外箱尺寸 }
+- { id: rc, name: 遙控車、航模零件, words: 馬達 電池 RC, types: [model, electronics], ask: 電池接頭和電壓要相符 }
+- { id: laser-cut, name: 雷射切割、CNC 加工, words: 代工 雷雕 加工, types: [laser, plastics, metal], ask: 先準備 DXF 或 AI 檔，問最低收費 }
+- { id: print-service, name: 3D 列印代工, words: 代印 打樣, types: [printing], ask: 附 STL、尺寸、材料和數量詢價 }
+- { id: respirator, name: 口罩、手套、護目鏡, words: 防護 打磨 噴漆 面具, types: [tools, hardware, paint, homecenter], ask: 打磨用防塵口罩，噴漆用濾毒面具 }
+- { id: extinguisher, name: 滅火器、偵煙器, words: 安全 火災, types: [hardware, homecenter], ask: 放在印表機附近、但拿得到的位置 }

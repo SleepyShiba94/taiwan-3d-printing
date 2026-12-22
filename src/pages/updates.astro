@@ -5,7 +5,10 @@ import Base from '../layouts/Base.astro';
 import EmptyState from '../components/EmptyState.astro';
 import { loadUpdates } from '../lib/updates-data';
 import { kindLabels } from '../lib/updates';
+import { loadHistory } from '../lib/loaders';
 import { href } from '../lib/url';
+
+const runs = (await loadHistory()).slice(0, 12);
 
 const items = (await loadUpdates()).slice(0, 80);
 const today = new Date();
@@ -34,6 +37,14 @@ const kinds = Object.entries(kindLabels);
         <h3>{i.path ? <a href={href(i.path)}>{i.title}</a> : i.title}</h3>
         <p>{i.summary}{i.url && <> <a href={i.url} rel="noopener noreferrer">原始頁面</a></>}</p>
       </li>)}</ol> : <EmptyState title="目前沒有更新紀錄" />}
+    </section>
+
+    <section class="section" aria-labelledby="runs-title">
+      <h2 id="runs-title">自動更新紀錄</h2>
+      <p class="meta">每週更新價格、門市清單與買家評價；每月再找新品牌、新店家，並檢查失效連結。沒有更新成功的項目會保留上一次的資料。</p>
+      {runs.length ? <ul class="plain-list">{runs.map((r) => <li class="card"><p><strong>{r.date}</strong>（{r.mode === 'monthly' ? '每月' : '每週'}）</p>
+        {r.changes.length ? <ul>{r.changes.map((c) => <li>{c.label}：新增 {c.added}、移除 {c.removed}，現有 {c.total.toLocaleString('zh-TW')} 筆{c.examples.length > 0 && `。例如 ${c.examples.slice(0, 3).join('、')}`}</li>)}</ul> : <p>資料沒有變動。</p>}
+        {r.steps.some((s) => !s.ok) && <p class="meta">沒有更新成功：{r.steps.filter((s) => !s.ok).map((s) => s.label).join('、')}</p>}</li>)}</ul> : <EmptyState title="還沒有自動更新紀錄" />}
     </section>
   </div>
 </Base>

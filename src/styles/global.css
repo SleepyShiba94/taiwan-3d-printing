@@ -490,3 +490,12 @@ input[type=file]:focus-visible + label { outline: 3px solid var(--focus); outlin
 .choice { margin: 0; padding: 0; border: 0; } .choice legend { margin-bottom: .3rem; font-weight: 700; } .choice label { display: flex; align-items: center; gap: .6rem; min-height: 2.5rem; }
 .optional .tool-grid { margin-block: .75rem; } progress { width: 100%; height: .8rem; accent-color: var(--accent); } .danger { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
 @media (max-width: 40rem) { .gallery-controls { grid-template-columns: 1fr; } .gallery-controls .filter-chips { flex-wrap: nowrap; margin-inline: -.6rem; padding: .25rem .6rem; overflow-x: auto; } .chip-radio { flex: none; } .model-grid { grid-template-columns: 1fr 1fr; gap: .75rem; } .model-card-body { padding: .65rem .7rem .8rem; } .model-card-body h3 { font-size: 1rem; } .spec-list > div { grid-template-columns: 6.5rem 1fr; } .publish .button { width: 100%; } }
+
+/* Physical shops */
+.store { display: flex; flex-direction: column; gap: .55rem; } .store > * { margin: 0; } .store h3 { font-size: 1.12rem; overflow-wrap: anywhere; }
+.store-facts { flex: 1; display: grid; gap: .3rem; } .store-facts div { display: grid; grid-template-columns: 3rem 1fr; gap: .5rem; } .store-facts dt { color: var(--muted); } .store-facts dd { margin: 0; overflow-wrap: anywhere; }
+.store-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; }
+.kicker { display: inline-block; margin-right: .5rem; font-size: .8rem; font-weight: 600; color: var(--muted); }
+details.symptoms > summary { padding: .5rem 0; cursor: pointer; font-weight: 700; color: var(--accent-strong); } .small-title { margin: .9rem 0 .4rem; font-size: 1rem; }
+.field[hidden] { display: none; }
+.notice + h2 { margin-top: 2rem; } .notice + filter-bar { display: block; margin-top: 1.25rem; }

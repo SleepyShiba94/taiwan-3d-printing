@@ -17,7 +17,7 @@ A trustworthy, Traditional Chinese (zh-TW, Taiwan usage: 線材, 噴頭, 熱床,
 5. Prices are snapshots: record price, currency, seller, URL and date. Never present a price without its date.
 6. Prefer primary sources (official sites, government pages) over aggregators. Do not copy large text verbatim; summarize in your own words (copyright).
 7. Respect robots.txt and logins. Taobao, Tmall, Reddit, Zhihu and PTT disallow automated reading: reviews from there are only added by a person with `npm run reviews:import`.
-8. Every new review, troubleshooting step or substitute needs a short verbatim `quote` and must pass `npm run data:quotes -- <file>`.
+8. Store reviews in `src/data/generated/store-reviews.json` are machine-collected by `scripts/fetch-store-reviews.mjs` from shops that allow it, summarised by fixed rules, and shown as 「自動整理」. Hand-written summaries go in `src/data/review-notes.yaml`. Every other new review, troubleshooting step or substitute needs a short verbatim `quote` and must pass `npm run data:quotes -- <file>`.
 9. Do not include personal data of private individuals (names/phones of private sellers etc.). Business contact info that the business publishes is OK.
 
 ## Engineering rules

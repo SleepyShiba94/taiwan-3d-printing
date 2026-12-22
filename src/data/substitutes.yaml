@@ -8,7 +8,11 @@
       limits: 只塗薄薄一層；鋼板要先放涼再塗。
       where: 文具店、超商
       sources:
-        - { url: https://help.prusa3d.com/article/warping_2011, title: Warping, publisher: Prusa Research, accessed: 2026-12-22, quote: 'Adding a layer of glue stick, applied thinly on the steel sheet when cold, can both help adhesion and act as a separation layer' }
+        - url: https://help.prusa3d.com/article/warping_2011
+          title: Warping
+          publisher: Prusa Research
+          accessed: 2026-12-22
+          quote: Adding a layer of glue stick, applied thinly on the steel sheet when cold, can both help adhesion and act as a separation layer
 - id: filament-dry-storage
   item: 線材專用防潮箱
   group: storage
@@ -18,216 +22,1422 @@
       limits: 用來保存；已經受潮的線材要先烘乾再收。
       where: 居家五金、量販店
       sources:
-        - { url: https://help.prusa3d.com/article/drying-filament_332086, title: Drying filament, publisher: Prusa Research, accessed: 2026-12-22, quote: 'It is best to store your filaments in a closed space or box, with some desiccant material in it.' }
+        - url: https://help.prusa3d.com/article/drying-filament_332086
+          title: Drying filament
+          publisher: Prusa Research
+          accessed: 2026-12-22
+          quote: It is best to store your filaments in a closed space or box, with some desiccant material in it.
     - name: 一般真空收納袋加乾燥劑
       fit: 裝得下整捲就能用，不必買線材專用款。
       limits: 每次取用都要重新抽氣。
       where: 居家用品、量販店
       sources:
-        - { url: https://help.prusa3d.com/article/drying-filament_332086, title: Drying filament, publisher: Prusa Research, accessed: 2026-12-22, quote: 'There are bags specific for filaments, but you can use any that will fit a filament inside.' }
+        - url: https://help.prusa3d.com/article/drying-filament_332086
+          title: Drying filament
+          publisher: Prusa Research
+          accessed: 2026-12-22
+          quote: There are bags specific for filaments, but you can use any that will fit a filament inside.
 - id: heat-set-insert
   item: 熱熔螺母（銅嵌件）
   group: fastener
   options:
-  - name: 一般六角螺帽，嵌進預留的槽
-    fit: 不必用烙鐵，螺帽最便宜；槽開在底面時最不容易拉脫。
-    limits: 要先在模型留好槽位，組裝時螺帽容易掉出來。鎖太緊會先壓壞塑膠。
-    where: 五金行、螺絲專賣店
-    sources:
-    - url: https://www.cnckitchen.com/blog/helicoils-threaded-insets-and-embedded-nuts-in-3d-prints-strength-amp-strength-assessment
-      title: Helicoils vs Threaded Inserts vs Embedded Nuts
-      publisher: CNC Kitchen
-      accessed: '2026-12-22'
-      quote: Nuts are a cheap and viable alternative if your design gives you access
-  - name: 螺絲直接鎖進略小的孔
-    fit: 只裝一兩次的零件。PETG 測試中，抗拉脫和熱熔螺母差不多。
-    limits: 能承受的鎖緊扭力只有熱熔螺母的三分之一左右，常拆的地方不適合。
-    sources:
-    - url: https://www.cnckitchen.com/blog/helicoils-threaded-insets-and-embedded-nuts-in-3d-prints-strength-amp-strength-assessment
-      title: Helicoils vs Threaded Inserts vs Embedded Nuts
-      publisher: CNC Kitchen
-      accessed: '2026-12-22'
-      quote: direct screwing 118 kg, the insert 119 kg, the Helicoil 120 kg, effectively identical
-  - name: 便宜的射出成型用銅螺母
-    fit: 受力不大的外殼與小盒子。
-    limits: 抗拉脫約 39 kg，品牌款約 181 kg；也比較難壓正。
-    where: 拍賣網站、電子材料行
-    sources:
-    - url: https://www.cnckitchen.com/blog/threaded-inserts-for-3d-prints-cheap-vs-expensive
-      title: 'Threaded Inserts: Cheap vs Expensive'
-      publisher: CNC Kitchen
-      accessed: '2026-12-22'
-      quote: The cheap ones remain a usable alternative if your loads aren't high
+    - name: 一般六角螺帽，嵌進預留的槽
+      fit: 不必用烙鐵，螺帽最便宜；槽開在底面時最不容易拉脫。
+      limits: 要先在模型留好槽位，組裝時螺帽容易掉出來。鎖太緊會先壓壞塑膠。
+      where: 五金行、螺絲專賣店
+      sources:
+        - url: https://www.cnckitchen.com/blog/helicoils-threaded-insets-and-embedded-nuts-in-3d-prints-strength-amp-strength-assessment
+          title: Helicoils vs Threaded Inserts vs Embedded Nuts
+          publisher: CNC Kitchen
+          accessed: 2026-12-22
+          quote: Nuts are a cheap and viable alternative if your design gives you access
+    - name: 螺絲直接鎖進略小的孔
+      fit: 只裝一兩次的零件。PETG 測試中，抗拉脫和熱熔螺母差不多。
+      limits: 能承受的鎖緊扭力只有熱熔螺母的三分之一左右，常拆的地方不適合。
+      sources:
+        - url: https://www.cnckitchen.com/blog/helicoils-threaded-insets-and-embedded-nuts-in-3d-prints-strength-amp-strength-assessment
+          title: Helicoils vs Threaded Inserts vs Embedded Nuts
+          publisher: CNC Kitchen
+          accessed: 2026-12-22
+          quote: direct screwing 118 kg, the insert 119 kg, the Helicoil 120 kg, effectively identical
+    - name: 便宜的射出成型用銅螺母
+      fit: 受力不大的外殼與小盒子。
+      limits: 抗拉脫約 39 kg，品牌款約 181 kg；也比較難壓正。
+      where: 拍賣網站、電子材料行
+      sources:
+        - url: https://www.cnckitchen.com/blog/threaded-inserts-for-3d-prints-cheap-vs-expensive
+          title: "Threaded Inserts: Cheap vs Expensive"
+          publisher: CNC Kitchen
+          accessed: 2026-12-22
+          quote: The cheap ones remain a usable alternative if your loads aren't high
 - id: printing-glue
   item: 模型專用膠
   group: adhesive
   options:
-  - name: 一般瞬間膠（CA）
-    fit: PLA、PETG、ABS 都能黏，小零件最方便。
-    limits: 不耐扭也不耐剝離，接縫旁可能泛白。避免用在會受熱或低溫的地方。
-    where: 超商、文具店、五金行
-    sources:
-    - url: https://blog.prusa3d.com/the-great-guide-to-gluing-and-assembling-3d-prints_44908/
-      title: The great guide to gluing and assembling 3D prints
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: CA is almost equally suitable for all common 3D printed materials
-  - name: AB 膠（環氧樹脂）
-    fit: 接面不平、要填縫，或需要慢慢對位時。
-    limits: 要等比例混合，放太久的膠可能永遠不會硬。
-    where: 五金行、文具店
-    sources:
-    - url: https://blog.prusa3d.com/the-great-guide-to-gluing-and-assembling-3d-prints_44908/
-      title: The great guide to gluing and assembling 3D prints
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: They can be used as coatings or putty
-  - name: PU 建築接著劑
-    fit: 大面積黏合 PETG。一項多種膠水的拉力測試中，它的成績最好。
-    limits: 要放好幾天才會全乾，不適合細小零件。
-    where: 五金行、建材行
-    sources:
-    - url: https://hackaday.com/2025/01/30/comparing-adhesives-for-gluing-petg-prints
-      title: Comparing Adhesives For Gluing PETG Prints
-      publisher: Hackaday
-      accessed: '2026-12-22'
-      quote: Some superglues seem to weaken PETG, and a construction polyurethane glue is the absolute winner
+    - name: 一般瞬間膠（CA）
+      fit: PLA、PETG、ABS 都能黏，小零件最方便。
+      limits: 不耐扭也不耐剝離，接縫旁可能泛白。避免用在會受熱或低溫的地方。
+      where: 超商、文具店、五金行
+      sources:
+        - url: https://blog.prusa3d.com/the-great-guide-to-gluing-and-assembling-3d-prints_44908/
+          title: The great guide to gluing and assembling 3D prints
+          publisher: Prusa Research
+          accessed: 2026-12-22
+          quote: CA is almost equally suitable for all common 3D printed materials
+    - name: AB 膠（環氧樹脂）
+      fit: 接面不平、要填縫，或需要慢慢對位時。
+      limits: 要等比例混合，放太久的膠可能永遠不會硬。
+      where: 五金行、文具店
+      sources:
+        - url: https://blog.prusa3d.com/the-great-guide-to-gluing-and-assembling-3d-prints_44908/
+          title: The great guide to gluing and assembling 3D prints
+          publisher: Prusa Research
+          accessed: 2026-12-22
+          quote: They can be used as coatings or putty
+    - name: PU 建築接著劑
+      fit: 大面積黏合 PETG。一項多種膠水的拉力測試中，它的成績最好。
+      limits: 要放好幾天才會全乾，不適合細小零件。
+      where: 五金行、建材行
+      sources:
+        - url: https://hackaday.com/2025/01/30/comparing-adhesives-for-gluing-petg-prints
+          title: Comparing Adhesives For Gluing PETG Prints
+          publisher: Hackaday
+          accessed: 2026-12-22
+          quote: Some superglues seem to weaken PETG, and a construction polyurethane glue is the absolute winner
 - id: ca-debonder
   item: 瞬間膠除膠劑
   group: adhesive
   options:
-  - name: 去光水或丙酮
-    fit: 拆開黏錯的零件。
-    limits: 可能連塑膠一起溶掉，先在看不到的地方試。要通風並遠離火源，不要用在 PEI 鋼板。
-    where: 美妝店、五金行
-    sources:
-    - url: https://blog.prusa3d.com/the-great-guide-to-gluing-and-assembling-3d-prints_44908/
-      title: The great guide to gluing and assembling 3D prints
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: you can use some nail polish removers or even pure acetone
+    - name: 去光水或丙酮
+      fit: 拆開黏錯的零件。
+      limits: 可能連塑膠一起溶掉，先在看不到的地方試。要通風並遠離火源，不要用在 PEI 鋼板。
+      where: 美妝店、五金行
+      sources:
+        - url: https://blog.prusa3d.com/the-great-guide-to-gluing-and-assembling-3d-prints_44908/
+          title: The great guide to gluing and assembling 3D prints
+          publisher: Prusa Research
+          accessed: 2026-12-22
+          quote: you can use some nail polish removers or even pure acetone
 - id: model-putty
   item: 模型補土
   group: finishing
   options:
-  - name: 汽車用補土
-    fit: 大型作品填接縫。薄薄一層，乾了用 100 號砂紙磨，再重複。
-    limits: 味道重，要通風並戴口罩。細小細節容易被填平。
-    where: 汽車百貨、五金行
-    sources:
-    - url: https://blog.prusa3d.com/postprocessing-of-3d-prints-step-by-step_29270/
-      title: Postprocessing of 3D prints step by step
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: I recommend using body filler used in the automotive industry
-  - name: 瞬間膠當補土
-    fit: 填小洞與細縫，乾得快，能磨得很光滑。
-    limits: 比旁邊的塑膠硬，磨太多會讓周圍凹下去。
-    where: 超商、文具店
-    sources:
-    - url: https://blog.prusa3d.com/the-great-guide-to-gluing-and-assembling-3d-prints_44908/
-      title: The great guide to gluing and assembling 3D prints
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: it is often used as a surface coating or excellent makeshift putty
+    - name: 汽車用補土
+      fit: 大型作品填接縫。薄薄一層，乾了用 100 號砂紙磨，再重複。
+      limits: 味道重，要通風並戴口罩。細小細節容易被填平。
+      where: 汽車百貨、五金行
+      sources:
+        - url: https://blog.prusa3d.com/postprocessing-of-3d-prints-step-by-step_29270/
+          title: Postprocessing of 3D prints step by step
+          publisher: Prusa Research
+          accessed: 2026-12-22
+          quote: I recommend using body filler used in the automotive industry
+    - name: 瞬間膠當補土
+      fit: 填小洞與細縫，乾得快，能磨得很光滑。
+      limits: 比旁邊的塑膠硬，磨太多會讓周圍凹下去。
+      where: 超商、文具店
+      sources:
+        - url: https://blog.prusa3d.com/the-great-guide-to-gluing-and-assembling-3d-prints_44908/
+          title: The great guide to gluing and assembling 3D prints
+          publisher: Prusa Research
+          accessed: 2026-12-22
+          quote: it is often used as a surface coating or excellent makeshift putty
 - id: bed-cleaner
   item: 異丙醇（IPA）清潔鋼板
   group: bed
   options:
-  - name: 洗碗精加溫水
-    fit: 紋理 PEI 板特別適合，能把紋路裡的油洗掉。
-    limits: 選沒有護手成分的洗碗精，沖乾淨並擦乾。不要用丙酮。
-    where: 家裡就有
-    sources:
-    - url: https://wiki.bambulab.com/en/filament-acc/acc/pei-plate-clean-guide
-      title: PEI plate clean guide
-      publisher: Bambu Lab
-      accessed: '2026-12-22'
-      quote: Alcohol might just spread the oils on the print surface instead of removing it
+    - name: 洗碗精加溫水
+      fit: 紋理 PEI 板特別適合，能把紋路裡的油洗掉。
+      limits: 選沒有護手成分的洗碗精，沖乾淨並擦乾。不要用丙酮。
+      where: 家裡就有
+      sources:
+        - url: https://wiki.bambulab.com/en/filament-acc/acc/pei-plate-clean-guide
+          title: PEI plate clean guide
+          publisher: Bambu Lab
+          accessed: 2026-12-22
+          quote: Alcohol might just spread the oils on the print surface instead of removing it
 - id: support-filament
   item: 支撐專用線材
   group: filament
   options:
-  - name: PLA 與 PETG 互當支撐介面
-    fit: 兩者黏不牢，支撐容易整片拆下來，底面較漂亮。
-    limits: 需要多色或雙噴頭機型。只在接觸面用另一種材料，可以少換料、省時間。
-    sources:
-    - url: https://wiki.bambulab.com/en/filament-acc/filament/h2d-pla-and-petg-mutual-support
-      title: Using PLA Basic and PETG as mutual supports
-      publisher: Bambu Lab
-      accessed: '2026-12-22'
-      quote: PLA and PETG don't bond well to each other
+    - name: PLA 與 PETG 互當支撐介面
+      fit: 兩者黏不牢，支撐容易整片拆下來，底面較漂亮。
+      limits: 需要多色或雙噴頭機型。只在接觸面用另一種材料，可以少換料、省時間。
+      sources:
+        - url: https://wiki.bambulab.com/en/filament-acc/filament/h2d-pla-and-petg-mutual-support
+          title: Using PLA Basic and PETG as mutual supports
+          publisher: Bambu Lab
+          accessed: 2026-12-22
+          quote: PLA and PETG don't bond well to each other
 - id: pla-plus
   item: PLA+ 強化線材
   group: filament
   options:
-  - name: PETG
-    fit: 需要耐摔又稍微耐熱的零件。
-    limits: 比 PLA 容易牽絲，要重新調溫度與回抽。
-    sources:
-    - url: https://www.cnckitchen.com/blog/the-difference-of-pla-and-pla-tested-feat-polymaker
-      title: The difference of PLA and PLA+
-      publisher: CNC Kitchen
-      accessed: '2026-12-22'
-      quote: it's worth asking whether PETG isn't the cheaper answer
+    - name: PETG
+      fit: 需要耐摔又稍微耐熱的零件。
+      limits: 比 PLA 容易牽絲，要重新調溫度與回抽。
+      sources:
+        - url: https://www.cnckitchen.com/blog/the-difference-of-pla-and-pla-tested-feat-polymaker
+          title: The difference of PLA and PLA+
+          publisher: CNC Kitchen
+          accessed: 2026-12-22
+          quote: it's worth asking whether PETG isn't the cheaper answer
 - id: filament-dryer
   item: 線材烘乾機
   group: storage
   options:
-  - name: 食物乾燥機
-    fit: 能放進整捲線材的機型。測試中比真空乾燥快，也更有效。
-    limits: 先確認最低與最高溫度，溫度過高會讓線材變形。用過線材後不要再烘食物。
-    where: 家電行、二手市集
-    sources:
-    - url: https://www.cnckitchen.com/blog/filament-drying-methods-dehydrator-vacuum-oven-desiccant
-      title: 'Filament Drying: Vacuum vs Oven vs Dehydrator'
-      publisher: CNC Kitchen
-      accessed: '2026-12-22'
-      quote: The food dehydrator was both quicker and more effective
+    - name: 食物乾燥機
+      fit: 能放進整捲線材的機型。測試中比真空乾燥快，也更有效。
+      limits: 先確認最低與最高溫度，溫度過高會讓線材變形。用過線材後不要再烘食物。
+      where: 家電行、二手市集
+      sources:
+        - url: https://www.cnckitchen.com/blog/filament-drying-methods-dehydrator-vacuum-oven-desiccant
+          title: "Filament Drying: Vacuum vs Oven vs Dehydrator"
+          publisher: CNC Kitchen
+          accessed: 2026-12-22
+          quote: The food dehydrator was both quicker and more effective
 - id: ams-desiccant
   item: AMS 原廠乾燥劑
   group: storage
   options:
-  - name: 變色矽膠，變色後烘乾再用
-    fit: 看顏色就知道何時該處理。
-    limits: 不要用氯化鈣除濕劑（常見的集水式除濕盒），吸飽會出水，可能弄壞電路。
-    where: 居家用品、攝影器材行
-    sources:
-    - url: https://wiki.bambulab.com/en/knowledge-sharing/desiccant-status
-      title: AMS Desiccant Status
-      publisher: Bambu Lab
-      accessed: '2026-12-22'
-      quote: the desiccant should be replaced or reactivated by drying before reuse
-    - url: https://wiki.bambulab.com/en/ams/manual/humidity-detection-function
-      title: AMS humidity detection function
-      publisher: Bambu Lab
-      accessed: '2026-12-22'
-      quote: Avoid calcium chloride desiccants
+    - name: 變色矽膠，變色後烘乾再用
+      fit: 看顏色就知道何時該處理。
+      limits: 不要用氯化鈣除濕劑（常見的集水式除濕盒），吸飽會出水，可能弄壞電路。
+      where: 居家用品、攝影器材行
+      sources:
+        - url: https://wiki.bambulab.com/en/knowledge-sharing/desiccant-status
+          title: AMS Desiccant Status
+          publisher: Bambu Lab
+          accessed: 2026-12-22
+          quote: the desiccant should be replaced or reactivated by drying before reuse
+        - url: https://wiki.bambulab.com/en/ams/manual/humidity-detection-function
+          title: AMS humidity detection function
+          publisher: Bambu Lab
+          accessed: 2026-12-22
+          quote: Avoid calcium chloride desiccants
 - id: printer-grease
   item: 原廠潤滑脂
   group: motion
   options:
-  - name: 鋰基白油脂
-    fit: ELEGOO Centauri Carbon 2 的光軸與螺桿，官方手冊就是用這種。
-    limits: 其他機型先查自己的手冊；不同油脂不要混用。
-    where: 五金行、汽車百貨
-    sources:
-    - url: https://wiki.elegoo.com/centauri-carbon-2-combo/printer-maintenance-guide
-      title: Printer maintenance guide
-      publisher: ELEGOO
-      accessed: '2026-12-22'
-      quote: Apply lithium-based white grease to the Z axis optical shaft and lead screw
+    - name: 鋰基白油脂
+      fit: ELEGOO Centauri Carbon 2 的光軸與螺桿，官方手冊就是用這種。
+      limits: 其他機型先查自己的手冊；不同油脂不要混用。
+      where: 五金行、汽車百貨
+      sources:
+        - url: https://wiki.elegoo.com/centauri-carbon-2-combo/printer-maintenance-guide
+          title: Printer maintenance guide
+          publisher: ELEGOO
+          accessed: 2026-12-22
+          quote: Apply lithium-based white grease to the Z axis optical shaft and lead screw
 - id: brass-nozzle
   item: 原廠黃銅噴頭
   group: hotend
   options:
-  - name: 相容的平價黃銅噴頭
-    fit: 印一般 PLA、PETG，當消耗品更換。
-    limits: 先確認螺牙與長度相同。選出口邊緣銳利、沒有倒角的，否則較容易牽絲。
-    where: 3D 列印材料行、拍賣網站
-    sources:
-    - url: https://www.cnckitchen.com/blog/how-much-abrasive-filaments-damage-your-nozzle
-      title: How much abrasive filaments damage your nozzle
-      publisher: CNC Kitchen
-      accessed: '2026-12-22'
-      quote: if you buy cheap nozzles, make sure they aren't chamfered
+    - name: 相容的平價黃銅噴頭
+      fit: 印一般 PLA、PETG，當消耗品更換。
+      limits: 先確認螺牙與長度相同。選出口邊緣銳利、沒有倒角的，否則較容易牽絲。
+      where: 3D 列印材料行、拍賣網站
+      sources:
+        - url: https://www.cnckitchen.com/blog/how-much-abrasive-filaments-damage-your-nozzle
+          title: How much abrasive filaments damage your nozzle
+          publisher: CNC Kitchen
+          accessed: 2026-12-22
+          quote: if you buy cheap nozzles, make sure they aren't chamfered
+- id: insert-cheap
+  item: 高價熱熔螺母
+  group: fastener
+  options:
+    - name: 便宜的射出用銅嵌件
+      fit: 受力不大時夠用，影片測試的這款一百顆約 3 美元。
+      limits: 拉拔強度只有好的四分之一左右（39 kg 對 181 kg），也較難壓正。
+      where: 蝦皮、電子材料行、螺絲行
+      sources:
+        - url: https://www.cnckitchen.com/blog/threaded-inserts-for-3d-prints-cheap-vs-expensive
+          title: Threaded Inserts for 3D Prints - Cheap VS Expensive
+          publisher: CNC Kitchen
+          accessed: 2026-12-22
+          quote: The cheap ones remain a usable alternative if your loads aren't high.
+- id: insert-resin
+  item: 光固化件的熱熔螺母
+  group: fastener
+  options:
+    - name: 用濃稠快乾膠或 AB 膠黏入銅嵌件
+      fit: 光固化樹脂不會融化，只能用黏的；做成階梯孔較好對準。
+      limits: 要等零件完全固化再黏。
+      where: 五金行、模型店
+      sources:
+        - url: https://www.cnckitchen.com/blog/tips-and-tricks-for-heat-set-inserts
+          title: Tips & Tricks for Heat-Set Inserts used in 3D printing
+          publisher: CNC Kitchen
+          accessed: 2026-12-22
+          quote: We recommend using thick CA glue to fix the inserts in their respective holes.
+- id: direct-screw
+  item: 任何螺母或嵌件
+  group: fastener
+  options:
+    - name: 螺絲直接鎖進塑膠
+      fit: M3 螺絲直接鎖進塑膠，強度和螺紋護套一樣，不必買零件。
+      limits: 反覆拆裝會磨壞螺紋。
+      where: 螺絲行、五金行
+      sources:
+        - url: https://www.cnckitchen.com/blog/helicoils-threaded-insets-and-embedded-nuts-in-3d-prints-strength-amp-strength-assessment
+          title: Helicoils vs Threaded Inserts vs Embedded Nuts
+          publisher: CNC Kitchen
+          accessed: 2026-12-22
+          quote: they add nothing over simply screwing into the plastic
+    - name: 塑膠用自攻螺絲
+      fit: 會自己攻出適合塑膠的牙紋，較不易撐裂。
+      limits: 不能和機械牙（M 系列）螺絲互換。
+      where: 螺絲行
+      sources:
+        - url: https://wiki.bambulab.com/en/knowledge-sharing/common-screws
+          title: A Practical Guide to Screws for Bambu Lab Printers
+          publisher: Bambu Lab
+          accessed: 2026-12-22
+          quote: They can form their own threads in plastic parts while reducing the risk of cracking
+- id: assemble-no-screw
+  item: 螺絲組裝
+  group: fastener
+  options:
+    - name: 分件後用膠黏合
+      fit: 不用螺絲就能把大模型拆小再組，也少印支撐。
+      limits: 黏好後不能拆。
+      where: 文具店、五金行
+      sources:
+        - url: https://blog.prusa3d.com/10-tips-for-saving-filament-money-and-environment_71415/
+          title: 10 tips for saving filament, money and environment - Original Prusa 3D Printers
+          publisher: Prusa Research
+          accessed: 2026-12-22
+          quote: A model cut in half can be easily glued together and visible seams will disappear with postprocessing.
+- id: glue-pla
+  item: 3D 列印專用膠
+  group: adhesive
+  options:
+    - name: 一般快乾膠（CA 膠）
+      fit: PLA、PETG、ASA、ABS 和光固化件都能黏。
+      limits: 黏合面要先磨平、擦乾淨。
+      where: 超商、文具店、五金行
+      sources:
+        - url: https://blog.prusa3d.com/the-great-guide-to-gluing-and-assembling-3d-prints_44908/
+          title: The Great Guide to Gluing and Assembling 3D Prints - Original Prusa 3D Printers
+          publisher: Prusa Research
+          accessed: 2026-12-22
+          quote: CA is almost equally suitable for all common 3D printed materials
+    - name: 二液型環氧樹脂（AB 膠）
+      fit: 適合受力件和有縫隙的接合面。
+      limits: 要等較久才會固化，也要準確調配。
+      where: 五金行、模型店
+      sources:
+        - url: https://blog.prusa3d.com/the-great-guide-to-gluing-and-assembling-3d-prints_44908/
+          title: The Great Guide to Gluing and Assembling 3D Prints - Original Prusa 3D Printers
+          publisher: Prusa Research
+          accessed: 2026-12-22
+          quote: mainly cyanoacrylate glues, then solvent glues, and two-part epoxy glues
+- id: ca-activator
+  item: 快乾膠專用促進劑
+  group: adhesive
+  options:
+    - name: 噴一點清水
+      fit: 用噴瓶噴少量清水，就能加快快乾膠固化。
+      limits: 水太多會影響外觀。
+      where: 家裡就有
+      sources:
+        - url: https://blog.prusa3d.com/the-great-guide-to-gluing-and-assembling-3d-prints_44908/
+          title: The Great Guide to Gluing and Assembling 3D Prints - Original Prusa 3D Printers
+          publisher: Prusa Research
+          accessed: 2026-12-22
+          quote: just regular water in a spray bottle
+- id: glue-abs
+  item: ABS 專用膠
+  group: adhesive
+  options:
+    - name: 丙酮直接溶接
+      fit: 把丙酮塗在 ABS 斷面再壓合，黏合強度接近原本的層間強度。
+      limits: 只適用 ABS／ASA。易燃且有刺激性，要通風、遠離火源。
+      where: 化工原料行、五金行
+      sources:
+        - url: https://www.cnckitchen.com/blog/can-acetone-glue-layers-of-3d-prints-together
+          title: Can Acetone Glue Layers of 3D Prints together?
+          publisher: CNC Kitchen
+          accessed: 2026-12-22
+          quote: so the bond itself is as good as normal layer adhesion
+- id: tpu-release
+  item: 軟料專用離型劑
+  group: bed
+  options:
+    - name: 一般文具口紅膠
+      fit: 薄塗一層，避免 TPU 把平台塗層一起撕下來。
+      limits: 一定要薄而均勻。
+      where: 文具店、超商
+      sources:
+        - url: https://blog.prusa3d.com/how-to-print-with-flexible-filament_29672/
+          title: How to print with flexible filament - Original Prusa 3D Printers
+          publisher: Prusa Research
+          accessed: 2026-12-22
+          quote: Spread a thin layer of glue on your print surface (regular paper glue stick should work fine).
+    - name: 粉末塗層（紋理）鋼板
+      fit: 直接用紋理板，不用塗膠。
+      limits: 底面會有紋路。
+      where: 3D 列印專賣店
+      sources:
+        - url: https://blog.prusa3d.com/how-to-print-with-flexible-filament_29672/
+          title: How to print with flexible filament - Original Prusa 3D Printers
+          publisher: Prusa Research
+          accessed: 2026-12-22
+          quote: You don’t need to use glue on textured sheets.
+- id: bed-cleaner-detergent
+  item: 平台專用清潔劑
+  group: bed
+  options:
+    - name: 不含護手成分的洗碗精加溫水
+      fit: 能去除手油，紋理板用海綿刷效果更好。
+      limits: 不能含油脂或保濕成分，也不要用丙酮。
+      where: 超市、賣場
+      sources:
+        - url: https://wiki.bambulab.com/en/filament-acc/acc/pei-plate-clean-guide
+          title: Bambu Lab Textured PEI Plate Cleaning Guide
+          publisher: Bambu Lab
+          accessed: 2026-12-22
+          quote: Ensure that the detergent used for cleaning the plate does not contain any oils or moisturizers
+- id: glass-cleaner
+  item: 玻璃平台清潔劑
+  group: bed
+  options:
+    - name: 異丙醇或一般玻璃清潔劑
+      fit: 去除玻璃平台上的油污和指紋。
+      limits: 只適用玻璃平台。
+      where: 藥局、化工行、超市
+      sources:
+        - url: https://wiki.polymaker.com/the-basics/3d-printers/maintenance
+          title: Maintenance
+          publisher: Polymaker
+          accessed: 2026-12-22
+          quote: For glass beds, use isopropyl alcohol (IPA) or window cleaner to remove oils and fingerprints.
+- id: nozzle-06
+  item: 0.6 mm 噴頭（想印得又快又強）
+  group: hotend
+  options:
+    - name: 用 0.4 mm 噴頭加大線寬
+      fit: 0.4 mm 噴頭就能模擬 0.6 mm，強度效果相同，不必更換。
+      limits: 只是偶爾要用時最划算。
+      where: 不用買，在切片軟體設定
+      sources:
+        - url: https://www.cnckitchen.com/blog/big-nozzles-how-do-they-make-your-3d-prints-stronger
+          title: Big nozzles - How do they make your 3D prints stronger?
+          publisher: CNC Kitchen
+          accessed: 2026-12-22
+          quote: Emulating a 0.6 mm nozzle with your 0.4 should work without any issue
+- id: nozzle-only-one
+  item: 一整組不同孔徑的噴頭
+  group: hotend
+  options:
+    - name: 只加買一顆 0.6 mm
+      fit: 不需要細節的東西都能用，大幅縮短時間。
+      limits: 細字和小公仔不適合。
+      where: 3D 列印專賣店、蝦皮
+      sources:
+        - url: https://blog.prusa3d.com/everything-about-nozzles-with-a-different-diameter_8344/
+          title: Everything about nozzles with a different diameter - Original Prusa 3D Printers
+          publisher: Prusa Research
+          accessed: 2026-12-22
+          quote: our vote goes to the 0.6mm option
+- id: volcano
+  item: 高流量 Volcano 熱端
+  group: hotend
+  options:
+    - name: 長噴嘴加兩顆 M6 螺帽
+      fit: 兩顆 M6 螺帽磨到共 8.5 mm 高，流量就和 Volcano 熱端相當。
+      limits: 要自己加工，也要加保溫；熟悉機器的人再做。
+      where: 五金行、螺絲行
+      sources:
+        - url: https://www.cnckitchen.com/blog/volcano-hotends-are-obsolete-just-use-nuts
+          title: "Volcano Hotends are Obsolete: Just use Nuts!"
+          publisher: CNC Kitchen
+          accessed: 2026-12-22
+          quote: Two M6 brass nuts sanded down to 8.5 mm stacked height reached 20 mm³/s
+- id: cleaning-filament
+  item: 專用清潔線材
+  group: hotend
+  options:
+    - name: 尼龍線材做冷拉
+      fit: 用一小段純尼龍做冷拉，清出噴嘴裡的殘渣。
+      limits: 要先烘乾，溫度也比 PLA 高。
+      where: 3D 列印專賣店
+      sources:
+        - url: https://wiki.polymaker.com/the-basics/3d-printers/maintenance
+          title: Maintenance
+          publisher: Polymaker
+          accessed: 2026-12-22
+          quote: Use a cleaning filament or nylon for best results.
+- id: ams-tube
+  item: 原廠 AMS 導管
+  group: hotend
+  options:
+    - name: 一般外徑 4 mm PTFE 管
+      fit: 導管是耗材，用同尺寸的真正 PTFE 管裁切即可。
+      limits: 先量舊管的內外徑，切口要平整。Bambu Lab 不建議在 AMS 上使用內徑較小的 Capricorn 管。
+      where: 3D 列印專賣店、電子材料行
+      sources:
+        - url: https://ellis3dp.com/Print-Tuning-Guide/articles/troubleshooting/extruder_skipping.html
+          title: Extruder Skipping
+          publisher: Ellis’ Print Tuning Guide
+          accessed: 2026-12-22
+          quote: If your bowden tube is FEP or another material, try real PTFE instead.
+- id: grease-bambu
+  item: Bambu Lab 潤滑脂
+  group: motion
+  options:
+    - name: Super Lube 92003 或 Lucas Oil 10533
+      fit: 官方列出的替代品，用在導螺桿和皮帶惰輪。
+      limits: X1、P1 的碳纖桿絕對不能塗油脂。
+      where: 五金行、機車材料行
+      sources:
+        - url: https://wiki.bambulab.com/en/filament-acc/acc/lubricant-grease-oil
+          title: Lubricant Grease and Lubricant Oil
+          publisher: Bambu Lab
+          accessed: 2026-12-22
+          quote: one of the alternatives listed above (such as Lucas Oil 10533 or Super Lube 92003)
+- id: wd40-a1
+  item: A1 系列 Y 軸潤滑油
+  group: motion
+  options:
+    - name: WD-40 多用途款
+      fit: A1 系列 Y 軸導軌官方核可的產品，一般五金行就有。
+      limits: 只能用多用途款，其他 WD-40 系列不行。
+      where: 五金行、賣場
+      sources:
+        - url: https://wiki.bambulab.com/en/filament-acc/acc/lubricant-grease-oil
+          title: Lubricant Grease and Lubricant Oil
+          publisher: Bambu Lab
+          accessed: 2026-12-22
+          quote: Only the WD-40 Multi-Use Product is approved and safe for use.
+- id: desiccant-reuse
+  item: 一直買新的乾燥劑
+  group: storage
+  options:
+    - name: 烘乾後重複使用
+      fit: 分子篩變紫色後，烘乾即可再生。
+      limits: 要先看包裝標示能不能加熱。
+      where: 不用買
+      sources:
+        - url: https://wiki.bambulab.com/en/knowledge-sharing/desiccant-status
+          title: AMS Desiccant Status
+          publisher: Bambu Lab
+          accessed: 2026-12-22
+          quote: the desiccant should be replaced or reactivated by drying before reuse
+- id: desiccant-pva
+  item: 一般矽膠乾燥劑（保存 PVA）
+  group: storage
+  options:
+    - name: 分子篩乾燥劑
+      fit: 除濕更快更強，適合 PVA 這類極怕潮的線材。
+      limits: 價格較高。
+      where: 化工行、3D 列印專賣店
+      sources:
+        - url: https://wiki.bambulab.com/en/knowledge-sharing/desiccant-status
+          title: AMS Desiccant Status
+          publisher: Bambu Lab
+          accessed: 2026-12-22
+          quote: the performance of the molecular sieve is also stronger than that of silica gel desiccant
+- id: humidity-indicator
+  item: 變色矽膠（看濕度）
+  group: storage
+  options:
+    - name: 電子溫濕度計
+      fit: 直接放進乾燥箱看數字，比看顏色準確，也不必擔心指示劑成分。
+      limits: 電池要定期更換。
+      where: 五金行、賣場、電子材料行
+      sources:
+        - url: https://www.cnckitchen.com/blog/filament-drying-methods-dehydrator-vacuum-oven-desiccant
+          title: "Filament Drying: Vacuum vs Oven vs Dehydrator"
+          publisher: CNC Kitchen
+          accessed: 2026-12-22
+          quote: I don’t recommend desiccant with indicator anymore
+- id: dryer-food
+  item: 線材烘乾機
+  group: storage
+  options:
+    - name: 家用食物乾燥機
+      fit: PLA、PETG、ABS 夠用，也有對流風。
+      limits: 溫度不夠高，尼龍、PC 這類材料烘不透。烘過線材就不要再處理食物。
+      where: 家電賣場、二手
+      sources:
+        - url: https://www.cnckitchen.com/blog/filament-drying-methods-dehydrator-vacuum-oven-desiccant
+          title: "Filament Drying: Vacuum vs Oven vs Dehydrator"
+          publisher: CNC Kitchen
+          accessed: 2026-12-22
+          quote: A food dehydrator is sufficient for common materials like PLA, PETG and ABS
+- id: spool-holder
+  item: 市售線材架
+  group: storage
+  options:
+    - name: 收納箱加列印的軸架
+      fit: 一個密封箱就能同時防潮和供料。
+      limits: 箱子要先鑽孔，再裝快接頭。
+      where: 居家賣場、五金行
+      sources:
+        - url: https://blog.prusa3d.com/dryboxes-and-alternative-spool-holders-not-only-for-multimaterial-upgrade_30525/
+          title: Filament dryboxes and alternative spool holders - not only for MMU2S - Original Prusa 3D Printers
+          publisher: Prusa Research
+          accessed: 2026-12-22
+          quote: you can use multiple boxes as storage space and have several materials at hand
+- id: plaster-anneal
+  item: 想讓 PETG 更強
+  group: process
+  options:
+    - name: 埋入石膏退火
+      fit: 直立印的 PETG 掛勾從 36 kg 提高到 100 kg。
+      limits: 耗時，也需要能穩定控溫的烤箱；不要用煮食物的烤箱。
+      where: 石膏：美術社、五金行
+      sources:
+        - url: https://www.cnckitchen.com/blog/annealing-3d-prints-in-plaster
+          title: Annealing 3D prints in Plaster
+          publisher: CNC Kitchen
+          accessed: 2026-12-22
+          quote: "PETG is the big winner: the standing hooks went from 36 kg to 100 kg"
+    - name: PLA 埋石膏退火（耐熱用）
+      fit: 處理後 170°C 仍有強度，未處理的 60°C 就失效。
+      limits: 耗時，也需要能穩定控溫的烤箱。
+      where: 石膏：美術社、五金行
+      sources:
+        - url: https://www.cnckitchen.com/blog/annealing-3d-prints-in-plaster
+          title: Annealing 3D prints in Plaster
+          publisher: CNC Kitchen
+          accessed: 2026-12-22
+          quote: an annealed hook was still strong at 170 °C where the untreated one failed at 60 °C
+- id: anneal-pla
+  item: 耐熱線材
+  group: process
+  options:
+    - name: 把 PLA 放烤箱退火（90°C 以上）
+      fit: 測試中 PLA 退火後的效果最好。
+      limits: 會縮小變形，ABS 和 ASA 不適合。不要用煮食物的烤箱。
+      where: 不用買，需要能控溫的烤箱
+      sources:
+        - url: https://blog.prusa3d.com/how-to-improve-your-3d-prints-with-annealing_31088/
+          title: How to improve your 3D prints with annealing - Original Prusa 3D Printers
+          publisher: Prusa Research
+          accessed: 2026-12-22
+          quote: The best performer is PLA annealed at 90 °C (194 °F) and above.
+- id: smoothing-abs
+  item: 打磨
+  group: finishing
+  options:
+    - name: ABS、ASA 用丙酮熏蒸
+      fit: 不用打磨就能變光滑。
+      limits: 丙酮蒸氣易燃、刺激呼吸道，要在通風處小量操作。
+      where: 化工行、五金行
+      sources:
+        - url: https://blog.prusa3d.com/improve-your-3d-prints-with-chemical-smoothing_36268/
+          title: Improve your 3D prints with chemical smoothing - Original Prusa 3D Printers
+          publisher: Prusa Research
+          accessed: 2026-12-22
+          quote: the most suitable materials for smoothing are ABS and ASA in combination with acetone
+    - name: PVB 線材用異丙醇拋光
+      fit: 想要透明光滑的花瓶、燈罩，用 PVB 加異丙醇較安全。
+      limits: 仍是有機溶劑，要通風。
+      where: 藥局、化工行
+      sources:
+        - url: https://blog.prusa3d.com/prusament-pvb-our-new-transparent-filament-made-for-easy-chemical-smoothing_43066/
+          title: Prusament PVB – our new transparent filament designed for easy chemical smoothing - Original Prusa 3D Printers
+          publisher: Prusa Research
+          accessed: 2026-12-22
+          quote: IPA is slightly less toxic than other substances used for smoothing
+- id: waterproof
+  item: 防水線材
+  group: finishing
+  options:
+    - name: 噴透明壓克力漆
+      fit: 印好的花瓶噴一層透明漆，就能防滲。
+      limits: 要多層薄噴；不適合裝食物。
+      where: 美術社、模型店、漆行
+      sources:
+        - url: https://blog.prusa3d.com/watertight-3d-printing-pt1-vases-cups-and-other-open-models_48949/
+          title: "Watertight 3D printing PT1: Vases, cups and other open models - Original Prusa 3D Printers"
+          publisher: Prusa Research
+          accessed: 2026-12-22
+          quote: The simplest, user-friendly method for making a waterproof vase, is using clear acrylic varnish.
+    - name: 塗環氧樹脂
+      fit: 容器內外塗一層，密封效果更好。
+      limits: 密閉的空心件塗了也沒用。
+      where: 美術社、手作材料行
+      sources:
+        - url: https://blog.prusa3d.com/watertight-3d-printing-part-2_53638/
+          title: "Watertight 3D printing part 2: Airtight closable models (Updated 2024) - Original Prusa 3D Printers"
+          publisher: Prusa Research
+          accessed: 2026-12-22
+          quote: The second way to achieve watertightness is by sealing the model with epoxy resin.
+- id: food-coating
+  item: 食品級線材
+  group: finishing
+  options:
+    - name: 有食品接觸認證的環氧樹脂塗層
+      fit: 封住層間細縫，測試中細菌最少。
+      limits: 一定要選有認證的，並照比例調配；液態時有毒，要戴手套。
+      where: 手作材料行、美術社
+      sources:
+        - url: https://blog.prusa3d.com/how-to-make-food-grade-3d-printed-models_40666/
+          title: How to make food-grade 3D printed models - Original Prusa 3D Printers
+          publisher: Prusa Research
+          accessed: 2026-12-22
+          quote: This can be achieved with clear and food-grade epoxy resins.
+- id: metal-look
+  item: 金屬線材
+  group: finishing
+  options:
+    - name: 塗導電漆後電鍍
+      fit: 家裡也能做出真正的金屬表面。
+      limits: 需要化學品與防護用具，新手不適合。
+      where: 電子材料行、化工行
+      sources:
+        - url: https://blog.prusa3d.com/how-hard-can-electroplating-3d-prints-be_92939/
+          title: "Electroplating 3D Prints: the Symphony of Plastic and Metal - Original Prusa 3D Printers"
+          publisher: Prusa Research
+          accessed: 2026-12-22
+          quote: Conductive paint (copper, silver, graphite…)
+    - name: 噴漆加打磨、填補
+      fit: 沒有電鍍那麼像金屬，但簡單便宜。
+      limits: 沒有金屬手感。
+      where: 模型店、漆行
+      sources:
+        - url: https://blog.prusa3d.com/how-hard-can-electroplating-3d-prints-be_92939/
+          title: "Electroplating 3D Prints: the Symphony of Plastic and Metal - Original Prusa 3D Printers"
+          publisher: Prusa Research
+          accessed: 2026-12-22
+          quote: others including filling, sanding, and painting
+- id: paint-set
+  item: 模型漆套組
+  group: finishing
+  options:
+    - name: 一般壓克力顏料加畫筆
+      fit: 想簡單上色，這樣就夠了。
+      limits: 先打底漆，附著會更好。
+      where: 美術社、文具店
+      sources:
+        - url: https://blog.prusa3d.com/how-to-build-a-talking-robot-with-animated-leds_37072/
+          title: How to build a talking robot with animated LEDs - Claptrap tutorial - Original Prusa 3D Printers
+          publisher: Prusa Research
+          accessed: 2026-12-22
+          quote: all you’ll need is a couple of brushes and a set of acrylic colors
+- id: support-reuse
+  item: 一直印新的支撐
+  group: filament
+  options:
+    - name: 可重複使用的支撐件
+      fit: 列印中途暫停，放入先前做好的支撐塊。
+      limits: 要在切片軟體設定暫停，也要對準高度。
+      where: 不用買
+      sources:
+        - url: https://blog.prusa3d.com/10-tips-for-saving-filament-money-and-environment_71415/
+          title: 10 tips for saving filament, money and environment - Original Prusa 3D Printers
+          publisher: Prusa Research
+          accessed: 2026-12-22
+          quote: to give you an option to insert reusable print supports
+- id: infill-save
+  item: 用大量填充的外觀模型
+  group: filament
+  options:
+    - name: 閃電填充
+      fit: 只在頂面需要的地方長出支撐，最省料。
+      limits: 只適合看的模型，不適合受力件。
+      where: 不用買，在切片軟體設定
+      sources:
+        - url: https://blog.prusa3d.com/10-tips-for-saving-filament-money-and-environment_71415/
+          title: 10 tips for saving filament, money and environment - Original Prusa 3D Printers
+          publisher: Prusa Research
+          accessed: 2026-12-22
+          quote: has Lightning infill which is by far the best type of material-saving infill
+- id: failed-print
+  item: 整件重印
+  group: filament
+  options:
+    - name: 接上缺的部分，再用補土和砂紙修飾
+      fit: 印到一半失敗的大模型，可以只補印剩下的部分。
+      limits: 要上漆的外觀件才適合。
+      where: 模型店、美術社
+      sources:
+        - url: https://blog.prusa3d.com/10-tips-for-saving-filament-money-and-environment_71415/
+          title: 10 tips for saving filament, money and environment - Original Prusa 3D Printers
+          publisher: Prusa Research
+          accessed: 2026-12-22
+          quote: use putty and sandpaper to mask the failed part
+- id: recycled-pla
+  item: 全新 PLA
+  group: filament
+  options:
+    - name: 回收料 PLA
+      fit: Prusa 的回收款比標準 PLA 便宜一點。
+      limits: 購買前看清楚回收料來源與比例。
+      where: 3D 列印專賣店
+      sources:
+        - url: https://blog.prusa3d.com/introducing-prusament-pla-recycled_59116/
+          title: Introducing Prusament PLA Recycled! - Original Prusa 3D Printers
+          publisher: Prusa Research
+          accessed: 2026-12-22
+          quote: which means it’s a bit cheaper than standard PLA
+- id: waterproof-material
+  item: 用 PLA 印防水容器
+  group: material
+  options:
+    - name: 聚丙烯（PP）線材
+      fit: Prusa 測試中防水效果最好，也耐化學品。
+      limits: 很容易翹曲，要用專用平台或 PP 膠帶。
+      where: 3D 列印專賣店
+      sources:
+        - url: https://blog.prusa3d.com/watertight-3d-printing-pt1-vases-cups-and-other-open-models_48949/
+          title: "Watertight 3D printing PT1: Vases, cups and other open models - Original Prusa 3D Printers"
+          publisher: Prusa Research
+          accessed: 2026-12-22
+          quote: the best water barrier is provided by PP, followed by CPE, PC, ASA and ABS
+- id: outdoor-abs
+  item: ABS（要放戶外）
+  group: material
+  options:
+    - name: ASA
+      fit: 特性和 ABS 接近，但耐紫外線，不會曬黃。
+      limits: 同樣會翹、有氣味，要通風。
+      where: 3D 列印專賣店
+      sources:
+        - url: https://help.prusa3d.com/article/asa_1809
+          title: ASA
+          publisher: Prusa Research
+          accessed: 2026-12-22
+          quote: suitable for outdoor use, due to its high UV light and temperature resistance
+- id: pla-heat
+  item: PLA（會碰到熱）
+  group: material
+  options:
+    - name: PETG
+      fit: 可耐到約 80°C，室內和多數戶外都能用。
+      limits: 比 PLA 容易牽絲，橋接較差。
+      where: 3D 列印專賣店
+      sources:
+        - url: https://help.prusa3d.com/article/petg_2059
+          title: PETG
+          publisher: Prusa Research
+          accessed: 2026-12-22
+          quote: PETG parts are suitable both for interior and most exterior use (with temperatures below 80 °C)
+- id: petg-transparent
+  item: 透明 PETG
+  group: material
+  options:
+    - name: PVB
+      fit: 透明度好，印起來像 PLA 一樣簡單，還能用酒精拋光。
+      limits: 不適合受力件；印前要烘 8 小時。
+      where: 3D 列印專賣店
+      sources:
+        - url: https://help.prusa3d.com/article/pvb_196708
+          title: PVB
+          publisher: Prusa Research
+          accessed: 2026-12-22
+          quote: The best use of PVB is for printing transparent models, such as jewelry, vases, lampshades, etc.
+- id: support-abs
+  item: PVA（給 ABS 當支撐）
+  group: material
+  options:
+    - name: HIPS
+      fit: 溫度和 ABS 相近，可用檸檬烯溶掉或直接剝下。
+      limits: 溶解要用檸檬烯，處理時要通風。
+      where: 3D 列印專賣店
+      sources:
+        - url: https://help.prusa3d.com/article/hips_167118
+          title: HIPS
+          publisher: Prusa Research
+          accessed: 2026-12-22
+          quote: The best use of HIPS is as a soluble support material.
+- id: gear-material
+  item: 金屬或 POM 齒輪
+  group: material
+  options:
+    - name: 尼龍（PA）
+      fit: 摩擦低、耐磨，適合齒輪和滑動件。
+      limits: 吸水快，列印時也要保持乾燥。
+      where: 3D 列印專賣店
+      sources:
+        - url: https://wiki.polymaker.com/the-basics/3d-printing-materials/pa
+          title: PA
+          publisher: Polymaker
+          accessed: 2026-12-22
+          quote: Ideal for gears, bearings, and sliding parts due to low friction.
+- id: rubber-part
+  item: 橡膠墊片、腳墊
+  group: material
+  options:
+    - name: TPU
+      fit: 可印墊片、腳墊、保護套，耐磨又有彈性。
+      limits: 很軟的型號不好印。
+      where: 3D 列印專賣店
+      sources:
+        - url: https://help.prusa3d.com/article/flexible-materials_2057
+          title: Flexible materials
+          publisher: Prusa Research
+          accessed: 2026-12-22
+          quote: The best use of flexible filament is for printing spacing washers and other high-stress parts.
+- id: light-weight
+  item: 一般 PLA（航模、道具）
+  group: material
+  options:
+    - name: 輕量發泡 PLA（LW-PLA）
+      fit: 加熱發泡，重量更輕，適合遙控飛機和道具。
+      limits: 會牽絲，回抽沒有用；也不耐熱。
+      where: 3D 列印專賣店、遙控模型店
+      sources:
+        - url: https://help.prusa3d.com/article/lw-pla_304914
+          title: LW PLA
+          publisher: Prusa Research
+          accessed: 2026-12-22
+          quote: models that need low weight, such as model airplanes and cosplay wearables
+- id: magnetic-print
+  item: 埋磁鐵
+  group: magnet
+  options:
+    - name: 可被磁鐵吸住的 PETG（含磁鐵礦）
+      fit: 印出來的東西本身就能被磁鐵吸住，不必埋鐵片。
+      limits: 不是磁鐵，吸力比鐵弱；會磨損噴嘴。
+      where: 國外網購
+      sources:
+        - url: https://blog.prusa3d.com/prusament-pp-carbon-fiber-and-petg-magnetite_107086/
+          title: Prusament PPCF and PETG Magnetite 40% - two new professional filaments are out! - Original Prusa 3D Printers
+          publisher: Prusa Research
+          accessed: 2026-12-22
+          quote: it is attracted by a magnetic field, just like a piece of iron
+- id: lamp-bulb
+  item: 傳統燈泡
+  group: electronics
+  options:
+    - name: USB 供電的 LED 燈條
+      fit: 便宜、不燙，行動電源也能供電。
+      limits: 要留散熱和走線空間。
+      where: 電子材料行、燈飾行、生活百貨
+      sources:
+        - url: https://blog.prusa3d.com/3d-printing-lamps-and-embedding-led-lights_29712/
+          title: Light up your 3D prints with LEDs and bulbs! - Original Prusa 3D Printers
+          publisher: Prusa Research
+          accessed: 2026-12-22
+          quote: we suggest buying an LED strip with a USB connector
+- id: speaker
+  item: 新買喇叭單體
+  group: electronics
+  options:
+    - name: 從舊筆電或平板拆喇叭
+      fit: 小型音效作品可用回收零件。
+      limits: 先確認阻抗和擴大機相容。
+      where: 家裡的舊電器
+      sources:
+        - url: https://blog.prusa3d.com/how-to-build-a-talking-robot-with-animated-leds_37072/
+          title: How to build a talking robot with animated LEDs - Claptrap tutorial - Original Prusa 3D Printers
+          publisher: Prusa Research
+          accessed: 2026-12-22
+          quote: you can salvage a pretty good speaker from an old laptop or tablet
+- id: support-tool
+  item: 專用拆支撐工具
+  group: tool
+  options:
+    - name: 尖嘴鉗加斜口鉗
+      fit: 貼著表面夾斷支撐，最好控制力道。
+      limits: 不要硬拉，細節容易斷。
+      where: 五金行、生活百貨
+      sources:
+        - url: https://www.hubs.com/knowledge-base/how-to-remove-supports-from-3d-prints/
+          title: How to remove supports from 3D-prints
+          publisher: Protolabs Network
+          accessed: 2026-12-22
+          quote: flush cutters are best suited for snapping off the main support structures
+    - name: 小銼刀或砂紙棒
+      fit: 磨掉支撐留下的小點。
+      limits: 慢慢磨，避免磨過頭。
+      where: 美術社、模型店、五金行
+      sources:
+        - url: https://www.hubs.com/knowledge-base/how-to-remove-supports-from-3d-prints/
+          title: How to remove supports from 3D-prints
+          publisher: Protolabs Network
+          accessed: 2026-12-22
+          quote: use small files or sanding sticks to smooth out any remaining surface nubs
+- id: sanding-dust
+  item: 乾磨
+  group: tool
+  options:
+    - name: 400 號以後改用水磨
+      fit: 降溫、少粉塵，表面也更細。
+      limits: 要用耐水砂紙。
+      where: 五金行、美術社
+      sources:
+        - url: https://www.hubs.com/knowledge-base/how-to-get-smooth-3d-prints/
+          title: "Sanding 3D prints: Techniques for a smooth 3D print"
+          publisher: Protolabs Network
+          accessed: 2026-12-22
+          quote: Once you move past the 400-grit stage, transition to wet sanding.
+- id: scale
+  item: 剩餘料量感測器
+  group: tool
+  options:
+    - name: 廚房電子秤
+      fit: 減去空捲重量，就知道剩多少線材。
+      limits: 先記下該品牌空捲的重量。
+      where: 生活百貨、賣場
+      sources:
+        - url: https://wiki.polymaker.com/printing-tips/common-printing-issues/running-out-of-filament
+          title: Running Out Of Filament
+          publisher: Polymaker
+          accessed: 2026-12-22
+          quote: Record the weight in grams of an empty spool from the filament manufacturer in use.
+- id: spool-adapter
+  item: 塑膠料捲（AMS 用）
+  group: storage
+  options:
+    - name: 列印轉接環套在紙捲上
+      fit: 讓紙捲在 AMS 不打滑，不用重新捲線。
+      limits: 料捲變形太嚴重就不適用。
+      where: 自己印
+      sources:
+        - url: https://wiki.polymaker.com/printing-tips/common-printing-issues/cardboard-spool-ams-issues
+          title: Cardboard Spool AMS Issues
+          publisher: Polymaker
+          accessed: 2026-12-22
+          quote: a 3D-printed adapter can reinforce the rim, restore concentricity, and reduce slipping
+- id: mold-master
+  item: 開模做大量複製
+  group: process
+  options:
+    - name: 矽膠翻模
+      fit: 用 3D 列印做原型，再用矽膠翻模，可灌石膏、蠟、肥皂、環氧樹脂。
+      limits: 原型表面要先打磨，層紋會一起翻出來。
+      where: 手作材料行、美術社、化工行
+      sources:
+        - url: https://blog.prusa3d.com/the-beginners-guide-to-mold-making-and-casting_31561/
+          title: The beginner's guide to mold making and casting - Original Prusa 3D Printers
+          publisher: Prusa Research
+          accessed: 2026-12-22
+          quote: You can use it to cast many materials including polyurethane, epoxide, polyester, plaster, concrete, cement, wax, low melting alloys or soap.
+- id: stamp
+  item: 訂做橡皮章
+  group: process
+  options:
+    - name: 用軟料列印印章
+      fit: 適合較大、細節較少的圖案。
+      limits: 印面要朝下印在光滑板上，並薄塗口紅膠。
+      where: 自己印
+      sources:
+        - url: https://blog.prusa3d.com/how-to-3d-print-stamps_108285/
+          title: How to 3D print stamps - Original Prusa 3D Printers
+          publisher: Prusa Research
+          accessed: 2026-12-22
+          quote: The FFF technology is suitable for larger but less-detailed stamps.
+- id: self-tap-boss
+  item: 熱熔螺母（受力小的外殼）
+  group: fastener
+  options:
+    - name: 列印後用螺絲攻攻牙
+      fit: 孔印好後攻出螺紋，不用另外買嵌件。
+      limits: 要用攻牙扳手慢慢轉；牙紋較不耐反覆拆裝。
+      where: 五金行、螺絲行（買螺絲攻）
+      sources:
+        - url: https://www.hubs.com/knowledge-base/how-assemble-3d-printed-parts-threaded-fasteners/
+          title: How do you assemble 3D-printed parts? Practical tips on threads & screws for 3D printing
+          publisher: Protolabs Network
+          accessed: 2026-12-22
+          quote: involves using a tap wrench to cut a thread in a pre-printed or drilled hole
+    - name: 塑膠專用自攻螺絲
+      fit: 降低孔壁撐裂、分層的機會。
+      limits: 反覆拆裝次數有限。
+      where: 螺絲行、網購
+      sources:
+        - url: https://www.hubs.com/knowledge-base/how-assemble-3d-printed-parts-threaded-fasteners/
+          title: How do you assemble 3D-printed parts? Practical tips on threads & screws for 3D printing
+          publisher: Protolabs Network
+          accessed: 2026-12-22
+          quote: Special self-tapping screws for plastic can be used that limit the radial stress on 3D printed holes
+    - name: 直接印出螺紋
+      fit: 大尺寸螺紋可以直接印，不必加零件。
+      limits: 小於 M5 的螺紋不要用 FDM 直接印。
+      where: 不用買
+      sources:
+        - url: https://www.hubs.com/knowledge-base/how-assemble-3d-printed-parts-threaded-fasteners/
+          title: How do you assemble 3D-printed parts? Practical tips on threads & screws for 3D printing
+          publisher: Protolabs Network
+          accessed: 2026-12-22
+          quote: Threads smaller than M5 printed via FDM should be avoided
+- id: nut-loose
+  item: 螺帽固定片
+  group: fastener
+  options:
+    - name: 螺帽背面點一滴快乾膠
+      fit: 固定在槽裡，組裝時不會掉出來。
+      limits: 不要滴到螺紋。
+      where: 超商、文具店
+      sources:
+        - url: https://www.hubs.com/knowledge-base/how-assemble-3d-printed-parts-threaded-fasteners/
+          title: How do you assemble 3D-printed parts? Practical tips on threads & screws for 3D printing
+          publisher: Protolabs Network
+          accessed: 2026-12-22
+          quote: Including a drop of superglue on the back side of the nut will help secure it in place.
+- id: precise-hole
+  item: 反覆改模型試孔徑
+  group: fastener
+  options:
+    - name: 印小一點再用鑽頭擴孔
+      fit: 需要精準的孔時，印完再鑽最快。
+      limits: 慢速鑽，避免塑膠融化。
+      where: 五金行
+      sources:
+        - url: https://www.hubs.com/knowledge-base/how-assemble-3d-printed-parts-threaded-fasteners/
+          title: How do you assemble 3D-printed parts? Practical tips on threads & screws for 3D printing
+          publisher: Protolabs Network
+          accessed: 2026-12-22
+          quote: consider drilling the hole after printing rather than printing it in the part
+- id: hinge-metal
+  item: 金屬鉸鏈
+  group: process
+  options:
+    - name: 一體成形的活動鉸鏈
+      fit: 厚 0.4–0.6 mm、至少兩層，一次印好。
+      limits: 適合打樣或少量開合，不適合長期反覆使用。
+      where: 自己印
+      sources:
+        - url: https://www.hubs.com/knowledge-base/how-design-living-hinges-3d-printing/
+          title: How to design living hinges for 3D printing
+          publisher: Protolabs Network
+          accessed: 2026-12-22
+          quote: "Recommended hinge specifications: 0.4-0.6mm thick with a minimum of two layers"
+    - name: 只有鉸鏈處改用 TPU
+      fit: 多材料機器把鉸鏈印成軟料，比硬料耐彎。
+      limits: 需要能同時印兩種材料的機器。
+      where: 3D 列印專賣店（買 TPU）
+      sources:
+        - url: https://www.hubs.com/knowledge-base/how-design-living-hinges-3d-printing/
+          title: How to design living hinges for 3D printing
+          publisher: Protolabs Network
+          accessed: 2026-12-22
+          quote: print the hinge section in a secondary flexible material (such as TPU)
+- id: snap-fit
+  item: 螺絲和膠水
+  group: process
+  options:
+    - name: 卡扣設計
+      fit: 蓋子、電池盒可直接扣上，不用五金。
+      limits: 根部至少厚 1 mm；長時間受力會變鬆。
+      where: 自己印
+      sources:
+        - url: https://www.hubs.com/knowledge-base/how-design-snap-fit-joints-3d-printing/
+          title: How do you design snap-fit joints for 3D printing?
+          publisher: Protolabs Network
+          accessed: 2026-12-22
+          quote: use a minimum thickness of 1 mm at the cantilever base
+- id: prototype-joint
+  item: 金屬接頭（只是打樣）
+  group: process
+  options:
+    - name: FDM 印的互鎖接頭
+      fit: 便宜又快，適合先確認組裝方式。
+      limits: 不要求精準和耐用時才用。
+      where: 自己印
+      sources:
+        - url: https://www.hubs.com/knowledge-base/how-design-interlocking-joints-fastening-3d-printed-parts/
+          title: How to design interlocking joints for fastening 3D printed parts
+          publisher: Protolabs Network
+          accessed: 2026-12-22
+          quote: FDM is suitable for low-cost prototyping of interlocking connections when accuracy and durability are not critical.
+- id: ca-filler
+  item: 大縫隙用的填縫膠
+  group: adhesive
+  options:
+    - name: 快乾膠混滑石粉
+      fit: 變得濃稠，可以填縫也比較好磨。
+      limits: 要快速操作，並戴口罩避免吸入粉塵。
+      where: 超商加化工行或藥局
+      sources:
+        - url: https://blog.prusa3d.com/the-great-guide-to-gluing-and-assembling-3d-prints_44908/
+          title: The Great Guide to Gluing and Assembling 3D Prints - Original Prusa 3D Printers
+          publisher: Prusa Research
+          accessed: 2026-12-22
+          quote: "CA is sometimes mixed with additives to give it more substance and make it easier to sand: talcum powder"
+- id: ca-gel
+  item: 液態快乾膠（垂直面會流）
+  group: adhesive
+  options:
+    - name: 凝膠型快乾膠
+      fit: 不會到處流，適合 PLA 小修補。
+      limits: 對位時間仍然很短。
+      where: 超商、五金行
+      sources:
+        - url: https://wiki.polymaker.com/the-basics/3d-printers/accessories-and-replacements
+          title: Accessories and Replacements
+          publisher: Polymaker
+          accessed: 2026-12-22
+          quote: Fast-drying adhesives ideal for minor repairs on PLA prints
+- id: solder-wire
+  item: 烙鐵銲接電線
+  group: electronics
+  options:
+    - name: 熱縮焊錫接頭
+      fit: 用熱風槍一吹就接好，不用烙鐵。
+      limits: 要買符合線徑的尺寸；市電線路請找電工。
+      where: 電子材料行、機車材料行
+      sources:
+        - url: https://wiki.polymaker.com/the-basics/3d-printers/accessories-and-replacements
+          title: Accessories and Replacements
+          publisher: Polymaker
+          accessed: 2026-12-22
+          quote: Solder seal wire connectors provide a secure solder-free alternative.
+- id: socket-e26
+  item: E26 燈座
+  group: electronics
+  options:
+    - name: E27 燈座
+      fit: 外觀螺紋通常可以互通。
+      limits: 市電 110 V 要買有安全認證的燈座，並確認電壓標示。
+      where: 燈飾行、水電行
+      sources:
+        - url: https://blog.prusa3d.com/3d-printing-lamps-and-embedding-led-lights_29712/
+          title: Light up your 3D prints with LEDs and bulbs! - Original Prusa 3D Printers
+          publisher: Prusa Research
+          accessed: 2026-12-22
+          quote: E27 is usually interchangeable with E26
+- id: led-diffuser
+  item: 市售燈罩
+  group: electronics
+  options:
+    - name: 白色霧面 PLA 印浮雕燈罩
+      fit: 霧面能遮層紋，適合透光照片。
+      limits: 燈源要用不發燙的 LED。
+      where: 3D 列印專賣店
+      sources:
+        - url: https://wiki.polymaker.com/the-basics/applications/light-boxes
+          title: Light Boxes
+          publisher: Polymaker
+          accessed: 2026-12-22
+          quote: Matte finish hides layer lines, ideal for smooth lithophanes requiring minimal post-processing.
+- id: warping-brim
+  item: 裙邊（整圈難清）
+  group: bed
+  options:
+    - name: 在四個角加小圓盤
+      fit: 只固定會翹的角落，拆起來比整圈裙邊方便。
+      limits: 要在切片軟體手動加上。
+      where: 不用買，在切片軟體設定
+      sources:
+        - url: https://wiki.bambulab.com/en/software/bambu-studio/use-disc-to-avoid-warping
+          title: Tips for using discs to preventing warping
+          publisher: Bambu Lab
+          accessed: 2026-12-22
+          quote: can help you improve the problem of warping during printing
+- id: textured-for-petg
+  item: 光滑 PEI 板（印 PETG、TPU）
+  group: bed
+  options:
+    - name: 粉末塗層紋理板
+      fit: PETG、CPE、TPU 不會黏死，冷了比較好拆。
+      limits: 底面會有紋路。
+      where: 3D 列印專賣店、蝦皮
+      sources:
+        - url: https://help.prusa3d.com/article/flexible-steel-sheets-guidepost_2195
+          title: Flexible steel sheets (guidepost)
+          publisher: Prusa Research
+          accessed: 2026-12-22
+          quote: better for printing objects with materials such as PETG, CPE, or Flexfill (TPU)
+- id: spatula
+  item: 鏟刀硬撬
+  group: tool
+  options:
+    - name: 先彎一下鋼板，再從底下插入刮刀
+      fit: 較不會刮傷平台塗層。
+      limits: 先等鋼板降溫。
+      where: 不用買
+      sources:
+        - url: https://help.prusa3d.com/article/flexible-steel-sheets-guidepost_2195
+          title: Flexible steel sheets (guidepost)
+          publisher: Prusa Research
+          accessed: 2026-12-22
+          quote: Bend the sheet slightly and insert the spatula under the model whenever possible
+- id: waste-chute
+  item: 市售廢料收集罩
+  group: tool
+  options:
+    - name: 普通紙箱或收納盒
+      fit: 放在廢料口下面接就好。
+      limits: 不要蓋住出口，也要定期倒掉。
+      where: 家裡就有
+      sources:
+        - url: https://wiki.bambulab.com/en/general/bambu-mods-to-avoid
+          title: Bambu Lab Mods to be cautious about
+          publisher: Bambu Lab
+          accessed: 2026-12-22
+          quote: simply use a regular box or a different collection method for the waste
+- id: limonene-hips
+  item: 檸檬烯以外的支撐做法（ABS）
+  group: filament
+  options:
+    - name: Bambu Support for ABS
+      fit: 可以直接剝下來，也能用檸檬烯溶掉。
+      limits: 不要搭配可變層高。
+      where: 3D 列印專賣店
+      sources:
+        - url: https://wiki.bambulab.com/en/filament-acc/filament/support-for-abs
+          title: Support for ABS Printing Guide
+          publisher: Bambu Lab
+          accessed: 2026-12-22
+          quote: can be used to remove supports printed with Support for ABS
+- id: dryer-bed
+  item: 線材烘乾機（臨時用）
+  group: storage
+  options:
+    - name: 用印表機熱床烘
+      fit: Bambu Lab 官方列出的烘料方式，不必另外買機器。
+      limits: 烘的時候不能列印，時間也較長。
+      where: 不用買
+      sources:
+        - url: https://wiki.bambulab.com/en/filament-acc/filament/dry-filament
+          title: Filament Drying Recommendations
+          publisher: Bambu Lab
+          accessed: 2026-12-22
+          quote: We recommend using the heatbed for drying.
+    - name: 對流式烤箱
+      fit: 適合需要較高溫的線材。
+      limits: 溫度要準；烘過線材就不要再烤食物。
+      where: 家電賣場
+      sources:
+        - url: https://wiki.bambulab.com/en/filament-acc/filament/dry-filament
+          title: Filament Drying Recommendations
+          publisher: Bambu Lab
+          accessed: 2026-12-22
+          quote: a convection oven for drying
+- id: asa-for-abs
+  item: ABS（要曬太陽）
+  group: material
+  options:
+    - name: PETG（戶外園藝工具、招牌）
+      fit: 耐紫外線和酸鹼，比 ABS 好印。
+      limits: 耐熱不如 ABS、ASA。
+      where: 3D 列印專賣店、蝦皮
+      sources:
+        - url: https://wiki.polymaker.com/the-basics/3d-printing-materials/petg
+          title: PETG
+          publisher: Polymaker
+          accessed: 2026-12-22
+          quote: making it ideal for outdoor applications like garden tools, automotive components, or UV-exposed signage
+- id: pc-for-abs
+  item: ABS（要更強）
+  group: material
+  options:
+    - name: 聚碳酸酯（PC）
+      fit: 性質和 ABS 接近，但是更強。
+      limits: 噴頭溫度高，也容易翹曲。
+      where: 3D 列印專賣店
+      sources:
+        - url: https://www.hubs.com/knowledge-base/fdm-3d-printing-materials-compared/
+          title: What’s the ideal filament for FDM 3D printing? 3D printing materials compared
+          publisher: Protolabs Network
+          accessed: 2026-12-22
+          quote: can be an interesting alternative to ABS as the properties are quite similar
+- id: wear-material
+  item: PLA（會摩擦的零件）
+  group: material
+  options:
+    - name: 尼龍
+      fit: 耐磨、耐化學品，剛性和韌性均衡。
+      limits: 吸水快，要乾燥保存。
+      where: 3D 列印專賣店
+      sources:
+        - url: https://www.hubs.com/knowledge-base/strongest-3d-printer-filament/
+          title: The strongest 3D printer filament
+          publisher: Protolabs Network
+          accessed: 2026-12-22
+          quote: Nylon works well for parts that need abrasion resistance
+- id: impact-material
+  item: PLA（會摔到的零件）
+  group: material
+  options:
+    - name: PC
+      fit: 適合外殼、卡扣和保護蓋。
+      limits: 要高溫熱端，列印前要烘乾。
+      where: 3D 列印專賣店
+      sources:
+        - url: https://www.hubs.com/knowledge-base/strongest-3d-printer-filament/
+          title: The strongest 3D printer filament
+          publisher: Protolabs Network
+          accessed: 2026-12-22
+          quote: it works well for housings, snap-fit assemblies and protective covers
+- id: metal-jig
+  item: 訂做金屬治具
+  group: process
+  options:
+    - name: 列印治具
+      fit: 幾小時就能拿到，成本低很多。
+      limits: 受力、耐熱要另外評估；可用含玻纖尼龍。
+      where: 自己印或找代印
+      sources:
+        - url: https://wiki.polymaker.com/the-basics/applications/custom-tooling
+          title: Custom Tooling
+          publisher: Polymaker
+          accessed: 2026-12-22
+          quote: A $50 spool of filament replaces $500+ machined metal components.
+- id: fire-material
+  item: 一般塑膠電器外殼
+  group: material
+  options:
+    - name: PPS（UL94 V-0 阻燃）
+      fit: 適合要求阻燃的電器外殼。
+      limits: 需要高溫機器；印出來的成品不等於通過認證。
+      where: 3D 列印專賣店、國外網購
+      sources:
+        - url: https://wiki.polymaker.com/the-basics/3d-printing-materials/pps
+          title: PPS
+          publisher: Polymaker
+          accessed: 2026-12-22
+          quote: Meets UL94V-0 standards, ideal for electrical enclosures.
+- id: primer
+  item: 多次補土打磨
+  group: finishing
+  options:
+    - name: 噴底漆填小縫
+      fit: 底漆能填掉細小刮痕，再上色。
+      limits: 深的縫還是要用補土。
+      where: 模型店、漆行、五金行
+      sources:
+        - url: https://www.hubs.com/knowledge-base/how-to-remove-supports-from-3d-prints/
+          title: How to remove supports from 3D-prints
+          publisher: Protolabs Network
+          accessed: 2026-12-22
+          quote: applying a primer can help to fill tiny gaps or scratches before painting
+- id: grit-start
+  item: 一整套砂紙
+  group: finishing
+  options:
+    - name: 先買 150、220、400、600 號
+      fit: 層高 0.2 mm 以下，從 150 號開始就可以。
+      limits: 層高 0.3 mm 以上改從 100 號開始。
+      where: 五金行、美術社
+      sources:
+        - url: https://www.hubs.com/knowledge-base/post-processing-fdm-printed-parts/
+          title: Post processing for FDM printed parts
+          publisher: Protolabs Network
+          accessed: 2026-12-22
+          quote: sanding can be started with 150 grit
+- id: dust-cloth
+  item: 噴漆前專用除塵布
+  group: finishing
+  options:
+    - name: 牙刷加肥皂水
+      fit: 每換一次砂紙號數就刷洗一次。
+      limits: 完全乾了才能噴漆。
+      where: 家裡就有
+      sources:
+        - url: https://www.hubs.com/knowledge-base/post-processing-fdm-printed-parts/
+          title: Post processing for FDM printed parts
+          publisher: Protolabs Network
+          accessed: 2026-12-22
+          quote: The print should be cleaned with a toothbrush and soapy water
+- id: wood-vs-print
+  item: 用列印件做大塊層板
+  group: process
+  options:
+    - name: 木芯板或夾板加列印接頭
+      fit: 夾板輕又硬，大面積用木板、接頭才用列印，最省時省料。
+      limits: 需要裁切；可請板材行代裁。
+      where: 木材行、特力屋等居家賣場
+      sources:
+        - url: https://www.cnckitchen.com/blog/whats-stronger-3d-prints-or-wood
+          title: What's STRONGER - 3D Prints or Wood?!
+          publisher: CNC Kitchen
+          accessed: 2026-12-22
+          quote: "Multiplex gives the best of both worlds: low weight, high stiffness and strength"

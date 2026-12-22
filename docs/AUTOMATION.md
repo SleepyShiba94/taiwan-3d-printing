@@ -5,9 +5,51 @@
 | 工作 | 檔案 | 排程 | 做什麼 |
 |---|---|---|---|
 | 部署 | `.github/workflows/deploy.yml` | push 到 `main`、手動、或由每週更新觸發 | 單元測試 → 建置（Zod schema 驗證所有資料）→ 站內連結檢查 → 發佈到 GitHub Pages |
-| 每週資料更新 | `.github/workflows/data-update.yml` | 每週一 10:00（台北） | 抓政府課程、抓價格、抓政府登記資料、抓 NCC 審驗清單 → 建置驗證 → 有變動就 commit → 觸發部署 |
+| 資料更新 | `.github/workflows/data-update.yml` | 每週一 10:00、每月 1 日 11:00（台北） | 執行 `scripts/update.mjs weekly` 或 `monthly` → 測試與建置 → 有變動就 commit → 觸發部署；每月另建立報告 issue 與還原點 |
 | PR 檢查 | `.github/workflows/ci.yml` | 每個 pull request（含 Dependabot） | `npm run verify`（型別檢查、建置、站內連結、測試），不部署 |
-| 每月資料健檢 | `.github/workflows/data-audit.yml` | 每月 1 日 | 檢查所有來源網址、以統一編號核對台灣公司登記狀態、列出超過 180 天未重新查證的資料 → 更新 issue「資料健檢報告」 |
+
+**不需要電腦開機，不使用 AI，也不產生費用**（公開 repo 的 GitHub Actions 免費）。排程只在 `main` 分支生效，所以要先把這個版本發佈到 `main`。
+
+## 每週與每月做什麼（`npm run data:weekly`／`data:monthly`）
+
+| 步驟 | 每週 | 每月 | 內容 |
+|---|:-:|:-:|---|
+| 課程、價格、公司登記、NCC | ✓ | ✓ | 見下方各節 |
+| 商店買家評價 | ✓ | ✓ | 讀取 `review-sources.yaml` 列出的商店，最久沒讀的商品優先；`build-reviews.mjs` 用固定規則整理 |
+| 實體店 | ✓ | ✓ | 重讀官方門市清單；每月另用最新地圖資料，找出新店與消失的店 |
+| 線材品牌與產品線 | | ✓ | Open Filament Database 的新品牌與新產品線 |
+| 新的說明頁 | | ✓ | 比對官方說明網站的 sitemap，列出新頁面，由人決定要不要寫成疑難排解或替代方案 |
+| 引文複查 | | ✓ | 疑難排解與替代方案的每一句引文是否還在原頁面 |
+| 連結與過期資料 | | ✓ | 失效連結、店家網站、公司停業、超過 180 天未查證 |
+
+- **自動上線：** 價格、課程、登記、官方門市、開放資料庫，以及有來源的買家評價。
+- **只列入報告、等人處理：** 新的疑難排解與替代方案、引文消失、失效連結、可能停業的店、低星評價的改寫。
+- **異常檢查：** 每個步驟分開執行。失敗，或資料一次少掉 15% 以上，就還原那一項並保留舊資料，其他項目照常更新，最後這次執行會顯示紅色。
+- **去重：** 評價用不可還原的代碼判斷同一位買家與同一產品；店家用名稱、距離與地址。
+- **更新紀錄：** `src/data/generated/history.json`，顯示在網站的「最近更新」。
+- **報告：** 本機在 `.cache/update-report.md`；GitHub 在 issue「資料更新報告」。
+
+### 還原
+
+所有資料都在 git。每月會打一個標籤 `data-YYYY-MM`。
+
+```bash
+git log --oneline -- src/data/generated          # 看歷次更新
+git checkout data-2027-01 -- src/data/generated  # 回到某個月的資料
+git revert <commit>                              # 或只取消某一次更新
+```
+
+會員、模型與留言不在 git 裡，用 `npm run backup` 備份（見 `DEPLOY.md`）。
+
+### 在自己的電腦執行
+
+`npm run data:weekly` 直接可用。每月的地圖步驟需要 Python 套件：`python -m pip install osmium shapely`，並會下載約 340 MB 的台灣地圖檔到 `.cache`。沒有安裝時，只有這一步失敗，店家資料會保留。
+
+### 人工加入資料
+
+- 評價（淘寶、蝦皮、PTT、Reddit 等）：`npm run reviews:import`，見 `CONTENT.md`。
+- 店家：在 `src/data/stores.yaml` 加一筆（店名、類型、地址、來源），再執行 `npm run data:stores`。
+- 新的評價商店：在 `src/data/review-sources.yaml` 加一筆。只加 robots.txt 允許、公開提供評論的商店。
 
 ## 政府課程（`npm run data:courses`）
 
@@ -102,8 +144,7 @@ share a Shopify store that answers bursts with HTTP 429.
   file and exits 1 (zero after all previous courses ended is allowed).
 - `data:ncc`: matched approvals for still-configured brands dropping more than 20% keeps the previous file and exits 1.
   For an intended narrowing of brand labels run with `NCC_ALLOW_DROP=1`.
-The weekly workflow keeps `continue-on-error` per dataset, so one failing dataset does not block the others, and a final
-"Report failed fetches" step makes the run end red (GitHub notifies the repo owner) when any fetch failed.
+`scripts/update.mjs` runs every dataset separately and restores its files on failure; the workflow ends red when any step failed.
 
 `data:audit` now also lists `src/data/part-listings.yaml` entries whose `captured_at` is older than 120 days
 (`--snapshot-stale-days`), and exits 1 if the audit itself crashes. The deploy workflow runs `npm run verify`.

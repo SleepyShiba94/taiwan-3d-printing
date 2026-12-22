@@ -55,8 +55,52 @@ export const vendorKindKeys = Object.keys(vendorKinds) as [keyof typeof vendorKi
 
 export const substituteGroups = {
   fastener: '螺絲與固定', magnet: '磁鐵', motion: '軸承與傳動', hotend: '噴頭', bed: '平台', adhesive: '膠水',
-  storage: '防潮收納', finishing: '後處理', filament: '線材', tool: '工具', electronics: '電子',
+  storage: '防潮收納', finishing: '後處理', filament: '線材', material: '改用材料', process: '改用做法', tool: '工具', electronics: '電子',
 } as const;
+
+export const partGroups = {
+  fastener: '螺絲與熱熔螺母', magnet: '磁鐵', motion: '傳動零件', hotend: '噴頭與送料', bed: '列印平台', adhesive: '黏著劑', storage: '防潮收納', care: '清潔與保養', electronics: '電子零件',
+} as const;
+
+export const troubleGroups = {
+  first: '第一層與附著', surface: '表面與外觀', size: '尺寸與強度', support: '支撐', clog: '出料與堵頭', material: '線材與材料',
+  slicer: '切片設定', brand: '廠牌機型', network: '連線與檔案', electric: '電源與加熱', maintain: '保養',
+} as const;
+
+/** Kinds of physical shop. usual: what this kind of shop generally carries (general guidance, never a stock claim for one shop). */
+export const storeTypes = {
+  printing: { label: '3D 列印', usual: '線材、印表機、噴頭、代印' },
+  fasteners: { label: '螺絲行', usual: '各式螺絲、螺帽、華司、嵌件' },
+  hardware: { label: '五金行', usual: '螺絲、膠水、砂紙、手工具、潤滑油' },
+  homecenter: { label: '居家修繕賣場', usual: '板材、工具、收納箱、油漆、五金' },
+  electronics: { label: '電子材料行', usual: '風扇、LED、電線、開關、小螺絲、磁鐵' },
+  computer: { label: '電腦賣場', usual: '風扇、記憶卡、散熱膏，部分有賣印表機' },
+  magnets: { label: '磁鐵行', usual: '強力磁鐵、軟磁' },
+  motion: { label: '軸承傳動', usual: '軸承、皮帶、油封、滑軌' },
+  springs: { label: '彈簧行', usual: '壓簧、拉簧、訂做' },
+  metal: { label: '金屬材料', usual: '鋁擠型、鋁板、鐵件裁切' },
+  plastics: { label: '塑膠壓克力', usual: '壓克力板、塑膠板、保麗龍' },
+  rubber: { label: '橡膠矽膠', usual: '橡膠墊、O 環、矽膠' },
+  adhesives: { label: '接著劑', usual: '工業膠、AB 膠' },
+  chemical: { label: '化工原料', usual: '異丙醇、丙酮、樹脂、翻模矽膠' },
+  paint: { label: '油漆行', usual: '噴漆、底漆、補土、砂紙' },
+  tools: { label: '工具行', usual: '電動工具、鑽頭、鉗子、卡尺' },
+  model: { label: '模型店', usual: '補土、模型漆、斜口鉗、遙控零件' },
+  art: { label: '美術社', usual: '顏料、石膏、樹脂、裁切板材' },
+  craft: { label: '手工藝材料', usual: '鑰匙圈、別針、串珠五金、機芯' },
+  clock: { label: '鐘錶材料', usual: '時鐘機芯、指針' },
+  lighting: { label: '燈飾', usual: '燈座、燈泡、燈條' },
+  laser: { label: '雷射／CNC 加工', usual: '雷射切割、CNC 代工' },
+  packaging: { label: '包裝材料', usual: '紙箱、氣泡袋、夾鏈袋、乾燥劑' },
+  stationery: { label: '文具店', usual: '口紅膠、快乾膠、美工刀、顏料' },
+  variety: { label: '生活百貨', usual: '密封盒、口紅膠、小工具、LED 燈' },
+} as const;
+export type StoreType = keyof typeof storeTypes;
+
+export const citySlugs: Record<string, string> = {
+  基隆市: 'keelung', 臺北市: 'taipei', 新北市: 'new-taipei', 桃園市: 'taoyuan', 新竹市: 'hsinchu-city', 新竹縣: 'hsinchu-county', 苗栗縣: 'miaoli', 臺中市: 'taichung', 彰化縣: 'changhua', 南投縣: 'nantou', 雲林縣: 'yunlin',
+  嘉義市: 'chiayi-city', 嘉義縣: 'chiayi-county', 臺南市: 'tainan', 高雄市: 'kaohsiung', 屏東縣: 'pingtung', 宜蘭縣: 'yilan', 花蓮縣: 'hualien', 臺東縣: 'taitung', 澎湖縣: 'penghu', 金門縣: 'kinmen', 連江縣: 'lienchiang',
+};
 
 const countryDisplayNames = new Intl.DisplayNames('zh-TW', { type: 'region' });
 

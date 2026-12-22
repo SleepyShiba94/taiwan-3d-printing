@@ -13,6 +13,6 @@ const disclosure = ['vendor', 'sponsored'].includes(r.author_type) ? reviewAutho
   <p class="review-text">{r.summary}</p>
   {r.conditions && <p class="meta">條件：{r.conditions}</p>}
   <p class="review-tags">{r.aspects.map((a) => <span class="tag">{reviewAspects[a]}</span>)}</p>
-  <p class="meta review-source">來源：{r.source_label}{r.posted && `・${fmtDate(r.posted)}`}<span class="tag" title={type.note}>{type.label}</span></p>
+  <p class="meta review-source">來源：{r.source_label}{r.posted && `・${fmtDate(r.posted)}`}<span class="tag" title={type.note}>{type.label}</span>{r.auto && <span class="tag" title="由固定規則從買家評論整理重點，未經人工改寫">自動整理</span>}{r.rating && <span class="meta">買家給 {r.rating} 星</span>}</p>
   {disclosure && <p class="meta">{disclosure}</p>}
 </article>

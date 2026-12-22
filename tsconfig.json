@@ -6,6 +6,8 @@
   ],
   "exclude": [
     ".tools",
+    ".cache",
+    ".wrangler",
     "codex_briefs",
     "dist",
     "tests/worker",

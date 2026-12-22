@@ -14,3 +14,4 @@ codex_briefs/
 backups/
 .tools/
 wrangler.production.jsonc
+.cache/

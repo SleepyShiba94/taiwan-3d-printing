@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import FilterBar from '../../components/FilterBar.astro';
+import StoreCard from '../../components/StoreCard.astro';
+import { citySlugs, storeTypes } from '../../lib/labels';
+import { cityOrder, countChannels, usefulness } from '../../lib/stores';
+import { fmtDate } from '../../lib/dates';
+import { href } from '../../lib/url';
+const stores = (await getCollection('stores')).map((s) => s.data).sort((a, b) => usefulness(b) - usefulness(a));
+const goods = (await getCollection('shopping')).map((g) => g.data);
+const all = countChannels(stores);
+const typeCount = (t: string) => countChannels(stores.filter((s) => s.type === t));
+const types = Object.entries(storeTypes).filter(([t]) => stores.some((s) => s.type === t));
+const cities = cityOrder.map((c) => ({ name: c, n: stores.filter((s) => s.city === c).length })).filter((c) => c.n);
+const districts = [...new Map(stores.filter((s) => s.district).map((s) => [`${s.city}${s.district}`, { value: s.district!, label: s.district!, under: s.city }])).values()].sort((a, b) => a.label.localeCompare(b.label, 'zh-Hant'));
+const newest = new Date(Math.max(...stores.map((s) => s.source.accessed.getTime())));
+const missing = cityOrder.filter((c) => !cities.some((x) => x.name === c));
+---
+<Base title="附近哪裡買得到：全台五金、螺絲、電子、3D 列印實體店" description={`${stores.length} 間實體門市，依縣市、行政區與店家類型查找，每間都有 Google Maps 連結。`} canonicalPath="/stores/">
+  <div class="container page-shell">
+    <header class="page-head"><h1>附近哪裡買得到？</h1><p class="lead">選你要買的東西和縣市，找到可能有賣的實體店。共 {stores.length.toLocaleString('zh-TW')} 間門市，每間都能直接開 Google Maps。</p></header>
+    <FilterBar src={href('/data/stores.json')} unit="間" pageSize={18} searchLabel="搜尋店名、路名或商品" placeholder="例如：螺絲、中華路、振宇" filters={[
+      { name: 'type', label: '我要買', options: goods.map((g) => ({ value: g.types.join('|'), label: g.name })) },
+      { name: 'city', label: '縣市', options: cities.map((c) => ({ value: c.name, label: `${c.name}（${c.n}）` })) },
+      { name: 'kind', label: '店家類型', options: types.map(([value, i]) => ({ value, label: i.label })) },
+      { name: 'district', label: '行政區', parent: 'city', options: districts },
+    ]}><div class="card-grid store-grid">{stores.slice(0, 18).map((s) => <StoreCard store={s} />)}</div></FilterBar>
+    <p class="notice">「我要買」是依店家類型推測可能有賣，不代表有現貨。<strong>出發前請先打電話或看地圖評論</strong>；標示 OpenStreetMap 的店由志工維護，可能已搬遷或停業。</p>
+
+    <section class="section" aria-labelledby="goods"><h2 id="goods">要買什麼、去哪種店？</h2>
+      <div class="table-wrap"><table class="responsive-table compact" aria-labelledby="goods"><thead><tr><th scope="col">想買的東西</th><th scope="col">可以去的店</th><th scope="col">問店家時</th></tr></thead><tbody>
+        {goods.map((g) => <tr id={`g-${g.id}`}><td data-label="想買的東西">{g.part ? <a href={href(`/parts/#${g.part}`)}>{g.name}</a> : g.name}</td><td data-label="可以去的店" class="wide">{g.types.map((t, i) => <>{i > 0 && '、'}<a href={href(`/stores/?kind=${t}`)}>{storeTypes[t].label}</a></>)}</td><td data-label="問店家時" class="wide">{g.ask}</td></tr>)}
+      </tbody></table></div><p class="meta">這是一般購物建議，由本站編輯整理，不是個別店家的庫存資料。</p></section>
+
+    <section class="section" aria-labelledby="by-city"><h2 id="by-city">依縣市看完整清單</h2>
+      <ul class="tag-list">{cities.map((c) => <li><a class="tag" href={href(`/stores/${citySlugs[c.name]}/`)}>{c.name} {c.n} 間</a></li>)}</ul>
+      {missing.length > 0 && <p class="meta">{missing.join('、')}目前沒有查到符合條件的店，歡迎回報。</p>}</section>
+
+    <section class="section" aria-labelledby="by-type"><h2 id="by-type">收錄了哪些店？</h2>
+      <p>獨立店家 {all.independents} 家，連鎖品牌 {all.chains} 個（共 {all.branches} 間分店）。連鎖品牌只算一個通路。</p>
+      <div class="table-wrap"><table class="responsive-table compact" aria-labelledby="by-type"><thead><tr><th scope="col">類型</th><th scope="col">獨立店家</th><th scope="col">連鎖品牌／分店</th><th scope="col">通常有賣</th></tr></thead><tbody>
+        {types.map(([t, i]) => { const n = typeCount(t); return <tr><td data-label="類型"><a href={href(`/stores/?kind=${t}`)}>{i.label}</a></td><td data-label="獨立店家">{n.independents}</td><td data-label="連鎖品牌／分店">{n.chains}／{n.branches}</td><td data-label="通常有賣" class="wide">{i.usual}</td></tr>; })}
+      </tbody></table></div>
+      <p class="meta">資料更新：{fmtDate(newest)}。來源包含本站人工查證、品牌官方門市清單，以及 <a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer">© OpenStreetMap 貢獻者</a>（ODbL 授權）。找不到你常去的店？用頁尾的錯誤回報告訴我們。</p></section>
+    <p>也有不用出門的選擇：<a href={href('/buy/')}>線上與海外採購通路</a>。</p>
+  </div>
+</Base>

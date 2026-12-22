@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import FilterBar from '../../components/FilterBar.astro';
+import StoreCard from '../../components/StoreCard.astro';
+import { citySlugs, storeTypes } from '../../lib/labels';
+import { countChannels, usefulness } from '../../lib/stores';
+import { href } from '../../lib/url';
+export async function getStaticPaths() {
+  const stores = (await getCollection('stores')).map((s) => s.data);
+  return Object.entries(citySlugs).filter(([c]) => stores.some((s) => s.city === c)).map(([city, slug]) => ({ params: { city: slug }, props: { city, stores: stores.filter((s) => s.city === city).sort((a, b) => usefulness(b) - usefulness(a)) } }));
+}
+const { city, stores } = Astro.props; const n = countChannels(stores);
+const types = Object.entries(storeTypes).filter(([t]) => stores.some((s) => s.type === t)).map(([value, i]) => ({ value, label: `${i.label}（${stores.filter((s) => s.type === value).length}）` }));
+const districts = [...new Set(stores.flatMap((s) => s.district ?? []))].sort((a, b) => a.localeCompare(b, 'zh-Hant')).map((d) => ({ value: d, label: `${d}（${stores.filter((s) => s.district === d).length}）` }));
+---
+<Base title={`${city}五金、螺絲、電子材料與 3D 列印店家`} description={`${city} ${stores.length} 間可買到 3D 列印零件、工具與材料的實體店，附地址、電話與 Google Maps 連結。`} canonicalPath={`/stores/${citySlugs[city]}/`}>
+  <div class="container page-shell">
+    <header class="page-head"><p class="eyebrow"><a href={href('/stores/')}>附近實體店</a></p><h1>{city}的店家</h1><p class="lead">{stores.length} 間門市：獨立店家 {n.independents} 家，連鎖品牌 {n.chains} 個的 {n.branches} 間分店。</p></header>
+    <FilterBar unit="間" pageSize={24} searchLabel="搜尋店名或路名" filters={[{ name: 'district', label: '行政區', options: districts }, { name: 'type', label: '店家類型', options: types }]}><div class="card-grid store-grid">{stores.map((s) => <StoreCard store={s} />)}</div></FilterBar>
+    <p class="notice">出發前請先打電話確認。標示 OpenStreetMap 的店由志工維護，可能已搬遷或停業。地圖資料 <a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer">© OpenStreetMap 貢獻者</a>。</p>
+    <p>不知道該去哪種店？看<a href={href('/stores/#goods')}>要買什麼、去哪種店</a>。</p>
+  </div>
+</Base>

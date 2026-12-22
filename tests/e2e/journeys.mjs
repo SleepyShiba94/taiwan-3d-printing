@@ -50,10 +50,24 @@ async function visitor() {
     check(await p.locator('.symptom:visible').count() === 1 && await p.locator('#stringing').isVisible(), 'troubleshooting: 毛毛 narrows to stringing');
   });
   await step('visitor: reviews', async () => {
-    await p.goto(`${base}/reviews/`); await p.click('button[data-filter-button="PETG"]'); await p.selectOption('[data-filter-select=brand]', 'sunlu');
+    const loaded = () => p.waitForFunction(() => /共 \d,\d{3} 則/.test(document.querySelector('[data-filter-count]')?.textContent ?? '')); await p.goto(`${base}/reviews/`); await loaded(); await p.click('button[data-filter-button="PETG"]'); await p.selectOption('[data-filter-select=brand]', 'sunlu');
     const cards = p.locator('.review:visible'); const n = await cards.count();
     check(n > 3 && (await cards.allTextContents()).every((t) => t.includes('SUNLU') && t.includes('來源：')), 'reviews: PETG + SUNLU, every card names its source');
-    await p.goto(`${base}/reviews/`); const before = await cards.count(); await p.click('[data-filter-more]'); check(await cards.count() > before, 'reviews: show more');
+    await p.goto(`${base}/reviews/`); await loaded(); const before = await cards.count(); await p.click('[data-filter-more]'); check(await cards.count() > before, 'reviews: show more');
+  });
+  await step('visitor: shops nearby', async () => {
+    await p.goto(`${base}/stores/`); await p.waitForFunction(() => /共 1,\d{3} 間/.test(document.querySelector('[data-filter-count]')?.textContent ?? ''));
+    check(!await p.locator('[data-filter-select=district]').isVisible(), 'shops: district is hidden until a county is chosen');
+    const label = await p.locator('[data-filter-select=type] option').evaluateAll((o) => o.find((x) => x.textContent.includes('螺絲')).textContent); await p.selectOption('[data-filter-select=type]', { label });
+    await p.selectOption('[data-filter-select=city]', '臺中市'); await p.waitForTimeout(200); const d = p.locator('[data-filter-select=district]'); check(await d.isVisible(), 'shops: district appears');
+    await d.selectOption('西屯區'); await p.waitForTimeout(200); const cards = p.locator('.store:visible'); const n = await cards.count(); const texts = await cards.allTextContents();
+    check(n > 0 && texts.every((t) => t.includes('臺中市') && t.includes('西屯區')), `shops: screws in 臺中市西屯區 gives ${n} shops`);
+    const maps = await p.locator('.store:visible .store-actions .button').evaluateAll((a) => a.map((x) => x.href)); check(maps.length === n && maps.every((h) => h.startsWith('https://www.google.com/maps/search/?api=1&query=')), 'shops: every card opens Google Maps');
+    await p.goto(`${base}/stores/taipei/`); check(await p.locator('.store:visible').count() > 10, 'shops: county page lists shops without scripts loading data');
+  });
+  await step('visitor: help by group', async () => {
+    await p.goto(`${base}/troubleshooting/`); await p.click('button[data-filter-button=clog]'); const all = p.locator('.symptom:visible'); check(await all.count() > 4, 'troubleshooting: group button narrows the list');
+    const last = await p.locator('.symptom').last().getAttribute('id'); await p.goto(`${base}/troubleshooting/`); await p.click('.symptoms summary'); await p.click(`.symptoms a[href="#${last}"]`); await p.waitForTimeout(300); check(await p.locator(`#${last}`).isVisible(), 'troubleshooting: a link from the full list opens an entry beyond the first page');
   });
   await step('visitor: buy', async () => {
     await p.goto(`${base}/buy/?kind=repair`); const shown = await p.locator('[data-filter-card]:visible').count(); const all = await p.locator('[data-filter-card]').count();
@@ -122,7 +136,7 @@ async function creator() {
 
 // ---- 3. Every page: no sideways scrolling, no errors, one h1, labelled controls, tappable targets.
 async function layout() {
-  const paths = ['/', '/reviews/', '/prices/', '/filaments/', '/filaments/compare/', '/filaments/bambu-lab/', '/buy/', '/parts/', '/substitutes/', '/printers/', '/troubleshooting/', '/guides/', '/guides/getting-started/', '/learn/', '/makerspaces/', '/events/', '/community/', '/tools/', '/search/?q=PETG', '/updates/', '/about/', '/models/', '/models/upload/', '/creators/', '/account/', '/policies/'];
+  const paths = ['/', '/reviews/', '/prices/', '/filaments/', '/filaments/compare/', '/filaments/bambu-lab/', '/buy/', '/stores/', '/stores/kaohsiung/', '/filaments/polymaker/', '/filaments/coex/', '/parts/', '/substitutes/', '/printers/', '/troubleshooting/', '/guides/', '/guides/getting-started/', '/learn/', '/makerspaces/', '/events/', '/community/', '/tools/', '/search/?q=PETG', '/updates/', '/about/', '/models/', '/models/upload/', '/creators/', '/account/', '/policies/'];
   const jobs = [360, 768, 1280].flatMap((w) => paths.map((x) => [w, x]));
   await Promise.all([0, 1, 2, 3].map(async () => {
     const p = await person(1280);
@@ -138,7 +152,7 @@ async function layout() {
       } catch (e) { check(false, `layout ${w} ${x}`, e.message.split('\n')[0]); }
     }
   }));
-  console.log('layout: 26 pages at 360, 768 and 1280 px checked');
+  console.log('layout: 30 pages at 360, 768 and 1280 px checked');
 }
 await Promise.all([visitor(), creator(), layout()]);
 check(errors.length === 0, 'no browser errors', JSON.stringify([...new Set(errors)].slice(0, 5)));

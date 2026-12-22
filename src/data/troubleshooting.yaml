@@ -2,608 +2,3847 @@
 - id: first-layer
   title: 第一層黏不住、翹起或刮不平
   short: 第一層
+  group: first
   order: 1
   keywords:
-  - 黏不住
-  - 掉下來
-  - 第一層
-  - 不黏
-  - 脫落
-  - first layer
+    - 黏不住
+    - 掉下來
+    - 第一層
+    - 不黏
+    - 脫落
+    - first layer
   cause: 最常見的問題。先清潔、再校正高度，最後才改溫度。
   steps:
-  - text: 用 90% 以上的異丙醇（IPA）擦平台，擦完不要再用手摸。
-    source:
-      url: https://help.prusa3d.com/article/first-layer-issues_1804
-      title: First layer issues
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: We recommend always using 90% IPA.
-  - text: 擦過仍不黏時，用溫水加幾滴洗碗精洗鋼板，擦乾再印。
-    source:
-      url: https://help.prusa3d.com/article/first-layer-issues_1804
-      title: First layer issues
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: you can clean the steel sheet with a few drops of dish soap and warm water
-  - text: 重新做第一層校正；搬動機器、換噴頭或換不同厚度的鋼板後都要重做。
-    source:
-      url: https://help.prusa3d.com/article/under-extrusion_2007
-      title: Under-extrusion
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: We recommend running the first layer calibration every time you move the printer to a different location
-  - text: 平台溫度提高 5–10°C 再試一次。
-    source:
-      url: https://help.prusa3d.com/article/spaghetti-monster_1999
-      title: Spaghetti monster
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: increase the bed temperature by 5-10 ° C
+    - text: 用 90% 以上的異丙醇（IPA）擦平台，擦完不要再用手摸。
+      source:
+        url: https://help.prusa3d.com/article/first-layer-issues_1804
+        title: First layer issues
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: We recommend always using 90% IPA.
+    - text: 擦過仍不黏時，用溫水加幾滴洗碗精洗鋼板，擦乾再印。
+      source:
+        url: https://help.prusa3d.com/article/first-layer-issues_1804
+        title: First layer issues
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: you can clean the steel sheet with a few drops of dish soap and warm water
+    - text: 重新做第一層校正；搬動機器、換噴頭或換不同厚度的鋼板後都要重做。
+      source:
+        url: https://help.prusa3d.com/article/under-extrusion_2007
+        title: Under-extrusion
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: We recommend running the first layer calibration every time you move the printer to a different location
+    - text: 平台溫度提高 5–10°C 再試一次。
+      source:
+        url: https://help.prusa3d.com/article/spaghetti-monster_1999
+        title: Spaghetti monster
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: increase the bed temperature by 5-10 ° C
   parts:
-  - bed-adhesive
-  - pei-sheet
+    - bed-adhesive
+    - pei-sheet
   caution: 藥妝店的護膚用酒精可能含保濕劑或油脂，不適合擦平台。
 - id: warping
   title: 邊角翹起來
   short: 翹曲
+  group: first
   order: 2
   keywords:
-  - 翹曲
-  - 翹邊
-  - 翹起
-  - warping
-  - ABS
+    - 翹曲
+    - 翹邊
+    - 翹起
+    - warping
+    - ABS
   cause: 塑膠冷卻收縮造成，大件與 ABS、ASA、PC 最明顯。
   steps:
-  - text: 清潔平台，並直接使用該材料的預設設定檔。
-    source:
-      url: https://help.prusa3d.com/article/warping_2011
-      title: Warping
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: simply wipe the print surface clean with IPA 90%+
-  - text: 避開窗邊與冷氣出風口；室溫越穩定越不容易翹。
-    source:
-      url: https://help.prusa3d.com/article/warping_2011
-      title: Warping
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: An open window or an AC unit nearby the printer will increase the occurrence of warps.
-  - text: 在冷的鋼板上薄塗一層口紅膠，能增加附著也保護鋼板。
-    source:
-      url: https://help.prusa3d.com/article/warping_2011
-      title: Warping
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: Adding a layer of glue stick, applied thinly on the steel sheet when cold
-  - text: 常印 ABS、ASA、PC 就考慮封閉式機箱；PLA、PETG 需要散熱，反而不建議悶著印。
-    source:
-      url: https://help.prusa3d.com/article/warping_2011
-      title: Warping
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: Printing PLA or PETG in an enclosure might not be a good idea.
+    - text: 清潔平台，並直接使用該材料的預設設定檔。
+      source:
+        url: https://help.prusa3d.com/article/warping_2011
+        title: Warping
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: simply wipe the print surface clean with IPA 90%+
+    - text: 避開窗邊與冷氣出風口；室溫越穩定越不容易翹。
+      source:
+        url: https://help.prusa3d.com/article/warping_2011
+        title: Warping
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: An open window or an AC unit nearby the printer will increase the occurrence of warps.
+    - text: 在冷的鋼板上薄塗一層口紅膠，能增加附著也保護鋼板。
+      source:
+        url: https://help.prusa3d.com/article/warping_2011
+        title: Warping
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: Adding a layer of glue stick, applied thinly on the steel sheet when cold
+    - text: 常印 ABS、ASA、PC 就考慮封閉式機箱；PLA、PETG 需要散熱，反而不建議悶著印。
+      source:
+        url: https://help.prusa3d.com/article/warping_2011
+        title: Warping
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: Printing PLA or PETG in an enclosure might not be a good idea.
   parts:
-  - bed-adhesive
+    - bed-adhesive
   caution: null
 - id: stringing
   title: 模型之間有細絲（牽絲）
   short: 牽絲
+  group: surface
   order: 3
   keywords:
-  - 牽絲
-  - 拉絲
-  - 毛毛
-  - 細絲
-  - stringing
+    - 牽絲
+    - 拉絲
+    - 毛毛
+    - 細絲
+    - stringing
   cause: 通常是溫度太高、線材受潮或回抽設定不合。
   steps:
-  - text: 先換一捲乾燥的線材試印；受潮會造成大量牽絲。
-    source:
-      url: https://help.prusa3d.com/article/stringing-and-oozing_1805
-      title: Stringing and oozing
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: The filament might have gathered moisture, which will cause a lot of stringing.
-  - text: 噴頭溫度降低 5–10°C，看細絲有沒有變少。
-    source:
-      url: https://help.prusa3d.com/article/stringing-and-oozing_1805
-      title: Stringing and oozing
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: Try decreasing the nozzle temperature by 5 – 10°C and check whether there’s less stringing.
-  - text: 清掉噴頭外側殘料，PETG 特別容易沾附。
-    source:
-      url: https://help.prusa3d.com/article/stringing-and-oozing_1805
-      title: Stringing and oozing
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: thoroughly clean the nozzle before printing
-  - text: 恢復原廠回抽設定再微調，不要一次改很多項。
-    source:
-      url: https://help.prusa3d.com/article/stringing-and-oozing_1805
-      title: Stringing and oozing
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: make sure that you have the retraction settings configured correctly
+    - text: 先換一捲乾燥的線材試印；受潮會造成大量牽絲。
+      source:
+        url: https://help.prusa3d.com/article/stringing-and-oozing_1805
+        title: Stringing and oozing
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: The filament might have gathered moisture, which will cause a lot of stringing.
+    - text: 噴頭溫度降低 5–10°C，看細絲有沒有變少。
+      source:
+        url: https://help.prusa3d.com/article/stringing-and-oozing_1805
+        title: Stringing and oozing
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: Try decreasing the nozzle temperature by 5 – 10°C and check whether there’s less stringing.
+    - text: 清掉噴頭外側殘料，PETG 特別容易沾附。
+      source:
+        url: https://help.prusa3d.com/article/stringing-and-oozing_1805
+        title: Stringing and oozing
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: thoroughly clean the nozzle before printing
+    - text: 恢復原廠回抽設定再微調，不要一次改很多項。
+      source:
+        url: https://help.prusa3d.com/article/stringing-and-oozing_1805
+        title: Stringing and oozing
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: make sure that you have the retraction settings configured correctly
   parts:
-  - desiccant
+    - desiccant
   caution: 剩下的少量細絲可用熱風槍約 200°C 掃 1–2 秒，停太久會讓模型變形。
 - id: wet-filament
   title: 列印有啪啪聲、冒泡或表面粗糙
   short: 線材受潮
+  group: material
   order: 4
   keywords:
-  - 受潮
-  - 氣泡
-  - 啪啪
-  - 潮濕
-  - 粗糙
-  - 乾燥
-  - 烘
+    - 受潮
+    - 氣泡
+    - 啪啪
+    - 潮濕
+    - 粗糙
+    - 乾燥
+    - 烘
   cause: 水氣在噴頭內汽化。台灣濕度高，尼龍、PVA、TPU 尤其要注意。
   steps:
-  - text: 先烘乾線材再印；第一個徵兆通常是表面變差。
-    source:
-      url: https://help.prusa3d.com/article/drying-filament_332086
-      title: Drying filament
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: the general first signal will be a poor quality of the model surface
-  - text: 用密封盒加乾燥劑保存，優先收好容易吸濕的材料。
-    source:
-      url: https://help.prusa3d.com/article/drying-filament_332086
-      title: Drying filament
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: It is best to store your filaments in a closed space or box, with some desiccant material in it.
-  - text: 尼龍、PVA 等高吸濕材料，每次列印前都先烘乾或全程保持乾燥。
-    source:
-      url: https://help.prusa3d.com/article/drying-filament_332086
-      title: Drying filament
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: it is recommended to either ensure they are stored in a dry environment or dry them before every print
+    - text: 先烘乾線材再印；第一個徵兆通常是表面變差。
+      source:
+        url: https://help.prusa3d.com/article/drying-filament_332086
+        title: Drying filament
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: the general first signal will be a poor quality of the model surface
+    - text: 用密封盒加乾燥劑保存，優先收好容易吸濕的材料。
+      source:
+        url: https://help.prusa3d.com/article/drying-filament_332086
+        title: Drying filament
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: It is best to store your filaments in a closed space or box, with some desiccant material in it.
+    - text: 尼龍、PVA 等高吸濕材料，每次列印前都先烘乾或全程保持乾燥。
+      source:
+        url: https://help.prusa3d.com/article/drying-filament_332086
+        title: Drying filament
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: it is recommended to either ensure they are stored in a dry environment or dry them before every print
   parts:
-  - desiccant
+    - desiccant
   caution: null
 - id: no-extrusion
   title: 印到一半不出料，或擠出機喀喀響
   short: 堵頭
+  group: clog
   order: 5
   keywords:
-  - 堵頭
-  - 塞住
-  - 不出料
-  - 喀喀
-  - clog
-  - 噴頭
+    - 堵頭
+    - 塞住
+    - 不出料
+    - 喀喀
+    - clog
+    - 噴頭
   cause: 可能塞在噴頭，也可能塞在上方的鐵氟龍管，所以換噴頭不一定有用。
   steps:
-  - text: 先退料，確認線材能不能順利進退。
-    source:
-      url: https://help.prusa3d.com/article/clogged-nozzle-hotend-mk3-5-s-mk2-5-s_2008
-      title: Clogged nozzle/hotend
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: Before you begin with any of these methods, unload the filament and remove it from the extruder.
-  - text: 還能進退料：做冷拉（cold pull）把殘渣帶出來。
-    source:
-      url: https://help.prusa3d.com/article/clogged-nozzle-hotend-mk3-5-s-mk2-5-s_2008
-      title: Clogged nozzle/hotend
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: A cold pull is a good place to start if you experience a clog.
-  - text: 完全塞死：升溫軟化後用通針從下方清理，再送入 PLA 把殘料推出。
-    source:
-      url: https://help.prusa3d.com/article/clogged-nozzle-hotend-mk3-5-s-mk2-5-s_2008
-      title: Clogged nozzle/hotend
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: try to soften the clog by increasing the nozzle temperature and then force it out
-  - text: 仍無法排除，再檢查鐵氟龍管是否變形。
-    source:
-      url: https://help.prusa3d.com/article/clogged-nozzle-hotend-mk3-5-s-mk2-5-s_2008
-      title: Clogged nozzle/hotend
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: so changing the nozzle is not a universal solution to this problem
+    - text: 先退料，確認線材能不能順利進退。
+      source:
+        url: https://help.prusa3d.com/article/clogged-nozzle-hotend-mk3-5-s-mk2-5-s_2008
+        title: Clogged nozzle/hotend
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: Before you begin with any of these methods, unload the filament and remove it from the extruder.
+    - text: 還能進退料：做冷拉（cold pull）把殘渣帶出來。
+      source:
+        url: https://help.prusa3d.com/article/clogged-nozzle-hotend-mk3-5-s-mk2-5-s_2008
+        title: Clogged nozzle/hotend
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: A cold pull is a good place to start if you experience a clog.
+    - text: 完全塞死：升溫軟化後用通針從下方清理，再送入 PLA 把殘料推出。
+      source:
+        url: https://help.prusa3d.com/article/clogged-nozzle-hotend-mk3-5-s-mk2-5-s_2008
+        title: Clogged nozzle/hotend
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: try to soften the clog by increasing the nozzle temperature and then force it out
+    - text: 仍無法排除，再檢查鐵氟龍管是否變形。
+      source:
+        url: https://help.prusa3d.com/article/clogged-nozzle-hotend-mk3-5-s-mk2-5-s_2008
+        title: Clogged nozzle/hotend
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: so changing the nozzle is not a universal solution to this problem
   parts:
-  - nozzle-brass-04
-  - ptfe-tube-2x4
+    - nozzle-brass-04
+    - ptfe-tube-2x4
   caution: 噴頭溫度超過 200°C，操作時戴手套並避免碰觸金屬部分。
 - id: under-extrusion
   title: 線條之間有縫、表面缺料
   short: 擠出不足
+  group: clog
   order: 6
   keywords:
-  - 缺料
-  - 有縫
-  - 擠出不足
-  - 空隙
-  - under extrusion
+    - 缺料
+    - 有縫
+    - 擠出不足
+    - 空隙
+    - under extrusion
   cause: 出料量比預期少，零件會很脆。
   steps:
-  - text: 確認第一層沒有壓得太低，噴頭太貼近會擋住出料。
-    source:
-      url: https://help.prusa3d.com/article/under-extrusion_2007
-      title: Under-extrusion
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: If the nozzle is too close to the build plate, the filament can be obstructed from pushing through.
-  - text: 回到該機型與材料的預設設定檔。
-    source:
-      url: https://help.prusa3d.com/article/under-extrusion_2007
-      title: Under-extrusion
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: you should use the stock filament profiles which are tailored for your machine
-  - text: 做一次冷拉，排除部分堵塞。
-    source:
-      url: https://help.prusa3d.com/article/under-extrusion_2007
-      title: Under-extrusion
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: performing a Cold pull will often resolve a clog
-  - text: 若用硬化鋼噴頭，溫度提高 5–10°C。
-    source:
-      url: https://help.prusa3d.com/article/under-extrusion_2007
-      title: Under-extrusion
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: you may have to increase the nozzle temperature when printing, usually within a range of 5-10 °C
+    - text: 確認第一層沒有壓得太低，噴頭太貼近會擋住出料。
+      source:
+        url: https://help.prusa3d.com/article/under-extrusion_2007
+        title: Under-extrusion
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: If the nozzle is too close to the build plate, the filament can be obstructed from pushing through.
+    - text: 回到該機型與材料的預設設定檔。
+      source:
+        url: https://help.prusa3d.com/article/under-extrusion_2007
+        title: Under-extrusion
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: you should use the stock filament profiles which are tailored for your machine
+    - text: 做一次冷拉，排除部分堵塞。
+      source:
+        url: https://help.prusa3d.com/article/under-extrusion_2007
+        title: Under-extrusion
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: performing a Cold pull will often resolve a clog
+    - text: 若用硬化鋼噴頭，溫度提高 5–10°C。
+      source:
+        url: https://help.prusa3d.com/article/under-extrusion_2007
+        title: Under-extrusion
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: you may have to increase the nozzle temperature when printing, usually within a range of 5-10 °C
   parts:
-  - nozzle-brass-04
-  - nozzle-hardened-04
+    - nozzle-brass-04
+    - nozzle-hardened-04
   caution: null
 - id: spaghetti
   title: 印成一團麵條
   short: 列印脫落
+  group: first
   order: 7
   keywords:
-  - 麵條
-  - 義大利麵
-  - 亂絲
-  - 失敗
-  - spaghetti
+    - 麵條
+    - 義大利麵
+    - 亂絲
+    - 失敗
+    - spaghetti
   cause: 多半是模型中途鬆脫，或懸空處沒有支撐。
   steps:
-  - text: 先解決第一層附著，這是最常見的原因。
-    source:
-      url: https://help.prusa3d.com/article/spaghetti-monster_1999
-      title: Spaghetti monster
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: Simply make sure that the first layer is sticking properly to the whole print surface.
-  - text: 在切片預覽逐層檢查，確認沒有懸空處與破面。
-    source:
-      url: https://help.prusa3d.com/article/spaghetti-monster_1999
-      title: Spaghetti monster
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: Always check the generated G-code in the Preview
-  - text: 加上支撐，或改變擺放方向減少懸空。
-    source:
-      url: https://help.prusa3d.com/article/failing-supports_1807
-      title: Failing supports
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: In most cases, the solution is adding support material.
+    - text: 先解決第一層附著，這是最常見的原因。
+      source:
+        url: https://help.prusa3d.com/article/spaghetti-monster_1999
+        title: Spaghetti monster
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: Simply make sure that the first layer is sticking properly to the whole print surface.
+    - text: 在切片預覽逐層檢查，確認沒有懸空處與破面。
+      source:
+        url: https://help.prusa3d.com/article/spaghetti-monster_1999
+        title: Spaghetti monster
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: Always check the generated G-code in the Preview
+    - text: 加上支撐，或改變擺放方向減少懸空。
+      source:
+        url: https://help.prusa3d.com/article/failing-supports_1807
+        title: Failing supports
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: In most cases, the solution is adding support material.
   parts:
-  - bed-adhesive
+    - bed-adhesive
   caution: null
 - id: layer-shift
   title: 整個模型從某層開始錯開
   short: 層偏移
+  group: maintain
   order: 8
   keywords:
-  - 錯位
-  - 層移
-  - 偏移
-  - 歪掉
-  - layer shift
+    - 錯位
+    - 層移
+    - 偏移
+    - 歪掉
+    - layer shift
   cause: X 或 Y 軸移動不正常，最常見是皮帶張力或皮帶輪鬆動。
   steps:
-  - text: 關機後用手推動軸，確認沒有卡住或異物。
-    source:
-      url: https://help.prusa3d.com/article/layer-shifting_2020
-      title: Layer shifting
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: Make sure there are no obstructions in the path of the extruder or heatbed and their bearings.
-  - text: 檢查皮帶張力。
-    source:
-      url: https://help.prusa3d.com/article/layer-shifting_2020
-      title: Layer shifting
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: Layer shifts are most often caused by the wrong tension of the belts or pulleys not being secure.
-  - text: 鎖緊馬達皮帶輪的兩顆止付螺絲，其中一顆要對準軸的平面。
-    source:
-      url: https://help.prusa3d.com/article/layer-shifting_2020
-      title: Layer shifting
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: Both grub screws need to be tight, one of them has to be tightened against the flat part of the motor shaft.
-  - text: 關閉靜音模式再試。
-    source:
-      url: https://help.prusa3d.com/article/layer-shifting_2020
-      title: Layer shifting
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: Run the printer in normal mode rather than in the stealth mode
+    - text: 關機後用手推動軸，確認沒有卡住或異物。
+      source:
+        url: https://help.prusa3d.com/article/layer-shifting_2020
+        title: Layer shifting
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: Make sure there are no obstructions in the path of the extruder or heatbed and their bearings.
+    - text: 檢查皮帶張力。
+      source:
+        url: https://help.prusa3d.com/article/layer-shifting_2020
+        title: Layer shifting
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: Layer shifts are most often caused by the wrong tension of the belts or pulleys not being secure.
+    - text: 鎖緊馬達皮帶輪的兩顆止付螺絲，其中一顆要對準軸的平面。
+      source:
+        url: https://help.prusa3d.com/article/layer-shifting_2020
+        title: Layer shifting
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: Both grub screws need to be tight, one of them has to be tightened against the flat part of the motor shaft.
+    - text: 關閉靜音模式再試。
+      source:
+        url: https://help.prusa3d.com/article/layer-shifting_2020
+        title: Layer shifting
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: Run the printer in normal mode rather than in the stealth mode
   parts:
-  - gt2-belt-6mm
+    - gt2-belt-6mm
   caution: null
 - id: layer-crack
   title: 層與層裂開、一掰就斷
   short: 層間附著
+  group: size
   order: 9
   keywords:
-  - 裂開
-  - 分層
-  - 一掰就斷
-  - 脆
-  - 強度
+    - 裂開
+    - 分層
+    - 一掰就斷
+    - 脆
+    - 強度
   cause: 溫度太低或冷卻太強，層與層沒有融合。
   steps:
-  - text: PLA：噴頭溫度每次提高 5°C，直到不再裂。
-    source:
-      url: https://help.prusa3d.com/article/layer-separation-and-splitting_1806
-      title: Layer separation and splitting FDM
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: try increasing the printing temperature in 5°C increments
-  - text: ABS：關閉風扇，並在封閉環境列印。
-    source:
-      url: https://help.prusa3d.com/article/layer-separation-and-splitting_1806
-      title: Layer separation and splitting FDM
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: We suggest turning fans OFF for ABS prints completely.
-  - text: 大件不一定要用 ABS；PETG 較不容易裂。
-    source:
-      url: https://help.prusa3d.com/article/layer-separation-and-splitting_1806
-      title: Layer separation and splitting FDM
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: it does not have the same tendency to crack/de-laminate
+    - text: PLA：噴頭溫度每次提高 5°C，直到不再裂。
+      source:
+        url: https://help.prusa3d.com/article/layer-separation-and-splitting_1806
+        title: Layer separation and splitting FDM
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: try increasing the printing temperature in 5°C increments
+    - text: ABS：關閉風扇，並在封閉環境列印。
+      source:
+        url: https://help.prusa3d.com/article/layer-separation-and-splitting_1806
+        title: Layer separation and splitting FDM
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: We suggest turning fans OFF for ABS prints completely.
+    - text: 大件不一定要用 ABS；PETG 較不容易裂。
+      source:
+        url: https://help.prusa3d.com/article/layer-separation-and-splitting_1806
+        title: Layer separation and splitting FDM
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: it does not have the same tendency to crack/de-laminate
   parts: []
   caution: null
 - id: support-marks
   title: 拆支撐後表面很醜
   short: 支撐面
+  group: support
   order: 10
   keywords:
-  - 支撐
-  - 疤痕
-  - 拆支撐
-  - 表面
+    - 支撐
+    - 疤痕
+    - 拆支撐
+    - 表面
   cause: 支撐與模型之間必須留縫，所以那一面一定比較粗。
   steps:
-  - text: 先轉方向或把模型切開，讓重要的面不需要支撐。
-    source:
-      url: https://help.prusa3d.com/article/bad-looking-surface-above-supports_1803
-      title: Bad looking surface above supports
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: it’s always the best option to rotate the object in such a way that the supports are not needed at all
-  - text: 把支撐接觸層增加到 3–4 層。
-    source:
-      url: https://help.prusa3d.com/article/bad-looking-surface-above-supports_1803
-      title: Bad looking surface above supports
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: increase the number of interface layers to 3-4
-  - text: 微調接觸面 Z 間距；越小越平，也越難拆。
-    source:
-      url: https://help.prusa3d.com/article/bad-looking-surface-above-supports_1803
-      title: Bad looking surface above supports
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: If you decrease the gap, you may get better results, but the supports may be more difficult to remove.
+    - text: 先轉方向或把模型切開，讓重要的面不需要支撐。
+      source:
+        url: https://help.prusa3d.com/article/bad-looking-surface-above-supports_1803
+        title: Bad looking surface above supports
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: it’s always the best option to rotate the object in such a way that the supports are not needed at all
+    - text: 把支撐接觸層增加到 3–4 層。
+      source:
+        url: https://help.prusa3d.com/article/bad-looking-surface-above-supports_1803
+        title: Bad looking surface above supports
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: increase the number of interface layers to 3-4
+    - text: 微調接觸面 Z 間距；越小越平，也越難拆。
+      source:
+        url: https://help.prusa3d.com/article/bad-looking-surface-above-supports_1803
+        title: Bad looking surface above supports
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: If you decrease the gap, you may get better results, but the supports may be more difficult to remove.
   parts: []
   caution: null
 - id: support-fail
   title: 支撐印到一半倒掉
   short: 支撐失敗
+  group: support
   order: 11
   keywords:
-  - 支撐倒
-  - 支撐斷
-  - 支撐失敗
+    - 支撐倒
+    - 支撐斷
+    - 支撐失敗
   cause: 細長、孤立的支撐最容易被撞倒。
   steps:
-  - text: 縮小支撐間距；樹狀支撐則提高分支密度。
-    source:
-      url: https://help.prusa3d.com/article/failing-supports_1807
-      title: Failing supports
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: by increasing the branch density
-  - text: 支撐列印速度放慢，並在底部加上裙邊（brim）。
-    source:
-      url: https://help.prusa3d.com/article/failing-supports_1807
-      title: Failing supports
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: Use a Brim around our support
-  - text: 改用網格等較穩固的支撐樣式。
-    source:
-      url: https://help.prusa3d.com/article/failing-supports_1807
-      title: Failing supports
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: The rectilinear grid pattern is sturdier and less prone to breaking
+    - text: 縮小支撐間距；樹狀支撐則提高分支密度。
+      source:
+        url: https://help.prusa3d.com/article/failing-supports_1807
+        title: Failing supports
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: by increasing the branch density
+    - text: 支撐列印速度放慢，並在底部加上裙邊（brim）。
+      source:
+        url: https://help.prusa3d.com/article/failing-supports_1807
+        title: Failing supports
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: Use a Brim around our support
+    - text: 改用網格等較穩固的支撐樣式。
+      source:
+        url: https://help.prusa3d.com/article/failing-supports_1807
+        title: Failing supports
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: The rectilinear grid pattern is sturdier and less prone to breaking
   parts: []
   caution: null
 - id: ghosting
   title: 轉角後面有波浪殘影
   short: 振紋
+  group: surface
   order: 12
   keywords:
-  - 殘影
-  - 振紋
-  - 波紋
-  - ghosting
-  - ringing
+    - 殘影
+    - 振紋
+    - 波紋
+    - ghosting
+    - ringing
   cause: 機器震動造成，速度越快越明顯。
   steps:
-  - text: 把機器放在穩固的桌面。
-    source:
-      url: https://help.prusa3d.com/article/ghosting_1801
-      title: Ghosting
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: It’s always better to place the printer on a firm surface.
-  - text: 降低列印速度，看殘影是否消失。
-    source:
-      url: https://help.prusa3d.com/article/ghosting_1801
-      title: Ghosting
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: try to reduce the printing speed and see if the problem goes away
-  - text: 調整 X、Y 皮帶張力。
-    source:
-      url: https://help.prusa3d.com/article/ghosting_1801
-      title: Ghosting
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: Adjust belt tension on X and/or Y axes
+    - text: 把機器放在穩固的桌面。
+      source:
+        url: https://help.prusa3d.com/article/ghosting_1801
+        title: Ghosting
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: It’s always better to place the printer on a firm surface.
+    - text: 降低列印速度，看殘影是否消失。
+      source:
+        url: https://help.prusa3d.com/article/ghosting_1801
+        title: Ghosting
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: try to reduce the printing speed and see if the problem goes away
+    - text: 調整 X、Y 皮帶張力。
+      source:
+        url: https://help.prusa3d.com/article/ghosting_1801
+        title: Ghosting
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: Adjust belt tension on X and/or Y axes
   parts:
-  - gt2-belt-6mm
+    - gt2-belt-6mm
   caution: null
 - id: elephant-foot
   title: 底部外擴、零件裝不進去
   short: 象腳
+  group: first
   order: 13
   keywords:
-  - 象腳
-  - 底部變寬
-  - 裝不進去
-  - 公差
-  - 尺寸
+    - 象腳
+    - 底部變寬
+    - 裝不進去
+    - 公差
+    - 尺寸
   cause: 第一層被壓扁，會比設計值寬一點。
   steps:
-  - text: 開啟「象腳補償」；0.4 mm 噴頭通常設約 0.2 mm。
-    source:
-      url: https://help.prusa3d.com/article/elephant-foot-compensation_114487
-      title: Elephant foot compensation
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: Values around 0.2 mm usually work well for the default 0.4 mm nozzle.
-  - text: 補償太大會讓裙邊連不上模型，這時把數值調小。
-    source:
-      url: https://help.prusa3d.com/article/elephant-foot-compensation_114487
-      title: Elephant foot compensation
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: you likely have Elephant foot compensation set too high
+    - text: 開啟「象腳補償」；0.4 mm 噴頭通常設約 0.2 mm。
+      source:
+        url: https://help.prusa3d.com/article/elephant-foot-compensation_114487
+        title: Elephant foot compensation
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: Values around 0.2 mm usually work well for the default 0.4 mm nozzle.
+    - text: 補償太大會讓裙邊連不上模型，這時把數值調小。
+      source:
+        url: https://help.prusa3d.com/article/elephant-foot-compensation_114487
+        title: Elephant foot compensation
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: you likely have Elephant foot compensation set too high
   parts: []
   caution: null
 - id: bridging
   title: 懸空的橫樑下垂
   short: 橋接
+  group: surface
   order: 14
   keywords:
-  - 下垂
-  - 橋接
-  - 懸空
-  - bridge
+    - 下垂
+    - 橋接
+    - 懸空
+    - bridge
   cause: 跨距太長或冷卻不足。
   steps:
-  - text: 降低橋接速度與橋接流量。
-    source:
-      url: https://help.prusa3d.com/article/poor-bridging_1802
-      title: Poor bridging
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: We recommend using lower speed for printing bridges and also lower bridging flow.
-  - text: 跨距很長時，在中間加一段支撐。
-    source:
-      url: https://help.prusa3d.com/article/poor-bridging_1802
-      title: Poor bridging
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: you can use support enforcers to create a support island half-way through
+    - text: 降低橋接速度與橋接流量。
+      source:
+        url: https://help.prusa3d.com/article/poor-bridging_1802
+        title: Poor bridging
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: We recommend using lower speed for printing bridges and also lower bridging flow.
+    - text: 跨距很長時，在中間加一段支撐。
+      source:
+        url: https://help.prusa3d.com/article/poor-bridging_1802
+        title: Poor bridging
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: you can use support enforcers to create a support island half-way through
   parts: []
   caution: null
 - id: infill
   title: 填充斷裂或沒有黏在一起
   short: 填充
+  group: surface
   order: 15
   keywords:
-  - 填充
-  - 內部
-  - infill
-  - 斷裂
+    - 填充
+    - 內部
+    - infill
+    - 斷裂
   cause: 會影響零件強度，列印途中就要觀察。
   steps:
-  - text: 功能件改用 Cubic 或 Gyroid 等立體填充。
-    source:
-      url: https://help.prusa3d.com/article/problems-with-infill_1994
-      title: Problems with infill
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: For mechanical parts, we recommend 3d-infills like Cubic or Gyroid.
-  - text: 軟性線材用網格（Grid）填充。
-    source:
-      url: https://help.prusa3d.com/article/problems-with-infill_1994
-      title: Problems with infill
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: The best bet is to use the GRID infill when printing flexible filaments.
-  - text: 降低填充的列印速度。
-    source:
-      url: https://help.prusa3d.com/article/problems-with-infill_1994
-      title: Problems with infill
-      publisher: Prusa Research
-      accessed: '2026-12-22'
-      quote: try to slow down the printing speed of the infill
+    - text: 功能件改用 Cubic 或 Gyroid 等立體填充。
+      source:
+        url: https://help.prusa3d.com/article/problems-with-infill_1994
+        title: Problems with infill
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: For mechanical parts, we recommend 3d-infills like Cubic or Gyroid.
+    - text: 軟性線材用網格（Grid）填充。
+      source:
+        url: https://help.prusa3d.com/article/problems-with-infill_1994
+        title: Problems with infill
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: The best bet is to use the GRID infill when printing flexible filaments.
+    - text: 降低填充的列印速度。
+      source:
+        url: https://help.prusa3d.com/article/problems-with-infill_1994
+        title: Problems with infill
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: try to slow down the printing speed of the infill
   parts: []
   caution: null
 - id: ams
   title: AMS 進退料失敗或卡線
   short: 自動換料
+  group: brand
   order: 16
   keywords:
-  - AMS
-  - 卡線
-  - 換色
-  - 多色
-  - 料盤
-  - 線盤
+    - AMS
+    - 卡線
+    - 換色
+    - 多色
+    - 料盤
+    - 線盤
   cause: 大多和線盤尺寸、紙盤或太軟太脆的線材有關。
   steps:
-  - text: 量線盤：AMS 支援寬 50–68 mm、直徑 197–202 mm。
-    source:
-      url: https://wiki.bambulab.com/en/knowledge-sharing/notes-ams
-      title: Notes for AMS
-      publisher: Bambu Lab
-      accessed: '2026-12-22'
-      quote: The AMS supports spools with a width of 50-68 mm and a diameter of 197-202 mm.
-  - text: 紙線盤加上轉接環，減少打滑與紙屑。
-    source:
-      url: https://wiki.bambulab.com/en/knowledge-sharing/notes-ams
-      title: Notes for AMS
-      publisher: Bambu Lab
-      accessed: '2026-12-22'
-      quote: we strongly advise using a Spool Adapter
-  - text: TPU 等軟性線材與受潮的 PVA 不要放進 AMS。
-    source:
-      url: https://wiki.bambulab.com/en/knowledge-sharing/notes-ams
-      title: Notes for AMS
-      publisher: Bambu Lab
-      accessed: '2026-12-22'
-      quote: Avoid using AMS to print flexible materials, including TPU, TPE, or absorbent PVA
-  - text: 定期檢查鐵氟龍管磨損，破損就更換。
-    source:
-      url: https://wiki.bambulab.com/en/knowledge-sharing/notes-ams
-      title: Notes for AMS
-      publisher: Bambu Lab
-      accessed: '2026-12-22'
-      quote: We recommend that you check the PTFE tubes for wear
+    - text: 量線盤：AMS 支援寬 50–68 mm、直徑 197–202 mm。
+      source:
+        url: https://wiki.bambulab.com/en/knowledge-sharing/notes-ams
+        title: Notes for AMS
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: The AMS supports spools with a width of 50-68 mm and a diameter of 197-202 mm.
+    - text: 紙線盤加上轉接環，減少打滑與紙屑。
+      source:
+        url: https://wiki.bambulab.com/en/knowledge-sharing/notes-ams
+        title: Notes for AMS
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: we strongly advise using a Spool Adapter
+    - text: TPU 等軟性線材與受潮的 PVA 不要放進 AMS。
+      source:
+        url: https://wiki.bambulab.com/en/knowledge-sharing/notes-ams
+        title: Notes for AMS
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: Avoid using AMS to print flexible materials, including TPU, TPE, or absorbent PVA
+    - text: 定期檢查鐵氟龍管磨損，破損就更換。
+      source:
+        url: https://wiki.bambulab.com/en/knowledge-sharing/notes-ams
+        title: Notes for AMS
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: We recommend that you check the PTFE tubes for wear
   parts:
-  - ptfe-tube-2x4
+    - ptfe-tube-2x4
   caution: 各代 AMS 規格可能不同，請以你的機型說明為準。
+- id: plate-stuck
+  title: 模型黏太牢，拆不下來
+  short: 黏太牢
+  group: first
+  order: 101
+  keywords:
+    - 拆不下
+    - 黏死
+    - 撬不開
+    - PETG 黏板
+    - remove print
+  cause: 噴頭離平台太近、熱床太熱，或材料和平台太合（例如 PETG、TPU 對 PEI）都會黏死。
+  steps:
+    - text: 把噴頭每次抬高 0.02–0.05 mm，直到第一層線條清楚、不再被壓成一片。
+      source:
+        url: https://wiki.polymaker.com/printing-tips/common-printing-issues/print-sticking-too-well-to-build-plate
+        title: Print Sticking Too Well to Build Plate
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: Raise by 0.02-0.05mm increments until the skirt lays down cleanly
+    - text: 熱床溫度調低一點；太熱會讓底層軟得像膠水。
+      source:
+        url: https://wiki.polymaker.com/printing-tips/common-printing-issues/print-sticking-too-well-to-build-plate
+        title: Print Sticking Too Well to Build Plate
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: Excessive heat softens bottom layers into a glue
+    - text: 印很軟的 TPU 時，先塗一層口紅膠當隔離層。
+      source:
+        url: https://help.prusa3d.com/article/flexible-materials_2057
+        title: Flexible materials
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: Some very soft flex materials can bond to the bed too much
+  parts:
+    - bed-adhesive
+  caution: 不要趁熱硬撬，容易撕下平台塗層。
+- id: first-layer-uneven
+  title: 第一層有些地方好、有些地方差
+  short: 第一層不均
+  group: first
+  order: 102
+  keywords:
+    - 一邊黏一邊不黏
+    - 平台不平
+    - 網床補償
+    - bed mesh
+    - leveling
+  cause: 平台或橫樑不是完全平的，加熱後形狀還會再改變。
+  steps:
+    - text: 開啟網格調平（bed mesh），最好每次列印前都重新測一次。
+      source:
+        url: https://ellis3dp.com/Print-Tuning-Guide/articles/troubleshooting/first_layer_squish_consistency_issues/first_layer_inconsistency.html
+        title: First Layer Inconsistency
+        publisher: Ellis’ Print Tuning Guide
+        accessed: 2026-12-22
+        quote: I personally recommend generating a bed mesh before every print
+    - text: 先把機器預熱到列印溫度再測；冷的和熱的平台形狀不一樣。
+      source:
+        url: https://ellis3dp.com/Print-Tuning-Guide/articles/troubleshooting/first_layer_squish_consistency_issues/first_layer_inconsistency.html
+        title: First Layer Inconsistency
+        publisher: Ellis’ Print Tuning Guide
+        accessed: 2026-12-22
+        quote: Your heat soaked mesh will be different from your cold mesh.
+    - text: 檢查噴頭、熱端和工具頭的螺絲有沒有鬆動。
+      source:
+        url: https://ellis3dp.com/Print-Tuning-Guide/articles/troubleshooting/first_layer_squish_consistency_issues/first_layer_inconsistency.html
+        title: First Layer Inconsistency
+        publisher: Ellis’ Print Tuning Guide
+        accessed: 2026-12-22
+        quote: Ensure that everything is tight in your toolhead
+  parts: []
+  caution: null
+- id: first-layer-drift
+  title: 印久了，第一層高度愈跑愈多
+  short: 高度飄移
+  group: first
+  order: 103
+  keywords:
+    - 熱膨脹
+    - Z 飄移
+    - 封閉式
+    - Voron
+    - thermal drift
+  cause: 封閉機箱升溫時，機架會熱脹，噴頭高度跟著改變。常見於大型自組機。
+  steps:
+    - text: 有機箱的 Voron V2、Trident 這類機器，先預熱至少一小時再印。
+      source:
+        url: https://ellis3dp.com/Print-Tuning-Guide/articles/troubleshooting/first_layer_squish_consistency_issues/thermal_drift.html
+        title: Thermal Drift
+        publisher: Ellis’ Print Tuning Guide
+        accessed: 2026-12-22
+        quote: ensure that you are heat soaking for at least an hour
+    - text: 這是正常的物理現象：機架和橫樑變熱會讓 Z 軸往上飄。
+      source:
+        url: https://ellis3dp.com/Print-Tuning-Guide/articles/troubleshooting/first_layer_squish_consistency_issues/thermal_drift.html
+        title: Thermal Drift
+        publisher: Ellis’ Print Tuning Guide
+        accessed: 2026-12-22
+        quote: Z will drift upwards as the frame and gantry thermally expand with chamber heat.
+  parts: []
+  caution: null
+- id: perimeter-gap
+  title: 外牆一圈圈分開，沒有黏在一起
+  short: 外牆分離
+  group: surface
+  order: 104
+  keywords:
+    - 牆壁有縫
+    - 外圈分離
+    - 線沒黏
+    - perimeter separation
+  cause: 線與線之間沒有重疊。常見原因是第一層壓得不夠、線寬太窄，或溫度偏低。
+  steps:
+    - text: 只發生在底部幾層時，先把第一層壓低一點。
+      source:
+        url: https://ellis3dp.com/Print-Tuning-Guide/articles/troubleshooting/perimeter_separation.html
+        title: Perimeter Separation
+        publisher: Ellis’ Print Tuning Guide
+        accessed: 2026-12-22
+        quote: Ensure you have enough first layer squish.
+    - text: 檢查「象腳補償」是否設太大，太大會讓外圈印在空氣上。
+      source:
+        url: https://ellis3dp.com/Print-Tuning-Guide/articles/troubleshooting/perimeter_separation.html
+        title: Perimeter Separation
+        publisher: Ellis’ Print Tuning Guide
+        accessed: 2026-12-22
+        quote: Check your elephant’s foot / first layer compensation settings.
+    - text: 外牆線寬設寬一點，並降低外牆速度再試。
+      source:
+        url: https://ellis3dp.com/Print-Tuning-Guide/articles/troubleshooting/perimeter_separation.html
+        title: Perimeter Separation
+        publisher: Ellis’ Print Tuning Guide
+        accessed: 2026-12-22
+        quote: Try decreasing your perimeter speed.
+  parts: []
+  caution: null
+- id: lines-not-joined
+  title: 填充線碰不到外牆，中間有縫
+  short: 線沒接到牆
+  group: surface
+  order: 105
+  keywords:
+    - K 值
+    - 流量動態校準
+    - flow dynamics
+    - pressure advance
+    - 線斷開
+  cause: 在 Bambu Lab 機器上，最常見的原因是流量動態校準得到的 K 值過高。
+  steps:
+    - text: 先看 K 值：一般線材大約在 0.02 到 0.04 之間。
+      source:
+        url: https://wiki.bambulab.com/en/knowledge-sharing/lines-not-connected
+        title: "Lines not connected to the printed wall: Causes and Solutions"
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: Most common results for regular filaments give a K-factor value between 0.02 and 0.04
+    - text: K 值超過 0.04–0.05 時，先清潔擠出機和熱端，再重新校準。
+      source:
+        url: https://wiki.bambulab.com/en/knowledge-sharing/lines-not-connected
+        title: "Lines not connected to the printed wall: Causes and Solutions"
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: we strongly recommend cleaning the extruder and the hotend before performing the Flow Dynamics Calibration again
+  parts: []
+  caution: null
+- id: top-pillow
+  title: 頂面凹凸不平、有洞或像枕頭鼓起
+  short: 頂面不平
+  group: surface
+  order: 106
+  keywords:
+    - 頂層破洞
+    - 上表面
+    - pillowing
+    - 頂面有孔
+    - 封頂
+  cause: 頂層要跨過填充的空隙，層數不夠或填充太稀就會下垂。
+  steps:
+    - text: 頂層總厚度至少 1 mm，層高 0.2 mm 時就是 5 層。
+      source:
+        url: https://wiki.polymaker.com/the-basics/3d-slicers/top-bottom-layers
+        title: Top/Bottom Layers
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: 1mm minimum (e.g., 5 layers at 0.2mm) to prevent pillowing
+    - text: 填充率提高到 15–30%，大面積平頂要更高。
+      source:
+        url: https://wiki.polymaker.com/printing-tips/common-printing-issues/pillowed-pitted-top-of-print
+        title: Pillowed/Pitted Top of Print
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: typically 15 to 30% for normal parts
+    - text: 填充 15% 以下時，頂層加到 6–8 層。
+      source:
+        url: https://wiki.polymaker.com/the-basics/3d-slicers/top-bottom-layers
+        title: Top/Bottom Layers
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: Increase top layers (e.g., 6–8 layers) to compensate for reduced support
+  parts: []
+  caution: null
+- id: small-top-melt
+  title: 小零件或尖頂融成一團
+  short: 小件融化
+  group: surface
+  order: 107
+  keywords:
+    - 尖端融化
+    - 塔尖
+    - 小東西糊掉
+    - 過熱
+    - minimum layer time
+  cause: 每一層印得太快，上一層還沒冷卻就疊下一層。
+  steps:
+    - text: 開啟或提高「最短層時間」，讓每層有時間冷卻。
+      source:
+        url: https://wiki.polymaker.com/printing-tips/common-printing-issues/ugly-tops-of-prints-or-ugly-thin-prints
+        title: Ugly Tops of Prints or Ugly Thin Prints
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: Turn on/increase "Minimum Layer Time"
+    - text: 加大冷卻風扇。
+      source:
+        url: https://wiki.polymaker.com/printing-tips/common-printing-issues/ugly-tops-of-prints-or-ugly-thin-prints
+        title: Ugly Tops of Prints or Ugly Thin Prints
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: Increase cooling fans so that the cooling rate is increased
+    - text: 同一盤多放一個物件，讓噴頭離開時有時間降溫。
+      source:
+        url: https://wiki.polymaker.com/printing-tips/common-printing-issues/ugly-tops-of-prints-or-ugly-thin-prints
+        title: Ugly Tops of Prints or Ugly Thin Prints
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: these thin areas will have time to cool as the print head moves to print the second object
+  parts: []
+  caution: null
+- id: droopy-layers
+  title: 整體軟塌、層紋糊成一片
+  short: 整件軟塌
+  group: surface
+  order: 108
+  keywords:
+    - 過熱
+    - 融掉
+    - 下垂
+    - 風扇不轉
+    - melted
+  cause: 多半是冷卻風扇沒有正常吹，或噴頭溫度相對列印速度太高。
+  steps:
+    - text: 把零件冷卻風扇開到 100%，確認它真的在轉。
+      source:
+        url: https://wiki.bambulab.com/en/knowledge-sharing/melted-prints
+        title: "Overheated layers, droopy prints: Causes and Solutions"
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: Turn the part cooling fan to 100% and confirm if the fan is spinning.
+    - text: 降低線材溫度；設太高會在熱端裡過熱。
+      source:
+        url: https://wiki.bambulab.com/en/knowledge-sharing/melted-prints
+        title: "Overheated layers, droopy prints: Causes and Solutions"
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: If the filament temperature is set too high, the filament can overheat in the hotend
+    - text: 小模型不要用螢幕上的「狂暴」加速，改在切片軟體調速度。
+      source:
+        url: https://wiki.bambulab.com/en/knowledge-sharing/melted-prints
+        title: "Overheated layers, droopy prints: Causes and Solutions"
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: we recommend adjusting the print speed settings in the slicer
+  parts:
+    - cooling-fan
+  caution: null
+- id: overhang-curl
+  title: 懸空邊緣往上翹，噴頭會刮到
+  short: 懸空翹起
+  group: surface
+  order: 109
+  keywords:
+    - 邊角翹
+    - 刮到模型
+    - curling
+    - overhang
+    - 懸垂
+  cause: 懸空的塑膠還沒固定就被下一層拉起來，環境太熱時更嚴重。
+  steps:
+    - text: PLA 不要關在密閉機箱裡印，打開門或拿掉上蓋。
+      source:
+        url: https://wiki.polymaker.com/printing-tips/common-printing-issues/curling-of-layers-and-angles
+        title: Curling of Layers and Angles
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: Remove lids/open doors during PLA deposition
+    - text: 提高層高或列印速度可增加結構穩定。
+      source:
+        url: https://wiki.polymaker.com/printing-tips/common-printing-issues/curling-of-layers-and-angles
+        title: Curling of Layers and Angles
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: Increase layer height or print speed to improve structural stability
+    - text: 懸空角度太平時加支撐：Bambu Lab 建議小於 45° 就加。
+      source:
+        url: https://wiki.bambulab.com/en/filament-acc/filament/print-quality/overhang
+        title: How to Print Overhangs
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: when the overhang tilt angle is smaller than 45°, it is recommended to add supports
+  parts: []
+  caution: null
+- id: overhang-limit
+  title: 懸空底面粗糙、有垂絲
+  short: 懸空粗糙
+  group: surface
+  order: 110
+  keywords:
+    - 懸垂角度
+    - 底面毛
+    - overhang
+    - 垂料
+  cause: 懸空部分的下面沒有東西撐住，擠出的料來不及冷卻就掉下去。
+  steps:
+    - text: 把模型轉個方向，減少需要支撐的面。
+      source:
+        url: https://help.prusa3d.com/article/bad-looking-surface-above-supports_1803
+        title: Bad looking surface above supports
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: find a better orientation that would require fewer supports
+    - text: 可以把模型切成兩半分開印，再黏起來。
+      source:
+        url: https://help.prusa3d.com/article/bad-looking-surface-above-supports_1803
+        title: Bad looking surface above supports
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: to print two parts more easily, which you then glue together
+    - text: OrcaSlicer 可用「懸空可列印化」，角度設 45°–60° 通常效果好。
+      source:
+        url: https://www.orcaslicer.com/wiki/print_settings/quality/quality_settings_overhangs.html
+        title: Overhangs
+        publisher: OrcaSlicer
+        accessed: 2026-12-22
+        quote: a value between 45° and 60° works well for most printers and models
+  parts:
+    - cooling-fan
+  caution: null
+- id: zits
+  title: 表面有小點、小疙瘩
+  short: 表面疙瘩
+  group: surface
+  order: 111
+  keywords:
+    - 小凸點
+    - 痘痘
+    - blob
+    - zits
+    - 接縫隨機
+  cause: 最常見是接縫位置設成「隨機」，每層起點都留下一個點。
+  steps:
+    - text: 把接縫位置改成「對齊」或「背面」，不要用隨機。
+      source:
+        url: https://ellis3dp.com/Print-Tuning-Guide/articles/troubleshooting/pockmarks.html
+        title: Pockmarks
+        publisher: Ellis’ Print Tuning Guide
+        accessed: 2026-12-22
+        quote: Ensure your Z seam is not set to “random”.
+    - text: 用接縫塗抹工具，把接縫畫在看不到的地方。
+      source:
+        url: https://wiki.bambulab.com/en/knowledge-sharing/dots-on-the-print
+        title: "Dots on the print: Causes and Solutions"
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: Simply select the Seam Painting tool then draw the position of the seam on your model
+    - text: 還有小點就先把線材烘乾。
+      source:
+        url: https://wiki.bambulab.com/en/knowledge-sharing/dots-on-the-print
+        title: "Dots on the print: Causes and Solutions"
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: it is recommended to dry all filaments before starting a print
+  parts: []
+  caution: null
+- id: pockmarks
+  title: 表面有小坑洞
+  short: 小坑洞
+  group: surface
+  order: 112
+  keywords:
+    - 凹洞
+    - 麻點
+    - pockmarks
+    - 氣孔
+    - 受潮
+  cause: 線材含水，加熱時變成蒸氣留下坑洞；新拆封的也可能潮濕。
+  steps:
+    - text: 不要因為是新的、真空包裝就認定它是乾的。
+      source:
+        url: https://ellis3dp.com/Print-Tuning-Guide/articles/troubleshooting/pockmarks.html
+        title: Pockmarks
+        publisher: Ellis’ Print Tuning Guide
+        accessed: 2026-12-22
+        quote: Just because your filament was new/sealed, doesn’t mean it’s not wet.
+    - text: 接縫不要設成隨機，以免和坑洞混淆。
+      source:
+        url: https://ellis3dp.com/Print-Tuning-Guide/articles/troubleshooting/pockmarks.html
+        title: Pockmarks
+        publisher: Ellis’ Print Tuning Guide
+        accessed: 2026-12-22
+        quote: Ensure your Z seam is not set to “random”.
+  parts:
+    - desiccant
+  caution: null
+- id: seam-visible
+  title: 接縫很明顯，像一條疤
+  short: 接縫明顯
+  group: surface
+  order: 113
+  keywords:
+    - Z seam
+    - 接縫線
+    - 凸起的線
+    - scar
+  cause: 每一層外牆都有起點和終點，這條線無法完全消失，只能變淡或藏起來。
+  steps:
+    - text: 稍微提高噴頭溫度、降低外牆速度。
+      source:
+        url: https://wiki.bambulab.com/en/filament-acc/filament/print-quality/seam
+        title: Seam
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: Appropriately raise the nozzle temperature and reduce the printing speed of the outer wall
+    - text: 同一盤不要放太多模型，減少噴頭移動。
+      source:
+        url: https://wiki.bambulab.com/en/filament-acc/filament/print-quality/seam
+        title: Seam
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: Try to avoid printing multiple models on one plate to reduce tool head travel
+    - text: 花瓶、燈罩類可用「螺旋花瓶」模式，完全沒有接縫。
+      source:
+        url: https://wiki.bambulab.com/en/filament-acc/filament/print-quality/seam
+        title: Seam
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: For some special models, you can enable the “Spiral vase” mode.
+  parts: []
+  caution: null
+- id: gloss-bands
+  title: 同一件有的亮、有的霧
+  short: 亮度不一
+  group: surface
+  order: 114
+  keywords:
+    - 光澤不均
+    - 色差
+    - 霧面
+    - 絲綢
+    - gloss
+  cause: 列印速度改變時，線材在熱端停留的時間不同，表面光澤就不同。
+  steps:
+    - text: 把外牆速度調到接近切片預覽裡最慢的那段。
+      source:
+        url: https://wiki.bambulab.com/en/filament-acc/filament/print-quality/different-gloss
+        title: Variation in print shine / gloss
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: Adjust the Outer Wall speed to a value that is not very different to the slowest speed
+    - text: 同時印多個物件，避免因冷卻需要而突然減速。
+      source:
+        url: https://wiki.bambulab.com/en/filament-acc/filament/print-quality/different-gloss
+        title: Variation in print shine / gloss
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: Print multiple objects at the same time, to avoid slowdowns caused by cooling requirements
+  parts: []
+  caution: null
+- id: layer-line-band
+  title: 外表在特定高度出現一道橫線
+  short: 單層橫線
+  group: surface
+  order: 115
+  keywords:
+    - 橫紋
+    - 一圈凸起
+    - Benchy hull line
+    - 層紋
+  cause: 那個高度剛好有內部橋接或實心層，收縮時拉動外牆。
+  steps:
+    - text: 自己畫的模型，在內角加圓角或倒角，讓橋接不要碰到外牆。
+      source:
+        url: https://wiki.bambulab.com/en/filament-acc/filament/print-quality/severe-layer-artifacts
+        title: Troubleshooting and Solutions for 3D Printing Layer Lines
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: Add inner fillets to stop bridging from sticking to outer walls
+    - text: 降低線材設定裡的懸空風扇速度。
+      source:
+        url: https://wiki.bambulab.com/en/filament-acc/filament/print-quality/severe-layer-artifacts
+        title: Troubleshooting and Solutions for 3D Printing Layer Lines
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: lower the Fan speed for overhangs to reduce bridging shrinkage
+  parts: []
+  caution: null
+- id: bulging
+  title: 轉角或特定層凸出來
+  short: 局部凸起
+  group: surface
+  order: 116
+  keywords:
+    - 轉角凸
+    - 鼓起
+    - bulging
+    - 過擠出
+  cause: 通常是壓力提前或擠出倍率沒調好，或那一層的實心填充擠太多。
+  steps:
+    - text: 先校準壓力提前（Pressure Advance）和擠出倍率。
+      source:
+        url: https://ellis3dp.com/Print-Tuning-Guide/articles/troubleshooting/bulging.html
+        title: Bulging
+        publisher: Ellis’ Print Tuning Guide
+        accessed: 2026-12-22
+        quote: you should tune your pressure advance and extrusion multiplier
+    - text: 改成先印外牆再印內牆。
+      source:
+        url: https://ellis3dp.com/Print-Tuning-Guide/articles/troubleshooting/bulging.html
+        title: Bulging
+        publisher: Ellis’ Print Tuning Guide
+        accessed: 2026-12-22
+        quote: You can also try printing External Perimeters First
+    - text: 有開輸入整形的話，關掉或重新校準比較看看。
+      source:
+        url: https://ellis3dp.com/Print-Tuning-Guide/articles/troubleshooting/bulging.html
+        title: Bulging
+        publisher: Ellis’ Print Tuning Guide
+        accessed: 2026-12-22
+        quote: If you are using input shaper, try disabling or re-tuning it.
+  parts: []
+  caution: null
+- id: z-wobble
+  title: 每隔固定高度就凸一圈
+  short: 規律橫紋
+  group: surface
+  order: 117
+  keywords:
+    - Z 軸擺動
+    - 螺桿
+    - banding
+    - z wobble
+    - 導螺桿彎
+  cause: 高度方向的螺桿彎曲、裝歪，或 Z 軸抬升造成某些層被壓扁。
+  steps:
+    - text: 檢查導螺桿是不是彎的。
+      source:
+        url: https://wiki.polymaker.com/printing-tips/common-printing-issues/layer-bulges
+        title: Layer Bulges
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: Check leadscrew to see if it is bent
+    - text: 便宜的舊機器關掉 Z 抬升（Z-hop）。
+      source:
+        url: https://wiki.polymaker.com/printing-tips/common-printing-issues/layer-bulges
+        title: Layer Bulges
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: Inexpensive older machines should not have a Z-hop
+    - text: 保養時替所有光軸、螺桿上油。
+      source:
+        url: https://wiki.polymaker.com/printing-tips/common-printing-issues/layer-bulges
+        title: Layer Bulges
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: you should keep all of your rods lubricated
+  parts:
+    - printer-grease
+  caution: null
+- id: vfa
+  title: 側面有細細的直條紋
+  short: 細直紋
+  group: surface
+  order: 118
+  keywords:
+    - VFA
+    - 直紋
+    - 皮帶紋
+    - 共振
+    - MRR
+  cause: 來自皮帶、皮帶輪或馬達共振，和線材無關。
+  steps:
+    - text: 量條紋間距：大約 2 mm 代表來自皮帶或皮帶輪齒。
+      source:
+        url: https://ellis3dp.com/Print-Tuning-Guide/articles/troubleshooting/vfas.html
+        title: VFAs (Vertical Fine Artifacts)
+        publisher: Ellis’ Print Tuning Guide
+        accessed: 2026-12-22
+        quote: If the marks are about 2mm apart, that usually means that it’s coming from belt/pulley/idler teeth
+    - text: 清潔皮帶輪、惰輪和擠出機齒輪。
+      source:
+        url: https://ellis3dp.com/Print-Tuning-Guide/articles/troubleshooting/vfas.html
+        title: VFAs (Vertical Fine Artifacts)
+        publisher: Ellis’ Print Tuning Guide
+        accessed: 2026-12-22
+        quote: Ensure that your pulleys, idlers, and extruder gears/idlers are all clean.
+    - text: 印一座 VFA 速度塔，找出不會起波紋的速度。
+      source:
+        url: https://www.orcaslicer.com/wiki/calibration/vfa_calib.html
+        title: VFA
+        publisher: OrcaSlicer
+        accessed: 2026-12-22
+        quote: Inspect the tower for MRR artifacts.
+  parts:
+    - gt2-belt-6mm
+  caution: null
+- id: wood-grain
+  title: 表面像木紋一樣忽寬忽窄
+  short: 擠出不均紋
+  group: surface
+  order: 119
+  keywords:
+    - 木紋
+    - wood grain
+    - 擠出不穩
+    - 齒輪
+  cause: 擠出機齒輪間隙、髒污或壓力不對，讓出料量週期性變化。
+  steps:
+    - text: 調整馬達齒輪間隙，保留一點點背隙。
+      source:
+        url: https://ellis3dp.com/Print-Tuning-Guide/articles/troubleshooting/extrusion_patterns.html
+        title: Extrusion Patterns / “Wood Grain”
+        publisher: Ellis’ Print Tuning Guide
+        accessed: 2026-12-22
+        quote: Ensure that you have some backlash between the motor gear and the plastic gear.
+    - text: 檢查齒縫有沒有卡屑。
+      source:
+        url: https://ellis3dp.com/Print-Tuning-Guide/articles/troubleshooting/extrusion_patterns.html
+        title: Extrusion Patterns / “Wood Grain”
+        publisher: Ellis’ Print Tuning Guide
+        accessed: 2026-12-22
+        quote: Check the spaces between the gear teeth.
+    - text: 調整壓料螺絲的鬆緊。
+      source:
+        url: https://ellis3dp.com/Print-Tuning-Guide/articles/troubleshooting/extrusion_patterns.html
+        title: Extrusion Patterns / “Wood Grain”
+        publisher: Ellis’ Print Tuning Guide
+        accessed: 2026-12-22
+        quote: Try adjusting your filament tension screw/thumbscrew
+  parts: []
+  caution: null
+- id: infill-small-over
+  title: 小面積頂面看起來擠太多
+  short: 小面積過擠
+  group: surface
+  order: 120
+  keywords:
+    - 頂面粗糙
+    - 窄面
+    - overextruded
+  cause: 短距離來回時，擠出壓力來不及變化。
+  steps:
+    - text: 降低頂面速度和加速度。
+      source:
+        url: https://ellis3dp.com/Print-Tuning-Guide/articles/troubleshooting/small_infill_areas_overextruded.html
+        title: Small Infill Areas Look Overextruded
+        publisher: Ellis’ Print Tuning Guide
+        accessed: 2026-12-22
+        quote: Try reducing top infill speeds and accelerations.
+    - text: 減少壓力提前的平滑時間（Klipper）。
+      source:
+        url: https://ellis3dp.com/Print-Tuning-Guide/articles/troubleshooting/small_infill_areas_overextruded.html
+        title: Small Infill Areas Look Overextruded
+        publisher: Ellis’ Print Tuning Guide
+        accessed: 2026-12-22
+        quote: Try reducing your pressure advance smooth time
+  parts: []
+  caution: null
+- id: infill-show
+  title: 外牆看得到裡面的填充紋
+  short: 透出填充
+  group: surface
+  order: 121
+  keywords:
+    - 填充印痕
+    - 牆太薄
+    - 透出來
+    - infill showing
+  cause: 外牆圈數太少，填充的紋路就會透出來。
+  steps:
+    - text: 外牆至少設 2–3 圈。
+      source:
+        url: https://wiki.polymaker.com/the-basics/3d-slicers/shell-walls
+        title: Shell Walls
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: A minimum of 2–3 shells is recommended for standard prints
+    - text: 功能零件用 3–4 圈（1.2–1.6 mm）。
+      source:
+        url: https://wiki.polymaker.com/the-basics/3d-slicers/shell-walls
+        title: Shell Walls
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: Use 3–4 shells (1.2–1.6mm) for durability.
+  parts: []
+  caution: null
+- id: thin-wall-missing
+  title: 薄牆或細字切片後不見了
+  short: 薄牆消失
+  group: slicer
+  order: 122
+  keywords:
+    - 細節不見
+    - 字不見
+    - 薄片
+    - wall generator
+    - Arachne
+  cause: 牆比一條線還薄，切片軟體就會略過。
+  steps:
+    - text: 牆厚設計成噴頭線寬的整數倍。
+      source:
+        url: https://wiki.polymaker.com/the-basics/3d-slicers/shell-walls
+        title: Shell Walls
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: Wall thickness must be a multiple of the nozzle diameter (or line width).
+    - text: 需要細節時改用 0.2 mm 噴頭。
+      source:
+        url: https://wiki.bambulab.com/en/knowledge-sharing/02-mm-nozzle-FAQ
+        title: Printing with 0.2mm nozzles - Frequently Asked Questions
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: The 0.2 mm nozzle works best when you need to print models with a lot of detail.
+  parts: []
+  caution: null
+- id: weak-parts
+  title: 印出來一折就斷
+  short: 強度不足
+  group: size
+  order: 123
+  keywords:
+    - 太脆
+    - 斷掉
+    - 不耐用
+    - 強度
+    - 層間
+  cause: 強度主要來自外牆圈數和層與層的黏合，不是只靠填充。
+  steps:
+    - text: 增加外牆：想要實心外殼可用 4–6 圈。
+      source:
+        url: https://wiki.polymaker.com/the-basics/3d-slicers/shell-walls
+        title: Shell Walls
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: might use 4–6 shells (1.6–2.4mm thickness) to create a solid outer layer
+    - text: 稍微提高噴頭溫度，改善層間黏合。
+      source:
+        url: https://wiki.polymaker.com/printing-tips/common-printing-issues/poor-layer-adhesion
+        title: Poor Layer Adhesion
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: Try slightly increasing your extrusion temperature
+    - text: ABS 可以放慢：內牆 150 mm/s、外牆 100 mm/s。
+      source:
+        url: https://wiki.bambulab.com/en/filament-acc/filament/print-quality/interlayer-cracking
+        title: Model interlayer cracking
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: you can reduce the inner wall speed to 150 mm/s and the outer wall speed to 100 mm/s
+  parts: []
+  caution: null
+- id: watertight
+  title: 花盆、水杯會漏水
+  short: 漏水
+  group: size
+  order: 124
+  keywords:
+    - 防水
+    - 滲水
+    - 花瓶
+    - watertight
+  cause: 水從層與層之間的細縫滲出，要靠層間黏合和足夠的牆厚。
+  steps:
+    - text: 提高層間黏合，這是防水的必要條件。
+      source:
+        url: https://wiki.polymaker.com/printing-tips/common-printing-issues/poor-layer-adhesion
+        title: Poor Layer Adhesion
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: Having strong layer adhesion is not only mandatory for watertight parts
+    - text: 外牆印厚一點，用 4–6 圈。
+      source:
+        url: https://wiki.polymaker.com/the-basics/3d-slicers/shell-walls
+        title: Shell Walls
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: might use 4–6 shells
+    - text: 消除牆與牆之間的空隙。
+      source:
+        url: https://wiki.polymaker.com/the-basics/3d-slicers/shell-walls
+        title: Shell Walls
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: to eliminate voids between adjacent walls
+  parts: []
+  caution: null
+- id: hole-too-small
+  title: 孔太小，螺絲或磁鐵放不進去
+  short: 孔太小
+  group: size
+  order: 125
+  keywords:
+    - 孔徑
+    - 鎖不進去
+    - 磁鐵塞不進
+    - 公差
+    - 尺寸不準
+    - hole
+  cause: 圓孔印出來幾乎都會比設計小，需要補償。
+  steps:
+    - text: 用切片軟體的「XY 孔洞補償」把孔放大。
+      source:
+        url: https://wiki.bambulab.com/en/software/bambu-studio/xy-hole-contour-compensation
+        title: XY Hole / Contour compensation
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: Use XY Hole Compensation and XY Contour Compensation when a model requires accurate fitting
+    - text: 先印一個有多種孔徑的測試件，再量實際尺寸。
+      source:
+        url: https://wiki.bambulab.com/en/software/bambu-studio/xy-hole-contour-compensation
+        title: XY Hole / Contour compensation
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: Use a calibration model with multiple known hole sizes.
+    - text: 換材料就要重測，每種線材的結果不同。
+      source:
+        url: https://wiki.bambulab.com/en/software/bambu-studio/xy-hole-contour-compensation
+        title: XY Hole / Contour compensation
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: This calibration is specific to each filament and should be repeated when changing materials.
+  parts:
+    - heat-set-insert-m3
+    - magnet-6x3
+    - screw-m3-socket
+  caution: null
+- id: parts-dont-fit
+  title: 兩個零件組不起來，太緊或太鬆
+  short: 組裝太緊
+  group: size
+  order: 126
+  keywords:
+    - 公差
+    - 卡榫
+    - 間隙
+    - tolerance
+    - 卡扣
+  cause: 每台機器和線材的誤差都不同，要先量出自己的間隙。
+  steps:
+    - text: 在 OrcaSlicer 按右鍵加入公差測試模型。
+      source:
+        url: https://www.orcaslicer.com/wiki/calibration/tolerance_calib.html
+        title: Filament Tolerance Calibration
+        publisher: OrcaSlicer
+        accessed: 2026-12-22
+        quote: select "Add Handy Model" to access these models
+    - text: 用 6 mm 六角扳手或附的測試棒，找出最小可用間隙。
+      source:
+        url: https://www.orcaslicer.com/wiki/calibration/tolerance_calib.html
+        title: Filament Tolerance Calibration
+        publisher: OrcaSlicer
+        accessed: 2026-12-22
+        quote: You can check the tolerance using either an 6mm Allen key or the included printed hexagon tester.
+    - text: 用游標卡尺量孔和測試棒。
+      source:
+        url: https://www.orcaslicer.com/wiki/calibration/tolerance_calib.html
+        title: Filament Tolerance Calibration
+        publisher: OrcaSlicer
+        accessed: 2026-12-22
+        quote: Use calipers to measure both the holes and the inner tester.
+  parts: []
+  caution: null
+- id: shrinkage
+  title: 成品整體比設計小
+  short: 整體縮小
+  group: size
+  order: 127
+  keywords:
+    - 縮水
+    - ABS 收縮
+    - 尺寸偏小
+    - shrinkage
+  cause: 塑膠冷卻會收縮，ABS 類特別明顯，約 1–2%。
+  steps:
+    - text: 量測後，在線材設定填入收縮率。
+      source:
+        url: https://wiki.bambulab.com/en/knowledge-sharing/3d-prints-shrinkage
+        title: "3D Prints Shrinkage: Causes and Solutions"
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: Please set the shrinkage value for each filament in your project separately.
+    - text: 測試不用印複雜的東西，一個方塊就夠。
+      source:
+        url: https://wiki.bambulab.com/en/knowledge-sharing/3d-prints-shrinkage
+        title: "3D Prints Shrinkage: Causes and Solutions"
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: You do not need to print a complex model for the test.
+    - text: ABS 的收縮率通常約 1–2%，可當參考。
+      source:
+        url: https://help.prusa3d.com/article/abs_2058
+        title: ABS
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: The shrinkage factor of this material is usually somewhere around 1-2%.
+  parts: []
+  caution: null
+- id: skewed
+  title: 印出來是歪的，四角不成直角
+  short: 歪斜不直角
+  group: size
+  order: 128
+  keywords:
+    - 不垂直
+    - 菱形
+    - skew
+    - 歪掉
+  cause: 機架沒有鎖正，X 和 Y 軸不是真的 90 度。
+  steps:
+    - text: 先用機械方式把機架調正。
+      source:
+        url: https://www.klipper3d.org/Skew_Correction.html
+        title: Skew correction
+        publisher: Klipper
+        accessed: 2026-12-22
+        quote: first use mechanical means to get your printer as square as possible
+    - text: Klipper 機器再用測試件量對角線，設定歪斜校正；印測試件時不要套用舊的校正。
+      source:
+        url: https://www.klipper3d.org/Skew_Correction.html
+        title: Skew correction
+        publisher: Klipper
+        accessed: 2026-12-22
+        quote: Make sure that no skew correction is applied during this print.
+  parts: []
+  caution: null
+- id: elephant-brim
+  title: 邊緣裙邊沒有連到模型
+  short: 裙邊沒連上
+  group: first
+  order: 129
+  keywords:
+    - brim
+    - 裙邊
+    - 象腳補償
+    - 分離
+  cause: 象腳補償讓第一層內縮，太大就會和裙邊分開。
+  steps:
+    - text: 把象腳補償調小；裙邊沒連上通常就是這個值太高。
+      source:
+        url: https://help.prusa3d.com/article/elephant-foot-compensation_114487
+        title: Elephant foot compensation
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: If the brim doesn't connect to the part when printed, you likely have Elephant foot compensation set too high.
+    - text: 0.4 mm 噴頭大約 0.2 mm 就夠。
+      source:
+        url: https://help.prusa3d.com/article/elephant-foot-compensation_114487
+        title: Elephant foot compensation
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: Values around 0.2 mm usually work well for the default 0.4 mm nozzle.
+  parts: []
+  caution: null
+- id: raft-choice
+  title: 不知道該用裙邊還是底座（raft）
+  short: 裙邊或底座
+  group: first
+  order: 130
+  keywords:
+    - raft
+    - brim
+    - 底座
+    - 筏
+  cause: 只是黏不住或翹邊，先用裙邊；底座留給平台不平或嚴重翹曲的材料。
+  steps:
+    - text: 先試裙邊，比較快、省料，底面也乾淨。
+      source:
+        url: https://www.orcaslicer.com/wiki/print_settings/support/support_settings_raft.html
+        title: Raft
+        publisher: OrcaSlicer
+        accessed: 2026-12-22
+        quote: If the problem is only adhesion or warping, try a brim first.
+    - text: 平台不平或材料嚴重翹曲時，才增加底座層數。
+      source:
+        url: https://www.orcaslicer.com/wiki/print_settings/support/support_settings_raft.html
+        title: Raft
+        publisher: OrcaSlicer
+        accessed: 2026-12-22
+        quote: Use more layers when the build plate is uneven, or when the material warps strongly.
+    - text: 底座拆不下來就加大間隙，但底面會比較粗。
+      source:
+        url: https://www.orcaslicer.com/wiki/print_settings/support/support_settings_raft.html
+        title: Raft
+        publisher: OrcaSlicer
+        accessed: 2026-12-22
+        quote: the raft is easier to remove, but the bottom of the object is rougher
+  parts: []
+  caution: null
+- id: tree-support-hard
+  title: 樹狀支撐很難拆
+  short: 樹狀支撐難拆
+  group: support
+  order: 131
+  keywords:
+    - tree support
+    - 支撐拆不掉
+    - 有機支撐
+  cause: 分支密度太高，或直接用密集分支當接觸面。
+  steps:
+    - text: 降低分支密度；密度越高越難拆。
+      source:
+        url: https://www.orcaslicer.com/wiki/print_settings/support/support_settings_tree.html
+        title: Tree Support
+        publisher: OrcaSlicer
+        accessed: 2026-12-22
+        quote: A higher value results in better overhangs, but the supports are harder to remove.
+    - text: 需要密的接觸面時，開「頂部支撐介面」，不要拉高密度。
+      source:
+        url: https://www.orcaslicer.com/wiki/print_settings/support/support_settings_tree.html
+        title: Tree Support
+        publisher: OrcaSlicer
+        accessed: 2026-12-22
+        quote: enable top support interfaces instead of using a high branch density value
+  parts: []
+  caution: null
+- id: support-surface
+  title: 支撐拆掉後，那一面很醜
+  short: 支撐面粗糙
+  group: support
+  order: 132
+  keywords:
+    - 支撐痕跡
+    - 底面
+    - 介面層
+    - support interface
+  cause: 支撐和模型之間留了空隙，所以那一面不會像其他面平整。
+  steps:
+    - text: 微調支撐的 Z 間距；間距小表面較好，但較難拆。
+      source:
+        url: https://help.prusa3d.com/article/bad-looking-surface-above-supports_1803
+        title: Bad looking surface above supports
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: If you decrease the gap, you may get better results, but the supports may be more difficult to remove.
+    - text: 介面層增加到 3–4 層。
+      source:
+        url: https://help.prusa3d.com/article/bad-looking-surface-above-supports_1803
+        title: Bad looking surface above supports
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: increase the number of interface layers to 3-4
+  parts: []
+  caution: null
+- id: pla-petg-support
+  title: 想用 PLA 和 PETG 互相當支撐
+  short: PLA／PETG 互撐
+  group: support
+  order: 133
+  keywords:
+    - 多色機
+    - 支撐介面
+    - 不沾黏
+    - 雙噴頭
+  cause: PLA 和 PETG 不容易黏在一起，拿來當介面可以輕鬆拆除。
+  steps:
+    - text: 只把 PLA 用在支撐介面，不要整個支撐都用 PLA。
+      source:
+        url: https://wiki.bambulab.com/en/filament-acc/filament/h2d-pla-and-petg-mutual-support
+        title: Printing guide for using PLA Basic and PETG HF/PETG Basic for support
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: We recommend using PLA Basic only as the support interface (not the full support base).
+    - text: 反過來印 PLA 模型時，也只把 PETG 用在介面。
+      source:
+        url: https://wiki.bambulab.com/en/filament-acc/filament/h2d-pla-and-petg-mutual-support
+        title: Printing guide for using PLA Basic and PETG HF/PETG Basic for support
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: We recommend using PETG only as the support interface.
+  parts: []
+  caution: null
+- id: soluble-support
+  title: 水溶性支撐怎麼用才不會失敗
+  short: 水溶支撐
+  group: support
+  order: 134
+  keywords:
+    - PVA
+    - BVOH
+    - 溶解
+    - 可溶支撐
+  cause: 水溶線材非常怕潮，而且要和主材料的列印溫度相近。
+  steps:
+    - text: 選溫度相近的搭配；PETG 幾乎只能用 BVOH。
+      source:
+        url: https://help.prusa3d.com/article/water-soluble-materials-pva-bvoh_162860
+        title: Water-soluble materials (PVA/BVOH)
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: For PETG you can practically only use BVOH.
+    - text: 只印在介面，材料用量最少。
+      source:
+        url: https://help.prusa3d.com/article/water-soluble-materials-pva-bvoh_162860
+        title: Water-soluble materials (PVA/BVOH)
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: to print the supports or just the 'interface' between the print and the support structure
+    - text: 開封後放在濕度 20% RH 以下的密封環境。
+      source:
+        url: https://wiki.bambulab.com/en/filament-acc/filament/pva-printing-guide
+        title: PVA Printing Guide
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: Store the filament in a dry, sealed environment with humidity below 20% RH.
+  parts:
+    - desiccant
+  caution: null
+- id: ironing-clog
+  title: 開了熨平（ironing）後堵頭
+  short: 熨平堵頭
+  group: clog
+  order: 135
+  keywords:
+    - ironing
+    - 熨燙
+    - 頂面熨平
+    - 堵塞
+  cause: 熨平時線材流得非常慢，熱會往上傳，把線材軟化卡住。
+  steps:
+    - text: 列印時留意，並確認熱端散熱風扇夠力。
+      source:
+        url: https://www.orcaslicer.com/wiki/print_settings/quality/quality_settings_ironing.html
+        title: Ironing
+        publisher: OrcaSlicer
+        accessed: 2026-12-22
+        quote: Monitor your printer during ironing and ensure your hotend cooling is adequate to prevent jams.
+    - text: 熨平線距設成不超過噴頭直徑。
+      source:
+        url: https://www.orcaslicer.com/wiki/print_settings/quality/quality_settings_ironing.html
+        title: Ironing
+        publisher: OrcaSlicer
+        accessed: 2026-12-22
+        quote: equal to or less than the nozzle diameter for optimal coverage and surface finish
+  parts: []
+  caution: null
+- id: ringing-corners
+  title: 轉角附近出現重複的波紋，要怎麼調
+  short: 轉角波紋設定
+  group: surface
+  order: 136
+  keywords:
+    - 鬼影
+    - ringing
+    - jerk
+    - 加速度
+    - 輸入整形
+    - input shaping
+  cause: 快速轉向讓機器震動。先降加速度，再做共振補償。
+  steps:
+    - text: 有過度震動或失步時，降低速度。
+      source:
+        url: https://wiki.polymaker.com/printing-tips/common-printing-issues/blobs-and-oozing
+        title: Blobs and Oozing
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: if excessive vibration or skipped steps are observed, speeds should be reduced
+    - text: Klipper 機器使用輸入整形來減少波紋。
+      source:
+        url: https://www.klipper3d.org/Resonance_Compensation.html
+        title: Resonance Compensation
+        publisher: Klipper
+        accessed: 2026-12-22
+        quote: a technique that can be used to reduce ringing
+    - text: 調整轉角設定（Jerk 或 Junction Deviation）。
+      source:
+        url: https://www.orcaslicer.com/wiki/calibration/cornering_calib.html
+        title: Cornering
+        publisher: OrcaSlicer
+        accessed: 2026-12-22
+        quote: Proper cornering settings can reduce artifacts such as ringing, ghosting, and overshooting
+  parts: []
+  caution: null
+- id: heat-creep
+  title: 印到一半突然不出料（熱爬升）
+  short: 熱爬升
+  group: clog
+  order: 101
+  keywords:
+    - heat creep
+    - PLA 堵頭
+    - 機箱太熱
+    - 中途堵塞
+  cause: 熱往上傳到散熱端，線材提早變軟、膨脹卡住。PLA 和 TPU 最常見。
+  steps:
+    - text: 印 PLA 時打開機箱門或上蓋；箱內溫度要比線材軟化溫度低至少 10°C。
+      source:
+        url: https://wiki.bambulab.com/en/filament-acc/filament/heat-creep
+        title: What is heat creep?
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: keep the temperature inside an enclosure at least 10 degrees lower than the glass transition temperature
+    - text: 確認熱端散熱風扇一直在轉，清掉灰塵。
+      source:
+        url: https://wiki.polymaker.com/printing-tips/common-printing-issues/nozzle-clogs
+        title: Nozzle Clogs
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: Ensure the hotend fan is always on when the hotend is hot
+    - text: 仍然會堵，就加強散熱或降低機箱溫度。
+      source:
+        url: https://wiki.polymaker.com/printing-tips/common-printing-issues/nozzle-clogs
+        title: Nozzle Clogs
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: Increase cooling, open vents, or lower enclosure temperature
+  parts:
+    - cooling-fan
+  caution: null
+- id: partial-clog
+  title: 出料忽多忽少，半堵塞
+  short: 半堵塞
+  group: clog
+  order: 102
+  keywords:
+    - 出料不穩
+    - cold pull
+    - 冷拉
+    - 雜質
+  cause: 噴嘴裡有殘渣，還能進退料，但印到一半就出問題。
+  steps:
+    - text: 先做冷拉（cold pull）清潔內部。
+      source:
+        url: https://help.prusa3d.com/article/clogged-nozzle-hotend-mk3-5-s-mk3s-mk2-5s_2008
+        title: Clogged nozzle/hotend (MK3.5/S, MK3S+, MK2.5S)
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: A cold pull is a good place to start if you experience a clog.
+    - text: 沒有清潔線材時，可用尼龍做冷拉。
+      source:
+        url: https://help.prusa3d.com/article/polyamide-nylon_167188
+        title: Polyamide (Nylon)
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: Pure polyamide is also good for making a cold pull cleaning.
+    - text: 用附的細針從噴嘴往上推，鬆動卡住的小塊。
+      source:
+        url: https://wiki.bambulab.com/en/x1/troubleshooting/nozzle-clog
+        title: Nozzle/Hotend Unclogging Procedure for X1/P1
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: dislodge the small piece blocking the hotend using the included pin
+  parts:
+    - nozzle-brass-04
+  caution: null
+- id: extruder-click
+  title: 擠出機喀喀響
+  short: 喀喀聲
+  group: clog
+  order: 103
+  keywords:
+    - 喀喀聲
+    - 跳齒
+    - skipping
+    - 磨料
+    - clicking
+  cause: 擠出機推不動線材：噴頭太近、溫度太低、堵塞或料捲卡住。
+  steps:
+    - text: 只在第一層發生，代表噴頭離平台太近或第一層擠太多。
+      source:
+        url: https://ellis3dp.com/Print-Tuning-Guide/articles/troubleshooting/extruder_skipping.html
+        title: Extruder Skipping
+        publisher: Ellis’ Print Tuning Guide
+        accessed: 2026-12-22
+        quote: ensure that you are not printing with too much squish
+    - text: 噴頭溫度提高 5–15°C 再試。
+      source:
+        url: https://help.prusa3d.com/article/extruder-noises_2013
+        title: Extruder noises
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: Try to increase the hotend temperature (Filament settings -> Filament -> Temperature °C) by 5 - 15 °C.
+    - text: 檢查料捲轉動時有沒有卡到東西。
+      source:
+        url: https://ellis3dp.com/Print-Tuning-Guide/articles/troubleshooting/extruder_skipping.html
+        title: Extruder Skipping
+        publisher: Ellis’ Print Tuning Guide
+        accessed: 2026-12-22
+        quote: Ensure that your spool is not catching on anything as it rotates.
+    - text: 檢查壓料彈簧，不能太緊也不能太鬆。
+      source:
+        url: https://ellis3dp.com/Print-Tuning-Guide/articles/troubleshooting/extruder_skipping.html
+        title: Extruder Skipping
+        publisher: Ellis’ Print Tuning Guide
+        accessed: 2026-12-22
+        quote: usually a spring tensioner screw) is not too tight or too loose
+  parts:
+    - ptfe-tube-2x4
+  caution: null
+- id: filament-grind
+  title: 線材被磨出凹槽，送不進去
+  short: 磨料
+  group: clog
+  order: 104
+  keywords:
+    - 咬料
+    - 塑膠屑
+    - 齒輪打滑
+    - grinding
+  cause: 齒輪咬不住線材，一直在同一處打滑。
+  steps:
+    - text: 退出線材，剪掉磨壞的那段；退不出來要手動取出。
+      source:
+        url: https://help.prusa3d.com/article/extruder-noises_2013
+        title: Extruder noises
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: First, you need to remove the filament from the extruder.
+    - text: 清掉齒縫裡的塑膠屑。
+      source:
+        url: https://help.prusa3d.com/article/filament-not-loading_2014
+        title: Filament Not Loading
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: ensure that the teeth are clean and clear of any plastic
+    - text: 確認壓料臂有鎖好。
+      source:
+        url: https://help.prusa3d.com/article/extruder-noises_2013
+        title: Extruder noises
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: Make sure that your extruder idler is properly tightened.
+  parts: []
+  caution: null
+- id: load-fail
+  title: 線材插不進去、進料失敗
+  short: 進不了料
+  group: clog
+  order: 105
+  keywords:
+    - 換料失敗
+    - 載入失敗
+    - loading
+  cause: 多半是線材頭變形，或擠出齒輪鬆脫、髒污。
+  steps:
+    - text: 線材頭剪成 45 度斜角再插。
+      source:
+        url: https://help.prusa3d.com/article/filament-not-loading_2014
+        title: Filament Not Loading
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: Cut the tip of the filament at a 45-degree angle
+    - text: 確認噴頭溫度符合這種材料。
+      source:
+        url: https://help.prusa3d.com/article/filament-not-loading_2014
+        title: Filament Not Loading
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: Make sure that you are using proper nozzle temperatures.
+    - text: 檢查擠出齒輪的固定螺絲有沒有鎖在馬達軸平面上。
+      source:
+        url: https://help.prusa3d.com/article/filament-not-loading_2014
+        title: Filament Not Loading
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: ensure that the set screw of the extruder drive gear is secured
+  parts: []
+  caution: null
+- id: gaps-random
+  title: 印件中間偶爾缺一層或有洞
+  short: 偶爾缺料
+  group: clog
+  order: 106
+  keywords:
+    - 缺層
+    - 漏層
+    - 洞
+    - missing layer
+    - 間隙
+  cause: 擠出齒輪鬆了會時轉時不轉，造成斷續缺料。
+  steps:
+    - text: 檢查擠出齒輪上的小固定螺絲。
+      source:
+        url: https://wiki.polymaker.com/printing-tips/common-printing-issues/missing-layers-and-holes-in-prints
+        title: Missing Layers and Holes in Prints
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: normally only held on by a small set screw
+    - text: 螺絲沒鎖緊時，馬達在轉但齒輪不轉，重新鎖緊。
+      source:
+        url: https://wiki.polymaker.com/printing-tips/common-printing-issues/missing-layers-and-holes-in-prints
+        title: Missing Layers and Holes in Prints
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: then the stepper itself will turn while the gear is not
+  parts: []
+  caution: null
+- id: black-spots
+  title: 印件上有黑點、焦黑顆粒
+  short: 黑點
+  group: clog
+  order: 107
+  keywords:
+    - 碳化
+    - 焦料
+    - 黑色斑點
+    - 換色髒
+  cause: 噴頭裡殘留的舊料烤焦後掉出來，常在換材料之後發生。
+  steps:
+    - text: 高溫和低溫材料分開用不同熱端，最能減少黑點。
+      source:
+        url: https://wiki.polymaker.com/printing-tips/common-printing-issues/black-spots-on-print
+        title: Black Spots on Print
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: If you do not have a specific hotend for every material you are using
+    - text: 噴嘴要在 240°C 以上做最後鎖緊，避免漏料。
+      source:
+        url: https://wiki.polymaker.com/printing-tips/common-printing-issues/black-spots-on-print
+        title: Black Spots on Print
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: Final tightening of the nozzle and heater block should occur when heated to 240°C or higher
+    - text: 鎖緊就好，過度用力會弄斷零件。
+      source:
+        url: https://wiki.polymaker.com/printing-tips/common-printing-issues/black-spots-on-print
+        title: Black Spots on Print
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: excessive force can fracture heater blocks, nozzles, or heat break barrels
+  parts:
+    - nozzle-brass-04
+  caution: null
+- id: nozzle-blob
+  title: 噴頭被一大團塑膠包住
+  short: 噴頭包料
+  group: clog
+  order: 108
+  keywords:
+    - 熱端包覆
+    - blob of death
+    - 大坨
+    - 料團
+  cause: 模型脫落後黏在噴頭上，塑膠一直堆積。
+  steps:
+    - text: 先降低熱床，讓出操作空間；不要按歸零。
+      source:
+        url: https://wiki.bambulab.com/en/p2s/troubleshooting/hotend_blob
+        title: Hotend Clumping/Blob Cleaning Instructions for P2S
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: Do not click the homing button to avoid collisions and secondary damage.
+    - text: 把噴頭加熱到比列印溫度高，讓塑膠變軟；PLA 約 230°C。
+      source:
+        url: https://wiki.bambulab.com/en/p2s/troubleshooting/hotend_blob
+        title: Hotend Clumping/Blob Cleaning Instructions for P2S
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: heat the hotend to 230°C, wait 1 minute after the temperature stabilizes
+    - text: 戴上耐熱手套再清。
+      source:
+        url: https://wiki.bambulab.com/en/p2s/troubleshooting/hotend_blob
+        title: Hotend Clumping/Blob Cleaning Instructions for P2S
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: please wear heat-resistant gloves to ensure safe and effective maintenance
+  parts:
+    - insulated-gloves
+  caution: 噴頭和熱床很燙，一定要戴隔熱手套，不要用蠻力拔。
+- id: nozzle-buildup
+  title: PETG 一直黏在噴頭上，掉到模型表面
+  short: 噴頭沾料
+  group: material
+  order: 109
+  keywords:
+    - PETG 沾噴頭
+    - 黏噴嘴
+    - 焦塊
+    - buildup
+  cause: PETG 又黏又怕潮，容易黏附在噴嘴外側。
+  steps:
+    - text: 每次印 PETG 前都先烘乾。
+      source:
+        url: https://wiki.bambulab.com/en/filament-acc/filament/print-quality/filament-sticks-to-nozzle
+        title: The filament sticks to the nozzle
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: So always dry PETG-type filaments before printing.
+    - text: 流量比稍微調低到 0.93–0.94。
+      source:
+        url: https://wiki.bambulab.com/en/filament-acc/filament/print-quality/filament-sticks-to-nozzle
+        title: The filament sticks to the nozzle
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: try lowering the flow ratio slightly, to between 0.93 and 0.94
+    - text: 已經黏住時，先加熱噴頭再小心清除。
+      source:
+        url: https://wiki.bambulab.com/en/filament-acc/filament/print-quality/filament-sticks-to-nozzle
+        title: The filament sticks to the nozzle
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: heat the nozzle first, then carefully remove the buildup
+  parts:
+    - desiccant
+  caution: null
+- id: fine-nozzle-clog
+  title: 0.2 mm 噴頭一直堵
+  short: 0.2 噴頭堵塞
+  group: clog
+  order: 110
+  keywords:
+    - 小噴嘴
+    - 細節噴頭
+    - 0.2mm
+    - 公仔
+  cause: 孔徑太小，任何顆粒都會卡住。
+  steps:
+    - text: 不要用碳纖、玻纖、亮片或星空類線材。
+      source:
+        url: https://wiki.bambulab.com/en/knowledge-sharing/02-mm-nozzle-FAQ
+        title: Printing with 0.2mm nozzles - Frequently Asked Questions
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: like Carbon Fiber (CF), Glass Fiber (GF), Sparkle or Galaxy
+    - text: 使用沒有顆粒、表面乾淨的線材。
+      source:
+        url: https://wiki.bambulab.com/en/knowledge-sharing/02-mm-nozzle-FAQ
+        title: Printing with 0.2mm nozzles - Frequently Asked Questions
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: to ensure the filament is clean and free of any debris
+  parts: []
+  caution: null
+- id: wood-metal-clog
+  title: 木質、金屬線材容易堵
+  short: 木質料堵頭
+  group: material
+  order: 111
+  keywords:
+    - 木紋線材
+    - wood
+    - 金屬粉
+    - 複合材料
+  cause: 裡面的顆粒較大，容易堆在小噴嘴。
+  steps:
+    - text: 改用 0.6 mm 以上噴嘴，層高 0.2 mm 以上。
+      source:
+        url: https://help.prusa3d.com/article/composite-materials-with-metal-or-wood-particles_166863
+        title: Composite materials (with metal or wood particles)
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: minimum, a 0.6 mm nozzle, and 0.2 mm layer height to prevent clogging
+    - text: 不要放進多色換料系統，這類線材較脆。
+      source:
+        url: https://help.prusa3d.com/article/composite-materials-with-metal-or-wood-particles_166863
+        title: Composite materials (with metal or wood particles)
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: Due to the brittleness of these filaments, we do not recommend printing them with the MMU2S
+  parts:
+    - nozzle-hardened-04
+  caution: null
+- id: cf-nozzle-wear
+  title: 印碳纖、夜光線材後品質變差
+  short: 噴嘴磨損
+  group: material
+  order: 112
+  keywords:
+    - 碳纖
+    - 夜光
+    - 磨損
+    - CF
+    - GF
+    - 噴嘴變大
+  cause: 這些線材會磨掉銅噴嘴，孔變大後就不準。
+  steps:
+    - text: 換硬化鋼噴嘴。
+      source:
+        url: https://help.prusa3d.com/article/composite-materials-filled-with-carbon-kevlar-or-glass_167387
+        title: Composite materials (filled with carbon, kevlar or glass)
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: Carbon, glass and kevlar fibers are highly abrasive, so it is necessary to use a hardened nozzle.
+    - text: 層高和噴嘴愈大，愈不容易堵。
+      source:
+        url: https://help.prusa3d.com/article/composite-materials-filled-with-carbon-kevlar-or-glass_167387
+        title: Composite materials (filled with carbon, kevlar or glass)
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: the lower the chance of clogging the nozzle
+    - text: 使用 AMS 時，PTFE 管也磨得比較快，建議每月更換。
+      source:
+        url: https://wiki.bambulab.com/en/ams/troubleshooting/ptfe-damage-in-AMS
+        title: PTFE Tube Wear in AMS and Maintenance Recommendations
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: the PTFE tubes should be replaced every 1 month
+  parts:
+    - nozzle-hardened-04
+  caution: null
+- id: brittle-filament
+  title: 線材一碰就斷
+  short: 線材變脆
+  group: material
+  order: 113
+  keywords:
+    - 斷料
+    - PLA 脆掉
+    - 放很久
+    - brittle
+  cause: 受潮、存放太久或含纖維的線材會變脆，外圈最明顯。
+  steps:
+    - text: 先按廠商建議溫度烘乾數小時。
+      source:
+        url: https://wiki.polymaker.com/printing-tips/common-printing-issues/brittle-filament
+        title: Brittle Filament
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: Use a filament dryer or oven at the recommended drying temperature for several hours
+    - text: 真空包裝放很久的，剪掉最外圈約 50 公克。
+      source:
+        url: https://wiki.polymaker.com/printing-tips/common-printing-issues/brittle-filament
+        title: Brittle Filament
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: Remove the outer 50 grams of filament
+  parts:
+    - desiccant
+  caution: null
+- id: dry-not-work
+  title: 烘了還是有氣泡、牽絲
+  short: 烘不乾
+  group: material
+  order: 114
+  keywords:
+    - 烘乾無效
+    - 乾燥機
+    - 食物乾燥機
+    - 除濕
+  cause: 只加熱沒有換氣，水氣排不出去。
+  steps:
+    - text: 讓濕空氣能排出：氣流比溫度重要。
+      source:
+        url: https://wiki.polymaker.com/the-basics/fun-3d-printing-facts/airflow-is-more-important-than-heat-when-drying
+        title: Airflow Is More Important Than Heat When Drying
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: having good airflow is far more important than simply increasing the temperature
+    - text: 不要把溫度調過高，會傷線材。
+      source:
+        url: https://wiki.polymaker.com/the-basics/fun-3d-printing-facts/airflow-is-more-important-than-heat-when-drying
+        title: Airflow Is More Important Than Heat When Drying
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: can even damage the filament if temperatures are too high
+    - text: 烘完牽絲仍嚴重時，檢查噴嘴有沒有漏料。
+      source:
+        url: https://www.orcaslicer.com/wiki/calibration/retraction_calib.html
+        title: Retraction test
+        publisher: OrcaSlicer
+        accessed: 2026-12-22
+        quote: ensure that your nozzle is properly installed without any leaks
+  parts:
+    - desiccant
+  caution: null
+- id: tpu-print
+  title: TPU 印不好：牽絲、堵住、進不去
+  short: TPU 難印
+  group: material
+  order: 115
+  keywords:
+    - 軟料
+    - 彈性線材
+    - TPU
+    - Flex
+  cause: TPU 很軟，推太快或回抽太多就會彎折卡住。
+  steps:
+    - text: 回抽只設 1–2 mm，速度 10–20 mm/s。
+      source:
+        url: https://wiki.polymaker.com/the-basics/3d-printing-materials/tpu
+        title: TPU
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: Minimal (1–2 mm at 10–20 mm/s) to avoid clogging
+    - text: 先烘乾；官方建議 50°C 烘 24 小時。
+      source:
+        url: https://wiki.polymaker.com/the-basics/3d-printing-materials/tpu
+        title: TPU
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: pre-dry at 50°C for 24 hours to prevent bubbles
+    - text: 用口紅膠當離型層，免得撕壞平台。
+      source:
+        url: https://wiki.polymaker.com/the-basics/3d-printing-materials/tpu
+        title: TPU
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: use glue sticks as a release agent
+  parts: []
+  caution: null
+- id: tpu-hardness
+  title: TPU 該買 85A、90A 還是 95A？
+  short: TPU 硬度
+  group: material
+  order: 116
+  keywords:
+    - 硬度
+    - Shore
+    - 軟硬
+    - 95A
+  cause: 數字越小越軟，越軟越難印。
+  steps:
+    - text: 看 Shore 硬度：數字小比較軟，數字大比較硬。
+      source:
+        url: https://wiki.bambulab.com/en/knowledge-sharing/tpu-printing-guide
+        title: TPU Printing Guide
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: a lower number means the material is softer
+    - text: 想調整成品軟硬，也可改填充率：10–20% 較軟，50–100% 較硬。
+      source:
+        url: https://wiki.polymaker.com/the-basics/3d-printing-materials/tpu
+        title: TPU
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: 10–20% for softness, 50–100% for rigidity
+  parts: []
+  caution: null
+- id: nylon-print
+  title: 尼龍起泡、毛躁、翹曲
+  short: 尼龍難印
+  group: material
+  order: 117
+  keywords:
+    - PA
+    - 尼龍
+    - nylon
+    - 吸水
+  cause: 尼龍吸水很快，幾乎所有問題都從潮濕開始。
+  steps:
+    - text: 列印前至少烘 4 小時，溫度低於 90°C。
+      source:
+        url: https://help.prusa3d.com/article/polyamide-nylon_167188
+        title: Polyamide (Nylon)
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: at least 4 hours at a temperature below 90 °C
+    - text: 列印時也放在乾燥箱裡。
+      source:
+        url: https://wiki.polymaker.com/the-basics/3d-printing-materials/pa
+        title: PA
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: Should be kept in dryer entire time being printed.
+    - text: 在通風處或機箱裡印，會產生氣味和微粒。
+      source:
+        url: https://help.prusa3d.com/article/polyamide-nylon_167188
+        title: Polyamide (Nylon)
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: printing in a well-ventilated room or in an enclosure is a must
+  parts:
+    - desiccant
+  caution: null
+- id: pc-print
+  title: PC 翹曲或把平台黏壞
+  short: PC 難印
+  group: material
+  order: 118
+  keywords:
+    - 聚碳酸酯
+    - polycarbonate
+    - 耐熱
+  cause: PC 收縮大、溫度高，和光滑 PEI 又黏得太緊。
+  steps:
+    - text: 不要直接印在光滑 PEI 上，要用就先塗口紅膠。
+      source:
+        url: https://help.prusa3d.com/article/polycarbonate-pc_165812
+        title: Polycarbonate (PC)
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: We do not suggest using PC on a smooth PEI sheet.
+    - text: 列印前以 70–80°C 烘 6–8 小時。
+      source:
+        url: https://wiki.polymaker.com/the-basics/3d-printing-materials/pc
+        title: PC
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: Preheat filament at 70–80°C for 6–8 hours
+    - text: 噴頭從 265°C 開始試。
+      source:
+        url: https://wiki.polymaker.com/the-basics/3d-printing-materials/pc
+        title: PC
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: start at 265°C for standard PC
+  parts:
+    - bed-adhesive
+  caution: null
+- id: abs-warp-fumes
+  title: ABS／ASA 翹邊又有味道
+  short: ABS／ASA
+  group: material
+  order: 119
+  keywords:
+    - ABS 翹曲
+    - ASA
+    - 臭味
+    - 通風
+  cause: 冷卻時收縮大，怕冷風；加熱還會釋出氣味。
+  steps:
+    - text: 保持周圍溫度高，使用機箱。
+      source:
+        url: https://help.prusa3d.com/article/abs_2058
+        title: ABS
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: Try to keep a high ambient temperature
+    - text: 通風時不要讓風直接吹到印件。
+      source:
+        url: https://help.prusa3d.com/article/abs_2058
+        title: ABS
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: do not create a draft around the print
+    - text: 光滑或粉末塗層 PEI 上先塗口紅膠。
+      source:
+        url: https://help.prusa3d.com/article/asa_1809
+        title: ASA
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: Use the smooth or powder-coated PEI sheet with a glue stick.
+  parts:
+    - bed-adhesive
+  caution: 會釋出刺激性氣體，務必通風，敏感族群不要待在旁邊。
+- id: outdoor-material
+  title: 放戶外的東西變黃、變形
+  short: 戶外變形
+  group: material
+  order: 120
+  keywords:
+    - 曬太陽
+    - 戶外
+    - 耐候
+    - 車內
+    - 紫外線
+  cause: PLA 不耐熱也不適合戶外，ABS 會被曬黃變脆。
+  steps:
+    - text: PLA 不適合戶外和工程用途。
+      source:
+        url: https://help.prusa3d.com/article/pla_2062
+        title: PLA
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: It is not suitable for technical and outdoor use.
+    - text: ABS 在戶外會變黃、變脆。
+      source:
+        url: https://help.prusa3d.com/article/abs_2058
+        title: ABS
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: ABS parts used outdoor turn yellowish and more brittle over time
+    - text: 要放戶外選 ASA，耐紫外線和高溫。
+      source:
+        url: https://help.prusa3d.com/article/asa_1809
+        title: ASA
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: suitable for outdoor use, due to its high UV light and temperature resistance
+  parts: []
+  caution: null
+- id: food-safe
+  title: 印的杯子、餐具可以裝食物嗎？
+  short: 食品接觸
+  group: material
+  order: 121
+  keywords:
+    - 食品級
+    - 餐具
+    - 餅乾模
+    - 安全
+  cause: 材料本身和印好的成品是兩回事，廠商普遍不建議直接接觸食物。
+  steps:
+    - text: PLA、PETG 廠商都不建議直接接觸食物。
+      source:
+        url: https://help.prusa3d.com/article/petg_2059
+        title: PETG
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: we do not recommend it (or any other filament) for printing dishes
+    - text: 一定要用時，加食品級塗層，並用乾淨的鋼噴嘴。
+      source:
+        url: https://help.prusa3d.com/article/petg_2059
+        title: PETG
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: applying a special layer that seals the surface (food-safe coating) and printing with a clean steel nozzle
+  parts: []
+  caution: null
+- id: clear-print
+  title: 透明線材印出來霧霧的
+  short: 不夠透明
+  group: material
+  order: 122
+  keywords:
+    - 透明 PETG
+    - 半透明
+    - transparent
+    - 燈罩
+  cause: 線與線之間的氣泡和縫隙會讓光散射。
+  steps:
+    - text: 先徹底烘乾，避免氣泡。
+      source:
+        url: https://wiki.bambulab.com/en/knowledge-sharing/transparent-petg
+        title: Printing Tips for Translucent PLA/PETG
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: This prevents moisture from forming bubbles and voids in the extruded lines
+    - text: 適度降低風扇。
+      source:
+        url: https://wiki.bambulab.com/en/knowledge-sharing/transparent-petg
+        title: Printing Tips for Translucent PLA/PETG
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: Reduce the fan speed moderately
+    - text: 提高流量比和噴頭溫度。
+      source:
+        url: https://wiki.bambulab.com/en/knowledge-sharing/transparent-petg
+        title: Printing Tips for Translucent PLA/PETG
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: Increase the Flow Ratio and Nozzle Printing Temperature
+    - text: 也可改用 PVB，搭配大噴嘴和花瓶模式。
+      source:
+        url: https://help.prusa3d.com/article/pvb_196708
+        title: PVB
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: We recommend printing with large nozzle diameter and spiral vase mode.
+  parts:
+    - desiccant
+  caution: null
+- id: foam-filament
+  title: 輕量發泡線材（LW-PLA）垂料、有空洞
+  short: 發泡線材
+  group: material
+  order: 123
+  keywords:
+    - LW-PLA
+    - ASA Aero
+    - 航模
+    - 發泡
+  cause: 加熱後會發泡，回抽幾乎沒有用。
+  steps:
+    - text: 關閉回抽，改用不會跨越空處的路徑。
+      source:
+        url: https://help.prusa3d.com/article/lw-pla_304914
+        title: LW PLA
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: Due to the material expansion, the retractions are ineffective.
+    - text: ASA Aero 用高溫、低速，發泡才會均勻。
+      source:
+        url: https://wiki.bambulab.com/en/filament-acc/filament/asa-aero-printing-guide
+        title: ASA Aero Printing Guide
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: Recommended to use high temperatures and low print speeds.
+  parts: []
+  caution: null
+- id: dual-color-twist
+  title: 雙色絲綢線材的顏色位置跑掉
+  short: 雙色翻面
+  group: material
+  order: 124
+  keywords:
+    - 雙色線材
+    - silk
+    - 三色
+    - 翻轉
+    - dual color
+  cause: 線材在送料途中扭轉，兩個顏色就換邊了。
+  steps:
+    - text: 送料壓力夠抓住線材就好，不要壓扁。
+      source:
+        url: https://wiki.polymaker.com/printing-tips/common-printing-issues/dual-color-filament-swapping-flipping
+        title: Dual Color Filament Swapping/Flipping
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: just enough to grip the filament firmly without deforming it
+    - text: 讓各部位的列印速度接近。
+      source:
+        url: https://wiki.polymaker.com/printing-tips/common-printing-issues/dual-color-filament-swapping-flipping
+        title: Dual Color Filament Swapping/Flipping
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: set most of your print speeds within a narrow range
+    - text: 不要設過大的回抽。
+      source:
+        url: https://wiki.polymaker.com/printing-tips/common-printing-issues/dual-color-filament-swapping-flipping
+        title: Dual Color Filament Swapping/Flipping
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: Retraction that’s too aggressive can cause minor twisting of the filament
+  parts: []
+  caution: null
+- id: not-enough-filament
+  title: 剩下的線材夠不夠印完？
+  short: 線材不夠
+  group: material
+  order: 125
+  keywords:
+    - 剩料
+    - 料不夠
+    - 換捲
+    - 秤重
+    - 空捲重量
+  cause: 用秤估算剩料，不夠時先安排中途換捲。
+  steps:
+    - text: 記下同品牌空捲的重量，秤重後相減。
+      source:
+        url: https://wiki.polymaker.com/printing-tips/common-printing-issues/running-out-of-filament
+        title: Running Out Of Filament
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: Record the weight in grams of an empty spool
+    - text: 料不夠就在切片軟體加「指定層暫停」，到時換捲。
+      source:
+        url: https://wiki.polymaker.com/printing-tips/common-printing-issues/running-out-of-filament
+        title: Running Out Of Filament
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: add a "Pause at Layer Height" command in the slicing software
+  parts: []
+  caution: null
+- id: filament-tangle
+  title: 線材打結、卡住拉不動
+  short: 線材打結
+  group: material
+  order: 126
+  keywords:
+    - 纏料
+    - 打結
+    - tangle
+    - 卡線
+  cause: 線頭曾經鬆開，從別圈下面穿過去。
+  steps:
+    - text: 嚴重打結就剪斷，按「繼續列印」後依提示重新進料。
+      source:
+        url: https://wiki.bambulab.com/en/filament-acc/filament/tangle-stuck-filament
+        title: How to Handle Tangled or Stuck Filament
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: Simply cut the filament, click "Continue Printing,"
+    - text: 不要硬拉，會讓線材脫離送料路徑。
+      source:
+        url: https://wiki.bambulab.com/en/ams/troubleshooting/fix-filament-tangle-without-stopping-the-3D-print
+        title: How to Fix Filament Tangle in AMS Without Stopping the 3D Print
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: avoid pulling or tugging on the filament
+  parts: []
+  caution: null
+- id: cardboard-spool
+  title: 紙捲在 AMS 裡打滑、卡住
+  short: 紙捲打滑
+  group: brand
+  order: 127
+  keywords:
+    - 紙盤
+    - 紙軸
+    - AMS 相容
+    - cardboard
+  cause: AMS 靠底部滾輪帶動料捲外緣；邊緣變形就會打滑。
+  steps:
+    - text: 印一組轉接環套在紙捲外緣。
+      source:
+        url: https://wiki.polymaker.com/printing-tips/common-printing-issues/cardboard-spool-ams-issues
+        title: Cardboard Spool AMS Issues
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: a 3D-printed adapter can reinforce the rim, restore concentricity, and reduce slipping
+    - text: 邊緣磨損或變形的料捲，用官方提供的 B 型轉接環。
+      source:
+        url: https://wiki.polymaker.com/printing-tips/common-printing-issues/cardboard-spool-ams-issues
+        title: Cardboard Spool AMS Issues
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: severe edge wear, or rim deformation, use Model B
+  parts:
+    - ams-spool-adapter
+  caution: null
+- id: ams-ptfe
+  title: AMS 換料阻力變大、常失敗
+  short: AMS 管磨損
+  group: brand
+  order: 128
+  keywords:
+    - PTFE 管
+    - 特氟龍管
+    - AMS 換料
+    - 阻力
+  cause: 反覆進退料會把 PTFE 管磨出溝，屬於耗材。
+  steps:
+    - text: 正常使用約每 2 個月更換一次。
+      source:
+        url: https://wiki.bambulab.com/en/ams/troubleshooting/ptfe-damage-in-AMS
+        title: PTFE Tube Wear in AMS and Maintenance Recommendations
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: With normal use, the PTFE tubes should be replaced every 2 months
+    - text: 常印碳纖或夜光線材時改為每月更換。
+      source:
+        url: https://wiki.bambulab.com/en/ams/troubleshooting/ptfe-damage-in-AMS
+        title: PTFE Tube Wear in AMS and Maintenance Recommendations
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: glow-in-the-dark filament, the PTFE tubes should be replaced every 1 month
+  parts:
+    - ptfe-tube-2x4
+  caution: null
+- id: ams-retract-fail
+  title: AMS 顯示無法退料
+  short: AMS 退料失敗
+  group: brand
+  order: 129
+  keywords:
+    - 無法抽回
+    - 回抽失敗
+    - 拓竹
+    - pull back
+  cause: 線材頭變粗、料捲卡住，或料捲鬆散。
+  steps:
+    - text: 檢查線材或料捲是否卡住。
+      source:
+        url: https://wiki.bambulab.com/en/x1/troubleshooting/cannot-pull-back-filament
+        title: Cannot pull back the filament
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: Please check whether the filament or the spool is stuck.
+    - text: 線材頭膨大就剪掉再試。
+      source:
+        url: https://wiki.bambulab.com/en/x1/troubleshooting/cannot-pull-back-filament
+        title: Cannot pull back the filament
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: If yes, cut expansion parts and try again.
+  parts: []
+  caution: null
+- id: ams-not-found
+  title: 印表機偵測不到 AMS
+  short: 找不到 AMS
+  group: brand
+  order: 130
+  keywords:
+    - AMS 沒反應
+    - 連不上
+    - 4pin
+    - 6pin
+  cause: 多半是連接線鬆脫或針腳接觸不良。
+  steps:
+    - text: 關機後，重新插拔 4 針與 6 針線。
+      source:
+        url: https://wiki.bambulab.com/en/x1/troubleshooting/AMS_is_not_detected_by_the_printer
+        title: AMS is not detected by the printer
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: First, you can try to reinsert or replug the 4&6Pin cables.
+    - text: 檢查 AMS 內部的排線有沒有鬆。
+      source:
+        url: https://wiki.bambulab.com/en/x1/troubleshooting/AMS_is_not_detected_by_the_printer
+        title: AMS is not detected by the printer
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: Check if the bus cable inside the AMS is loose.
+    - text: 檢查主板針腳有沒有進水生鏽。
+      source:
+        url: https://wiki.bambulab.com/en/x1/troubleshooting/AMS_is_not_detected_by_the_printer
+        title: AMS is not detected by the printer
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: Check if there is any water ingress corrosion at the pins
+  parts: []
+  caution: 插拔任何線之前先關機。
+- id: filament-broken-tube
+  title: 線材斷在管子裡拿不出來
+  short: 斷在管內
+  group: brand
+  order: 131
+  keywords:
+    - 斷料
+    - PTFE
+    - 拿不出來
+    - 卡管
+  cause: 線材太脆或沒烘乾，斷在 AMS 到工具頭之間。
+  steps:
+    - text: 先拔下 AMS 出口的 PTFE 管，確認斷在哪裡。
+      source:
+        url: https://wiki.bambulab.com/en/x1/troubleshooting/filament-breaks-in-path
+        title: Filament break in the path
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: Remove the PTFE tube from the AMS outlet.
+    - text: 斷在工具頭裡，多半是線材太潮；要拆開擠出機清理。
+      source:
+        url: https://wiki.bambulab.com/en/x1/troubleshooting/filament-breaks-in-path
+        title: Filament break in the path
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: The filament can break inside the tool head, if it not dry enough.
+  parts: []
+  caution: 拆工具頭前要關機並拔掉電源線。
+- id: cutter-stuck
+  title: 顯示切刀卡住
+  short: 切刀卡住
+  group: brand
+  order: 132
+  keywords:
+    - cutter
+    - 剪刀
+    - 切料失敗
+    - 拓竹
+  cause: 切刀拉桿沒有彈回，或感測器被異物擋住。
+  steps:
+    - text: 先看拉桿是不是真的卡在工具頭裡。
+      source:
+        url: https://wiki.bambulab.com/en/x1/troubleshooting/cutter-stuck
+        title: The printer shows that the cutter is stuck
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: first check whether the lever is really stuck in the tool head
+    - text: 清潔磁鐵和霍爾感測器位置再試。
+      source:
+        url: https://wiki.bambulab.com/en/x1/troubleshooting/cutter-stuck
+        title: The printer shows that the cutter is stuck
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: you can clean the magnet and Hall sensor position and retry
+  parts: []
+  caution: null
+- id: purge-waste
+  title: 多色列印的廢料太多
+  short: 換色廢料
+  group: brand
+  order: 133
+  keywords:
+    - 大便
+    - 廢料
+    - 換色
+    - 沖刷
+    - purge
+    - flush
+  cause: 每換一次色都要把噴頭裡的舊色沖乾淨。
+  steps:
+    - text: 顏色差異決定沖料量，深轉淺最多；盡量用相近的顏色。
+      source:
+        url: https://wiki.bambulab.com/en/software/bambu-studio/reduce-wasting-during-filament-change
+        title: Reduce Waste during Filament Change
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: The color of the extruded filament is the main factor that determines the volume
+    - text: 每換一次就會留下一段舊料，所以減少換色的層數最有效。
+      source:
+        url: https://wiki.bambulab.com/en/software/bambu-studio/reduce-wasting-during-filament-change
+        title: Reduce Waste during Filament Change
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: a small amount of filament is left in the extruder and nozzle
+  parts: []
+  caution: null
+- id: carbon-rod
+  title: X 軸移動變緊、側面出現波紋
+  short: 碳纖桿髒
+  group: brand
+  order: 134
+  keywords:
+    - X1C
+    - P1S
+    - 碳桿
+    - 阻力
+    - carbon rod
+  cause: 印 ABS／ASA 的揮發物會附著在碳纖桿上。
+  steps:
+    - text: 關機後，用異丙醇擦碳纖桿。
+      source:
+        url: https://wiki.bambulab.com/en/x1/troubleshooting/abnormal-xy-axis-resistance
+        title: Abnormal X axis resistance and solution
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: Clean the carbon rods with isopropyl alcohol or ethanol
+    - text: 每印 5 捲 ABS／ASA 清一次。
+      source:
+        url: https://wiki.bambulab.com/en/general/carbon-rods-clearance
+        title: How to clean the carbon rods for Bambu Lab Printers
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: clean the carbon rods after every 5 rolls (5 kg) of ABS or ASA printing
+    - text: 不要上油。
+      source:
+        url: https://wiki.bambulab.com/en/general/carbon-rods-clearance
+        title: How to clean the carbon rods for Bambu Lab Printers
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: lubricating oil and grease cannot be used on the X-axis carbon rods
+  parts:
+    - isopropyl-alcohol
+  caution: 碳纖桿絕對不能上油或潤滑脂。
+- id: plate-undetected
+  title: 提示偵測不到列印板
+  short: 找不到鋼板
+  group: brand
+  order: 135
+  keywords:
+    - build plate
+    - P2S
+    - 鋼板標記
+    - QR 碼
+  cause: 鋼板沒放正，或辨識標記被遮住。
+  steps:
+    - text: 把鋼板邊緣對齊熱床定位塊。
+      source:
+        url: https://wiki.bambulab.com/en/p2s/troubleshooting/build-plate-not-detected
+        title: 0500-4095： P2S/X2D
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: Check if the edges of the build plate are aligned with the edges of the heatbed
+    - text: 清潔鋼板上的標記。
+      source:
+        url: https://wiki.bambulab.com/en/p2s/troubleshooting/build-plate-not-detected
+        title: 0500-4095： P2S/X2D
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: Inspect if the build plate markers are intact and free from foreign object obstruction.
+  parts: []
+  caution: null
+- id: level-fail-bambu
+  title: 調平或歸零失敗
+  short: 調平失敗
+  group: brand
+  order: 136
+  keywords:
+    - leveling
+    - homing
+    - A1
+    - P2S
+    - 歸零
+    - HMS
+  cause: 平台下有碎屑、鋼板沒放好，或噴頭沒裝緊。
+  steps:
+    - text: 清掉鋼板表面和底部的異物。
+      source:
+        url: https://wiki.bambulab.com/en/p2s/troubleshooting/bed-leveling-failure
+        title: 0300-4002：P2S/X2D
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: Clean Foreign Objects on the Build Plate Surface/Bottom
+    - text: A1 要放在平穩桌面，四個腳都著地。
+      source:
+        url: https://wiki.bambulab.com/en/a1/troubleshooting/homing-leveling-failure
+        title: Homing and leveling failure troubleshooting guide for A1 series
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: Place the printer on a flat surface, ensuring all four corners of the printer are on the same plane
+    - text: 換過熱床、鋼板或熱端後，重新做熱床調平。
+      source:
+        url: https://wiki.bambulab.com/en/a1/troubleshooting/homing-leveling-failure
+        title: Homing and leveling failure troubleshooting guide for A1 series
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: we strongly recommend doing a heatbed leveling from the calibration page
+  parts: []
+  caution: null
+- id: zlock-screws
+  title: 新機第一次開機就 Z 軸歸零失敗
+  short: 忘拆固定螺絲
+  group: brand
+  order: 137
+  keywords:
+    - 新機
+    - 開箱
+    - 運輸螺絲
+    - P2S
+    - Z 軸
+  cause: 出廠的運輸固定螺絲忘記拆。
+  steps:
+    - text: 檢查並拆掉熱床升降滑塊上的鎖定螺絲。
+      source:
+        url: https://wiki.bambulab.com/en/p2s/troubleshooting/z-axis-homing-failure
+        title: "0300-4000:  Z axis homing failed; the task has been stopped."
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: Check and Remove the Locking Screws on the Heatbed Lifting Sliders
+    - text: 清掉熱床上下的異物，再確認鋼板位置。
+      source:
+        url: https://wiki.bambulab.com/en/p2s/troubleshooting/z-axis-homing-failure
+        title: "0300-4000:  Z axis homing failed; the task has been stopped."
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: Clean Foreign Objects on the Bottom and Surface of the Heatbed
+  parts: []
+  caution: null
+- id: printer-offline
+  title: Bambu Studio 找不到印表機
+  short: 找不到印表機
+  group: network
+  order: 138
+  keywords:
+    - 連線失敗
+    - 離線
+    - 綁定
+    - 防火牆
+    - 區域網路
+  cause: 帳號、地區、網路或防火牆其中一項不一致。
+  steps:
+    - text: 印表機、手機 App 和電腦要登入同一個帳號。
+      source:
+        url: https://wiki.bambulab.com/en/software/bambu-studio/failed-to-connect-printer
+        title: Failed to Connect Printer
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: You need to log in with the same account on both the printer, Bambu Handy, and Bambu Studio
+    - text: 確認軟體裡的地區設定正確。
+      source:
+        url: https://wiki.bambulab.com/en/software/bambu-studio/failed-to-connect-printer
+        title: Failed to Connect Printer
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: set the correct region in preferences
+    - text: 還是沒有出現，試著暫時關閉防火牆。
+      source:
+        url: https://wiki.bambulab.com/en/software/bambu-studio/failed-to-connect-printer
+        title: Failed to Connect Printer
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: Try turning off the firewall if it is still not displayed in the list.
+  parts: []
+  caution: null
+- id: send-fail
+  title: 檔案傳不到印表機
+  short: 傳檔失敗
+  group: network
+  order: 139
+  keywords:
+    - 傳送失敗
+    - SD 卡
+    - 上傳失敗
+    - send
+  cause: 記憶卡滿了、太慢或壞了，也可能電腦和印表機不在同一個網路。
+  steps:
+    - text: 刪掉舊檔或格式化記憶卡，再傳一次。
+      source:
+        url: https://wiki.bambulab.com/en/software/bambu-studio/failed-to-send-print-files
+        title: Fail to Send Print Files
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: manually delete files or format it, then try again
+    - text: 確認電腦和印表機在同一個網路。
+      source:
+        url: https://wiki.bambulab.com/en/software/bambu-studio/failed-to-send-print-files
+        title: Fail to Send Print Files
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: Please ensure that your computer and printer are on the same network.
+  parts: []
+  caution: null
+- id: sd-card
+  title: 記憶卡讀不到
+  short: 讀不到卡
+  group: network
+  order: 140
+  keywords:
+    - SD 卡
+    - TF 卡
+    - microSD
+    - Card removed
+    - 格式化
+  cause: 檔案系統不對、檔名有問題或卡片損壞。
+  steps:
+    - text: 換 Class 10 或 U1 以上的卡（Bambu Lab 建議）。
+      source:
+        url: https://wiki.bambulab.com/en/general/micro-sd-faq
+        title: FAQ for Printing from micro SD Card
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: use an SD card with a Class 10 or U1
+    - text: 64 GB 以上的卡要先格式化成 FAT32。
+      source:
+        url: https://wiki.bambulab.com/en/general/micro-sd-faq
+        title: FAQ for Printing from micro SD Card
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: you could format it to FAT32
+    - text: 檢查卡槽有沒有灰塵或碎屑。
+      source:
+        url: https://help.prusa3d.com/article/sd-card-not-working_2095
+        title: SD card not working
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: Inspect the SD card slot and make sure there is no debris or dust inside.
+    - text: Anycubic Kobra 請先檢查檔名格式。
+      source:
+        url: https://wiki.anycubic.com/en/fdm-3d-printer/kobra-neo/kobra-neo-cannot-recognize-tf-card
+        title: Kobra Neo:Cannot recognize TF card
+        publisher: Anycubic
+        accessed: 2026-12-22
+        quote: Please check whether the file naming method is correct.
+  parts: []
+  caution: null
+- id: wifi-bind
+  title: P1 系列綁定不了手機
+  short: 綁定失敗
+  group: network
+  order: 141
+  keywords:
+    - WiFi
+    - 藍牙
+    - 綁定
+    - P1S
+    - P1P
+  cause: 手機藍牙被其他裝置占用，或天線接頭鬆了。
+  steps:
+    - text: 綁定時先斷開手機上的其他藍牙裝置。
+      source:
+        url: https://wiki.bambulab.com/en/p1/troubleshooting/printer-binding-issue
+        title: P1 Series Printer Network Binding Troubleshooting Guide
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: Disable or disconnect any other Bluetooth devices
+    - text: 把手機藍牙關掉再打開一次。
+      source:
+        url: https://wiki.bambulab.com/en/p1/troubleshooting/printer-binding-issue
+        title: P1 Series Printer Network Binding Troubleshooting Guide
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: disable and enable Bluetooth once
+    - text: 檢查印表機天線有沒有接緊。
+      source:
+        url: https://wiki.bambulab.com/en/p1/troubleshooting/printer-binding-issue
+        title: P1 Series Printer Network Binding Troubleshooting Guide
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: verify that the connector is securely fastened to the board
+  parts: []
+  caution: null
+- id: bed-no-heat
+  title: 熱床不加熱
+  short: 熱床不熱
+  group: electric
+  order: 142
+  keywords:
+    - 熱床
+    - 0 度
+    - 溫度上不去
+    - heatbed
+  cause: 接線鬆脫、溫度感測線異常，或熱床本身燒壞。
+  steps:
+    - text: 檢查電源線、熱床線和感測線有沒有鬆。
+      source:
+        url: https://wiki.bambulab.com/en/x1/troubleshooting/heatbed-not-heat-up
+        title: Troubleshooting of heatbed not heating up - X1 series
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: Poor cable connections, including the power cable
+    - text: 看熱床外觀有沒有破損或裸露線路。
+      source:
+        url: https://help.prusa3d.com/article/heatbed-not-heating-up-properly_2086
+        title: Heatbed not heating up properly
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: Visually check that your Heated bed is not badly damaged or does not have exposed traces.
+    - text: 用紅外線測溫槍量測會偏低，先別急著判定故障。
+      source:
+        url: https://help.prusa3d.com/article/heatbed-not-heating-up-properly_2086
+        title: Heatbed not heating up properly
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: it may show significantly lower temp at the side of the heatbed
+  parts: []
+  caution: 檢查線路前要關機、拔電源線，等熱床冷卻。
+- id: hotend-fan
+  title: 熱端風扇不轉或有雜音
+  short: 熱端風扇
+  group: electric
+  order: 143
+  keywords:
+    - 風扇壞
+    - 噪音
+    - 不轉
+    - hotend fan
+  cause: 這顆風扇負責避免堵頭，壞了要先處理。
+  steps:
+    - text: 熱端到 50°C 時，風扇就應該開始轉。
+      source:
+        url: https://help.prusa3d.com/article/hotend-fan-is-not-spinning_2084
+        title: Hotend fan is not spinning
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: From when the Hotend temperature reaches 50 °C, the fan should immediately spin up.
+    - text: 不轉時，拆下來直接供電測試；先確認自己機型的風扇電壓。
+      source:
+        url: https://help.prusa3d.com/article/hotend-fan-is-not-spinning_2084
+        title: Hotend fan is not spinning
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: you can unplug it from the electronics board and test it with
+  parts:
+    - cooling-fan
+  caution: 檢查前先關機並拔掉電源。
+- id: part-fan
+  title: 冷卻風扇不轉
+  short: 冷卻風扇
+  group: electric
+  order: 144
+  keywords:
+    - 零件風扇
+    - 吹風
+    - print fan
+  cause: 有時是材料設定本來就關閉，不一定是壞掉。
+  steps:
+    - text: ABS、ASA 的前 4 層本來就不開風扇（Prusa 設定）。
+      source:
+        url: https://help.prusa3d.com/article/print-fan-is-not-spinning_2081
+        title: Print fan is not spinning
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: the fan is turned off completely for the first 4 layers
+    - text: 手動開啟後仍不轉，拆下來直接供電測試。
+      source:
+        url: https://help.prusa3d.com/article/print-fan-is-not-spinning_2081
+        title: Print fan is not spinning
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: If the fan still doesn't spin up, you can unplug it from the electronics board
+  parts:
+    - cooling-fan
+  caution: null
+- id: no-power
+  title: 印表機開不了機或一直重開
+  short: 開不了機
+  group: electric
+  order: 145
+  keywords:
+    - 沒電
+    - 黑屏
+    - 重開機
+    - boot loop
+  cause: 線沒插好、線路受損，或電源沒有完全重啟。
+  steps:
+    - text: 從電源供應器的開關關機再開，不要只按重置鈕。
+      source:
+        url: https://help.prusa3d.com/article/printer-does-not-turn-on-or-keeps-turning-off_2102
+        title: Printer does not turn on or keeps turning off
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: turn off the printer on the PSU button and turn it on again
+    - text: 斷電後檢查接到主板的線有沒有插牢。
+      source:
+        url: https://help.prusa3d.com/article/printer-does-not-turn-on-or-keeps-turning-off_2102
+        title: Printer does not turn on or keeps turning off
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: make sure that all the cables are properly connected to the main board
+    - text: 檢查有沒有破損的線。
+      source:
+        url: https://help.prusa3d.com/article/printer-does-not-turn-on-or-keeps-turning-off_2102
+        title: Printer does not turn on or keeps turning off
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: Check all the wiring for broken cables.
+  parts: []
+  caution: 打開電控盒前，必須關機並拔掉電源線。
+- id: breaker-trip
+  title: 一開機就跳電，或摸機殼會麻
+  short: 跳電漏電
+  group: electric
+  order: 146
+  keywords:
+    - 跳閘
+    - 漏電
+    - 觸電
+    - 接地
+    - 麻麻的
+  cause: 同一迴路用電太多，或接地沒接好。
+  steps:
+    - text: 改插到另一條迴路，不要和高耗電電器共用。
+      source:
+        url: https://wiki.bambulab.com/en/general/tripping-and-electric-issue
+        title: Printer tripping circuit breaker, leakage and electric failure troubleshooting guide
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: Connect the printer to a different circuit outlet and avoid sharing the same circuit
+    - text: 摸到有微微電流，要檢查接地線。
+      source:
+        url: https://wiki.bambulab.com/en/general/tripping-and-electric-issue
+        title: Printer tripping circuit breaker, leakage and electric failure troubleshooting guide
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: please check the integrity of the device's ground wire
+    - text: 電源線的接地電阻過大就換一條。
+      source:
+        url: https://wiki.bambulab.com/en/general/tripping-and-electric-issue
+        title: Printer tripping circuit breaker, leakage and electric failure troubleshooting guide
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: If resistance is very high or infinite, replace the power cord.
+  parts: []
+  caution: 摸到會麻時先停用。家中插座沒有接地，請找合格電工處理。
+- id: screen-odd
+  title: 螢幕花掉、沒反應
+  short: 螢幕異常
+  group: electric
+  order: 147
+  keywords:
+    - 黑屏
+    - 觸控失靈
+    - 亂碼
+    - LCD
+  cause: 排線鬆脫或插座接地不良。
+  steps:
+    - text: 檢查插座的接地。
+      source:
+        url: https://wiki.bambulab.com/en/a1/troubleshooting/screen-not-working-as-expected
+        title: A1 - Screen Anomaly Troubleshooting
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: It is recommended to check the grounding of the power socket
+    - text: 關機後檢查螢幕排線。
+      source:
+        url: https://wiki.bambulab.com/en/a1/troubleshooting/screen-not-working-as-expected
+        title: A1 - Screen Anomaly Troubleshooting
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: Please check the display screen ribbon cable.
+    - text: 螢幕有亮但沒字，可能只要調整對比（Prusa）。
+      source:
+        url: https://help.prusa3d.com/article/lcd-screen-not-working_2098
+        title: LCD screen not working
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: you may simply need to adjust the contrast
+  parts: []
+  caution: 插拔排線前先關機。
+- id: power-loss
+  title: 停電後，還能接著印嗎？
+  short: 停電續印
+  group: electric
+  order: 148
+  keywords:
+    - 斷電
+    - 續印
+    - power loss
+    - 地震
+    - 跳電
+  cause: 多數新機可以續印，但接痕可能看得到，也不保證成功。
+  steps:
+    - text: 續印前確認模型還黏在鋼板上。
+      source:
+        url: https://help.prusa3d.com/article/power-panic_2092
+        title: Power Panic
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: Make sure that all objects are still attached to the steel sheet plate.
+    - text: 接下來約 10 分鐘在旁邊看著。
+      source:
+        url: https://help.prusa3d.com/article/power-panic_2092
+        title: Power Panic
+        publisher: Prusa Research
+        accessed: 2026-12-22
+        quote: Stay with the printer for about 10 minutes
+    - text: 當成救回成品的方法，不要期待看不出痕跡。
+      source:
+        url: https://wiki.bambulab.com/en/knowledge-sharing/power-loss-recovery
+        title: Power Loss Recovery
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: should be viewed as a method for salvaging a print rather than as a guarantee of perfect continuity
+  parts: []
+  caution: null
+- id: kobra-level
+  title: Anycubic Kobra 自動調平失敗
+  short: Kobra 調平
+  group: brand
+  order: 149
+  keywords:
+    - Anycubic
+    - Kobra Neo
+    - 感應開關
+    - 接近開關
+  cause: 調平用的感應開關太高、故障或線鬆了。
+  steps:
+    - text: 把金屬放到感應開關下方，紅燈亮代表正常。
+      source:
+        url: https://wiki.anycubic.com/en/fdm-3d-printer/kobra-neo/kobra-neo-auto-leveling-failed
+        title: Kobra Neo:Auto leveling failed
+        publisher: Anycubic
+        accessed: 2026-12-22
+        quote: If the red indicator light is on, it means that the proximity switch is normal
+    - text: 檢查感應開關接到主板的線。
+      source:
+        url: https://wiki.anycubic.com/en/fdm-3d-printer/kobra-neo/kobra-neo-auto-leveling-failed
+        title: Kobra Neo:Auto leveling failed
+        publisher: Anycubic
+        accessed: 2026-12-22
+        quote: check whether the wiring of the proximity switch on the main board is plugged in properly
+  parts: []
+  caution: null
+- id: kobra-clog
+  title: Anycubic Kobra 噴頭堵住
+  short: Kobra 堵頭
+  group: brand
+  order: 150
+  keywords:
+    - Anycubic
+    - Kobra Neo
+    - 堵塞
+    - 通針
+  cause: 先判斷是堵塞還是送料問題，再用通針清理。
+  steps:
+    - text: 手動推線材，看噴頭有沒有出料。
+      source:
+        url: https://wiki.anycubic.com/en/fdm-3d-printer/kobra-neo/kobra-neo-printhead-is-clogged
+        title: Kobra Neo:Printhead is clogged
+        publisher: Anycubic
+        accessed: 2026-12-22
+        quote: Please try to push the filament manually
+    - text: 噴頭加熱到 260°C，用鋼針疏通。
+      source:
+        url: https://wiki.anycubic.com/en/fdm-3d-printer/kobra-neo/kobra-neo-printhead-is-clogged
+        title: Kobra Neo:Printhead is clogged
+        publisher: Anycubic
+        accessed: 2026-12-22
+        quote: Please try to set the print head temperature to 260℃, and then use a steel needle
+  parts:
+    - nozzle-brass-04
+  caution: null
+- id: broken-model
+  title: 切片時說模型有錯誤、破面
+  short: 模型破面
+  group: slicer
+  order: 151
+  keywords:
+    - 修復模型
+    - 非流形
+    - STL 壞掉
+    - non-manifold
+  cause: 模型不是封閉的實體，切片軟體不知道哪裡是裡面。
+  steps:
+    - text: 在 Bambu Studio 對物件按右鍵，選「修復模型」。
+      source:
+        url: https://wiki.bambulab.com/en/software/bambu-studio/fix-model
+        title: Fix Model
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: Right-click on the corrupted object and select "Fix Model".
+    - text: 還是不行，用 MeshLab 之類的軟體修復。
+      source:
+        url: https://wiki.bambulab.com/en/software/bambu-studio/fix-model
+        title: Fix Model
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: consider using MeshLab or similar software to repair and smooth the model
+  parts: []
+  caution: null
+- id: vase-gap
+  title: 花瓶模式接縫處不順
+  short: 花瓶模式
+  group: slicer
+  order: 152
+  keywords:
+    - spiral vase
+    - 螺旋花瓶
+    - 單層牆
+  cause: 花瓶模式只印一圈外牆，模型不夠圓滑時頭尾接不上。
+  steps:
+    - text: 只用在沒有填充和頂面的模型。
+      source:
+        url: https://wiki.bambulab.com/en/software/bambu-studio/spiral-vase
+        title: Spiral Vase mode
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: only has one loop wall, without infill and top shell
+    - text: 薄壁花瓶才用單圈外牆，要耐用就不要用這個模式。
+      source:
+        url: https://wiki.polymaker.com/the-basics/3d-slicers/shell-walls
+        title: Shell Walls
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: Thin-walled objects (e.g., vases) may use 1 shell in "spiralize" (vase) mode.
+  parts: []
+  caution: null
+- id: speed-limit
+  title: 開快一點就出料不足
+  short: 速度上限
+  group: slicer
+  order: 153
+  keywords:
+    - 高速列印
+    - 最大體積流量
+    - MVS
+    - volumetric
+  cause: 速度受限於熱端每秒能融化多少塑膠。
+  steps:
+    - text: 用切片軟體做最大體積流量測試，每種線材分開測。
+      source:
+        url: https://www.orcaslicer.com/wiki/calibration/volumetric_speed_calib.html
+        title: Max Volumetric Speed (FlowRate) Calibration
+        publisher: OrcaSlicer
+        accessed: 2026-12-22
+        quote: it’s important to calibrate it for your specific printer and each filament you use
+    - text: 要開快，噴頭溫度也要提高到建議範圍的上段。
+      source:
+        url: https://www.orcaslicer.com/wiki/calibration/volumetric_speed_calib.html
+        title: Max Volumetric Speed (FlowRate) Calibration
+        publisher: OrcaSlicer
+        accessed: 2026-12-22
+        quote: it’s a good idea to increase your nozzle temperature
+  parts: []
+  caution: null
+- id: temp-choose
+  title: 不知道線材該用幾度
+  short: 找溫度
+  group: slicer
+  order: 154
+  keywords:
+    - 溫度塔
+    - temp tower
+    - 噴頭溫度
+  cause: 同一種材料，不同品牌的最佳溫度也不同。
+  steps:
+    - text: 印一座溫度塔，選好看範圍的中間值。
+      source:
+        url: https://www.orcaslicer.com/wiki/calibration/temp_calib.html
+        title: Temp Calibration
+        publisher: OrcaSlicer
+        accessed: 2026-12-22
+        quote: use the middle of that range as the optimal temperature
+    - text: 溫度低通常牽絲少，但太低反而也會牽絲。
+      source:
+        url: https://www.orcaslicer.com/wiki/calibration/temp_calib.html
+        title: Temp Calibration
+        publisher: OrcaSlicer
+        accessed: 2026-12-22
+        quote: lower temperatures typically reduce stringing, but going too low can cause it too
+  parts: []
+  caution: null
+- id: retraction-choose
+  title: 不知道回抽要設多少
+  short: 找回抽
+  group: slicer
+  order: 155
+  keywords:
+    - retraction
+    - 回抽距離
+    - 牽絲
+    - Ender
+  cause: 遠端送料（Bowden）和近端送料差很多。
+  steps:
+    - text: 印回抽塔，選牽絲最少的那一段。
+      source:
+        url: https://www.orcaslicer.com/wiki/calibration/retraction_calib.html
+        title: Retraction test
+        publisher: OrcaSlicer
+        accessed: 2026-12-22
+        quote: visually inspect the retraction tower to identify the section with the least stringing
+    - text: PLA：近端約 0.5–1 mm，遠端約 4–5 mm。
+      source:
+        url: https://wiki.polymaker.com/the-basics/3d-slicers/travel-and-retraction
+        title: Travel and Retraction
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: Lower distances (0.5–1mm direct; 4–5mm Bowden)
+    - text: 每次只加 0.2 mm，直到不再牽絲。
+      source:
+        url: https://wiki.polymaker.com/the-basics/3d-slicers/travel-and-retraction
+        title: Travel and Retraction
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: Incrementally increase distance (e.g., +0.2mm steps) until stringing resolves.
+  parts: []
+  caution: null
+- id: flow-choose
+  title: 頂面太擠或有縫，流量怎麼調
+  short: 調流量
+  group: slicer
+  order: 156
+  keywords:
+    - flow ratio
+    - 擠出倍率
+    - 流量比
+  cause: 每捲線材的直徑和密度略有不同，要用測試找出合適流量。
+  steps:
+    - text: 用 OrcaSlicer 的「流量比」校準，選建議的 YOLO 方法。
+      source:
+        url: https://www.orcaslicer.com/wiki/calibration/flow_ratio_calib.html
+        title: Flow Ratio Calibration
+        publisher: OrcaSlicer
+        accessed: 2026-12-22
+        quote: under the Flow ratio section, select YOLO (Recommended)
+    - text: Bambu 機器測試時，不要勾選「流量校準」。
+      source:
+        url: https://www.orcaslicer.com/wiki/calibration/flow_ratio_calib.html
+        title: Flow Ratio Calibration
+        publisher: OrcaSlicer
+        accessed: 2026-12-22
+        quote: Make sure you do not select the 'Flow calibration' option.
+  parts: []
+  caution: null
+- id: maintenance-basic
+  title: 印表機多久要保養一次？
+  short: 定期保養
+  group: maintain
+  order: 157
+  keywords:
+    - 保養
+    - 清潔
+    - 上油
+    - 更換噴嘴
+  cause: 平台常清潔，噴嘴當耗材，機構保持乾淨並上油。
+  steps:
+    - text: 每印幾次就清潔一次平台。
+      source:
+        url: https://wiki.polymaker.com/the-basics/introduction-to-3d-printing/good-practices
+        title: Good Practices
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: Cleaning the plate every few prints can help ensure consistent first-layer adhesion.
+    - text: 黃銅噴嘴每一兩個月更換，品質變差就提早換。
+      source:
+        url: https://wiki.polymaker.com/the-basics/3d-printers/maintenance
+        title: Maintenance
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: Replace brass nozzles every month or two, or sooner if you notice print quality degradation.
+    - text: 清潔前先關機。
+      source:
+        url: https://wiki.polymaker.com/the-basics/3d-printers/maintenance
+        title: Maintenance
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: Ensure the printer is powered off during this process.
+  parts:
+    - printer-grease
+    - nozzle-brass-04
+  caution: null
+- id: acetone-pei
+  title: 用丙酮擦平台可以嗎？
+  short: 清潔劑選擇
+  group: maintain
+  order: 158
+  keywords:
+    - 丙酮
+    - 去漬油
+    - 酒精
+    - PEI 受損
+  cause: 不同平台能用的清潔劑不同，用錯會毀掉塗層。
+  steps:
+    - text: PEI 平台不要用丙酮。
+      source:
+        url: https://wiki.polymaker.com/printing-tips/common-printing-issues/print-not-sticking-to-build-plate
+        title: Print Not Sticking to Build Plate
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: You do not want to use acetone on PEI, since it can destroy the build plate.
+    - text: 玻璃平台可用異丙醇或玻璃清潔劑。
+      source:
+        url: https://wiki.polymaker.com/the-basics/3d-printers/maintenance
+        title: Maintenance
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: For glass beds, use isopropyl alcohol (IPA) or window cleaner
+    - text: 除了異丙醇，用其他清潔劑前先確認平台材質。
+      source:
+        url: https://wiki.polymaker.com/printing-tips/common-printing-issues/print-not-sticking-to-build-plate
+        title: Print Not Sticking to Build Plate
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: You need to know your build plate before you get to cleaning with anything other than isopropyl alcohol.
+  parts:
+    - isopropyl-alcohol
+  caution: null
+- id: plate-lost-grip
+  title: 用久了的紋理 PEI 板愈來愈不黏
+  short: 鋼板老化
+  group: maintain
+  order: 159
+  keywords:
+    - PEI 老化
+    - 鋼板壽命
+    - 紋理板
+    - 附著力變差
+  cause: 多半是油污，其次才是塗層磨損。
+  steps:
+    - text: 先用洗碗精和溫水徹底洗。
+      source:
+        url: https://wiki.bambulab.com/en/knowledge-sharing/identify-and-fix-first-layer-issues-with-a-test-print
+        title: Identify and Fix First Layer Issues With a Simple Test Print
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: Use warm water and detergent, and avoid touching the surface with bare hands.
+    - text: 塗層磨掉就翻面使用或換新板。
+      source:
+        url: https://wiki.bambulab.com/en/general/textured-PEI-plate-not-working-as-expected
+        title: Bambu Lab Textured PEI Plate Troubleshooting Guide
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: replace the plate with the other side or use a new build plate
+    - text: 紋理板可以用菜瓜布用力刷。
+      source:
+        url: https://ellis3dp.com/Print-Tuning-Guide/articles/troubleshooting/build_surface_adhesion.html
+        title: Build Surface Adhesion
+        publisher: Ellis’ Print Tuning Guide
+        accessed: 2026-12-22
+        quote: Use some elbow grease, especially with textured plates.
+  parts:
+    - pei-sheet
+  caution: null
+- id: cool-plate
+  title: Bambu 低溫板印 PLA 黏不住
+  short: 低溫板
+  group: brand
+  order: 160
+  keywords:
+    - Cool Plate
+    - 低溫板
+    - 口紅膠
+    - 冷板
+  cause: 低溫板要搭配膠使用，也不適合高溫材料。
+  steps:
+    - text: 印 PLA 前塗 Bambu 口紅膠或液體膠。
+      source:
+        url: https://wiki.bambulab.com/en/general/cool-plate-not-working-as-expected
+        title: The Bambu Lab Cool Plate troubleshooting guide
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: you need to use a Bambu glue stick or liquid glue for proper adhesion
+    - text: 不要在上面印 PETG 或 ABS。
+      source:
+        url: https://wiki.bambulab.com/en/general/cool-plate-not-working-as-expected
+        title: The Bambu Lab Cool Plate troubleshooting guide
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: if you try to print with materials like PETG or ABS, you might encounter issues like bubbling and sticking
+    - text: 用海綿和洗碗精清掉舊膠。
+      source:
+        url: https://wiki.bambulab.com/en/general/cool-plate-not-working-as-expected
+        title: The Bambu Lab Cool Plate troubleshooting guide
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: You can use a basic sponge and dishwashing detergent
+  parts:
+    - bed-adhesive
+  caution: null
+- id: belt-loose
+  title: 皮帶鬆了，圓形印成橢圓、位置偏掉
+  short: 皮帶太鬆
+  group: maintain
+  order: 161
+  keywords:
+    - 皮帶張力
+    - 橢圓
+    - 失步
+    - belt
+    - 位移
+  cause: 皮帶太鬆會讓位置不準，太緊會增加阻力。
+  steps:
+    - text: 分別拉每條皮帶，比較鬆緊。
+      source:
+        url: https://ellis3dp.com/Print-Tuning-Guide/articles/troubleshooting/layer_shifting.html
+        title: Layer Shifting
+        publisher: Ellis’ Print Tuning Guide
+        accessed: 2026-12-22
+        quote: Also pull on each belt and compare the resistance.
+    - text: 確認皮帶沒有磨到軸承邊緣。
+      source:
+        url: https://ellis3dp.com/Print-Tuning-Guide/articles/troubleshooting/layer_shifting.html
+        title: Layer Shifting
+        publisher: Ellis’ Print Tuning Guide
+        accessed: 2026-12-22
+        quote: Ensure that the belts are not rubbing/riding up against any of the bearing flanges.
+    - text: 調整後重新做振動補償（Bambu）。
+      source:
+        url: https://wiki.bambulab.com/en/x1/troubleshooting/possible-problems-in-printing
+        title: Possible Printing Problems
+        publisher: Bambu Lab
+        accessed: 2026-12-22
+        quote: The belts need to be re-tensioned and the Vibration Compensation needs to be calibrated again.
+  parts:
+    - gt2-belt-6mm
+  caution: null
+- id: wire-snag
+  title: 印到一半線材或電線被拉扯
+  short: 線路拉扯
+  group: maintain
+  order: 162
+  keywords:
+    - 線材勾到
+    - 電線卡住
+    - 移動受阻
+  cause: 移動範圍內有東西擋住，常造成層偏移。
+  steps:
+    - text: 開始前確認所有線不會擋住移動範圍。
+      source:
+        url: https://wiki.polymaker.com/printing-tips/common-printing-issues/layer-shifts
+        title: Layer Shifts
+        publisher: Polymaker
+        accessed: 2026-12-22
+        quote: all cords and wires are not in a position to obstruct
+    - text: 直驅擠出機加一段反向導管，避免扯動料捲。
+      source:
+        url: https://ellis3dp.com/Print-Tuning-Guide/articles/troubleshooting/extruder_skipping.html
+        title: Extruder Skipping
+        publisher: Ellis’ Print Tuning Guide
+        accessed: 2026-12-22
+        quote: prevent fast toolhead movements from yanking the filament
+  parts: []
+  caution: null

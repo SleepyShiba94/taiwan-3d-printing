@@ -1,0 +1,2 @@
+# Brands that are not in the Open Filament Database and not researched yet. Move an entry to brands.yaml once its company, origin and Taiwan channels are checked.
+- { id: cr3d, name: CR-3D, website: 'https://www.cr3d.de/', origin: null, accessed: '2026-12-22' }

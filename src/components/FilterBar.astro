@@ -1,18 +1,22 @@
 ---
-interface FilterOption { value: string; label: string }
-interface FilterDefinition { name: string; label: string; options: FilterOption[]; control?: 'select' | 'chips' }
+interface FilterOption { value: string; label: string; /** Only offered when this value is chosen in the filter named by `parent`. */ under?: string }
+interface FilterDefinition { name: string; label: string; options: FilterOption[]; control?: 'select' | 'chips'; /** Name of another filter: this one stays hidden until that one has a value. */ parent?: string }
 interface Props {
   filters?: FilterDefinition[];
   searchLabel?: string;
   /** Show this many matches first, with a button for more. 0 shows everything. */
   pageSize?: number;
   placeholder?: string;
+  /** JSON list [{ d: dataset, k: keywords, h: card html }] built by src/pages/data/. Replaces the cards in the page once loaded. */
+  src?: string;
+  /** Unit in the result count. */
+  unit?: string;
 }
 
-const { filters = [], searchLabel = '搜尋名稱或關鍵字', pageSize = 0, placeholder = '輸入關鍵字' } = Astro.props;
+const { filters = [], searchLabel = '搜尋名稱或關鍵字', pageSize = 0, placeholder = '輸入關鍵字', src, unit = '筆' } = Astro.props;
 ---
 
-<filter-bar class="filter-bar" data-page-size={pageSize || undefined}>
+<filter-bar class="filter-bar" data-page-size={pageSize || undefined} data-src={src} data-unit={unit}>
   <div class="filter-controls">
     <label class="field">
       {searchLabel}
@@ -27,11 +31,11 @@ const { filters = [], searchLabel = '搜尋名稱或關鍵字', pageSize = 0, pl
         </div>
       </fieldset>
     ) : (
-      <label class="field">
+      <label class="field" hidden={!!filter.parent}>
         {filter.label}
-        <select data-filter-select={filter.name}>
+        <select data-filter-select={filter.name} data-parent={filter.parent}>
           <option value="">全部</option>
-          {filter.options.map((option) => <option value={option.value}>{option.label}</option>)}
+          {filter.options.map((option) => <option value={option.value} data-under={option.under}>{option.label}</option>)}
         </select>
       </label>
     ))}
@@ -48,7 +52,11 @@ const { filters = [], searchLabel = '搜尋名稱或關鍵字', pageSize = 0, pl
       const search = this.querySelector<HTMLInputElement>('[data-filter-search]');
       const selects = [...this.querySelectorAll<HTMLSelectElement>('[data-filter-select]')];
       const buttonGroups = [...this.querySelectorAll<HTMLElement>('[data-filter-buttons]')];
-      const cards = [...this.querySelectorAll<HTMLElement>('[data-filter-card]')];
+      let cards = [...this.querySelectorAll<HTMLElement>('[data-filter-card]')];
+      const unit = this.dataset.unit ?? '筆';
+      // Long lists come as JSON: thousands of cards stay out of the page, and only the visible ones are added to it.
+      let rows: { d: Record<string, string>; k: string; h: string }[] | null = null;
+      const grid = cards[0]?.parentElement;
       const count = this.querySelector<HTMLElement>('[data-filter-count]');
 
       const empty = this.querySelector<HTMLElement>('[data-filter-empty]');
@@ -64,30 +72,37 @@ const { filters = [], searchLabel = '搜尋名稱或關鍵字', pageSize = 0, pl
         if (wanted) group.querySelectorAll<HTMLButtonElement>('[data-filter-button]').forEach((b) => { b.setAttribute('aria-pressed', String(b === wanted)); b.classList.toggle('is-active', b === wanted); });
       });
 
-      const update = () => {
+      const matcher = () => {
         const words = (search?.value.trim().toLocaleLowerCase('zh-Hant-TW') ?? '').split(/\s+/).filter(Boolean);
-        let visible = 0;
-        for (const card of cards) {
-          const text = words.length ? `${card.textContent} ${card.dataset.keywords ?? ''}`.toLocaleLowerCase('zh-Hant-TW') : '';
-          const matchesText = words.every((word) => text.includes(word));
-          const matchesSelects = selects.every((select) => {
-            if (!select.value) return true;
-            const key = select.dataset.filterSelect ?? '';
-            return (card.dataset[key] ?? '').split(',').includes(select.value);
-          });
-          const matchesButtons = buttonGroups.every((group) => {
-            const active = group.querySelector<HTMLButtonElement>('[data-filter-button][aria-pressed="true"]');
-            const value = active?.dataset.filterButton ?? '';
-            const key = group.dataset.filterButtons ?? '';
-            return !value || (card.dataset[key] ?? '').split(',').includes(value);
-          });
-          const match = matchesText && matchesSelects && matchesButtons;
-          if (match) visible += 1;
-          card.hidden = !match || visible > limit;
+        const wanted = [
+          ...selects.filter((s) => s.value).map((s) => [s.dataset.filterSelect ?? '', s.value]),
+          ...buttonGroups.map((g) => [g.dataset.filterButtons ?? '', g.querySelector<HTMLButtonElement>('[data-filter-button][aria-pressed="true"]')?.dataset.filterButton ?? '']).filter(([, v]) => v),
+        ];
+        // A wanted value may list several accepted ones with "|" (for example the kinds of shop that sell screws).
+        return (data: Record<string, string | undefined>, text: () => string) => wanted.every(([key, value]) => { const have = (data[key] ?? '').split(','); return value.split('|').some((v) => have.includes(v)); })
+          && (!words.length || ((t) => words.every((word) => t.includes(word)))(text().toLocaleLowerCase('zh-Hant-TW')));
+      };
+      const showChildren = () => selects.filter((s) => s.dataset.parent).forEach((s) => {
+        const chosen = selects.find((p) => p.dataset.filterSelect === s.dataset.parent)?.value ?? '';
+        [...s.options].forEach((o) => { if (o.value) { o.hidden = o.disabled = o.dataset.under !== chosen; } });
+        if (s.selectedOptions[0]?.disabled) s.value = '';
+        s.closest<HTMLElement>('.field')!.hidden = !chosen;
+      });
+      const update = () => {
+        showChildren();
+        const match = matcher(); let visible = 0; const total = rows ? rows.length : cards.length;
+        if (rows && grid) {
+          const hits = rows.filter((r) => match(r.d, () => r.k)); visible = hits.length;
+          // The html is our own build output (src/pages/data/), already escaped by Astro.
+          grid.innerHTML = hits.slice(0, limit).map((r) => r.h).join(''); cards = [...grid.querySelectorAll<HTMLElement>('[data-filter-card]')];
+        } else for (const card of cards) {
+          const ok = match(card.dataset, () => `${card.textContent} ${card.dataset.keywords ?? ''}`);
+          if (ok) visible += 1;
+          card.hidden = !ok || visible > limit;
         }
-        if (count) count.textContent = cards.length ? `符合 ${visible} 筆，共 ${cards.length} 筆` : '';
-        if (empty) empty.hidden = visible > 0 || !cards.length;
-        if (more) { more.hidden = visible <= limit; more.textContent = `顯示更多（還有 ${visible - limit} 筆）`; }
+        if (count) count.textContent = total ? `符合 ${visible.toLocaleString('zh-TW')} ${unit}，共 ${total.toLocaleString('zh-TW')} ${unit}` : '';
+        if (empty) empty.hidden = visible > 0 || !total;
+        if (more) { more.hidden = visible <= limit; more.textContent = `顯示更多（還有 ${visible - limit} ${unit}）`; }
       };
 
       const restart = () => { limit = pageSize; update(); };
@@ -108,7 +123,19 @@ const { filters = [], searchLabel = '搜尋名稱或關鍵字', pageSize = 0, pl
         });
         restart();
       }));
-      update();
+      // A link to one entry (…/#stringing) must show it, even if it is beyond the first page or filtered out.
+      const reveal = () => {
+        const target = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null; const at = cards.findIndex((c) => c === target || c.contains(target)); if (!target || at < 0) return;
+        if (search) search.value = ''; selects.forEach((s) => { s.value = ''; });
+        buttonGroups.forEach((g) => g.querySelectorAll<HTMLButtonElement>('[data-filter-button]').forEach((b) => { b.setAttribute('aria-pressed', String(!b.dataset.filterButton)); b.classList.toggle('is-active', !b.dataset.filterButton); }));
+        limit = Math.max(limit, at + 1); update(); target.scrollIntoView();
+      };
+      addEventListener('hashchange', reveal);
+      if (!this.dataset.src) { update(); reveal(); return; }
+      if (count) count.textContent = '載入完整清單…';
+      this.setAttribute('aria-busy', 'true');
+      void fetch(this.dataset.src).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).then((list) => { rows = list; update(); })
+        .catch(() => { update(); if (count) count.textContent += '。完整清單載入失敗，請重新整理。'; }).finally(() => this.removeAttribute('aria-busy'));
     }
   }
 

@@ -5,12 +5,12 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import SourceList from '../components/SourceList.astro';
 import EmptyState from '../components/EmptyState.astro';
+import { partGroups, storeTypes } from '../lib/labels';
 import { href } from '../lib/url';
 
 const [parts, listings] = await Promise.all([getCollection('parts'), getCollection('part_listings')]);
-const groupLabels: Record<string, string> = {
-  fastener: '螺絲與熱熔螺母', magnet: '磁鐵', motion: '傳動零件', hotend: '噴頭與送料', bed: '列印平台', adhesive: '黏著劑', storage: '防潮收納',
-};
+const groupLabels = partGroups;
+const storesFor = new Map((await getCollection('shopping')).filter((g) => g.data.part).map((g) => [g.data.part!, g.data]));
 const unitLabels: Record<string, string> = { pcs: '個', m: '公尺', g: '公克', ml: '毫升', set: '組' };
 const sortedParts = parts.sort((a, b) => a.data.order - b.data.order);
 const listingsFor = (item: string) => listings
@@ -47,6 +47,7 @@ const latest = listings.map((l) => l.data.captured_at.getTime()).sort().at(-1);
             <td data-label="產地（廠商宣稱）">{l.data.origin_quote ? <span title="賣場頁面原文">「{l.data.origin_quote}」</span> : <span class="muted-inline">未標示</span>}</td>
             <td data-label="查價日期">{fmtDate(l.data.captured_at)}</td>
           </tr>)}</tbody></table></div> : <p class="muted-inline">目前沒有可核對價格的台灣賣場資料。</p>}
+          {storesFor.has(part.id) && <p class="meta">實體店可以去：{storesFor.get(part.id)!.types.map((t, i) => <>{i > 0 && '、'}<a href={href(`/stores/?kind=${t}`)}>{storeTypes[t].label}</a></>)}</p>}
         </section>;
       })}
     </> : <EmptyState title="零件資料整理中" />}

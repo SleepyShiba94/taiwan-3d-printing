@@ -34,16 +34,23 @@ const registrySource = [{ url: 'https://data.gcis.nat.gov.tw/', title: '經濟�
 
     <section id="community" class="anchor-section"><h2>線材評價怎麼收錄</h2>
       <p>每則評價都由本站重新撰寫，並標示來源，例如「來源：Bambu Lab 論壇使用者」。內容分成四類：使用者經驗、獨立測試、媒體試用、廠商說法。廠商與賣家的說法不列入統計，收到試用品的作者也會註明。</p>
+      <p>標示「自動整理」的評價來自線材商店公開的買家評論，由固定的關鍵字規則整理優缺點與列印條件，不使用 AI，可能有誤判。只提到服務或沒有具體內容的評論不收；同一位買家對同一產品只算一次，也不保存買家姓名。官方商店通常以好評居多，所以我們優先閱讀三星以下的評論，並盡量由編輯改寫。</p>
       <p>品牌頁的歸納只計算則數：有幾則正面、有條件或負面，以及哪些優點與問題被提到兩次以上。少於三則就不歸納。我們不換算成星等，因為結果高度取決於機器、設定、濕度與保存方式。</p>
       <p>原始網址、短摘錄、列印條件與查閱日期保存在公開的資料檔，每則都能重新核對。</p>
       <p>淘寶、天貓、Reddit、知乎與 PTT 不允許自動讀取，本站不繞過限制；這些平台的評價只會由人工閱讀後整理加入。只在品牌頁提供 PTT Printer3D 板與 YouTube 的搜尋連結，讓你直接閱讀原始討論。</p>
     </section>
 
+    <section id="stores" class="anchor-section"><h2>實體店資料怎麼來</h2>
+      <p>店家資料有三種來源：本站人工查證、品牌官方門市清單，以及 <a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer">© OpenStreetMap 貢獻者</a> 的地圖資料（ODbL 授權）。每張卡片都標示來源與日期，查不到的欄位寫「尚未確認」。</p>
+      <p>Google Maps 按鈕用店名和地址（或座標）開啟搜尋，不使用付費服務。連鎖品牌只算一個通路，分店另外計算。</p>
+      <p>「要買什麼、去哪種店」是依店家類型整理的一般建議，不代表個別店家有現貨。</p>
+      <p>部分線材產品線與建議溫度取自 <a href="https://github.com/SimplyPrint/open-filament-database" rel="noopener noreferrer">Open Filament Database</a>（MIT 授權，SimplyPrint 與社群貢獻者）。</p></section>
+
     <section id="prices" class="anchor-section"><h2>價格是快照，不是即時報價</h2><p>每筆價格保留商品、重量、金額、幣別、賣家、來源網址、擷取方式與日期。頁面只把同一來源的最新紀錄拿來比較，歷史紀錄仍保留在品牌頁。價格、促銷、運費、規格選項與庫存都可能改變；本站的 NT$/kg 換算只用於比較，不構成購買推薦。</p><p>自動擷取失敗時，系統不會用舊價格建立一筆新日期的紀錄，也不會自行補猜缺少的數字。</p></section>
 
     <section id="corrections" class="anchor-section"><h2>如何回報錯誤或補來源</h2><p>請使用 <a href={correctionIssue}>GitHub 資料更正表單</a>，附上有問題的頁面、建議修正與可公開查閱的來源。若是新增來源，可使用 <a href={sourceIssue}>來源建議表單</a>。查核後可能更新內容、調整證據等級，或在來源不足時改為「未查到可靠資料」。</p></section>
 
-    <section id="automation" class="anchor-section"><h2>自動更新與定期健檢</h2><ul><li><strong>每週：</strong>更新政府課程、可自動讀取的價格快照，以及台灣公司的政府登記資料（公司、法人董監事、陸資與僑外資名錄、登記工廠）與 NCC 印表機審驗清單；失敗項目只留在執行紀錄，不補造資料。</li><li><strong>每月：</strong>檢查所有來源連結與資料新鮮度，結果整理成 GitHub issue。</li><li><strong>每次建置：</strong>由 schema 檢查必要欄位、來源與證據等級，並檢查站內連結。</li></ul></section>
+    <section id="automation" class="anchor-section"><h2>自動更新與定期健檢</h2><ul><li><strong>每週：</strong>更新政府課程、可自動讀取的價格快照，以及台灣公司的政府登記資料（公司、法人董監事、陸資與僑外資名錄、登記工廠）與 NCC 印表機審驗清單、連鎖門市清單與商店買家評價；失敗時保留舊資料，不補造。</li><li><strong>每月：</strong>尋找新的線材品牌、產品線、店家與官方說明頁，複查疑難排解與替代方案的引文，檢查失效連結與過期資料，結果整理成報告。</li><li><strong>每次建置：</strong>由 schema 檢查必要欄位、來源與證據等級，並檢查站內連結。</li></ul></section>
 
     <section class="anchor-section"><h2>免責聲明</h2><p>本站提供資訊整理，不構成購買、投資、法律、安全或其他專業建議。使用設備與材料前，請閱讀並遵循製造商的安全文件；課程、活動、門市、保固與法規狀態請以來源網站的最新公告為準。</p></section>
   </div>

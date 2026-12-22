@@ -4,14 +4,21 @@ import Base from '../../layouts/Base.astro';
 import EmptyState from '../../components/EmptyState.astro';
 import FilterBar from '../../components/FilterBar.astro';
 import EvidenceBadge from '../../components/EvidenceBadge.astro';
-import { countryNames } from '../../lib/labels';
+import { countryName, countryNames } from '../../lib/labels';
 import { href } from '../../lib/url';
 
-const brands = (await getCollection('brands')).sort((a, b) => a.data.name.localeCompare(b.data.name));
-const materials = [...new Set(brands.flatMap((brand) => brand.data.materials.value ?? []))].sort();
+const brands = (await getCollection('brands')).sort((a, b) => a.data.depth.localeCompare(b.data.depth) * -1 || a.data.name.localeCompare(b.data.name));
+const checked = brands.filter((b) => b.data.depth === 'checked').length;
+const reviewCount = new Map<string, number>(); for (const r of await getCollection('reviews')) reviewCount.set(r.data.brand_id, (reviewCount.get(r.data.brand_id) ?? 0) + 1);
+const hq = [...new Set(brands.flatMap((b) => b.data.hq_country.value ?? []))].map((c) => ({ value: c, label: `${countryName(c)}（${brands.filter((b) => b.data.hq_country.value === c).length}）` })).sort((a, b) => a.label.localeCompare(b.label, 'zh-Hant'));
+const mainMaterials = ['PLA', 'PETG', 'ABS', 'ASA', 'TPU', 'PA', 'PC', 'PP', 'PVA', 'HIPS'];
+/** Brand sites write PLA+, PLA Silk, PA6-CF…; one filter value per family keeps the list short. */
+const families = (list: string[]) => mainMaterials.filter((m) => list.some((x) => new RegExp(`^${m}(?![A-Z])`, 'i').test(x)));
 const filters = [
   { name: 'segment', label: '品牌分類', options: [{ value: 'tw-company', label: '台灣公司品牌' }, { value: 'international', label: '國際品牌' }] },
-  { name: 'material', label: '材質', options: materials.map((material) => ({ value: material, label: material })) },
+  { name: 'material', label: '材質', options: mainMaterials.map((m) => ({ value: m, label: m })) },
+  { name: 'hq', label: '品牌所在地', options: hq },
+  { name: 'depth', label: '資料程度', options: [{ value: 'checked', label: '已查公司與產地' }, { value: 'basic', label: '只有基本資料' }] },
   { name: 'origin', label: '製造地資料', options: [
     { value: 'tw', label: '宣稱台灣製造' }, { value: 'has-data', label: '有產地資料' }, { value: 'unknown', label: '未查到' },
   ] },
@@ -27,17 +34,18 @@ const itemList = {
   <script slot="jsonld" type="application/ld+json" set:html={JSON.stringify(itemList)} />
   <div class="container page-shell">
     <header class="page-head"><p class="eyebrow">品牌透明度</p><h1>線材品牌與產地查證</h1><p class="lead">公司登記地、品牌背景與實際製造地是不同問題；沒有可引用資料時，我們明確標示未知。</p></header>
+    <p class="meta">共 {brands.length} 個品牌：{checked} 個已查公司、產地與台灣通路，{brands.length - checked} 個目前只有產品線與材質。</p>
     <aside class="notice">「台灣公司品牌」不等於「台灣製造」。兩者的判定與證據差異，請見<a href={href('/about/#origin')}>公司與產地方法說明</a>。想一次比較所有品牌的公司、所有權、陸資紀錄與產地？請看<a href={href('/filaments/compare/')}>線材品牌比較表</a>。</aside>
-    {brands.length ? <FilterBar filters={filters} searchLabel="搜尋品牌或摘要">
+    {brands.length ? <FilterBar filters={filters} searchLabel="搜尋品牌或摘要" pageSize={24} unit="個">
       <div class="card-grid brand-grid">{brands.map((brand) => {
         const originTokens = [brand.data.manufacturing.evidence === 'unknown' ? 'unknown' : 'has-data'];
         if (brand.data.manufacturing.value?.includes('TW')) originTokens.push('tw');
-        return <article class="card" data-filter-card data-segment={brand.data.segment} data-material={(brand.data.materials.value ?? []).join(',')} data-origin={originTokens.join(',')}>
-          <p class="meta">{segmentLabel[brand.data.segment]}</p>
+        return <article class="card" data-filter-card data-segment={brand.data.segment} data-material={families(brand.data.materials.value ?? []).join(',')} data-hq={brand.data.hq_country.value ?? ''} data-depth={brand.data.depth} data-origin={originTokens.join(',')}>
+          <p class="meta">{brand.data.depth === 'basic' ? '基本資料' : segmentLabel[brand.data.segment]}{reviewCount.get(brand.id) && `・${reviewCount.get(brand.id)} 則評價`}</p>
           <h2><a href={href(`/filaments/${brand.id}/`)}>{brand.data.name}</a>{brand.data.name_zh && <small class="secondary-name">{brand.data.name_zh}</small>}</h2>
           <p>{brand.data.summary}</p>
           <div class="fact-inline"><span>製造地：{brand.data.manufacturing.value?.length ? countryNames(brand.data.manufacturing.value) : ""}</span><EvidenceBadge evidence={brand.data.manufacturing.evidence} sources={brand.data.manufacturing.sources} note={brand.data.manufacturing.note} /></div>
-          <ul class="tag-list" aria-label="材料">{(brand.data.materials.value ?? []).map((material) => <li class="tag">{material}</li>)}</ul>
+          <ul class="tag-list" aria-label="材料">{(brand.data.materials.value ?? []).slice(0, 8).map((material) => <li class="tag">{material}</li>)}</ul>
         </article>;
       })}</div>
     </FilterBar> : <EmptyState title="目前沒有通過查證的線材品牌" />}

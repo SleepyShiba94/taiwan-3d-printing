@@ -21,6 +21,9 @@ export const normalize = (s) => String(s).replace(/<meta\b[^>]*?\bcontent=("[^"]
   .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&rsquo;/g, '’').replace(/\\u([0-9a-f]{4})/gi, (_, n) => String.fromCharCode(parseInt(n, 16)))
   .replace(/[’‘`]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/\s+/g, '').toLowerCase();
 
+/** "…" in a quote marks left-out text: every part must be there, in order. */
+export const hasQuote = (page, quote) => { let at = 0; return String(quote).split(/…|\.\.\. /).map(normalize).filter(Boolean).every((part) => { const i = page.indexOf(part, at); at = i + part.length; return i >= 0; }); };
+
 const pages = new Map(); const robots = new Map();
 async function load(url) {
   const u = new URL(url);
@@ -40,7 +43,7 @@ await Promise.all([...hosts.values()].map(async (list) => {
   for (const { id, node } of list) {
     if (!pages.has(node.url)) pages.set(node.url, await load(node.url).catch((e) => e));
     const page = pages.get(node.url);
-    const problem = page instanceof Error ? page.message : page.includes(normalize(node.quote)) ? null : 'quote not found';
+    const problem = page instanceof Error ? page.message : hasQuote(page, node.quote) ? null : 'quote not found';
     if (problem) { results.set(id, [...(results.get(id) ?? []), problem]); console.log(`FAIL ${id}: ${problem} — ${node.url}`); }
   }
 }));

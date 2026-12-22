@@ -113,14 +113,19 @@ async function loadData() {
 async function main() {
   const today = taipeiToday();
   const datasets = await loadData();
-  const refs = datasets.flatMap(({ file, data }) => collectUrls(data, file));
+  // Machine-collected lists are re-read by their own jobs; here only the shops' own websites are worth a check.
+  const refs = datasets.flatMap(({ file, data }) => {
+    if (/store-reviews|filament-db|history|known-pages/.test(file)) return [];
+    if (file.endsWith('generated/stores.json')) return data.stores.filter((s) => s.website && !s.chain).map((s) => ({ url: s.website, where: `${file} · ${s.city} ${s.name}` }));
+    return collectUrls(data, file);
+  });
   const byUrl = new Map();
   for (const r of refs) {
     if (!byUrl.has(r.url)) byUrl.set(r.url, []);
     byUrl.get(r.url).push(r.where);
   }
   const urls = [...byUrl.keys()];
-  const results = await pool(urls, 4, async (url) => ({ url, ...(await check(url)) }));
+  const results = await pool(urls, 8, async (url) => ({ url, ...(await check(url)) }));
 
   const registry = collectRegistryIds(datasets);
   const registryResults = await pool(registry, 2, async (r) => ({ ...r, ...(await checkRegistry(r)) }));

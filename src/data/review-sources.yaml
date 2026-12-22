@@ -1,0 +1,23 @@
+# Stores whose own product pages publish customer reviews and whose robots.txt allows reading them.
+# provider: jake (3DJake review pages) | judgeme | yotpo (public widget API) | woo (WooCommerce Store API)
+# multi: the shop sells many brands, so the brand is read from each product. Names of reviewers are never stored.
+- { id: 3djake, provider: jake, site: www.3djake.com, label: 3DJake 買家評價, multi: true }
+- { id: 3dpbase, provider: woo, site: www.3dpbase.com, label: 3D 列印基地站買家評價, multi: true, region: tw }
+- { id: polymaker-us, provider: judgeme, site: us.polymaker.com, shop: polymaker-0001.myshopify.com, brand: polymaker, label: Polymaker 官方商店買家評價 }
+- { id: numakers, provider: judgeme, site: numakers.com, shop: numakers-usa.myshopify.com, brand: numakers, label: Numakers 官方商店買家評價 }
+- { id: protopasta, provider: judgeme, site: www.protopasta.com, shop: protoplant.myshopify.com, brand: protopasta, label: Protopasta 官方商店買家評價 }
+- { id: elegoo-us, provider: judgeme, site: us.elegoo.com, shop: i0nasn-mz.myshopify.com, brand: elegoo, label: ELEGOO 官方商店買家評價 }
+- { id: ziro, provider: judgeme, site: ziro3d.com, shop: 9z8gj2-a1.myshopify.com, brand: ziro, label: ZIRO 官方商店買家評價 }
+- { id: coex, provider: judgeme, site: www.coex3d.com, shop: coex3d.myshopify.com, brand: coex, label: COEX 官方商店買家評價 }
+- { id: flashforge, provider: judgeme, site: www.flashforge.com, shop: b91b69-07.myshopify.com, brand: flashforge, label: Flashforge 官方商店買家評價 }
+- { id: ambrosia, provider: judgeme, site: ambrosia3d.com, shop: west3d-printing.myshopify.com, brand: ambrosia, label: West3D 買家評價 }
+- { id: filaments-ca, provider: judgeme, site: filaments.ca, shop: filaments-ca.myshopify.com, multi: true, label: Filaments.ca 買家評價 }
+- { id: eolas, provider: judgeme, site: eolasprints.com, shop: eolas-prints.myshopify.com, brand: eolas-prints, label: Eolas Prints 官方商店買家評價 }
+- { id: sovol, provider: judgeme, site: www.sovol3d.com, shop: sovol.myshopify.com, brand: sovol, label: Sovol 官方商店買家評價 }
+- { id: american-filament, provider: judgeme, site: americanfilament.us, shop: american-filament.myshopify.com, brand: american-filament, label: American Filament 官方商店買家評價 }
+- { id: x3d-au, provider: judgeme, site: www.x3d.com.au, shop: x3d-print.myshopify.com, multi: true, label: X3D 買家評價 }
+- { id: phaserfpv, provider: judgeme, site: www.phaserfpv.com.au, shop: phaser-fpv.myshopify.com, multi: true, label: Phaser FPV 買家評價 }
+- { id: 3dfuel, provider: yotpo, site: www.3dfuel.com, key: nYscG91iDKDlGtlG8JVxhQURqKGZhmvpDIogA3WV, brand: 3d-fuel, label: 3D-Fuel 官方商店買家評價 }
+- { id: cubictech, provider: yotpo, site: cubictech.com.au, key: rOVJnqtu97LzygvTXkMnMmHzaDSvA43FFFUiLMEQ, multi: true, label: Cubic Technology 買家評價 }
+- { id: filamentive, provider: woo, site: filamentive.com, brand: filamentive, label: Filamentive 官方商店買家評價 }
+- { id: cr3d, provider: woo, site: cr3d.de, brand: cr3d, label: CR-3D 官方商店買家評價 }

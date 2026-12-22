@@ -153,3 +153,68 @@
   order: 12
   use: 許多 FDM 印表機 X/Y 軸的傳動皮帶；換皮帶時需核對齒形（GT2）、寬度與長度。
   tips: []
+- id: printer-grease
+  name: 潤滑脂／潤滑油
+  group: care
+  order: 20
+  use: 導螺桿、光軸定期上油可減少噪音與磨損；用哪一種要看印表機說明書。
+  tips:
+  - text: Bambu Lab X1、P1 的 X 軸碳纖桿不能塗任何油脂；導螺桿建議每三個月檢查一次。
+    sources:
+    - url: https://wiki.bambulab.com/en/filament-acc/acc/lubricant-grease-oil
+      title: Lubricant Grease and Lubricant Oil
+      publisher: Bambu Lab
+      accessed: '2026-12-22'
+      quote: It is recommended to check and lubricate the lead screws every three months.
+- id: isopropyl-alcohol
+  name: 異丙醇（IPA）
+  group: care
+  order: 21
+  use: 擦掉平台上的手油和灰塵，也能清潔碳纖桿。易燃，使用時遠離火源並保持通風。
+  tips:
+  - text: Prusa 建議使用濃度 90% 的異丙醇清潔平台。
+    sources:
+    - url: https://help.prusa3d.com/article/first-layer-issues_1804
+      title: First layer issues
+      publisher: Prusa Research
+      accessed: '2026-12-22'
+      quote: We recommend always using 90% IPA.
+- id: insulated-gloves
+  name: 隔熱手套
+  group: care
+  order: 22
+  use: 清理包料的噴頭、處理高溫熱端時使用；能先降溫就先降溫。
+  tips:
+  - text: Bambu Lab 提醒：必須在高溫下操作時，要戴耐熱手套。
+    sources:
+    - url: https://wiki.bambulab.com/en/p2s/troubleshooting/hotend_blob
+      title: Hotend Clumping/Blob Cleaning Instructions for P2S
+      publisher: Bambu Lab
+      accessed: '2026-12-22'
+      quote: please wear heat-resistant gloves to ensure safe and effective maintenance
+- id: cooling-fan
+  name: 散熱風扇／冷卻風扇
+  group: electronics
+  order: 23
+  use: 熱端風扇避免堵頭，零件風扇讓懸空和細節成形；更換時尺寸和電壓都要和原本相同。
+  tips:
+  - text: Prusa 說明熱端到 50°C 時，熱端風扇就應該立刻開始轉；不轉要先修好再印。
+    sources:
+    - url: https://help.prusa3d.com/article/hotend-fan-is-not-spinning_2084
+      title: Hotend fan is not spinning
+      publisher: Prusa Research
+      accessed: '2026-12-22'
+      quote: From when the Hotend temperature reaches 50 °C, the fan should immediately spin up.
+- id: ams-spool-adapter
+  name: AMS 紙捲轉接環
+  group: storage
+  order: 24
+  use: 套在紙製料捲外緣，減少在 AMS 裡打滑；可以自己列印。
+  tips:
+  - text: 料捲有運送損傷或邊緣磨損時，Polymaker 建議用 B 型轉接環。
+    sources:
+    - url: https://wiki.polymaker.com/printing-tips/common-printing-issues/cardboard-spool-ams-issues
+      title: Cardboard Spool AMS Issues
+      publisher: Polymaker
+      accessed: '2026-12-22'
+      quote: severe edge wear, or rim deformation, use Model B

@@ -3,9 +3,11 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import FilterBar from '../components/FilterBar.astro';
 import SourceList from '../components/SourceList.astro';
+import { troubleGroups } from '../lib/labels';
 import { href } from '../lib/url';
 const items = (await getCollection('troubleshooting')).map((t) => t.data).sort((a, b) => a.order - b.order);
 const parts = new Map((await getCollection('parts')).map((p) => [p.id, p.data.name]));
+const groups = Object.entries(troubleGroups).map(([value, label]) => ({ value, label, items: items.filter((i) => i.group === value) })).filter((g) => g.items.length);
 const uniq = (t: (typeof items)[number]) => [...new Map(t.steps.map((s) => [s.source.url, { url: s.source.url, title: s.source.title, publisher: s.source.publisher, accessed: s.source.accessed }])).values()];
 const jsonLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map((t) => ({ '@type': 'Question', name: `3D 列印${t.title}怎麼辦？`, acceptedAnswer: { '@type': 'Answer', text: `${t.cause}${t.steps.map((s, i) => `${i + 1}. ${s.text}`).join(' ')}` } })) };
 ---
@@ -13,17 +15,17 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
   <script slot="jsonld" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <div class="container page-shell">
     <header class="page-head"><h1>印壞了怎麼辦？</h1><p class="lead">找到最像的症狀，由上往下一次改一項；每改一項就印個小模型確認。</p></header>
-    <nav class="symptoms" aria-label="症狀快速跳轉"><ul class="tag-list">{items.map((t) => <li><a class="tag" href={`#${t.id}`}>{t.short}</a></li>)}</ul></nav>
-    <FilterBar searchLabel="描述你看到的情況" placeholder="例如：毛毛的、黏不住、喀喀聲"><div class="stack-list">
-      {items.map((t) => <article class="card symptom" id={t.id} data-filter-card data-keywords={t.keywords.join(' ')}>
-        <h2>{t.title}</h2><p>{t.cause}</p>
+    <details class="symptoms"><summary>看全部 {items.length} 種症狀</summary><nav aria-label="症狀快速跳轉">{groups.map((g) => <><h2 class="small-title">{g.label}</h2><ul class="tag-list">{g.items.map((t) => <li><a class="tag" href={`#${t.id}`}>{t.short}</a></li>)}</ul></>)}</nav></details>
+    <FilterBar pageSize={12} unit="種" filters={[{ name: 'group', label: '哪一類問題', control: 'chips', options: groups.map(({ value, label }) => ({ value, label })) }]} searchLabel="描述你看到的情況" placeholder="例如：毛毛的、黏不住、喀喀聲"><div class="stack-list">
+      {items.map((t) => <article class="card symptom" id={t.id} data-filter-card data-group={t.group} data-keywords={t.keywords.join(' ')}>
+        <p class="meta">{troubleGroups[t.group]}</p><h2>{t.title}</h2><p>{t.cause}</p>
         <ol class="checklist">{t.steps.map((s) => <li>{s.text}</li>)}</ol>
         {t.caution && <p class="notice">{t.caution}</p>}
-        {t.parts.length > 0 && <p>可能需要：{t.parts.map((p, i) => <>{i > 0 && '、'}<a href={href(`/parts/#${p}`)}>{parts.get(p) ?? p}</a></>)}</p>}
+        {t.parts.length > 0 && <p>可能需要：{t.parts.map((p, i) => <>{i > 0 && '、'}<a href={href(`/parts/#${p}`)}>{parts.get(p) ?? p}</a></>)}・<a href={href('/stores/#goods')}>去哪種店買</a></p>}
         <SourceList sources={uniq(t)} collapsed summary="步驟依據" />
       </article>)}
     </div></FilterBar>
     <p class="notice">還是解決不了？到<a href={href('/community/')}>社群</a>發問時附上：印表機型號、線材品牌與材料、溫度、切片設定，以及失敗的照片。需要送修可查<a href={href('/buy/?kind=repair')}>維修店家</a>。</p>
-    <p class="meta">部分步驟來自 Prusa 與 Bambu Lab 的官方說明，選單名稱可能和你的機型不同。</p>
+    <p class="meta">步驟整理自 Prusa、Bambu Lab、Polymaker、OrcaSlicer、Klipper 等官方說明與 Ellis 調校指南，選單名稱可能和你的機型不同。</p>
   </div>
 </Base>

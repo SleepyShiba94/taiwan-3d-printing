@@ -1,0 +1,66 @@
+// Pure rules for turning shop records into store entries. Tested in tests/scripts/stores.test.mjs.
+export const CITIES = ['基隆市', '臺北市', '新北市', '桃園市', '新竹市', '新竹縣', '苗栗縣', '臺中市', '彰化縣', '南投縣', '雲林縣', '嘉義市', '嘉義縣', '臺南市', '高雄市', '屏東縣', '宜蘭縣', '花蓮縣', '臺東縣', '澎湖縣', '金門縣', '連江縣'];
+
+/** Chains count once as a channel; their branches are counted separately. */
+export const CHAINS = [
+  ['zhenyu', '振宇五金', /振宇五金/, 'hardware'], ['trplus', '特力屋', /^(B&Q ?)?特力屋|^B&Q$/, 'homecenter'], ['baojia', '寶家', /^寶家/, 'homecenter'], ['homebox', 'Homebox 好博家', /homebox|好博家/i, 'homecenter'],
+  ['showba', '小北百貨', /小北百貨/, 'variety'], ['daiso', '大創百貨', /大創|^daiso/i, 'variety'], ['sunfar', '順發3C', /順發/, 'computer'], ['coolpc', '原價屋', /原價屋/, 'computer'],
+  ['101stationery', '101文具天堂', /101 ?文具/, 'stationery'], ['jyt', '金玉堂', /金玉堂/, 'stationery'], ['9x9', '九乘九文具專家', /九乘九/, 'stationery'], ['kuangnan', '光南大批發', /光南/, 'stationery'],
+  ['chengyi', '城乙化工', /城乙化工/, 'chemical'], ['toyeg', '玩具e哥', /玩具e哥/i, 'model'], ['taichung-hw', '大台中五金百貨', /大台中五金/, 'hardware'], ['ikea', 'IKEA', /^ikea|宜家家居/i, 'homecenter'],
+  ['huadeng', '華燈市', /華燈市/, 'lighting'], ['rainbow-paint', '虹牌油漆', /虹牌油漆/, 'paint'], ['chingyeh', '青葉油漆', /青葉油漆/, 'paint'],
+];
+
+const RULES = [
+  ['printing', /3D ?列印|3D ?print|3D ?印/i], ['fasteners', /螺絲|螺栓|螺帽/], ['magnets', /磁鐵|磁石|強磁/], ['motion', /軸承|培林|傳動|皮帶行|油封|滑軌/],
+  ['springs', /彈簧(?!床)/], ['electronics', /電子材料|電子零件|電子器材|電子百貨|電料/], ['plastics', /塑膠(?!袋)|壓克力|保麗龍|泡棉/], ['rubber', /橡膠|矽膠/],
+  ['metal', /鋁擠|鋁材|鋁業|鋁行|不銹鋼材|鐵材|鋼材|銅材|金屬材料|白鐵/], ['art', /美術社|美術用品|美術材料|美術器材|畫材|文具美術/], ['model', /模型|遙控/], ['craft', /手工藝|手藝|手作材料|拼布|串珠|飾品材料|DIY材料|毛線/],
+  ['adhesives', /接著劑|膠業|黏著/], ['chemical', /化工原料|(?<!文|新)化工(?!儀|務|系|作)/], ['packaging', /包裝材料|包材|紙器|紙箱|包裝用品|包裝廣場/], ['laser', /雷射(切割|雕刻|加工)|雷雕|CNC|車床|鈑金|精密加工/i], ['clock', /鐘錶材料|鐘錶零件/],
+  ['paint', /油漆|塗料|漆行|漆料/], ['tools', /工具/], ['hardware', /五金/],
+];
+const TAGS = { hardware: 'hardware', doityourself: 'hardware', paint: 'paint', tool_hire: 'tools', tools: 'tools', '3d_printing': 'printing', craft: null, art: null, model: 'model', packaging: 'packaging' };
+const NOT_USEFUL = /彈簧床|床墊|汽車|機車|輪胎|水族|寵物|餐具|烘焙|麵包|蛋糕|手作.*(茶|咖啡|飲|餅|麵|食)|美容|美髮|美甲|理容|鐵捲門|鋁門窗|門窗|磁磚|衛浴|廚具|檳榔|肥料|農藥|農業資材|茶葉|便當|小吃|服飾|窗簾|傢俱|家具|夾娃娃|彩券|當舖|畫廊|藝廊|眼鏡|診所|冷氣|冷凍|瓦斯|淨水|飲用水|花藝|金紙|佛具|沖印|房屋|模型車租|CNC車床$|裝潢工程|土木工程|防水工程|打鎖|刻印|鎖匙|洗衣|裁縫|西服|制服|數位影像|地坪|球場|工程|辦公大樓|開模|機械|工業區|工務段|堆置場|文化工作|鎖印|(?:一|二|三)?廠$|[^料]工廠$|銀樓|地板|視聽|音響/;
+const GENERIC = /^(五金|五金行|五金百貨|五金店|五金生活雜貨|水電|水電行|水電材料行?|雜貨店?|油漆|油漆行|DIY|工具行?|文具店?|手工藝品?(專賣店)?|包裝材料區|化學化工原料|遙控車店|五金水電行?|水電五金行?|CNC車床|電料行|模型店|布行|招牌壓克力製品加工|專業產銷包裝材料.*)$/;
+
+export function classify(name, tags = {}) {
+  if (NOT_USEFUL.test(name) || GENERIC.test(name.trim())) return null;
+  const chain = CHAINS.find(([, , re]) => re.test(name)); if (chain) return { type: chain[3], chain: chain[0] };
+  for (const [type, re] of RULES) if (re.test(name)) return { type };
+  const tag = TAGS[tags.shop]; return tag ? { type: tag } : null;
+}
+
+export const normCity = (s) => s?.replace(/^台/, '臺').replace(/巿/, '市');
+/** Reads county, district and the street part from a written address. Old pre-2014 names are mapped to today's. */
+export function parseAddress(raw) {
+  let a = String(raw ?? '').normalize('NFKC').replace(/巿/g, '市').replace(/\s+/g, '').replace(/^(臺灣|台灣)?\d{3,6}/, '').replace(/^(臺灣|台灣)/, '').replace(/^台(?=[北中南東])/, '臺').replace(/桃園縣(..)市/, '桃園市$1區').replace(/桃園縣(..)[鄉鎮]/, '桃園市$1區').replace(/高雄縣(..)[市鄉鎮]/, '高雄市$1區').replace(/臺([中南])縣(..)[市鄉鎮]/, '臺$1市$2區').replace(/臺北縣(..)[市鄉鎮]/, '新北市$1區');
+  const city = CITIES.find((c) => a.startsWith(c)); if (!city) return { address: a };
+  const rest = a.slice(3); const m = rest.match(/^([^\d路街道]{1,4}?[區鄉鎮市])/);
+  return { city, district: m?.[1], address: a };
+}
+/** Maps search by full name plus address (or area). Uses the public URL scheme, so no API key and no cost. */
+export const mapsUrl = (s) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${s.name}${s.branch && !s.name.includes(s.branch) ? ` ${s.branch}` : ''} ${s.address ?? `${s.city ?? ''}${s.district ?? ''}`}`.trim())}`;
+
+const DAYS = { Mo: '週一', Tu: '週二', We: '週三', Th: '週四', Fr: '週五', Sa: '週六', Su: '週日', PH: '國定假日' };
+/** OpenStreetMap opening_hours -> readable Chinese. Returns null for syntax we cannot translate safely. */
+export function hoursZh(v) {
+  if (!v) return null; if (v.trim() === '24/7') return '24 小時';
+  const out = v.trim().replace(/;\s*$/, '').replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su|PH)\b/g, (d) => DAYS[d]).replace(/週一-週日/g, '每日').replace(/(週.|國定假日)-(週.)/g, '$1至$2').replace(/,\s*(?=週|國)/g, '、').replace(/\boff\b|\bclosed\b/gi, '公休').replace(/;\s*/g, '；').replace(/(\d)-(\d)/g, '$1–$2').replace(/,\s*(?=\d)/g, '、');
+  return /[A-Za-z"|]/.test(out) || out.length > 90 ? null : out;
+}
+export function phoneTw(v) {
+  if (!v) return null; let d = v.split(/[;,/]/)[0].replace(/^\+?886[-\s]*\(?0?\)?/, '0').replace(/[^\d#]/g, ''); if (!d.startsWith('0')) return null;
+  const area = d.match(/^(037|049|089|082|0826|0836|09\d\d|080\d|0[2-8])/)?.[1]; if (!area || d.split('#')[0].length < 9 || d.split('#')[0].length > 10) return null; // e.g. 02-87681536, 07-3928056
+  const rest = d.slice(area.length); return area.startsWith('09') ? `${area}-${rest.slice(0, 3)}-${rest.slice(3)}` : `${area}-${rest}`;
+}
+export const nameKey = (n) => n.normalize('NFKC').toLowerCase().replace(/[\s（）()·.．、\-－]|股份有限公司|有限公司|企業社|實業|商行|[社行店]$/g, '').replaceAll('台', '臺');
+const metres = (a, b) => Math.hypot((a.lat - b.lat) * 111320, (a.lon - b.lon) * 101000);
+/** Same shop = same name within 300 m, or same name and same written address. Curated and official rows come first and win. */
+export function dedupe(rows) {
+  const kept = []; const by = new Map(); let removed = 0;
+  for (const r of rows) {
+    const k = nameKey(r.name); const list = by.get(k) ?? [];
+    const twin = list.find((x) => (x.lat && r.lat && metres(x, r) < 300) || (x.city === r.city && x.district && x.district === r.district && (!x.lat || !r.lat || x.address === r.address) && (!r.branch || x.branch === r.branch)));
+    if (twin) { removed += 1; twin.phone ??= r.phone; twin.hours ??= r.hours; twin.website ??= r.website; twin.address ??= r.address; twin.lat ??= r.lat; twin.lon ??= r.lon; continue; }
+    list.push(r); by.set(k, list); kept.push(r);
+  }
+  return { rows: kept, removed };
+}

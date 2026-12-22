@@ -1,0 +1,585 @@
+# Hand-checked shops: address, phone and hours were read on the listed page on the listed date. Leave a field out when the page does not say.
+- id: c-fasteners-1
+  name: "忠繼實業"
+  type: fasteners
+  address: "台中市大里區大智路518號"
+  phone: "04-22879068"
+  website: "https://chungzhi.com.tw/"
+  goods: "內六角孔螺絲、合金鋼六角頭螺絲、機械螺絲、PT 塞頭；官網寫批發零售"
+  small_qty: true
+  source: { url: "https://chungzhi.com.tw/", title: "忠繼實業有限公司", accessed: 2026-12-22 }
+- id: c-fasteners-2
+  name: "金正利螺絲"
+  type: fasteners
+  address: "新竹市中華路四段625號"
+  phone: "03-5396781"
+  website: "https://www.kindori.com.tw/"
+  goods: "各式螺絲；官網有快速訂購與購物車"
+  online: true
+  source: { url: "https://www.kindori.com.tw/", title: "金正利螺絲有限公司", accessed: 2026-12-22 }
+- id: c-fasteners-3
+  name: "博峰螺絲"
+  type: fasteners
+  address: "高雄市三民區十全二路95號"
+  phone: "07-3117807"
+  hours: "週一至週五 08:00–18:00、週六 08:00–12:00"
+  website: "https://www.bofong.net/"
+  goods: "M4–M12 等螺絲與扣件；官網寫少量也能接單"
+  small_qty: true
+  source: { url: "https://www.bofong.net/", title: "博峰螺絲｜台灣專業螺絲與客製化五金供應商", accessed: 2026-12-22 }
+- id: c-motion-1
+  name: "宸宏貿易"
+  type: motion
+  address: "台中市福智街70號"
+  phone: "04-22150966"
+  website: "https://www.chen-hong.com.tw/"
+  goods: "線性滑軌、直線軸承、軸心、軸承、滾珠螺桿"
+  source: { url: "https://www.chen-hong.com.tw/", title: "宸宏貿易 — 線性滑軌、直線軸承、軸心", accessed: 2026-12-22 }
+- id: c-motion-2
+  name: "聯宏軸承"
+  type: motion
+  address: "台北市大同區延平北路三段17巷19號1樓"
+  phone: "02-25520900"
+  website: "http://lanhon.com.tw/company/"
+  goods: "軸承、直線滑軌、鏈條"
+  source: { url: "http://lanhon.com.tw/company/", title: "公司介紹 — 聯宏軸承", accessed: 2026-12-22 }
+- id: c-motion-3
+  name: "協昌軸承"
+  type: motion
+  address: "台北市大同區承德路二段139巷17號1樓"
+  branch: "台北公司"
+  chain: hsiehchang
+  website: "https://www.hsieh-chang.com/"
+  goods: "軸承與傳動元件"
+  source: { url: "https://www.hsieh-chang.com/", title: "協昌軸承有限公司", accessed: 2026-12-22 }
+- id: c-motion-4
+  name: "協昌軸承"
+  type: motion
+  address: "桃園市中壢區內定七街135號"
+  branch: "桃園公司"
+  chain: hsiehchang
+  website: "https://www.hsieh-chang.com/"
+  goods: "軸承與傳動元件"
+  source: { url: "https://www.hsieh-chang.com/", title: "協昌軸承有限公司", accessed: 2026-12-22 }
+- id: c-motion-5
+  name: "協昌軸承"
+  type: motion
+  address: "台中市南區福新街8號"
+  branch: "台中公司"
+  chain: hsiehchang
+  website: "https://www.hsieh-chang.com/"
+  goods: "軸承與傳動元件"
+  source: { url: "https://www.hsieh-chang.com/", title: "協昌軸承有限公司", accessed: 2026-12-22 }
+- id: c-motion-6
+  name: "協昌軸承"
+  type: motion
+  address: "高雄市鼓山區民康街157號1樓"
+  branch: "高雄公司"
+  chain: hsiehchang
+  website: "https://www.hsieh-chang.com/"
+  goods: "軸承與傳動元件"
+  source: { url: "https://www.hsieh-chang.com/", title: "協昌軸承有限公司", accessed: 2026-12-22 }
+- id: c-motion-7
+  name: "商運企業"
+  type: motion
+  address: "台中市大雅區民生路三段267巷20號"
+  phone: "04-25668886"
+  website: "https://www.akinawu.com.tw/"
+  goods: "線性滑軌、線性軸承、滾珠螺桿"
+  source: { url: "https://www.akinawu.com.tw/", title: "商運企業股份有限公司", accessed: 2026-12-22 }
+- id: c-packaging-1
+  name: "全球包裝材料"
+  type: packaging
+  address: "新北市板橋區中山路2段363號"
+  phone: "02-29647786"
+  website: "https://www.globalpacking.com.tw/"
+  goods: "氣泡袋、夾鏈袋、紙箱等包材；官網寫提供少量製作"
+  small_qty: true
+  source: { url: "https://www.globalpacking.com.tw/", title: "全球包裝材料有限公司", accessed: 2026-12-22 }
+- id: c-packaging-2
+  name: "大興包裝（富田包裝）迪化總店"
+  type: packaging
+  address: "台北市大同區歸綏街232號"
+  phone: "02-29771038"
+  website: "https://www.da-sing.com/"
+  goods: "真空袋、夾鏈袋等千款包材；官網寫支援少量零售"
+  small_qty: true
+  source: { url: "https://www.da-sing.com/", title: "大興包裝｜富田包裝迪化總店", accessed: 2026-12-22 }
+- id: c-packaging-3
+  name: "祥昊包裝"
+  type: packaging
+  address: "台中市大雅區神林路一段529-3號"
+  phone: "04-35072471"
+  website: "https://airbubble.com.tw/recommended-packaging-materials/"
+  goods: "氣泡布、氣泡袋、封箱膠帶等緩衝包材"
+  source: { url: "https://airbubble.com.tw/recommended-packaging-materials/", title: "台中包裝材料行推薦 — 祥昊包裝", accessed: 2026-12-22 }
+- id: c-printing-1
+  name: "創勤"
+  type: printing
+  address: "彰化市彰鹿路120巷312之3號"
+  phone: "04-7611691"
+  website: "https://www.cid.com.tw/"
+  goods: "3D 列印代工、快速模型"
+  source: { url: "https://www.cid.com.tw/", title: "創勤有限公司", accessed: 2026-12-22 }
+- id: c-printing-2
+  name: "三迪美工作坊"
+  type: printing
+  address: "彰化縣花壇鄉虎山街371巷9弄2-1號"
+  website: "http://www.sandimei.com/paper/contact_index.php?title_id=7954"
+  goods: "3D 列印代工"
+  source: { url: "http://www.sandimei.com/paper/contact_index.php?title_id=7954", title: "聯絡我們 — 三迪美工作坊", accessed: 2026-12-22 }
+- id: c-laser-1
+  name: "宏松雷射"
+  type: laser
+  address: "新北市蘆洲區長安街375巷16號"
+  phone: "02-22838022"
+  hours: "週一至週五 08:30–12:00、13:00–17:00"
+  website: "https://www.hongsong.com.tw/"
+  goods: "金屬、塑膠、木頭、壓克力雷射雕刻；官網寫少量或單件可做，單次最低約 NT$600–1,500（2026-12-22 查閱）"
+  small_qty: true
+  source: { url: "https://www.hongsong.com.tw/", title: "台北・新北雷射雕刻代工 — 宏松雷射", accessed: 2026-12-22 }
+- id: c-laser-2
+  name: "竹米生活小舖"
+  type: laser
+  address: "高雄市鼓山區九如四路1199巷20號"
+  hours: "週一至週五 08:30–16:00（預約制）"
+  website: "https://sjmlaser.com/"
+  goods: "雷射雕刻切割、UV 直噴、CNC 加工；官網寫適合少量客製"
+  small_qty: true
+  source: { url: "https://sjmlaser.com/", title: "雷射雕刻切割代工、UV直噴、CNC加工｜竹米生活小舖", accessed: 2026-12-22 }
+- id: c-printing-3
+  name: "造峯工藝（達億3D列印高雄門市）"
+  type: printing
+  address: "高雄市三民區鼎山街576號3樓"
+  phone: "07-3928056"
+  hours: "平日 10:00–18:00（看機建議先預約）"
+  website: "https://www.zaofeng.com.tw/mastech3d-kaohsiung"
+  goods: "列印機展售與維修、樹脂、線材、雷射切割代工；雷切頁寫單件也接"
+  small_qty: true
+  source: { url: "https://www.zaofeng.com.tw/mastech3d-kaohsiung", title: "達億3D列印高雄門市 — 造峯工藝", accessed: 2026-12-22 }
+- id: c-plastics-1
+  name: "豐揚壓克力"
+  type: plastics
+  address: "台中市豐原區豐原大道3段215號"
+  phone: "04-25261393"
+  website: "https://www.fantan.com.tw/"
+  goods: "壓克力板、PC 板等板材批發與零售"
+  small_qty: true
+  source: { url: "https://www.fantan.com.tw/", title: "豐揚壓克力有限公司", accessed: 2026-12-22 }
+- id: c-plastics-2
+  name: "立佳壓克力"
+  type: plastics
+  address: "台中市潭子區崇德路五段399之1號"
+  phone: "04-25352478"
+  website: "https://131218.bmyp.com.tw/"
+  goods: "壓克力板、PC 板與壓克力製品"
+  source: { url: "https://131218.bmyp.com.tw/", title: "立佳壓克力有限公司", accessed: 2026-12-22 }
+- id: c-metal-1
+  name: "元勤企業"
+  type: metal
+  address: "新竹市中華路二段529號"
+  phone: "03-5213187"
+  hours: "週一至週五 08:30–12:00、13:00–17:30（例假日除外）"
+  website: "https://yuenchin.com/front/news/details/3"
+  goods: "鋁擠型裁切與零配件、O 型環、塑橡膠製品；官網寫門市零售並支援 DIY 玩家"
+  small_qty: true
+  source: { url: "https://yuenchin.com/front/news/details/3", title: "門市新增：鋁擠型展示與零配件 — 元勤企業", accessed: 2026-12-22 }
+- id: c-metal-2
+  name: "大正鋁業"
+  type: metal
+  address: "新北市三重區光復路二段102巷50號"
+  phone: "02-85123088"
+  website: "https://www.ta-cheng.com.tw/"
+  goods: "鋁板、鋁棒、鋁擠型與代客裁剪"
+  source: { url: "https://www.ta-cheng.com.tw/", title: "大正鋁業有限公司", accessed: 2026-12-22 }
+- id: c-model-1
+  name: "九龍仔模型"
+  type: model
+  address: "台中市北區錦新街70-3號2樓"
+  hours: "週一至週四 11:00–21:00、週五至週日 11:00–22:00"
+  website: "https://www.kowloonjaimodel.com.tw/contact.php"
+  goods: "模型、噴土、顏料、工具與噴塗服務"
+  source: { url: "https://www.kowloonjaimodel.com.tw/contact.php", title: "聯絡我們 — 九龍仔模型玩具店", accessed: 2026-12-22 }
+- id: c-craft-1
+  name: "頤坊皮革"
+  type: craft
+  address: "台北市內湖區瑞光路513巷32號1樓"
+  branch: "台北門市"
+  chain: leather-yifang
+  phone: "02-87978617"
+  hours: "週二至週日 10:30–18:30（週一公休）"
+  website: "https://leather.tw/pages/store-locations"
+  goods: "皮革、手縫工具、五金扣具與鑰匙圈配件"
+  online: true
+  source: { url: "https://leather.tw/pages/store-locations", title: "實體門市 — 頤坊企業有限公司", accessed: 2026-12-22 }
+- id: c-craft-2
+  name: "頤坊皮革"
+  type: craft
+  address: "台中市西區五權一街35號1樓"
+  branch: "台中門市"
+  chain: leather-yifang
+  phone: "04-23713009"
+  hours: "週二至週日 10:30–18:30（週一公休）"
+  website: "https://leather.tw/pages/store-locations"
+  goods: "皮革、手縫工具、五金扣具與鑰匙圈配件"
+  online: true
+  source: { url: "https://leather.tw/pages/store-locations", title: "實體門市 — 頤坊企業有限公司", accessed: 2026-12-22 }
+- id: c-craft-3
+  name: "頤坊皮革"
+  type: craft
+  address: "高雄市三民區九如二路583號11樓"
+  branch: "高雄門市"
+  chain: leather-yifang
+  phone: "07-3125966"
+  hours: "週二至週日 10:30–18:30（週一公休）"
+  website: "https://leather.tw/pages/store-locations"
+  goods: "皮革、手縫工具、五金扣具與鑰匙圈配件"
+  online: true
+  source: { url: "https://leather.tw/pages/store-locations", title: "實體門市 — 頤坊企業有限公司", accessed: 2026-12-22 }
+- id: c-chemical-1
+  name: "順億化工"
+  type: chemical
+  address: "台中市北屯區文心路四段343號"
+  phone: "04-22454169"
+  website: "https://www.sese.tw/"
+  goods: "翻模矽膠、樹脂、化工原料"
+  online: true
+  source: { url: "https://www.sese.tw/", title: "順億化工有限公司", accessed: 2026-12-22 }
+- id: c-chemical-2
+  name: "帝一化工原料"
+  type: chemical
+  address: "台北市大同區天水路41號"
+  phone: "02-25599699"
+  hours: "週一至週五 08:30–18:00、週六 09:00–18:00"
+  website: "https://shop.dechemical.com.tw/"
+  goods: "環氧樹脂、灌模材料、矽膠模具、化學原料"
+  online: true
+  source: { url: "https://shop.dechemical.com.tw/", title: "帝一化工原料購物網", accessed: 2026-12-22 }
+- id: c-magnets-1
+  name: "強力磁鐵 NO.1 專賣店"
+  type: magnets
+  address: "台中市北屯區東山路一段146-18號6樓之1"
+  hours: "週一至週六 09:00–20:00（面交請先聯絡）"
+  website: "https://www.manashop.com.tw/contact/"
+  goods: "釹鐵硼磁鐵、磁條"
+  online: true
+  source: { url: "https://www.manashop.com.tw/contact/", title: "聯絡我們 — 強力磁鐵 NO.1 專賣店", accessed: 2026-12-22 }
+- id: c-magnets-2
+  name: "泰樂科技"
+  type: magnets
+  address: "台中市南屯區永春東六路230號"
+  website: "https://www.teslar-tech.com.tw/"
+  goods: "強力磁鐵、磁性吸座（製造商，零售請先詢問）"
+  source: { url: "https://www.teslar-tech.com.tw/", title: "磁鐵 — 泰樂科技有限公司", accessed: 2026-12-22 }
+- id: c-printing-4
+  name: "迪麥德 FreeDMake"
+  type: printing
+  address: "台中市豐原區葫蘆墩一街208號"
+  phone: "04-25200253"
+  website: "https://www.freedmake.com.tw/"
+  goods: "3D 列印代工、列印材料、列印機銷售"
+  source: { url: "https://www.freedmake.com.tw/", title: "FreeDMake — 平價3D列印代工廠", accessed: 2026-12-22 }
+- id: c-printing-5
+  name: "起點設計 Kidendesign 台中展示中心"
+  type: printing
+  address: "台中市南屯區大墩五街293號"
+  phone: "04-24732358"
+  website: "https://shop.kidendesign.com/blogs/news/20260211"
+  goods: "3D 列印線材現場展示與選購"
+  small_qty: true
+  online: true
+  source: { url: "https://shop.kidendesign.com/blogs/news/20260211", title: "起點設計台中展示中心", accessed: 2026-12-22 }
+- id: c-laser-3
+  name: "暮品文創 MUPi"
+  type: laser
+  address: "高雄市阿蓮區港後里73號"
+  hours: "09:00–18:00"
+  website: "https://mupiwood.com/"
+  goods: "木製品雷射雕刻代工與開發"
+  source: { url: "https://mupiwood.com/", title: "雷射雕刻代工・木製商品開發｜暮品文創", accessed: 2026-12-22 }
+- id: c-electronics-1
+  name: "今華電子"
+  type: electronics
+  address: "台北市中正區新生南路一段12巷2號"
+  website: "https://www.jin-hua.com.tw/"
+  goods: "電子零組件、手工具、Arduino 相關、電腦耗材"
+  small_qty: true
+  online: true
+  source: { url: "https://www.jin-hua.com.tw/", title: "今華電子網路商城暨實體門市", accessed: 2026-12-22 }
+- id: c-electronics-2
+  name: "集浦"
+  type: electronics
+  address: "高雄市三民區復興一路205巷28號"
+  phone: "07-2369111"
+  website: "https://www.ledlenser.com.tw/article.php?lang=tw&tb=7&cid=88"
+  goods: "電子材料（名單日期 2020-08，前往前請先電話確認）"
+  source: { url: "https://www.ledlenser.com.tw/article.php?lang=tw&tb=7&cid=88", title: "Ledlenser 實體通路 — 電子材料行（南部）", accessed: 2026-12-22 }
+- id: c-electronics-3
+  name: "南一電子"
+  type: electronics
+  address: "台南市中西區民族路二段95號"
+  phone: "06-2260808"
+  website: "https://www.ledlenser.com.tw/article.php?lang=tw&tb=7&cid=88"
+  goods: "電子材料（名單日期 2020-08，前往前請先電話確認）"
+  source: { url: "https://www.ledlenser.com.tw/article.php?lang=tw&tb=7&cid=88", title: "Ledlenser 實體通路 — 電子材料行（南部）", accessed: 2026-12-22 }
+- id: c-electronics-4
+  name: "嘉興電子"
+  type: electronics
+  address: "嘉義市西區興業西路55號"
+  phone: "05-2838833"
+  website: "https://www.ledlenser.com.tw/article.php?lang=tw&tb=7&cid=88"
+  goods: "電子材料（名單日期 2020-08，前往前請先電話確認）"
+  source: { url: "https://www.ledlenser.com.tw/article.php?lang=tw&tb=7&cid=88", title: "Ledlenser 實體通路 — 電子材料行（南部）", accessed: 2026-12-22 }
+- id: c-printing-6
+  name: "彩家科技 Color Matrix"
+  type: printing
+  address: "台中市西屯區寧夏路221號"
+  branch: "西屯門市"
+  chain: colormatrix
+  phone: "04-23120717"
+  hours: "週二至週六 09:00–18:00（12:00–13:00 午休）"
+  website: "https://www.colormatrix3d.tw/pages/銷售據點"
+  goods: "3D 列印線材、列印機、代客列印與建模"
+  small_qty: true
+  online: true
+  source: { url: "https://www.colormatrix3d.tw/pages/銷售據點", title: "銷售據點 — 彩家科技", accessed: 2026-12-22 }
+- id: c-printing-7
+  name: "彩家科技 Color Matrix"
+  type: printing
+  address: "台中市豐原區鎌村路271巷68號"
+  branch: "豐原工廠"
+  chain: colormatrix
+  phone: "04-22521792"
+  hours: "週一至週五 09:00–17:00（12:00–13:00 午休）"
+  website: "https://www.colormatrix3d.tw/pages/銷售據點"
+  goods: "3D 列印線材與開發、代客列印"
+  small_qty: true
+  online: true
+  source: { url: "https://www.colormatrix3d.tw/pages/銷售據點", title: "銷售據點 — 彩家科技", accessed: 2026-12-22 }
+- id: c-printing-8
+  name: "D.D.D 3D 創印"
+  type: printing
+  address: "高雄市三民區建國二路27-2號"
+  phone: "07-2363505"
+  hours: "週一至週六 13:00–21:00"
+  website: "https://ddd3dprint.com/"
+  goods: "3D 列印代工、列印機、線材"
+  small_qty: true
+  source: { url: "https://ddd3dprint.com/", title: "D.D.D 3D 列印專門店", accessed: 2026-12-22 }
+- id: c-printing-9
+  name: "3D列印基地站"
+  type: printing
+  address: "台北市中正區市民大道三段2號"
+  branch: "台北三創店"
+  chain: 3dpbase
+  phone: "02-77230800"
+  website: "https://www.3dpbase.com/channel/"
+  goods: "3D 列印機、線材、零件、代工（直營門市）"
+  small_qty: true
+  online: true
+  source: { url: "https://www.3dpbase.com/channel/", title: "全台3D列印服務據點與實體通路 — 3D列印基地站", accessed: 2026-12-22 }
+- id: c-printing-10
+  name: "3D列印基地站"
+  type: printing
+  address: "新竹市東區中央路229號"
+  branch: "新竹巨城店"
+  chain: 3dpbase
+  phone: "02-77230800"
+  website: "https://www.3dpbase.com/channel/"
+  goods: "3D 列印機、線材、零件、代工（直營門市）"
+  small_qty: true
+  online: true
+  source: { url: "https://www.3dpbase.com/channel/", title: "全台3D列印服務據點與實體通路 — 3D列印基地站", accessed: 2026-12-22 }
+- id: c-printing-11
+  name: "3D列印基地站"
+  type: printing
+  address: "台中市北屯區崇德路三段865號"
+  branch: "台中漢神洲際店"
+  chain: 3dpbase
+  phone: "02-77230800"
+  website: "https://www.3dpbase.com/channel/"
+  goods: "3D 列印機、線材、零件、代工（直營門市）"
+  small_qty: true
+  online: true
+  source: { url: "https://www.3dpbase.com/channel/", title: "全台3D列印服務據點與實體通路 — 3D列印基地站", accessed: 2026-12-22 }
+- id: c-printing-12
+  name: "3D列印基地站"
+  type: printing
+  address: "高雄市楠梓區清成街63號"
+  branch: "高雄楠梓旗艦店"
+  chain: 3dpbase
+  phone: "07-3521313"
+  website: "https://www.3dpbase.com/channel/"
+  goods: "3D 列印機、線材、零件、代工（直營門市）"
+  small_qty: true
+  online: true
+  source: { url: "https://www.3dpbase.com/channel/", title: "全台3D列印服務據點與實體通路 — 3D列印基地站", accessed: 2026-12-22 }
+- id: c-printing-13
+  name: "3D列印基地站"
+  type: printing
+  address: "高雄市鳳山區文濱路138號"
+  branch: "高雄 NOVA 店"
+  chain: 3dpbase
+  phone: "07-3521313"
+  website: "https://www.3dpbase.com/channel/"
+  goods: "3D 列印機、線材、零件、代工（直營門市）"
+  small_qty: true
+  online: true
+  source: { url: "https://www.3dpbase.com/channel/", title: "全台3D列印服務據點與實體通路 — 3D列印基地站", accessed: 2026-12-22 }
+- id: c-printing-14
+  name: "3D列印基地站"
+  type: printing
+  address: "高雄市前鎮區中華五路789號"
+  branch: "高雄夢時代店"
+  chain: 3dpbase
+  phone: "07-3521313"
+  website: "https://www.3dpbase.com/channel/"
+  goods: "3D 列印機、線材、零件、代工（直營門市）"
+  small_qty: true
+  online: true
+  source: { url: "https://www.3dpbase.com/channel/", title: "全台3D列印服務據點與實體通路 — 3D列印基地站", accessed: 2026-12-22 }
+- id: c-printing-15
+  name: "G+ 3C Outlet（Photontree 服務據點）"
+  type: printing
+  address: "台北市中山區松江路11號"
+  branch: "台北光華服務中心"
+  chain: gplus
+  phone: "02-25019395"
+  hours: "週一至週五 11:00–20:00、週六 11:00–18:00"
+  website: "https://www.photontree.com/zh-hant/location/"
+  goods: "3D 列印與雷雕設備展示、3C 產品"
+  source: { url: "https://www.photontree.com/zh-hant/location/", title: "實體展示 — Photontree", accessed: 2026-12-22 }
+- id: c-printing-16
+  name: "G+ 3C Outlet（Photontree 服務據點）"
+  type: printing
+  address: "新北市新店區北新路三段205號B2F"
+  branch: "新店矽谷服務中心"
+  chain: gplus
+  phone: "02-89131113"
+  hours: "週一至週五 09:00–18:00"
+  website: "https://www.photontree.com/zh-hant/location/"
+  goods: "3D 列印與雷雕設備展示、3C 產品"
+  source: { url: "https://www.photontree.com/zh-hant/location/", title: "實體展示 — Photontree", accessed: 2026-12-22 }
+- id: c-printing-17
+  name: "G+ 3C Outlet（Photontree 服務據點）"
+  type: printing
+  address: "桃園市平鎮區工業一路18號"
+  branch: "桃園服務中心"
+  chain: gplus
+  phone: "03-4393025"
+  hours: "週一至週五 09:00–18:00（12:00–13:00 休息）"
+  website: "https://www.photontree.com/zh-hant/location/"
+  goods: "3D 列印與雷雕設備展示、3C 產品"
+  source: { url: "https://www.photontree.com/zh-hant/location/", title: "實體展示 — Photontree", accessed: 2026-12-22 }
+- id: c-printing-18
+  name: "G+ 3C Outlet（Photontree 服務據點）"
+  type: printing
+  address: "台中市西區昇平街135號"
+  branch: "台中服務中心"
+  chain: gplus
+  phone: "04-23020619"
+  hours: "週一至週五 11:00–20:00、週六 11:00–18:00"
+  website: "https://www.photontree.com/zh-hant/location/"
+  goods: "3D 列印與雷雕設備展示、3C 產品"
+  source: { url: "https://www.photontree.com/zh-hant/location/", title: "實體展示 — Photontree", accessed: 2026-12-22 }
+- id: c-printing-19
+  name: "G+ 3C Outlet（Photontree 服務據點）"
+  type: printing
+  address: "台南市中西區青年路49號1樓"
+  branch: "台南服務中心"
+  chain: gplus
+  phone: "06-2217374"
+  hours: "週一至週五 11:00–20:00、週六 11:00–18:00"
+  website: "https://www.photontree.com/zh-hant/location/"
+  goods: "3D 列印與雷雕設備展示、3C 產品"
+  source: { url: "https://www.photontree.com/zh-hant/location/", title: "實體展示 — Photontree", accessed: 2026-12-22 }
+- id: c-printing-20
+  name: "G+ 3C Outlet（Photontree 服務據點）"
+  type: printing
+  address: "高雄市三民區長明街29號"
+  branch: "高雄服務中心"
+  chain: gplus
+  phone: "07-2354340"
+  hours: "週一至週五 11:00–20:00、週六 11:00–18:00"
+  website: "https://www.photontree.com/zh-hant/location/"
+  goods: "3D 列印與雷雕設備展示、3C 產品"
+  source: { url: "https://www.photontree.com/zh-hant/location/", title: "實體展示 — Photontree", accessed: 2026-12-22 }
+- id: c-art-1
+  name: "國泰美術社"
+  type: art
+  address: "台北市和平東路一段184-2號"
+  phone: "02-23690698"
+  website: "https://www.simbalion.com.tw/qa/dealer"
+  goods: "壓克力顏料、補土、畫筆、黏著與裁切工具（雄獅經銷名單，未標日期）"
+  source: { url: "https://www.simbalion.com.tw/qa/dealer", title: "經銷商資訊 — 雄獅鉛筆廠", accessed: 2026-12-22 }
+- id: c-art-2
+  name: "長春美術社"
+  type: art
+  address: "台北市士林區福林路199號1樓"
+  phone: "02-28371101"
+  website: "https://www.simbalion.com.tw/qa/dealer"
+  goods: "壓克力顏料、補土、畫筆、黏著與裁切工具（雄獅經銷名單，未標日期）"
+  source: { url: "https://www.simbalion.com.tw/qa/dealer", title: "經銷商資訊 — 雄獅鉛筆廠", accessed: 2026-12-22 }
+- id: c-art-3
+  name: "彩逸美術"
+  type: art
+  address: "新北市永和區秀朗路一段138號"
+  phone: "02-29213013"
+  website: "https://www.simbalion.com.tw/qa/dealer"
+  goods: "壓克力顏料、補土、畫筆、黏著與裁切工具（雄獅經銷名單，未標日期）"
+  source: { url: "https://www.simbalion.com.tw/qa/dealer", title: "經銷商資訊 — 雄獅鉛筆廠", accessed: 2026-12-22 }
+- id: c-art-4
+  name: "明林美術"
+  type: art
+  address: "新北市永和區秀朗路二段8號1樓"
+  phone: "02-29233593"
+  website: "https://www.simbalion.com.tw/qa/dealer"
+  goods: "壓克力顏料、補土、畫筆、黏著與裁切工具（雄獅經銷名單，未標日期）"
+  source: { url: "https://www.simbalion.com.tw/qa/dealer", title: "經銷商資訊 — 雄獅鉛筆廠", accessed: 2026-12-22 }
+- id: c-art-5
+  name: "得暉美術"
+  type: art
+  address: "新北市永和區秀朗路一段199號"
+  phone: "02-29247357"
+  website: "https://www.simbalion.com.tw/qa/dealer"
+  goods: "壓克力顏料、補土、畫筆、黏著與裁切工具（雄獅經銷名單，未標日期）"
+  source: { url: "https://www.simbalion.com.tw/qa/dealer", title: "經銷商資訊 — 雄獅鉛筆廠", accessed: 2026-12-22 }
+- id: c-art-6
+  name: "千采美術"
+  type: art
+  address: "新北市永和區秀朗路一段210號"
+  phone: "02-29278123"
+  website: "https://www.simbalion.com.tw/qa/dealer"
+  goods: "壓克力顏料、補土、畫筆、黏著與裁切工具（雄獅經銷名單，未標日期）"
+  source: { url: "https://www.simbalion.com.tw/qa/dealer", title: "經銷商資訊 — 雄獅鉛筆廠", accessed: 2026-12-22 }
+- id: c-art-7
+  name: "設計家美術用品社"
+  type: art
+  address: "台中市霧峰區中正路1295號"
+  website: "https://www.simbalion.com.tw/qa/dealer"
+  goods: "壓克力顏料、補土、畫筆、黏著與裁切工具（雄獅經銷名單，未標日期）"
+  source: { url: "https://www.simbalion.com.tw/qa/dealer", title: "經銷商資訊 — 雄獅鉛筆廠", accessed: 2026-12-22 }
+- id: c-art-8
+  name: "東漢美術"
+  type: art
+  address: "台南市東區青年路258號"
+  phone: "06-2360389"
+  website: "https://www.simbalion.com.tw/qa/dealer"
+  goods: "壓克力顏料、補土、畫筆、黏著與裁切工具（雄獅經銷名單，未標日期）"
+  source: { url: "https://www.simbalion.com.tw/qa/dealer", title: "經銷商資訊 — 雄獅鉛筆廠", accessed: 2026-12-22 }
+- id: c-art-9
+  name: "涵馥堂美術"
+  type: art
+  address: "高雄市苓雅區中正二路173號1樓"
+  phone: "07-2272779"
+  website: "https://www.simbalion.com.tw/qa/dealer"
+  goods: "壓克力顏料、補土、畫筆、黏著與裁切工具（雄獅經銷名單，未標日期）"
+  source: { url: "https://www.simbalion.com.tw/qa/dealer", title: "經銷商資訊 — 雄獅鉛筆廠", accessed: 2026-12-22 }
+- id: c-art-10
+  name: "松林美術器材社"
+  type: art
+  address: "高雄市苓雅區昇平街110號"
+  phone: "07-3300638"
+  website: "https://www.simbalion.com.tw/qa/dealer"
+  goods: "壓克力顏料、補土、畫筆、黏著與裁切工具（雄獅經銷名單，未標日期）"
+  source: { url: "https://www.simbalion.com.tw/qa/dealer", title: "經銷商資訊 — 雄獅鉛筆廠", accessed: 2026-12-22 }

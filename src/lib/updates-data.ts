@@ -12,7 +12,7 @@ export async function loadUpdates(today = new Date()) {
   return buildUpdates({
     prices: prices.map((p) => p.data),
     ncc: ncc.approvals,
-    reviews: reviews.map((r) => r.data),
+    reviews: reviews.map((r) => r.data).filter((r) => !r.auto),
     brandName: (id) => brandNames.get(id) ?? id,
     printerBrandName: (id) => printerNames.get(id) ?? id,
     today,

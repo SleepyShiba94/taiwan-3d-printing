@@ -9,7 +9,7 @@ import { capitalSummary, factorySummary, registry, registryFor } from '../../lib
 import { href } from '../../lib/url';
 
 const evidenceLabel = { verified: '已查證', claim: '廠商宣稱', community: '社群回報', unknown: '未查到' } as const;
-const brands = await getCollection('brands');
+const brands = (await getCollection('brands')).filter((b) => b.data.depth === 'checked');
 const latest = latestPricePerSource(await getCollection('prices')).map((p) => p.data);
 const reviews = await getCollection('reviews');
 

@@ -10,7 +10,8 @@ import { registryFor } from '../../lib/registry';
 import { pricePerKg } from '../../lib/catalog';
 import { channelKinds, communitySearchLinks, countryName, countryNames, reviewAspects } from '../../lib/labels';
 import ReviewCard from '../../components/ReviewCard.astro';
-import { summarizeReviews } from '../../lib/reviews';
+import { shortReviewCounts } from '../../lib/loaders';
+import { byUsefulness, summarizeReviews } from '../../lib/reviews';
 import { modelsEnabled } from '../../lib/site';
 import { href } from '../../lib/url';
 
@@ -27,7 +28,9 @@ const company = brand.data.company.value;
 const registryRecord = registryFor(company?.registry_id);
 const reviews = (await getCollection('reviews'))
   .filter((r) => r.data.brand_id === brand.id)
-  .sort((a, b) => (b.data.posted?.getTime() ?? 0) - (a.data.posted?.getTime() ?? 0));
+  .sort((a, b) => byUsefulness(a.data, b.data));
+const short = (await shortReviewCounts()).get(brand.id) ?? 0;
+const basic = brand.data.depth === 'basic'; const lines = [...brand.data.lines].sort((a, b) => a.material.localeCompare(b.material) || a.name.localeCompare(b.name));
 const summary = summarizeReviews(reviews.map((r) => r.data));
 const aspectList = (rows: [keyof typeof reviewAspects, number][]) => rows.map(([a, n]) => `${reviewAspects[a]}（${n}）`).join('、');
 const title = `${brand.data.name}${brand.data.name_zh ? `（${brand.data.name_zh}）` : ''}`;
@@ -46,7 +49,7 @@ const datasetJsonLd = {
 <Base title={title} description={brand.data.summary} canonicalPath={`/filaments/${brand.id}/`}>
   <script slot="jsonld" type="application/ld+json" set:html={JSON.stringify(datasetJsonLd)} />
   <div class="container page-shell">
-    <header class="page-head"><p class="eyebrow">線材品牌</p><h1>{title}</h1><p class="lead">{brand.data.summary}</p><p class="meta">最後查證：{fmtDate(brand.data.last_verified)}</p></header>
+    <header class="page-head"><p class="eyebrow">線材品牌</p><h1>{title}</h1><p class="lead">{brand.data.summary}</p><p class="meta">{basic ? '基本資料，取自開放線材資料庫' : '最後查證'}：{fmtDate(brand.data.last_verified)}・<a href={brand.data.website} rel="noopener noreferrer">官方網站</a></p></header>
     <section aria-labelledby="reviews-title" class="anchor-section">
       <h2 id="reviews-title">好不好用？</h2>
       {summary.enough && <div class="review-summary"><p><strong>{summary.total} 則使用經驗與測試：</strong>正面 {summary.positive}、有條件 {summary.mixed}、負面 {summary.negative}。</p>
@@ -54,15 +57,20 @@ const datasetJsonLd = {
         <p class="meta">數字是則數，不是評分。</p></div>}
       {!summary.enough && reviews.length > 0 && <p class="meta">資料太少，不做歸納，只列出原始經驗。</p>}
       {reviews.length ? <div class="card-grid">{reviews.slice(0, 4).map((r) => <ReviewCard review={r.data} />)}</div> : <p>目前沒有可查證的公開使用經驗。</p>}
-      {reviews.length > 4 && <details class="more-reviews"><summary>再看 {reviews.length - 4} 則</summary><div class="card-grid">{reviews.slice(4).map((r) => <ReviewCard review={r.data} />)}</div></details>}
+      {reviews.length > 4 && <details class="more-reviews"><summary>再看 {Math.min(reviews.length, 24) - 4} 則</summary><div class="card-grid">{reviews.slice(4, 24).map((r) => <ReviewCard review={r.data} />)}</div></details>}
+      {short > 0 && <p class="meta">另有 {short} 則官方或經銷商店的短評，只提到一項優點，未逐則列出。</p>}
+      {reviews.length > 24 && <p><a class="button secondary" href={href(`/reviews/?brand=${brand.id}`)}>篩選全部 {reviews.length} 則評價</a></p>}
       {modelsEnabled && <div id="member-reviews" data-brand={brand.id} data-name={brand.data.name}><h3>本站會員評價</h3><p class="meta" data-status>載入中…</p></div>}
       <p class="meta">自己查更多討論：{communitySearchLinks(brand.data.name).map((l, i) => <>{i > 0 && '、'}<a href={l.url} rel="noopener noreferrer">{l.label}</a></>)}</p>
     </section>
 
+    {lines.length > 0 && <section class="section" aria-labelledby="lines-title"><h2 id="lines-title">產品線（{lines.length}）</h2>
+      <details open={lines.length <= 12}><summary>查看材質與建議溫度</summary><div class="table-wrap"><table class="responsive-table compact" aria-labelledby="lines-title"><thead><tr><th scope="col">產品線</th><th scope="col">材質</th><th scope="col">顏色數</th><th scope="col">噴頭</th><th scope="col">熱床</th></tr></thead><tbody>{lines.map((l) => <tr><td data-label="產品線">{l.name}</td><td data-label="材質">{l.material}</td><td data-label="顏色數">{l.colors ?? '尚未確認'}</td><td data-label="噴頭">{l.nozzle ?? '尚未確認'}</td><td data-label="熱床">{l.bed ?? '尚未確認'}</td></tr>)}</tbody></table></div></details>
+      <p class="meta">資料來自 <a href="https://github.com/SimplyPrint/open-filament-database" rel="noopener noreferrer">Open Filament Database</a>（社群維護，MIT 授權），未逐項向廠商確認；列印前請以包裝標示為準。</p></section>}
     <section class="section"><h2>台灣購買管道</h2>{groupedChannels.length ? <div class="channel-groups">{groupedChannels.map((group) => <section class="channel-group">
       <div class="subsection-head"><h3>{group.info.label}</h3><p>{group.info.explanation}</p></div>
       <div class="card-grid">{group.channels.map((channel) => <article class="card"><h4><a href={channel.url}>{channel.name}</a></h4>{channel.note && <p>{channel.note}</p>}<SourceList sources={channel.sources} collapsed /></article>)}</div>
-    </section>)}</div> : <EmptyState title="尚無已整理的台灣購買管道" />}</section>
+    </section>)}</div> : <EmptyState title="尚未查到台灣購買管道" />}</section>
 
     <section class="section"><h2 id="price-history-title">價格歷史</h2>{prices.length ? <div class="table-wrap"><table class="responsive-table compact" aria-labelledby="price-history-title"><thead><tr><th scope="col">商品</th><th scope="col">賣家</th><th scope="col">價格</th><th scope="col">NT$/kg</th><th scope="col">快照日期</th></tr></thead><tbody>{prices.map((price) => <tr>
       <td data-label="商品"><a href={price.data.url}>{price.data.product}</a></td><td data-label="賣家">{price.data.seller}</td>

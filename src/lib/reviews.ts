@@ -22,3 +22,8 @@ export function summarizeReviews(all: ReviewLike[]) {
     praised: top(of('positive')), problems: top([...of('mixed'), ...of('negative')]),
   };
 }
+
+interface Rankable { auto?: boolean; aspects: unknown[]; conditions?: string; sentiment: string; source_type: string; posted?: Date }
+/** What helps a buyer most comes first: tests and edited entries, then entries with settings, several points or a problem. Newer wins ties. */
+export const usefulness = (r: Rankable) => (r.auto ? 0 : 6) + (r.source_type === 'independent-test' ? 2 : 0) + (r.conditions ? 2 : 0) + Math.min(r.aspects.length, 4) + (['negative', 'mixed'].includes(r.sentiment) ? 2 : 0);
+export const byUsefulness = (a: Rankable, b: Rankable) => usefulness(b) - usefulness(a) || (b.posted?.getTime() ?? 0) - (a.posted?.getTime() ?? 0);
