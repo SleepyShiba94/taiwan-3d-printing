@@ -955,3 +955,606 @@ numakers-a6d5727488bb4a: {"summary": "買了 24 捲，目前印了幾捲，效�
 filaments-ca-62cba322e19440: {"summary": "新手也容易上手，價格划算。", "aspects": ["print-quality", "value"], "sentiment": "positive"}
 polymaker-us-4e013360f7c44b: {"summary": "溫度塔測試完全沒有分層，列印乾淨穩定，只有 ABS 的氣味是缺點。", "aspects": ["print-quality", "strength", "smell"], "sentiment": "positive"}
 polymaker-us-637d2c3d75cb44: {"summary": "霧面質感和層紋很漂亮，但不適合需要高層間黏合或耐用度的零件。", "aspects": ["print-quality", "strength"], "sentiment": "mixed"}
+3djake-13680: {"summary": "好印，非常耐用，也耐溫、耐化學品；但以中等硬度的 TPU 來說偏硬，比較像硬質 TPU。", "aspects": ["print-quality", "strength", "heat"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-35bd838999d14c: {"summary": "不便宜，但印功能性零件品質可靠，買家認為物有所值。", "aspects": ["print-quality", "value"], "conditions": "", "sentiment": "positive"}
+polymaker-us-be974ad3b66141: {"summary": "細緻亮粉能遮住層紋，列印乾淨、牽絲很少，層間黏合好。", "aspects": ["color", "print-quality", "stringing", "strength"], "conditions": "", "sentiment": "positive"}
+3dfuel-543600982: {"summary": "用 PLA 和 ASA 都失敗的工具，改用這款後層間黏合好很多，也稍有彈性。", "aspects": ["strength"], "conditions": "", "sentiment": "positive"}
+3dfuel-170321927: {"summary": "新手也用得順，容錯高、好印。", "aspects": ["print-quality"], "conditions": "", "sentiment": "positive"}
+numakers-a18750de824c4d: {"summary": "好印；調好設定後，原本就不多的牽絲幾乎消失。", "aspects": ["print-quality", "stringing"], "conditions": "", "sentiment": "positive"}
+polymaker-us-6a545d8dca2f41: {"summary": "好印，成品漂亮，能避免翹曲。", "aspects": ["print-quality", "adhesion"], "conditions": "", "sentiment": "positive"}
+3dfuel-93272521: {"summary": "成品一直很乾淨，試過其他品牌後還是會回來買這款。", "aspects": ["print-quality", "consistency"], "conditions": "噴頭 208°C・熱床 65°C・100 mm/s", "sentiment": "positive"}
+cubictech-867827570: null
+3djake-135922: {"summary": "印 Voron 2.4 的零件沒有失敗過，表面比一般 ABS 有光澤。", "aspects": ["print-quality", "color"], "conditions": "", "sentiment": "positive"}
+filamentive-215407: {"summary": "能遮住層紋，買家覺得比 PLA 好印，但需要用鋼噴頭；顏色在多數光線下偏酒紅，不太像紅色。", "aspects": ["print-quality", "color"], "conditions": "", "sentiment": "mixed"}
+elegoo-us-807c79e4f6bf45: {"summary": "顏色一直很穩定；希望單捲包裝能改善，讓線盤保持完好，可以放進 AMS。", "aspects": ["consistency", "spool"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-41c2bae1635b41: {"summary": "印得好又堅固；但和買家用過的其他 PLA 相比，特別需要加強平台附著，調好後就很順。", "aspects": ["print-quality", "strength", "adhesion"], "conditions": "", "sentiment": "mixed"}
+elegoo-us-0c15ce6e42554b: {"summary": "從來沒有打結，一直都印得好，大量購買的價格也好。", "aspects": ["print-quality", "spool", "value"], "conditions": "", "sentiment": "positive"}
+elegoo-us-39d3d93fccfd4e: {"summary": "好印，成品輕又硬挺；買家因為對碳纖維（各家都一樣）有疑慮，後來停用。", "aspects": ["print-quality", "strength"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-26bb9e7082a34c: {"summary": "彈性足又好印，印了 15 件以上，擠出機還沒卡過。", "aspects": ["print-quality", "clogging"], "conditions": "噴頭 220°C・30 mm/s", "sentiment": "positive"}
+3dfuel-779247409: {"summary": "很好印，堅固又稍有彈性，也比較耐熱，用在受力較大的零件。", "aspects": ["print-quality", "strength", "heat"], "conditions": "", "sentiment": "positive"}
+filamentive-229888: {"summary": "好印，霧面漂亮；還沒正式測強度，但看起來耐用，1 mm 的壁印得很好。", "aspects": ["print-quality", "strength"], "conditions": "", "sentiment": "positive"}
+3dfuel-235365237: {"summary": "表現和廠商說的一樣；比一般線材貴一點，但省下重印的時間，買家覺得值得。", "aspects": ["print-quality", "value"], "conditions": "", "sentiment": "positive"}
+cubictech-78165950: {"summary": "顏色和尺寸一致，容易擠出，不翹曲、牽絲很少；因為強度和耐熱較好而用來取代 PLA。", "aspects": ["consistency", "color", "print-quality", "adhesion", "stringing"], "conditions": "", "sentiment": "positive"}
+polymaker-us-6a50ab26dece4d: {"summary": "買家用過最穩定的品牌之一，從來沒有堵頭。", "aspects": ["consistency", "clogging"], "conditions": "", "sentiment": "positive"}
+3djake-76210: {"summary": "線材太脆，一直在送料管裡斷掉；調低速度、加速度和回抽都沒有用，無法使用。", "aspects": ["strength"], "conditions": "Creality K1C", "sentiment": "negative"}
+3dfuel-602151436: {"summary": "好印，以 PCTG 來說橋接表現好；為了層間黏合，噴頭溫度只微調了 2 度。", "aspects": ["print-quality", "strength"], "conditions": "", "sentiment": "positive"}
+polymaker-us-86d18d87fd6249: {"summary": "霧面看起來、摸起來都好，成品紮實，沒有遇到問題；希望有更多霧面顏色。", "aspects": ["color", "print-quality"], "conditions": "Qidi Q2", "sentiment": "positive"}
+filaments-ca-c9c4c7b832094d: {"summary": "好印，用卡尺量整捲都維持 1.75 mm，回抽沒什麼問題。", "aspects": ["print-quality", "diameter"], "conditions": "噴頭 200–205°C", "sentiment": "positive"}
+polymaker-us-1c54c09cfc2d41: {"summary": "從 250°C 到 243°C 都印得很好，買家用來印 Voron 2.4 的零件，沒有出過問題。", "aspects": ["print-quality"], "conditions": "Voron 2.4・噴頭 243–250°C・熱床 100°C", "sentiment": "positive"}
+filaments-ca-3afd8f3894694a: {"summary": "第一次就印得很完美，支撐特別容易拆，霧面也好看。", "aspects": ["print-quality", "color"], "conditions": "", "sentiment": "positive"}
+polymaker-us-7b7aaa8fd17745: {"summary": "成品光滑漂亮，買家考慮從其他品牌換過來。", "aspects": ["print-quality"], "conditions": "", "sentiment": "positive"}
+polymaker-us-7e5700fc22f648: {"summary": "好印；雖然是霧面，黑紅兩色仍會隨光線變化，搭配起來很好看。", "aspects": ["print-quality", "color"], "conditions": "", "sentiment": "positive"}
+3djake-69950: {"summary": "表現穩定、懸空好、霧面漂亮；在玻璃平台上黏得有點太牢，放冷凍庫幾分鐘就能取下。", "aspects": ["print-quality", "color", "adhesion", "value"], "conditions": "玻璃平台", "sentiment": "mixed"}
+3dfuel-217599973: {"summary": "幾乎不用調切片設定就印得好，價格合理；運費偏高，買兩捲比較划算。", "aspects": ["print-quality", "value"], "conditions": "", "sentiment": "positive"}
+numakers-66239328884843: {"summary": "列印品質好，看不出層紋，質感很棒，藍色和紫色尤其漂亮。", "aspects": ["print-quality", "color"], "conditions": "", "sentiment": "positive"}
+polymaker-us-c96fd1017b4e47: {"summary": "顏色好，強度也夠；但剛拆封就受潮，要先烘乾，烘完後表現很好。", "aspects": ["color", "strength", "moisture"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-28a865871c5546: {"summary": "出料順，首層附著沒有問題，是買家的常用線材。", "aspects": ["print-quality", "adhesion"], "conditions": "噴頭 220–230°C・熱床 45–60°C", "sentiment": "positive"}
+elegoo-us-eed1088af38243: {"summary": "好印，先烘乾效果更好；要直接送料，不經過多色供料器；有一點牽絲，但清得掉。", "aspects": ["print-quality", "stringing"], "conditions": "", "sentiment": "positive"}
+3djake-64689: {"summary": "印了好幾捲，每次 8–11 小時都沒出過問題；磨過後呈霧面，看不出砂紙痕跡。", "aspects": ["print-quality"], "conditions": "", "sentiment": "positive"}
+3dfuel-328843665: {"summary": "黏得住平台，不容易翹曲；列印溫度比一些 ABS 低一點，光澤漂亮。", "aspects": ["adhesion", "color", "print-quality"], "conditions": "環境 45°C・熱床 85°C", "sentiment": "positive"}
+filaments-ca-40c69246939f4a: {"summary": "原本擔心沒用過，結果印得非常好，以這個價格更划算，打算再買 8 捲。", "aspects": ["print-quality", "value"], "conditions": "", "sentiment": "positive"}
+3djake-23144: {"summary": "好印，深黑霧面漂亮，層紋是買家比較過的霧面線材中最好的；缺點是有點脆。", "aspects": ["print-quality", "color", "strength"], "conditions": "", "sentiment": "mixed"}
+3djake-151913: {"summary": "超出預期，繞線很整齊；不像有些線材放兩天就要烘乾，列印沒有問題。", "aspects": ["print-quality", "spool", "moisture"], "conditions": "", "sentiment": "positive"}
+cubictech-828467348: {"summary": "全速列印也很可靠，每一捲都沒有卡料或品質問題，店員也很幫忙。", "aspects": ["print-quality", "clogging", "support"], "conditions": "Creality K1 Max", "sentiment": "positive"}
+polymaker-us-fe149554b65840: {"summary": "輕又硬挺，很好印，尺寸穩定，表面略帶粗糙感很好看。", "aspects": ["strength", "print-quality"], "conditions": "", "sentiment": "positive"}
+3dfuel-870290148: {"summary": "用溫度塔找出適合的溫度、調整設定檔後就印得很好。", "aspects": ["print-quality"], "conditions": "", "sentiment": "positive"}
+3dfuel-701195511: {"summary": "以前用 PETG 很難印得穩定，這款 PCTG 沒有這個問題，跟 PLA 一樣好印。", "aspects": ["print-quality"], "conditions": "", "sentiment": "positive"}
+polymaker-us-0f9b17e853bd4a: {"summary": "不堵頭，觸感像真木頭，也能染色；但速度超過 60 mm/s 會牽絲，成品很差。", "aspects": ["print-quality", "clogging", "color", "stringing"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-c876a259ac454c: {"summary": "印得不錯，已經買第二捲；但線材會磨損 PTFE 管，漸變較慢，要印大件才看得出來。", "aspects": ["print-quality", "color", "clogging"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-751f76fd034c46: {"summary": "買來支撐形狀複雜的 PLA 作品，效果很好；還沒搭配其他材料試過。", "aspects": ["print-quality"], "conditions": "", "sentiment": "positive"}
+polymaker-us-e77d13d2118e43: {"summary": "幾乎什麼都適合；灰色印透光浮雕時不夠透，但印其他東西反而更好。", "aspects": ["print-quality", "color"], "conditions": "", "sentiment": "positive"}
+polymaker-us-527107d009604f: {"summary": "好印，顏色一致，包裝好，線材是乾燥的，會再買。", "aspects": ["print-quality", "color", "consistency", "moisture"], "conditions": "", "sentiment": "positive"}
+polymaker-us-6376fce4092047: {"summary": "開放式印表機也印得很乾淨；退火後比買家用的 PLA+ 耐用、耐熱得多。", "aspects": ["print-quality", "strength", "heat"], "conditions": "無機箱", "sentiment": "positive"}
+polymaker-us-0e0f02f555e849: {"summary": "好印，顏色和 Magpul FDE（沙色）幾乎一樣，要放在一起才看得出差別。", "aspects": ["print-quality", "color"], "conditions": "", "sentiment": "positive"}
+3dfuel-238181540: {"summary": "兩台印表機都印得好，不像一般 PLA 那麼脆；不過橘色和 Prusa 橘不一樣。", "aspects": ["print-quality", "strength", "color"], "conditions": "", "sentiment": "positive"}
+polymaker-us-c6dcce5c331042: {"summary": "第一次印 ABS，開頭失敗幾次；改用 ABS 膠水（ABS juice）後就沒有翹曲，也很好打磨。", "aspects": ["print-quality", "adhesion"], "conditions": "", "sentiment": "positive"}
+3dfuel-851055576: {"summary": "好印，校正後沒有列印問題；唯一的困擾是噴頭不容易保持乾淨。", "aspects": ["print-quality", "clogging"], "conditions": "Bambu Lab P1S・硬化鋼噴頭", "sentiment": "mixed"}
+3dfuel-250918508: {"summary": "和同品牌的一般線材一樣好；因為是回收料，喜歡的那個顏色沒辦法固定買到。", "aspects": ["print-quality", "color", "availability"], "conditions": "", "sentiment": "mixed"}
+cubictech-860641527: {"summary": "表面、附著、強度都穩定，翹曲很少，兩台不同的印表機都好用。", "aspects": ["print-quality", "adhesion", "strength", "consistency"], "conditions": "Creality Ender-3 V3、Bambu Lab H2S", "sentiment": "positive"}
+polymaker-us-d287cfdf17b040: {"summary": "紫色漂亮、好印；希望能出更多鮮豔的顏色。", "aspects": ["print-quality", "color"], "conditions": "噴頭 270°C・熱床 100°C・腔溫 55°C・300 mm/s", "sentiment": "positive"}
+3dfuel-226520388: {"summary": "非常堅固又好印，隨機拿到的顏色也漂亮；運費偏高。", "aspects": ["strength", "print-quality", "color", "value"], "conditions": "", "sentiment": "mixed"}
+3dfuel-250918230: {"summary": "顏色和商品圖一致，帶一點霧面；放慢速度、提高溫度後效果很好。", "aspects": ["color", "print-quality"], "conditions": "", "sentiment": "positive"}
+polymaker-us-b4a22f2559be46: {"summary": "很好印；但線盤比 eSUN 的寬一點，要調整線盤架才放得下。", "aspects": ["print-quality", "spool"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-43bb1b4679ca42: {"summary": "便宜又穩定，高速也印得好，氣味比其他 ABS 淡很多。", "aspects": ["consistency", "print-quality", "smell", "value"], "conditions": "", "sentiment": "positive"}
+3dfuel-941814891: {"summary": "適合印堅固的零件；剛開始很快就堵了幾次噴頭，用掉約 100 g 後就正常，建議先印小件。", "aspects": ["print-quality", "strength", "clogging"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-bc72536c32484e: {"summary": "在 Ender-3 上還沒遇過問題，成品品質很好。", "aspects": ["print-quality"], "conditions": "Creality Ender-3", "sentiment": "positive"}
+3djake-13625: {"summary": "列印沒有問題；但商品圖是帶亮粉的灰色，實際偏黑。", "aspects": ["print-quality", "color"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-e12c16f6c5fb48: {"summary": "印得很好，完全沒有翹曲；有 ASA 常見的臭味，要注意通風。", "aspects": ["print-quality", "adhesion", "smell"], "conditions": "0.6 mm ObXidian 噴頭", "sentiment": "positive"}
+elegoo-us-c25b67bdf3964a: {"summary": "線材好印；但 10 捲裝的箱子每次送到都有破損，線盤邊緣變形，在 CFS 裡不順。", "aspects": ["print-quality", "spool"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-e57ece7bc46640: null
+polymaker-us-9d3ec88bbb4a49: {"summary": "沒有機箱，放慢速度也印得成，成品耐用；有加熱機箱會更好。", "aspects": ["print-quality", "strength"], "conditions": "無機箱", "sentiment": "positive"}
+polymaker-us-a4b7c59ba06a4e: {"summary": "一直很可靠，其他品牌則曾經變脆、不穩定。", "aspects": ["strength", "consistency"], "conditions": "", "sentiment": "positive"}
+3dfuel-868563487: {"summary": "比較貴，但列印穩定可靠，廠商提供的設定好用，客服也好。", "aspects": ["print-quality", "consistency", "value", "support"], "conditions": "", "sentiment": "positive"}
+3djake-117397: {"summary": "好印又漂亮，但受力時有時會斷，買家覺得層間黏合似乎比較差。", "aspects": ["print-quality", "color", "strength"], "conditions": "", "sentiment": "mixed"}
+american-filament-0447fff9f69a41: {"summary": "在 AD5X 單噴頭上很好用，在另一台四噴頭的 U1 就不太順，第一次用就堵住擠出機。", "aspects": ["print-quality", "clogging"], "conditions": "Flashforge AD5X、U1", "sentiment": "mixed"}
+filaments-ca-650d3dd4bdfd46: null
+3dfuel-222307099: {"summary": "和同品牌一般 PLA 一樣好印，只是回收料的顏色隨機；準備第三次購買。", "aspects": ["print-quality", "color", "value"], "conditions": "", "sentiment": "positive"}
+elegoo-us-d2be4440f9464b: {"summary": "從買印表機就一直用這個牌子，列印可靠，組合包很省錢。", "aspects": ["print-quality", "value"], "conditions": "", "sentiment": "positive"}
+filamentive-237977: {"summary": "一開始失敗好幾次，原因是夜間沒開暖氣，線材低溫變脆折斷；移到有暖氣的房間後就很順。", "aspects": ["print-quality", "strength"], "conditions": "", "sentiment": "mixed"}
+3djake-62867: {"summary": "每次都印得很好，各種平台都適用；機械強度普通，但價格便宜，多數用途夠用。", "aspects": ["print-quality", "adhesion", "strength", "value"], "conditions": "Bambu Lab P1P", "sentiment": "mixed"}
+cubictech-96033819: {"summary": "買了兩捲印大型道具，沒有失敗也沒有卡料。", "aspects": ["print-quality", "clogging"], "conditions": "", "sentiment": "positive"}
+3djake-47224: {"summary": "意外地好印，附著好、硬挺、翹曲少；用接近 PLA 的溫度和少量風扇也能印裝飾品，但層間黏合會變差。", "aspects": ["print-quality", "adhesion", "strength"], "conditions": "", "sentiment": "mixed"}
+cubictech-53959732: {"summary": "買家用過最好的 PLA；顏色、層間黏合和附著都好，但不同顏色適合的溫度差很多，要留意。", "aspects": ["print-quality", "color", "adhesion", "strength"], "conditions": "", "sentiment": "positive"}
+filaments-ca-7abfb3e4c14d4b: {"summary": "成品光滑、細節好；平台附著是唯一問題，塗一點口紅膠並提高熱床溫度後就解決。", "aspects": ["print-quality", "adhesion"], "conditions": "", "sentiment": "mixed"}
+filamentive-201599: {"summary": "能用到 Ender-3 的速度上限，品質仍然很好。", "aspects": ["print-quality"], "conditions": "Creality Ender-3・玻璃平台", "sentiment": "positive"}
+polymaker-us-a431b1132aab49: {"summary": "用來印烤爐旋鈕，品質好、附著好；買家用加熱機箱防止翹曲。", "aspects": ["print-quality", "adhesion"], "conditions": "熱床 100°C・加熱機箱", "sentiment": "positive"}
+3djake-31751: {"summary": "紫色鮮明，列印容易又可靠，牽絲比其他 PETG 少很多。", "aspects": ["color", "print-quality", "stringing"], "conditions": "", "sentiment": "positive"}
+elegoo-us-45afd1c20a8442: {"summary": "用 500 mm/s 高速列印沒有問題，細節較多的模型也印得好。", "aspects": ["print-quality"], "conditions": "500 mm/s", "sentiment": "positive"}
+3dfuel-306974513: {"summary": "銅色很漂亮又好印；不像多數亮面 PLA 那麼脆。", "aspects": ["color", "print-quality", "strength"], "conditions": "", "sentiment": "positive"}
+3dfuel-798566511: null
+polymaker-us-0ae6cc607df247: {"summary": "藍色鮮明，帶細微閃光；好印，線盤繞得緊實、不打結。", "aspects": ["color", "print-quality", "spool"], "conditions": "", "sentiment": "positive"}
+polymaker-us-67bbfbc6405d4a: {"summary": "印馬達座和固定座很好，好印又堅固；用在高摩擦的滑輪會開始融化。", "aspects": ["print-quality", "strength", "heat"], "conditions": "", "sentiment": "mixed"}
+3djake-30090: {"summary": "是尼龍，要有心理準備；光滑平台塗口紅膠加 5 mm 裙邊可行，溫度高，不適合印細節。", "aspects": ["print-quality", "adhesion"], "conditions": "5 mm 裙邊・口紅膠", "sentiment": "mixed"}
+polymaker-us-23471880ac7d4e: {"summary": "品質好、很好印，成品漂亮；缺點是上市後常常缺貨。", "aspects": ["print-quality", "availability"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-b974e770614d41: {"summary": "在 Centauri Carbon 2 上印得很好，依作品不同可能要調整設定。", "aspects": ["print-quality"], "conditions": "Elegoo Centauri Carbon 2", "sentiment": "positive"}
+polymaker-us-6741dfbb407a4f: {"summary": "熟悉特性後就很好用；需要封閉機箱，買家會先預熱，用 G10 平台不必塗膠。", "aspects": ["print-quality", "adhesion"], "conditions": "有封閉機箱・G10 平台", "sentiment": "positive"}
+3dfuel-209002954: {"summary": "用來印不在意顏色的零件和原型；回收料的顏色其實也不錯，拿過紫酒紅和灰色。", "aspects": ["color", "print-quality"], "conditions": "", "sentiment": "positive"}
+3dfuel-173462661: {"summary": "之前用別牌遇過打結造成多次失敗，這款不打結，也印得更好。", "aspects": ["print-quality", "spool"], "conditions": "", "sentiment": "positive"}
+filaments-ca-cb6d06f3027245: {"summary": "0.12 mm 層高幾乎看不出層紋，成品乾淨俐落，買家覺得比更貴的線材還好。", "aspects": ["print-quality", "color", "value"], "conditions": "Prusa・0.12 mm 層高", "sentiment": "positive"}
+polymaker-us-0f2d7b41b7c044: {"summary": "不用後加工就有石材般的大理石紋，好印；但牽絲和細節部分要稍微調整。", "aspects": ["color", "print-quality", "stringing"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-9167952f6ba044: {"summary": "成品非常光滑；買家的機器需要塗口紅膠、調整首層速度並加厚底座，建議先看官網規格。", "aspects": ["print-quality", "adhesion"], "conditions": "口紅膠", "sentiment": "mixed"}
+cr3d-194: {"summary": "用過很多 PETG，這款最滿意；非常好印，貴一點但值得。", "aspects": ["print-quality", "value"], "conditions": "", "sentiment": "positive"}
+polymaker-us-c6649c0e5feb49: {"summary": "曬一小時太陽可發光約 5 小時；好印、附著好、成品堅固，手感比較像 PETG。", "aspects": ["color", "print-quality", "adhesion", "strength"], "conditions": "", "sentiment": "positive"}
+polymaker-us-5384d0c1eea24e: {"summary": "買家用過最堅固的 PLA；家裡很熱，花了點時間找溫度，調好後就印得很順。", "aspects": ["strength", "print-quality"], "conditions": "", "sentiment": "positive"}
+american-filament-48958a06d21348: {"summary": "透光均勻，成品品質很好；一開始附著有問題，調整設定後解決。", "aspects": ["color", "print-quality", "adhesion"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-3953127e4bc642: {"summary": "霧面印起來很光滑，只是線盤偶爾會打結。", "aspects": ["color", "print-quality", "spool"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-4ecf9d0ec81646: {"summary": "第一次支撐失敗，清潔平台後就都印得很好，沒有牽絲。", "aspects": ["print-quality", "stringing"], "conditions": "", "sentiment": "positive"}
+3dfuel-195662358: {"summary": "做原型設計的常用線材，零件每次都在公差內；列印溫度比別家高一點，廠商有事先說明。", "aspects": ["print-quality", "consistency"], "conditions": "", "sentiment": "positive"}
+polymaker-us-6c36a11e60af42: {"summary": "跟 PLA 一樣好印但耐熱好很多，放在很熱的露營車內仍然完好，霧面好看。", "aspects": ["print-quality", "heat", "color"], "conditions": "", "sentiment": "positive"}
+elegoo-us-7fc541cfbf5646: {"summary": "藍紫色很漂亮，沒有大問題，也比買家用過的其他絲綢線材紮實。", "aspects": ["color", "print-quality", "strength"], "conditions": "", "sentiment": "positive"}
+polymaker-us-d4dc14d42f0d48: {"summary": "真空鋁箔包裝，乾燥、繞線整齊，深灰色比 Bambu 的好看；紙線盤在 AMS 2 裡沒問題，整捲印完。", "aspects": ["color", "moisture", "spool"], "conditions": "Bambu Lab・用 AMS 2", "sentiment": "positive"}
+3dfuel-709877283: {"summary": "第一次印 PCTG 就很完美；看起來耐用，但還沒測過強度。", "aspects": ["print-quality"], "conditions": "", "sentiment": "positive"}
+polymaker-us-09d61a74249943: {"summary": "顏色和質感正是想要的，能遮住層紋和小瑕疵。", "aspects": ["color", "print-quality"], "conditions": "", "sentiment": "positive"}
+3dfuel-303994195: {"summary": "新手也印得很好，只照建議把噴頭溫度稍微調高。", "aspects": ["print-quality"], "conditions": "", "sentiment": "positive"}
+3djake-135238: {"summary": "從來沒有失敗，從 PETG 換過來很容易；比 PETG 硬一點，也更耐熱、耐化學品，可印車內零件。", "aspects": ["print-quality", "strength", "heat", "value"], "conditions": "", "sentiment": "positive"}
+filaments-ca-9afc8f5ce4064e: {"summary": "綠色鮮豔，印起來很順，以這個價格來說品質很好，已買 8 kg，還會再買。", "aspects": ["color", "print-quality", "value"], "conditions": "", "sentiment": "positive"}
+polymaker-us-265081f191ee46: {"summary": "霧面比別家更明顯，也很堅固，用現成的設定檔通常就很順。", "aspects": ["print-quality", "color", "strength"], "conditions": "", "sentiment": "positive"}
+polymaker-us-2877eb64f42c4b: null
+polymaker-us-50ad5048692147: {"summary": "第一次印 ASA，用 Orca Slicer 的設定，把溫度調到 270°C 後印得比 PLA 還好，氣味不明顯。", "aspects": ["print-quality", "smell", "color"], "conditions": "噴頭 270°C", "sentiment": "positive"}
+polymaker-us-615ab8d7991d47: {"summary": "買家最喜歡的 PETG 顏色，色澤飽滿、表面光滑，已經再買一捲。", "aspects": ["color"], "conditions": "", "sentiment": "positive"}
+polymaker-us-d5d56aa060f84a: null
+polymaker-us-dd8aeaee12b348: {"summary": "金屬顆粒比同品牌的 PLA Pro 和 Bambu 的金屬款更細，也更偏霧面，成品漂亮。", "aspects": ["color"], "conditions": "", "sentiment": "positive"}
+polymaker-us-171fc5ed16ff4a: {"summary": "從便宜品牌換過來，成品更一致，翹曲較少、表面更好；5 kg 裝繞線整齊。", "aspects": ["consistency", "print-quality", "adhesion", "spool"], "conditions": "", "sentiment": "positive"}
+filaments-ca-c38678e401ea4c: {"summary": "用通用 PETG 設定附著良好，顏色鮮豔；沒有調整設定時牽絲程度中等。", "aspects": ["print-quality", "adhesion", "color", "stringing"], "conditions": "", "sentiment": "mixed"}
+filaments-ca-2d64f461b6194f: null
+polymaker-us-d1bb4534641b4b: {"summary": "200°C、不加熱平台、塗學校用膠水就印得很好，還有楓糖甜甜圈的香味。", "aspects": ["print-quality", "smell"], "conditions": "XYZprinting da Vinci 1.0 Pro・噴頭 200°C・平台不加熱", "sentiment": "positive"}
+polymaker-us-218025e851584e: {"summary": "顏色符合期待，像雙色絲綢但沒有絲綢光澤，摸起來比 PLA 稍軟。", "aspects": ["color"], "conditions": "", "sentiment": "positive"}
+polymaker-us-1983eece68e34e: {"summary": "好印也好看，但紫色和灰色太接近，幾乎分不出來，不是買家要的效果。", "aspects": ["print-quality", "color"], "conditions": "", "sentiment": "mixed"}
+3djake-129556: {"summary": "原本想當可溶支撐，結果直接用手拆就很好；黏得夠牢又不會太牢，搭配 ABS-GF 使用。", "aspects": ["print-quality"], "conditions": "Bambu Lab・搭配 ABS-GF", "sentiment": "positive"}
+filamentive-173428: {"summary": "第一次印 PETG，很好印；顏色比 Prusa 橘暗一點，但買家不介意，店家也很幫忙。", "aspects": ["print-quality", "color", "support"], "conditions": "", "sentiment": "positive"}
+polymaker-us-67367ac917d440: {"summary": "用通用 PLA 設定就很好；線頭有彎折，剪掉幾公分後才順。", "aspects": ["print-quality"], "conditions": "", "sentiment": "positive"}
+polymaker-us-2ea7d8f081174f: {"summary": "好印，但風扇不能開太強：一開始樹狀支撐中途折斷，降到 50% 後改善，橋接和支撐介面再加強。", "aspects": ["print-quality", "strength"], "conditions": "風扇 50%", "sentiment": "mixed"}
+polymaker-us-5e850cf312a74a: {"summary": "第一次印 ASA，用標準設定就很順，沒有翹曲或附著問題，表面很好。", "aspects": ["print-quality", "adhesion"], "conditions": "", "sentiment": "positive"}
+3djake-68818: {"summary": "不用大幅調整就能印，成品紮實；牽絲比其他線材多，買家認為可能是自己的設定。", "aspects": ["print-quality", "strength", "stringing"], "conditions": "Creality Ender-3 V2・噴頭 208°C・熱床 60°C", "sentiment": "mixed"}
+polymaker-us-896c42e7d28540: {"summary": "好印，不像 ABS 那麼脆；買家認為需要耐撞或曬太陽的作品，多花一點錢值得。", "aspects": ["print-quality", "strength", "value"], "conditions": "", "sentiment": "positive"}
+polymaker-us-8b3105a3c47f49: {"summary": "印門擋效果很好，列印前有先烘乾。", "aspects": ["print-quality"], "conditions": "列印前烘乾", "sentiment": "positive"}
+polymaker-us-ae7ea05de9d148: {"summary": "200 mm/s 高速測試沒有問題；0.8 mm 的實心壁可以彎，但不會拉長。", "aspects": ["print-quality", "strength"], "conditions": "Creality K1 Max・200 mm/s・流量 18 mm³/s", "sentiment": "positive"}
+polymaker-us-0195290b473844: {"summary": "印了半捲沒有問題，顏色漂亮；牽絲比一般 PLA 多很多，買家不確定是否是設定問題；耐熱還沒測。", "aspects": ["color", "print-quality", "stringing"], "conditions": "", "sentiment": "mixed"}
+3dfuel-331256459: {"summary": "兩年買了超過 9 捲，好印、價格好，也不太有氣味；顏色不是古銅棕就是槍灰。", "aspects": ["print-quality", "value", "color", "smell"], "conditions": "", "sentiment": "positive"}
+3dfuel-170570633: {"summary": "自然色很透，完全不泛黃，印起來也好；還沒測過結構強度。", "aspects": ["color", "print-quality"], "conditions": "", "sentiment": "positive"}
+american-filament-260180a723634e: {"summary": "很好印，沒有買家以前印 ASA、PETG 時的收縮和翹曲問題，直接用 Bambu 的現成設定檔。", "aspects": ["print-quality", "adhesion"], "conditions": "", "sentiment": "positive"}
+polymaker-us-840a01a403c847: {"summary": "以為比一般 PLA 難印，結果完全不用調整，附著好、不牽絲。", "aspects": ["print-quality", "adhesion", "stringing"], "conditions": "", "sentiment": "positive"}
+3djake-117790: {"summary": "用 Prusament 設定一直都印得好；星空效果比 Prusa 的少，但價格便宜很多。", "aspects": ["print-quality", "color", "value"], "conditions": "", "sentiment": "positive"}
+3djake-119474: {"summary": "列印可靠、乾淨、不牽絲；但透明感不足，成品偏乳白，不適合部分用途。", "aspects": ["print-quality", "stringing", "color"], "conditions": "", "sentiment": "mixed"}
+american-filament-75b816fd55bb41: {"summary": "第一次印 PCTG，只小幅調整設定就印得不錯，成品看起來耐用。", "aspects": ["print-quality", "strength"], "conditions": "", "sentiment": "positive"}
+3dfuel-259644238: {"summary": "拿來印層架和抽屜很耐用，列印沒出過問題，也不必先烘乾。", "aspects": ["print-quality", "strength", "moisture"], "conditions": "", "sentiment": "positive"}
+elegoo-us-4f16b6aad3c942: {"summary": "結果比無品牌線材穩定；希望大量組合包有更多顏色可選。", "aspects": ["consistency", "color"], "conditions": "", "sentiment": "mixed"}
+3dfuel-877507411: {"summary": "印層架支架非常堅固，表面霧面、略帶絨感，很好看。", "aspects": ["strength", "print-quality"], "conditions": "", "sentiment": "positive"}
+3dfuel-367261052: {"summary": "印大量原型很省心，不堵頭、不失敗、尺寸準又便宜；缺點是供貨量不夠。", "aspects": ["print-quality", "clogging", "value", "availability"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-f70bd3848a4545: {"summary": "稍微調整 PLA 設定並放慢速度，獎盃成品非常漂亮。", "aspects": ["print-quality", "color"], "conditions": "Prusa CORE One・放慢速度", "sentiment": "positive"}
+polymaker-us-7102406cf64942: {"summary": "好印，夜光效果好；但完全黏不住 Ender-3 原廠平台，換成玻璃平台後好很多。", "aspects": ["print-quality", "color", "adhesion"], "conditions": "Creality Ender-3・玻璃平台", "sentiment": "mixed"}
+3djake-181060: {"summary": "線材品質好，但標示相容 AMS 並不完全正確：滿捲時線盤直徑太小，碰不到滾輪，要用掉約三分之一才行。", "aspects": ["print-quality", "spool"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-63249e6500b547: {"summary": "用一般 PLA 設定第一次就印出 0.1 mm 間隙的公差測試，層間黏合好，溫度不太高時牽絲不多。", "aspects": ["print-quality", "strength", "stringing"], "conditions": "", "sentiment": "positive"}
+polymaker-us-e7f595a2f11e4b: {"summary": "第一次用時印象不好，再試後很滿意；用 PolyLite 的現成設定並放慢速度，表面非常漂亮。", "aspects": ["print-quality"], "conditions": "", "sentiment": "positive"}
+polymaker-us-8b2ff2cf4e6741: {"summary": "摸清避免翹曲的方法後就很好用，材料堅固、表面好；退火比原本想的重要。", "aspects": ["print-quality", "strength", "adhesion"], "conditions": "", "sentiment": "mixed"}
+3djake-165340: {"summary": "戶外用了好幾年，日曬和霜凍後仍完好，表面比一般 PETG 好；但層間黏合較弱，也需要多調整。", "aspects": ["print-quality", "strength", "color"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-ef14da14e43a4d: {"summary": "表面非常好，0.25 mm 層高也幾乎看不出層紋；綠色比照片暗，擠出倍率要略微調高。", "aspects": ["print-quality", "color"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-e5517f91c92945: {"summary": "顏色選擇多、批次一致，出料順，很少因附著或堵頭失敗。", "aspects": ["color", "consistency", "print-quality", "adhesion", "clogging"], "conditions": "", "sentiment": "positive"}
+3djake-32150: {"summary": "印起來像 ABS，但白色很純、感覺更輕；層間黏合不錯，月球燈成品感覺比 PLA 耐用。", "aspects": ["print-quality", "color", "strength"], "conditions": "", "sentiment": "positive"}
+polymaker-us-cbf51222771f49: {"summary": "和一般 PLA 一樣好印，外觀漂亮、不磨噴頭，也沒有絲綢線材的強度問題。", "aspects": ["print-quality", "color", "strength"], "conditions": "", "sentiment": "positive"}
+polymaker-us-b71c17a028dc46: {"summary": "第一次印 TPU 就成功；第一件接縫稍明顯，之後改善，拿來當水瓶套目前很耐用。", "aspects": ["print-quality", "color"], "conditions": "", "sentiment": "positive"}
+3dfuel-146398551: {"summary": "跟 PLA 一樣好印但更堅固；用了 4 捲 4 kg 裝，沒有遇到別家大捲常見的凸起問題。", "aspects": ["strength", "print-quality", "spool"], "conditions": "", "sentiment": "positive"}
+polymaker-us-685c17d2a86c43: {"summary": "氣味比其他品牌淡，好印又好看，每捲品質一致，是買家的常用 ASA。", "aspects": ["print-quality", "smell", "consistency", "color"], "conditions": "", "sentiment": "positive"}
+polymaker-us-88350ba332854e: {"summary": "大理石顏色漂亮，還帶一點光澤，印出來的建築模型很像真的。", "aspects": ["color"], "conditions": "", "sentiment": "positive"}
+polymaker-us-306fd66fc20f46: {"summary": "調好設定並保持乾燥後，列印穩定，成品堅固、硬挺、表面乾淨。", "aspects": ["print-quality", "strength"], "conditions": "", "sentiment": "positive"}
+3dfuel-138822728: {"summary": "可用溫度範圍比買家之前用的 ASA 廣，也沒有堵頭問題，適合量產零件。", "aspects": ["print-quality", "clogging", "consistency"], "conditions": "", "sentiment": "positive"}
+american-filament-f0ad6750d98641: {"summary": "一開始有附著問題，用 91% 異丙醇擦平台並噴一點髮膠後解決，之後沒有問題。", "aspects": ["print-quality", "adhesion"], "conditions": "Prusa MK4・紋理 PEI", "sentiment": "mixed"}
+elegoo-us-ba113a0b787147: {"summary": "新手入門用，列印沒問題，成品紮實，買家覺得日常用途 PLA 就夠了。", "aspects": ["print-quality"], "conditions": "", "sentiment": "positive"}
+3dfuel-872750993: {"summary": "用手測試明顯比以前的 PLA 堅固，30% 填充就夠，算起來更省；還沒正式測強度。", "aspects": ["strength", "value"], "conditions": "30% 填充", "sentiment": "positive"}
+3djake-68802: {"summary": "稍微調整就很好印，感覺很堅固，顏色鮮豔；層間黏合可以再好一點，但一般作品不受影響。", "aspects": ["print-quality", "color", "strength"], "conditions": "", "sentiment": "mixed"}
+3djake-171458: {"summary": "很軟但印得很好，成品沒有瑕疵；進料時卡過幾次，送進噴頭要有耐心。", "aspects": ["print-quality", "clogging"], "conditions": "Prusa CORE One+・玻璃平台", "sentiment": "mixed"}
+filamentive-1160: {"summary": "樣品試印很容易，表面非常光滑、霧面好看；還沒測耐衝擊。", "aspects": ["print-quality", "color"], "conditions": "噴頭 220°C・熱床 80°C", "sentiment": "positive"}
+polymaker-us-e76f739e834c45: {"summary": "硬度介於 TPU 和 PETG 之間，需要彎曲又要有點硬度的零件效果正好。", "aspects": ["print-quality", "strength"], "conditions": "噴頭 230°C・熱床 70°C・5 層外壁", "sentiment": "positive"}
+polymaker-us-d26b6e9a8d314b: {"summary": "印起來順，閃光比其他星空款更細緻，仍然很有光彩。", "aspects": ["print-quality", "color"], "conditions": "", "sentiment": "positive"}
+numakers-88dca3243c454b: {"summary": "目前印得不多，但成品都很好，顏色鮮豔、不透光，紫色尤其漂亮。", "aspects": ["print-quality", "color"], "conditions": "", "sentiment": "positive"}
+polymaker-us-299fcc86dce04d: {"summary": "買的顏色都漂亮，尤其靛色；霧面比亮面更能遮住層紋，適合展示用。", "aspects": ["color"], "conditions": "", "sentiment": "positive"}
+polymaker-us-98fcf29279584b: {"summary": "成品乾淨、附著好，除非把設定拉到極限，否則牽絲不多。", "aspects": ["print-quality", "adhesion", "stringing"], "conditions": "", "sentiment": "positive"}
+polymaker-us-0bea1bc35de14a: {"summary": "用在夏天會到約 82°C 的汽車改裝件，沒有融化、變形。", "aspects": ["strength", "heat"], "conditions": "", "sentiment": "positive"}
+3djake-118000: {"summary": "用一般 ABS 設定就好印，加一點風扇可避免懸空處翹起；在紋理 PEI 上附著沒問題，表面霧面。", "aspects": ["print-quality", "adhesion"], "conditions": "噴頭 280°C・熱床 110°C・腔溫 70°C・流量 12 mm³/s", "sentiment": "positive"}
+3dfuel-686878693: {"summary": "買家原本用 PC 印耐用零件，但準備麻煩又要機箱；這款好處理得多，開放式機器也能印。", "aspects": ["print-quality", "strength"], "conditions": "開放式機器", "sentiment": "positive"}
+elegoo-us-a99474ba86d94c: {"summary": "買了兩捲 5 kg 裝，原本擔心太重拉不動，裝上後沒有問題。", "aspects": ["print-quality", "spool"], "conditions": "", "sentiment": "positive"}
+numakers-d7497e66ad185a: {"summary": "顏色漂亮、好印；只在連續印了 24 小時後又馬上接著印時堵過一次。", "aspects": ["print-quality", "color", "clogging"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-061434f8d4e04f: {"summary": "配色有復古感，是買家在這個品牌找到最接近海沫綠的顏色；希望有單色款。", "aspects": ["color"], "conditions": "", "sentiment": "mixed"}
+3dfuel-231101834: {"summary": "印得乾淨，很堅固又有韌性；5 mm 厚的支架和買家用 910 尼龍印的相當。", "aspects": ["print-quality", "strength"], "conditions": "", "sentiment": "positive"}
+3dfuel-877037030: {"summary": "只要小改一般 PCTG 的設定就好印，買家覺得值得多花錢；細小的部位比較難印，適合功能件。", "aspects": ["print-quality", "strength", "value"], "conditions": "", "sentiment": "mixed"}
+3dfuel-890239838: {"summary": "好印，強度幾乎什麼都夠用，還沒遇到翹曲，列印溫度也比較合理。", "aspects": ["print-quality", "strength", "adhesion"], "conditions": "", "sentiment": "positive"}
+filaments-ca-84056bdb5a044e: {"summary": "在 P1S 上沒有問題，便宜又品質好；紙線盤放 AMS 可能要加印轉接環。", "aspects": ["print-quality", "value", "spool"], "conditions": "Bambu Lab P1S", "sentiment": "positive"}
+3dfuel-588270050: {"summary": "霧面黑非常好看，層紋幾乎看不到，用現成設定就好印；價格偏高。", "aspects": ["print-quality", "color", "value"], "conditions": "", "sentiment": "mixed"}
+american-filament-5ae785885ccc42: {"summary": "多種溫度下都好印、層間黏合好；調整溫度會稍微改變表面質感。", "aspects": ["print-quality", "strength"], "conditions": "", "sentiment": "positive"}
+numakers-038e2287ec154d: {"summary": "公司用了一年多，顏色多、品質好，大量購買有折扣；曾有線盤破損，店家立刻補寄。", "aspects": ["color", "print-quality", "support", "value"], "conditions": "", "sentiment": "positive"}
+numakers-ac28cb2c4b3f43: {"summary": "顏色漂亮，印得很順，大量購買划算；希望有多色或漸變款。", "aspects": ["color", "print-quality", "value"], "conditions": "", "sentiment": "positive"}
+polymaker-us-7fd692c2a25c42: {"summary": "密封包裝，短暫烘乾後就印，附著和表面都好，沒有問題。", "aspects": ["print-quality", "adhesion", "moisture"], "conditions": "", "sentiment": "positive"}
+3dfuel-824109597: {"summary": "需要堅固可靠的零件時，幾乎已經取代 PLA，又不必用到難印的尼龍。", "aspects": ["strength", "print-quality"], "conditions": "", "sentiment": "positive"}
+3dfuel-209725985: {"summary": "公司只用這個品牌，用了約 5 捲 1 kg 裝，可靠度和公差都很滿意。", "aspects": ["consistency", "print-quality"], "conditions": "", "sentiment": "positive"}
+polymaker-us-187e2ad0572940: {"summary": "每月用超過 60 kg，流量拉高仍印得好；常有特價，省時又省錢。", "aspects": ["print-quality", "value"], "conditions": "", "sentiment": "positive"}
+3dfuel-170109014: {"summary": "印了幾百個面罩框，耐用、不易脆裂，霧面漂亮，是買家印這類框架用過最好的 PLA。", "aspects": ["strength", "print-quality", "color"], "conditions": "", "sentiment": "positive"}
+elegoo-us-f973d28bf9754d: {"summary": "第一台印表機的第一捲線材，用 Cura 預設就印得好；沒有測試高速。", "aspects": ["print-quality"], "conditions": "", "sentiment": "positive"}
+cubictech-53757169: {"summary": "第一次印 PETG，難度較高，調整後做出堅固耐溫的零件，線材品質一致。", "aspects": ["print-quality", "strength", "heat"], "conditions": "Creality CR-10S", "sentiment": "mixed"}
+filaments-ca-ac1aadf953ff4c: {"summary": "拆封就很穩定，12 小時的列印順利完成；密封袋內有些空氣，買家建議先量線徑再設定切片。", "aspects": ["print-quality", "consistency"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-8f99d288ed6c4f: {"summary": "以價格來說沒有期待太多，結果表現很好，品質比之前常用的品牌好；列印溫度較高。", "aspects": ["print-quality"], "conditions": "Tronxy P802MA", "sentiment": "positive"}
+3dfuel-253453200: null
+3djake-83557: {"summary": "多數作品都適合，也很好上漆；先印一座溫度塔就能調好。", "aspects": ["print-quality", "color"], "conditions": "", "sentiment": "positive"}
+polymaker-us-53fcb5eeb87244: {"summary": "陽光直射時是閃亮的粉紫色，換個角度變成綠色；複雜模型也印得不錯。", "aspects": ["color", "print-quality"], "conditions": "噴頭 192°C", "sentiment": "positive"}
+cubictech-224051903: {"summary": "試了很多次才印好；前三層普通，之後可以接受。一定要塗口紅膠，否則會黏死在平台上。", "aspects": ["print-quality", "adhesion"], "conditions": "口紅膠", "sentiment": "mixed"}
+polymaker-us-9d0c0a983c1d4d: {"summary": "之前別牌怎麼調都牽絲，這款用切片軟體的標準 PETG 設定就印得很好。", "aspects": ["print-quality", "stringing"], "conditions": "", "sentiment": "positive"}
+polymaker-us-fb6d6f1f1d1d47: {"summary": "用過這家多種線材都沒失望；比買家用的其他品牌貴，但重要的作品會選它。", "aspects": ["print-quality", "value"], "conditions": "", "sentiment": "positive"}
+polymaker-us-670a66e4d18341: {"summary": "日常列印很可靠；原本期待更快，但已經用高流量噴頭，速度沒有再提升。", "aspects": ["print-quality"], "conditions": "高流量噴頭", "sentiment": "positive"}
+polymaker-us-1c0bc212fdb049: {"summary": "為了組 Voron 陸續加購，相隔好幾個月買的顏色都一樣。", "aspects": ["color", "consistency"], "conditions": "", "sentiment": "positive"}
+3djake-66102: {"summary": "第一次印尼龍，比想像中順利；需要機箱和裙邊，其他都很好。", "aspects": ["print-quality", "adhesion"], "conditions": "有封閉機箱・加裙邊", "sentiment": "positive"}
+american-filament-e531c14013dc48: {"summary": "真空包裝很緊，濕度本來就低，第一次就印得很好，用別牌的設定檔也可以。", "aspects": ["print-quality", "moisture"], "conditions": "", "sentiment": "positive"}
+polymaker-us-f5a3bab734fe4f: {"summary": "40 小時的大件印到 65% 時都很好，沒有翹曲。", "aspects": ["print-quality", "adhesion"], "conditions": "噴頭 230°C・風扇 40%・低速", "sentiment": "positive"}
+american-filament-3fc482a63e6840: {"summary": "新手印透光浮雕，很好印、不牽絲，成品清晰俐落。", "aspects": ["print-quality", "stringing"], "conditions": "", "sentiment": "positive"}
+filaments-ca-75f7c79bfecc44: {"summary": "顏色非常亮的黃綠色；送到時乾燥、繞線緊實，10 捲用了 6 捲都沒有問題。", "aspects": ["color", "spool", "moisture", "print-quality"], "conditions": "", "sentiment": "positive"}
+polymaker-us-7ed4351a5a8041: {"summary": "很好印，夜光效果出乎意料地好，是買家試過的夜光線材中最亮的。", "aspects": ["print-quality", "color"], "conditions": "", "sentiment": "positive"}
+american-filament-06e43a78cbc74f: {"summary": "好印又好看，適合玩具；耐衝擊、可彎幅度比 PLA 和 PETG 大，但持續受力超過一定程度會斷。", "aspects": ["print-quality", "color", "strength"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-7932e4927e0442: {"summary": "適合沒辦法印高溫材料、又需要耐熱的人；比 PLA 難印一點，噴頭加約 10°C、放慢回抽即可。", "aspects": ["print-quality", "heat"], "conditions": "", "sentiment": "positive"}
+american-filament-defb3e05f2a344: {"summary": "印透光浮雕有復古感，表現好；但表面略粗糙，容易卡在 AMS，要改從後方直接進料。", "aspects": ["color", "print-quality", "spool"], "conditions": "不經過 AMS", "sentiment": "mixed"}
+polymaker-us-d42ee54740f443: {"summary": "跟 PLA 一樣好印但耐熱好很多，紋理能遮層紋；放在很熱的露營車內仍然完好。", "aspects": ["print-quality", "heat", "color"], "conditions": "", "sentiment": "positive"}
+polymaker-us-ba35aeee4def45: {"summary": "完全沒有附著問題，中小型平面零件不加裙邊也可以，尖角都黏得住。", "aspects": ["print-quality", "adhesion"], "conditions": "", "sentiment": "positive"}
+polymaker-us-0cf4b7bcd3d04d: {"summary": "看了耐衝擊廣告後試用，附著和分層都沒有問題，價格有競爭力。", "aspects": ["strength", "adhesion", "value"], "conditions": "", "sentiment": "positive"}
+american-filament-ee902414922d41: {"summary": "用來印老船的飾條，好印，半透明紅色明亮漂亮；還沒測過受力。", "aspects": ["print-quality", "color"], "conditions": "", "sentiment": "positive"}
+american-filament-7604ce64d79d4f: {"summary": "顏色印得很好，強度和防潮表現佳，整捲一致、不打結。", "aspects": ["color", "print-quality", "strength", "consistency", "spool"], "conditions": "", "sentiment": "positive"}
+polymaker-us-8eaadac7b24f4e: null
+3djake-55489: {"summary": "幾乎沒有氣味，好印，零件堅固；只有部分角落稍微翹曲，可能是口紅膠沒塗勻。", "aspects": ["print-quality", "strength", "adhesion", "smell"], "conditions": "", "sentiment": "positive"}
+3djake-3981: {"summary": "列印品質好，黑色有光澤，附著好；填充超過 30% 較易翹曲，成品放洗碗機會嚴重變形。", "aspects": ["print-quality", "color", "adhesion", "heat"], "conditions": "Prusa・PEI 鋼板・首層 15 mm/s", "sentiment": "mixed"}
+3dfuel-389434006: {"summary": "試過六家左右的紅色，買家覺得這款最好；鮮豔、好印、有光澤。", "aspects": ["color", "print-quality"], "conditions": "", "sentiment": "positive"}
+polymaker-us-1ba628b6d47b48: {"summary": "兩台機器都印得很好，霧面能遮層紋；大件變色漂亮，小件可能只有一兩個顏色。", "aspects": ["print-quality", "color"], "conditions": "Creality Ender-3 V2、Elegoo Neptune 4", "sentiment": "mixed"}
+polymaker-us-18040bc0029247: {"summary": "好印，但和所有 ASA 一樣要防翹曲；買家先預熱約 45 分鐘，讓機箱到 45°C，之後就沒有翹曲。", "aspects": ["print-quality", "adhesion"], "conditions": "有封閉機箱・預熱至 45°C", "sentiment": "positive"}
+cubictech-441405167: {"summary": "線材不錯，但沒有買家想要的那麼霧；店家出貨快、人很親切。", "aspects": ["print-quality", "color", "support"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-4b666eaf4c294d: {"summary": "用來印需要耐衝擊、會短時間放戶外的作品；用原廠設定檔就跟 PLA 一樣好印。", "aspects": ["print-quality", "strength"], "conditions": "", "sentiment": "positive"}
+polymaker-us-f8b1a47edf3c4e: {"summary": "成品光滑漂亮，顏色好看，而且非常堅固。", "aspects": ["print-quality", "color", "strength"], "conditions": "", "sentiment": "positive"}
+polymaker-us-1791812f157e40: {"summary": "之前用別家的 PPA-CF 退火時都會翹、又脆；這款熱床溫度低一點就不翹，退火也不變形，堅固耐衝擊。", "aspects": ["print-quality", "strength", "adhesion"], "conditions": "", "sentiment": "positive"}
+3djake-139867: {"summary": "列印時會打結，層間黏合時好時壞，擠出倍率也不穩定；補充裝省下的錢都賠在失敗的作品上。", "aspects": ["spool", "strength", "print-quality", "consistency"], "conditions": "", "sentiment": "negative"}
+3djake-55490: {"summary": "烘乾後印得乾淨、不牽絲，透明色漂亮；但補充裝要重繞到其他線盤非常麻煩，以後會買有線盤的。", "aspects": ["print-quality", "stringing", "color", "spool"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-def937e7099d40: {"summary": "很好印，白色好看；補充裝較便宜，可以重複使用空線盤。", "aspects": ["print-quality", "color", "value"], "conditions": "", "sentiment": "positive"}
+polymaker-us-19ccf994e73142: {"summary": "附著很好，用現成的 TPU 設定就行；但在 MK3 上進料很麻煩，要調整壓輪鬆緊。", "aspects": ["print-quality", "adhesion", "clogging"], "conditions": "Prusa MK3・紋理鋼板", "sentiment": "mixed"}
+filaments-ca-e15809a061d449: {"summary": "繞線整齊、防潮包裝好，列印容易可靠，價格好；買家比較喜歡以前不附線盤的包裝。", "aspects": ["spool", "moisture", "print-quality", "value"], "conditions": "", "sentiment": "positive"}
+3djake-31911: {"summary": "藍色很亮眼，好印，外壁不會太亮；但補充裝不好處理，買家後悔沒買一般線盤裝。", "aspects": ["color", "print-quality", "spool"], "conditions": "噴頭 210°C・熱床 50°C", "sentiment": "mixed"}
+cr3d-340: {"summary": "很好處理，表面略帶霧面，不翹曲，適合需要密合的零件；客服聯絡也順利。", "aspects": ["print-quality", "color", "adhesion", "support"], "conditions": "", "sentiment": "positive"}
+3dfuel-880918563: {"summary": "溫度和速度不太好調，校正後就變得好印，零件堅固又漂亮。", "aspects": ["strength", "print-quality", "color"], "conditions": "", "sentiment": "mixed"}
+american-filament-5cf875198f9b46: {"summary": "第一次印 PCTG 品質就很好，軍綠色好看；但表面很亮，想要霧面還得再調設定。", "aspects": ["print-quality", "color"], "conditions": "", "sentiment": "mixed"}
+numakers-1934f270a4aa4a: {"summary": "一年內買了近 50 捲，好印、繞線整齊不打結，公差好，從來沒有堵頭。", "aspects": ["print-quality", "spool", "clogging", "consistency"], "conditions": "", "sentiment": "positive"}
+polymaker-us-81e338ee5d0047: {"summary": "夜光持續時間很短，但當一般 PLA 很好印，不牽絲、不翹曲，成品乾淨。", "aspects": ["color", "print-quality", "stringing", "adhesion"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-88ed76712e184b: {"summary": "漸變漂亮，紫色不會被黑色蓋掉，附著好、成品堅固；對噴頭有一點磨損。", "aspects": ["color", "print-quality", "adhesion", "strength"], "conditions": "噴頭 215°C", "sentiment": "mixed"}
+polymaker-us-635db287eb1448: {"summary": "線材很好，但黃色有點太透，不適合買家印的火車模型。", "aspects": ["print-quality", "color"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-c6273dbfb9ae4e: {"summary": "第一次印 ASA，用了兩捲都順利；尖角加圓盤防翹，附著良好，印完也好清理。", "aspects": ["print-quality", "adhesion"], "conditions": "尖角加圓盤", "sentiment": "positive"}
+filamentive-215441: {"summary": "回收料但品質不打折，調好後不牽絲，也比買家用過的其他 PETG 不容易翹曲。", "aspects": ["print-quality", "stringing", "adhesion"], "conditions": "", "sentiment": "positive"}
+3dfuel-171266603: {"summary": "低溫就印得很好；用烤箱約 93°C 退火 45 分鐘後變成均勻白色，感覺較硬，但耐熱和強度還沒確認。", "aspects": ["print-quality", "strength"], "conditions": "Creality Ender-3 Pro・噴頭 200°C・熱床 60°C", "sentiment": "positive"}
+polymaker-us-87a4537bea6a4b: {"summary": "金屬感恰到好處，不會太誇張，已經回購。", "aspects": ["color"], "conditions": "", "sentiment": "positive"}
+cubictech-599301526: {"summary": "205–220°C 都很好印；太低會出料不順，太高會明顯牽絲。", "aspects": ["print-quality", "stringing", "support"], "conditions": "噴頭 205–220°C", "sentiment": "positive"}
+cubictech-93890401: {"summary": "用建議溫度就印得很好，成品堅固硬挺；PC 會吸濕，每次列印前最好烘乾，平台塗點口紅膠有幫助。", "aspects": ["print-quality", "strength", "moisture"], "conditions": "Prusa MK3・口紅膠・列印前烘乾", "sentiment": "positive"}
+elegoo-us-1b45810e042540: {"summary": "買家從第一台機器就用這個牌子，價格划算；這次有兩捲線盤受損，但還能用。", "aspects": ["value", "spool"], "conditions": "", "sentiment": "mixed"}
+filamentive-2577: {"summary": "多台印表機都印得好，包括很容易卡料的 Replicator 2，結果一致，回收料也有高級感。", "aspects": ["print-quality", "consistency"], "conditions": "MakerBot Replicator 2、Creality CR-10・噴頭 230°C", "sentiment": "positive"}
+polymaker-us-7916287c9a1547: {"summary": "單獨用顏色不算鮮豔，但當多色作品的點綴很好；紙線盤在 AMS 進料不順。", "aspects": ["print-quality", "color", "spool"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-6f49fd84a26742: {"summary": "顏色亮麗漂亮，列印中途不會打結。", "aspects": ["color", "spool"], "conditions": "", "sentiment": "positive"}
+american-filament-7506b78f955440: {"summary": "顏色很好；但承重用途要小心：買家同條件印了兩個層架掛勾，其中一個馬上就斷。", "aspects": ["color", "strength"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-80cc63f5c02348: {"summary": "不像其他 PETG 那麼會牽絲，出料平順，成品很好；希望顏色再亮一點。", "aspects": ["print-quality", "stringing", "color"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-55705d1d08d645: {"summary": "買家用過最可靠穩定的 PETG，顏色也多，適合多色標誌。", "aspects": ["print-quality", "consistency", "color"], "conditions": "", "sentiment": "positive"}
+filaments-ca-903cc13afc604c: {"summary": "好印，可用溫度範圍廣，線材柔韌不易斷，特價時很划算。", "aspects": ["print-quality", "value"], "conditions": "", "sentiment": "positive"}
+polymaker-us-7118523904a441: {"summary": "成品非常硬挺，顏色漂亮；需要硬度又不想換材料時很適合。", "aspects": ["strength", "color"], "conditions": "Bambu Lab A1 mini、X1", "sentiment": "positive"}
+polymaker-us-52609976db384c: {"summary": "好印，零件堅固到像射出成型；價格偏高，買家只用在結構件。", "aspects": ["print-quality", "strength", "value"], "conditions": "", "sentiment": "mixed"}
+american-filament-bf9f997f2cf344: {"summary": "金屬光澤深邃、表面光滑，進料穩定、層間黏合好，沒有堵頭，尺寸準確。", "aspects": ["print-quality", "color", "strength", "clogging"], "conditions": "", "sentiment": "positive"}
+polymaker-us-f509233c3f1245: {"summary": "印起來很順，做的船用配件在日曬和高溫下目前狀況良好。", "aspects": ["print-quality", "heat"], "conditions": "", "sentiment": "positive"}
+3djake-140860: {"summary": "適合高溫用途，從 45°C 烘乾箱直接列印很順，機械性質和尺寸都好；容易牽絲，外觀普通。", "aspects": ["print-quality", "strength", "heat", "stringing"], "conditions": "45°C 加熱乾燥箱", "sentiment": "mixed"}
+polymaker-us-d9f38c51ceb54a: {"summary": "高速也印得很好，氣味比買家用過的其他 ABS 淡很多。", "aspects": ["print-quality", "smell"], "conditions": "外壁 80 mm/s・內壁 150 mm/s・填充 300 mm/s・風扇 65%", "sentiment": "positive"}
+3dfuel-218297898: {"summary": "骨白色很像真的骨頭；好印又非常耐用，做成木工輔具承受撞擊也沒問題。", "aspects": ["color", "print-quality", "strength"], "conditions": "", "sentiment": "positive"}
+3dfuel-231191936: {"summary": "不必改裝或用特殊方法，就能印出堅固、不脆又耐熱的成品，顏色也好。", "aspects": ["print-quality", "strength", "heat", "adhesion", "color"], "conditions": "", "sentiment": "positive"}
+polymaker-us-5c980ac707bc41: {"summary": "成品很好，多數沒有翹曲，只是角落可能稍微翹起。", "aspects": ["print-quality", "adhesion"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-60cf32045b5348: {"summary": "第一次用這個品牌就很滿意，顏色漂亮，原廠提供的設定很準。", "aspects": ["print-quality", "color"], "conditions": "Bambu Lab H2C", "sentiment": "positive"}
+polymaker-us-a436747fb66442: {"summary": "看起來像會打結，但用了半捲都沒有，也不堵頭，成品好、價格好。", "aspects": ["print-quality", "spool", "clogging", "value"], "conditions": "", "sentiment": "positive"}
+cr3d-20961: {"summary": "出乎意料地好印；送料路徑不能有太急的彎，買家抓 6–7 cm 的彎曲半徑。不便宜但值得。", "aspects": ["print-quality", "value"], "conditions": "", "sentiment": "mixed"}
+3dfuel-348087002: {"summary": "好印；顏色比預期亮，最前面幾公尺似乎有點受潮，但沒有影響品質。", "aspects": ["print-quality", "color", "moisture"], "conditions": "", "sentiment": "mixed"}
+filaments-ca-352d9dfbef8144: {"summary": "用了好幾公斤，品質和較貴的線材一樣，不斷料、不堵頭，非常穩定。", "aspects": ["print-quality", "consistency", "clogging", "value"], "conditions": "", "sentiment": "positive"}
+filaments-ca-56fbe7af946542: {"summary": "第一次用 3D 印表機就很順，溫度好調；第一條線的開頭偶爾黏不住，買家認為是平台的問題。", "aspects": ["print-quality", "adhesion"], "conditions": "", "sentiment": "mixed"}
+3dfuel-207815938: {"summary": "拆封就幾乎不牽絲，別家的常有這個問題；回抽設定要試印幾次調整。", "aspects": ["print-quality", "stringing"], "conditions": "", "sentiment": "positive"}
+numakers-e06b8234e2cc40: {"summary": "幾乎每個顏色都買過，可靠、便宜、顏色鮮豔，多台機器都沒問題。", "aspects": ["print-quality", "consistency", "color", "value"], "conditions": "FLSUN SR、Bambu Lab A1 mini、P1P、P1S（用 AMS）", "sentiment": "positive"}
+3dfuel-769966505: null
+filaments-ca-0b864ada60154c: {"summary": "用了好幾年，表面一致、便宜可靠；希望增加大地色系的顏色。", "aspects": ["print-quality", "consistency", "value", "color"], "conditions": "", "sentiment": "mixed"}
+filamentive-115749: {"summary": "比便宜線材好很多：不用膠就黏得住，溫度可以更低也不翹曲，而且完全不牽絲。", "aspects": ["print-quality", "adhesion", "stringing", "value"], "conditions": "", "sentiment": "positive"}
+polymaker-us-da4d1d016a704f: {"summary": "用了約 20 捲都很好；要用 0.6 mm 噴頭，0.4 mm 偶爾會堵；線材硬而脆，送料管不要有急彎。", "aspects": ["print-quality", "clogging", "strength"], "conditions": "0.6 mm 噴頭・Bambu Lab AMS 2", "sentiment": "mixed"}
+3dfuel-204593447: {"summary": "成品很乾淨，不卡料也不傷噴頭，溫度很好找。", "aspects": ["print-quality", "clogging"], "conditions": "", "sentiment": "positive"}
+american-filament-581c5162480546: {"summary": "買家收到的是全白色，沒有堵頭、沒有失敗；每批顏色可能不同，買家不確定會不會再買。", "aspects": ["print-quality", "clogging", "color", "value"], "conditions": "", "sentiment": "positive"}
+3dfuel-427945942: {"summary": "第二次購買，附著非常好、很好印；價格較高，買家打算慢慢把其他 PLA 換成這款。", "aspects": ["print-quality", "adhesion", "value"], "conditions": "", "sentiment": "positive"}
+3djake-12854: {"summary": "買家印過最好的 PETG，堅固、牽絲少，銀色帶點透明和金屬光澤；補充裝很划算。", "aspects": ["print-quality", "strength", "stringing", "color", "value"], "conditions": "", "sentiment": "positive"}
+polymaker-us-32543813229e42: {"summary": "買家最常用的白色線材，列印成功率很高。", "aspects": ["print-quality", "consistency", "color"], "conditions": "", "sentiment": "positive"}
+polymaker-us-262dbcf8bca142: {"summary": "印得快又準，用了約 3 kg 沒有堵頭或打結，不同捲的顏色也一致。", "aspects": ["print-quality", "clogging", "spool", "color"], "conditions": "", "sentiment": "positive"}
+polymaker-us-4780d740cf804e: {"summary": "用現成設定檔就好印，伸縮魔杖印出來很耐用；但成品偏軟、會晃，買家希望再硬一點。", "aspects": ["print-quality", "strength"], "conditions": "Bambu Lab", "sentiment": "mixed"}
+polymaker-us-657257ce3d5c4b: {"summary": "好印，顏色鮮豔又不會太亮；希望有補充裝，不必用紙線盤。", "aspects": ["print-quality", "color", "spool"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-9c3112afb0db4a: {"summary": "顏色一致、亮粉鮮明，印得很好又耐用。", "aspects": ["print-quality", "color", "strength"], "conditions": "Qidi Q2C", "sentiment": "positive"}
+3dfuel-779860194: {"summary": "買家找過多款，這捲 PCTG 的綠色最接近 Ryobi 工具的綠，比 PLA 版還準。", "aspects": ["color"], "conditions": "", "sentiment": "positive"}
+american-filament-6b4f3878ae4446: {"summary": "收到破損線盤，無法放進 AMS，起初客服沒幫上忙，後來已解決；列印品質一直很好。", "aspects": ["print-quality", "spool", "support"], "conditions": "", "sentiment": "mixed"}
+3djake-110287: {"summary": "買家用過最好的 PETG；但原價太高，只有特價時才划算。", "aspects": ["print-quality", "value"], "conditions": "Prusa MK4S・列印前烘乾一天", "sentiment": "mixed"}
+3djake-67236: {"summary": "印得乾淨，附著和層間黏合都好，不翹曲；鮮黃色單層壁時偏透，適合遙控飛機。", "aspects": ["print-quality", "adhesion", "color", "strength"], "conditions": "", "sentiment": "positive"}
+polymaker-us-11f0fbb728d64f: {"summary": "丙酮蒸氣拋光效果很好，買家以前用的牌子做不到；在機箱內跟 PLA 一樣好印，沒有翹曲。", "aspects": ["print-quality", "adhesion"], "conditions": "有封閉機箱・噴頭 236°C・熱床 105°C", "sentiment": "positive"}
+3djake-44896: {"summary": "收到的那捲有瑕疵，客服很久才回覆，但提出更換；線材拆封就是乾的，細節漂亮。", "aspects": ["print-quality", "moisture", "support"], "conditions": "", "sentiment": "mixed"}
+3djake-55486: {"summary": "好印，但比同品牌的 ABS 更臭；大件需要溫暖的機箱，小件關風扇、擋住氣流就可以。", "aspects": ["print-quality", "smell", "adhesion"], "conditions": "", "sentiment": "mixed"}
+3dfuel-785918327: {"summary": "層層乾淨一致，幾乎不牽絲、不翹曲，進料可靠，沒有堵頭。", "aspects": ["print-quality", "stringing", "adhesion", "clogging"], "conditions": "Bambu Lab A1 mini", "sentiment": "positive"}
+polymaker-us-f8e608102b264c: {"summary": "烘乾後用通用 ASA 設定就印得很漂亮，顏色選擇多；自然色偏奶油色。", "aspects": ["print-quality", "color"], "conditions": "Bambu Lab・列印前烘乾", "sentiment": "positive"}
+polymaker-us-e92f11414b3841: {"summary": "藍色很漂亮，完全不牽絲，附可重複密封的袋子，成為買家的首選品牌。", "aspects": ["print-quality", "color", "stringing"], "conditions": "", "sentiment": "positive"}
+polymaker-us-cf19910e3c3446: {"summary": "成品漂亮；但在兩台印表機上退料時都卡住，雖然沒有損壞但很麻煩。", "aspects": ["print-quality", "color", "clogging"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-e74a5040564940: {"summary": "大型龍蛋成品很漂亮，層間黏合好；平台附著有點困難，買家認為是自己沒有機箱的關係。", "aspects": ["print-quality", "strength", "color", "adhesion"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-a4cef74ed61944: {"summary": "一開始附著不好、出料異常，烘乾一晚後完全正常；光澤漂亮，高速也沒問題。", "aspects": ["print-quality", "color", "moisture", "adhesion"], "conditions": "Bambu Lab X1 Carbon・烘乾一晚", "sentiment": "mixed"}
+polymaker-us-ce7e959eca1e43: {"summary": "好印、不打結，陽光下變色效果很明顯，陰天也會開始變色。", "aspects": ["print-quality", "spool", "color"], "conditions": "", "sentiment": "positive"}
+american-filament-19bbc435ed1446: {"summary": "買了 5 捲都很滿意，顏色漂亮，外表面比多數線材光滑。", "aspects": ["print-quality", "color"], "conditions": "", "sentiment": "positive"}
+american-filament-7635bb4f99434c: {"summary": "用現成設定檔就不錯，校正並徹底烘乾後更好；附著極佳、表面光滑、牽絲不多。", "aspects": ["print-quality", "adhesion", "stringing"], "conditions": "Bambu Lab・列印前烘乾", "sentiment": "positive"}
+polymaker-us-77bb26cdb8e14d: {"summary": "其他牌子的 ABS 都印不好，這款容易調，不翹曲、不堵頭、強度好；不是最便宜但值得。", "aspects": ["print-quality", "adhesion", "strength", "clogging", "value"], "conditions": "", "sentiment": "positive"}
+filamentive-3467: {"summary": "質感和香味都好；用 0.4 mm 噴頭印幾小時後會堵，改用 0.8 mm、40 mm/s 就沒再失敗。", "aspects": ["print-quality", "clogging", "color", "smell", "value"], "conditions": "0.8 mm 噴頭・40 mm/s", "sentiment": "mixed"}
+3dfuel-69321031: {"summary": "黑點加上微透明很有特色；材質很硬但相當脆，支撐有點難拆，剛開袋有臭味，很快就散掉。", "aspects": ["print-quality", "color", "strength", "smell"], "conditions": "噴頭 215°C", "sentiment": "mixed"}
+filaments-ca-b5c180eb319a4f: {"summary": "用來印桌遊收納盒，銀色好看，很好印；希望有橄欖綠或迷彩綠。", "aspects": ["print-quality", "color"], "conditions": "", "sentiment": "positive"}
+polymaker-us-8aa820709ec343: {"summary": "在商用印表機上印得很好，連原廠料匣都放得進去，省下很多錢。", "aspects": ["print-quality", "value"], "conditions": "Dimension SST 1200es・300°C", "sentiment": "positive"}
+american-filament-ff88f7cebd6744: {"summary": "第一次印 PCTG 就很滿意，透光效果好，印出來的裝飾禮物很漂亮。", "aspects": ["print-quality", "color"], "conditions": "", "sentiment": "positive"}
+polymaker-us-a75d5ab3548d40: {"summary": "很好印，附著好，小零件尺寸穩定、堅固；顏色和 Prusa 零件相配。", "aspects": ["print-quality", "adhesion", "strength", "color"], "conditions": "Prusa CORE One", "sentiment": "positive"}
+polymaker-us-636f808cfb0b43: {"summary": "很好印，沒有附著問題，成品乾淨；價格較高，買家只用在真正需要 ABS 的地方。", "aspects": ["print-quality", "adhesion", "value"], "conditions": "", "sentiment": "positive"}
+3dfuel-238613681: {"summary": "買家用過最穩定的線材之一，線徑一致、完全不堵頭，牽絲很少。", "aspects": ["print-quality", "consistency", "diameter", "clogging", "stringing"], "conditions": "", "sentiment": "positive"}
+3dfuel-212834147: {"summary": "顏色和 eSUN 的金色很像，稍暗、較不亮；層間黏合、細節、韌性和耐用度都比較好。", "aspects": ["print-quality", "strength", "color"], "conditions": "", "sentiment": "positive"}
+polymaker-us-4bc1d76acefa46: {"summary": "帶藍紫色微光，附著好，層紋幾乎看不到。", "aspects": ["print-quality", "color", "adhesion"], "conditions": "", "sentiment": "positive"}
+3djake-36835: {"summary": "印得不錯、牽絲不多，零件很堅固；會吸濕，建議搭配乾燥箱。", "aspects": ["print-quality", "strength", "stringing", "moisture"], "conditions": "0.6 mm Volcano 噴頭・280°C・70 mm/s", "sentiment": "mixed"}
+elegoo-us-323e141631bf41: {"summary": "比別家便宜，買了超過 25 捲；其中一捲打結毀了作品，客服免費補寄。", "aspects": ["value", "spool", "support"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-b62b41cae71c49: {"summary": "好印，不同角度會看到藍色或偏紫的光澤，照片拍不出來。", "aspects": ["print-quality", "color"], "conditions": "", "sentiment": "positive"}
+3djake-46296: {"summary": "買家用過最好的 PETG，但要印得慢才有好結果。", "aspects": ["print-quality"], "conditions": "噴頭 210°C・熱床 80°C・外壁內壁 30 mm/s", "sentiment": "positive"}
+polymaker-us-03e447b2bf6543: {"summary": "好印；兩種顏色是分在兩側，不像買家期待的那樣混合。買家用其他品牌會有過敏反應，用這款則沒有。", "aspects": ["print-quality", "color", "smell"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-4144299bbefc43: {"summary": "很好印，夜光很明顯；材料有點透，多色作品可能隱約看到底下的深色。", "aspects": ["print-quality", "color"], "conditions": "", "sentiment": "mixed"}
+american-filament-f9a07273b5134f: {"summary": "成品乾淨又有光澤，放在車內受熱也沒有變形、變色；沒有明顯牽絲或附著問題。", "aspects": ["print-quality", "color", "strength", "stringing", "adhesion", "heat"], "conditions": "", "sentiment": "positive"}
+3dfuel-898269149: {"summary": "買家的零件需要又穩又能彎，這款正好；顏色選擇也夠。", "aspects": ["strength", "color"], "conditions": "", "sentiment": "positive"}
+filamentive-215341: {"summary": "用了好幾年，品質一直穩定、問題很少；使用回收料和紙線盤也是加分。", "aspects": ["print-quality", "consistency"], "conditions": "", "sentiment": "positive"}
+3djake-13150: {"summary": "列印溫度比其他 PETG 低，牽絲似乎也較少；顏色好看，但表面會有點亮。", "aspects": ["print-quality", "stringing", "color"], "conditions": "噴頭 210°C", "sentiment": "positive"}
+cubictech-129278974: {"summary": "尺寸準、耐熱、好印、表面漂亮，輕而硬挺；買家會保持乾燥，邊加熱邊列印。", "aspects": ["print-quality", "strength", "heat", "diameter"], "conditions": "Prusa MK3S・70°C 加熱乾燥箱", "sentiment": "positive"}
+3dfuel-140715907: {"summary": "非常耐用，不像一般 PLA 那麼脆，跟 PLA 一樣好印；買家覺得可以取代 ABS 和 PETG。", "aspects": ["print-quality", "strength"], "conditions": "", "sentiment": "positive"}
+3dfuel-934099403: {"summary": "兩台印表機都比 PETG 好印，非常耐用；買家的工具盒和托盤都用這款印。", "aspects": ["print-quality", "strength"], "conditions": "", "sentiment": "positive"}
+polymaker-us-587f54f49c8741: {"summary": "以 250 mm/s 列印品質很好，買家也信任廠商的售後。", "aspects": ["print-quality", "support"], "conditions": "250 mm/s", "sentiment": "positive"}
+polymaker-us-be763349ddd742: {"summary": "印兩個大件時都堵頭；客服說明高速模式溫度要調高，改成 220°C 後就正常。", "aspects": ["print-quality", "clogging", "support"], "conditions": "噴頭 220°C", "sentiment": "mixed"}
+filaments-ca-82a028c42cfe4e: {"summary": "繞線整齊；之前別款線材常卡住造成出料不足，換這款後就解決。", "aspects": ["print-quality", "spool", "clogging"], "conditions": "", "sentiment": "positive"}
+polymaker-us-deccc2dc97e04f: {"summary": "沿用其他高速 PETG 的設定就很好印，7 捲顏色都一致；比一般品牌貴一點。", "aspects": ["print-quality", "color", "consistency", "value"], "conditions": "Prusa XL", "sentiment": "mixed"}
+3dfuel-788513261: {"summary": "用來印木工模板和原型，和全新料一樣乾淨平滑；隨機拿到的冰白色也很漂亮。", "aspects": ["print-quality", "color"], "conditions": "", "sentiment": "positive"}
+polymaker-us-ed849bd816a348: {"summary": "跟 PLA 一樣好印，目前耐熱表現不錯；但黃色偏暗，還帶一點綠。", "aspects": ["print-quality", "heat", "color"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-72fa38a83f654c: {"summary": "夜光效果好，照光 10–20 分鐘內最亮，之後微亮數小時；會很快磨損銅噴頭，要用硬化鋼噴頭。", "aspects": ["print-quality", "color"], "conditions": "硬化鋼噴頭", "sentiment": "mixed"}
+polymaker-us-aea7ef98259c40: {"summary": "買家用過最好的線材，新舊批次顏色一致；紙線盤在 AMS 可用，但會留下紙屑，價格偏高。", "aspects": ["print-quality", "consistency", "color", "spool", "value"], "conditions": "Bambu Lab・用 AMS", "sentiment": "mixed"}
+3djake-53429: {"summary": "深藍色很漂亮，沒有買家用 ASA 時的翹曲問題，零件堅固；有一點牽絲。", "aspects": ["color", "print-quality", "strength", "stringing"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-64635453545749: {"summary": "幾乎不用調整就印得很完美，白色飽滿；比便宜的 ABS 貴，買家用在要展示的機器上。", "aspects": ["print-quality", "color", "value"], "conditions": "Voron Trident", "sentiment": "positive"}
+polymaker-us-6c21acb3de2a45: {"summary": "跟一般 PLA 一樣好印，最大優點是耐衝擊，會彎而不是碎裂；用來印遙控飛機起落架。", "aspects": ["print-quality", "strength"], "conditions": "", "sentiment": "positive"}
+filamentive-211741: {"summary": "用在商業訂單，品質很好；沒有加熱平台也黏得住，紙線盤也是加分。", "aspects": ["print-quality", "adhesion", "spool"], "conditions": "平台不加熱", "sentiment": "positive"}
+polymaker-us-036e3236919843: {"summary": "為了省運費從原廠線材換過來，印了四捲都沒有問題。", "aspects": ["print-quality", "value"], "conditions": "Prusa MINI", "sentiment": "positive"}
+3dfuel-727238872: {"summary": "好幾捲都印得很完美，比 PETG 堅固，不需要機箱；較貴，但回收款和一般款沒有差別。", "aspects": ["print-quality", "strength", "value", "color"], "conditions": "", "sentiment": "positive"}
+3djake-84414: {"summary": "霧面黑非常好看，照片拍不出來；線盤上有剩餘量刻度，也標示空盤重量。", "aspects": ["color", "print-quality", "spool"], "conditions": "", "sentiment": "positive"}
+polymaker-us-6de67a98a6e04c: {"summary": "品質好、列印沒問題，只是買家不喜歡這個配色。", "aspects": ["print-quality", "color"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-4f7aed6d8fdd4d: {"summary": "新手也每次都印得很好，紙線盤直接放進 AMS 就能用，不必加轉接環。", "aspects": ["print-quality", "consistency", "spool"], "conditions": "Bambu Lab P2S・用 AMS", "sentiment": "positive"}
+polymaker-us-392d85f7e66349: {"summary": "繞線緊實整齊，附著和層間黏合都好，四台不同的印表機都好用。", "aspects": ["print-quality", "adhesion", "strength", "consistency", "spool"], "conditions": "Snapmaker J1s、Creality CR-6 SE、Ender-3 V3 KE、Rook MK1", "sentiment": "positive"}
+3dfuel-572599450: {"summary": "用了好幾年、16 種顏色，換料後不必改設定，附著、牽絲都不用擔心。", "aspects": ["print-quality", "consistency", "adhesion", "stringing"], "conditions": "", "sentiment": "positive"}
+polymaker-us-962e485fd5564b: {"summary": "在很難印軟料的 Afinia 印表機上也印得很順。", "aspects": ["print-quality", "clogging"], "conditions": "Afinia・噴頭 250°C・層高 0.25 mm", "sentiment": "positive"}
+3djake-66074: {"summary": "非常好印又堅固，不收縮；但附著太強，曾把 Ender-3 S1 全新的 PEI 平台扯壞。", "aspects": ["print-quality", "strength", "adhesion"], "conditions": "Creality Ender-3 S1", "sentiment": "mixed"}
+filaments-ca-117f8b6956d74f: {"summary": "以價格來說很棒，表面光滑，支撐容易拆，成品不太脆又耐用。", "aspects": ["print-quality", "strength", "value"], "conditions": "", "sentiment": "positive"}
+3djake-59982: {"summary": "補充裝繞得有點鬆、寬度也較窄，但用起來沒有卡住；牽絲少、附著好，顏色漂亮。", "aspects": ["print-quality", "stringing", "adhesion", "spool", "color"], "conditions": "", "sentiment": "positive"}
+polymaker-us-491a85de797c4d: {"summary": "外觀像紙板，沒有真正的木紋，但好印、好調、好打磨；染色還沒試過。", "aspects": ["print-quality", "color"], "conditions": "", "sentiment": "positive"}
+polymaker-us-16a12121d97540: {"summary": "適合需要硬挺的功能件；價格偏高，買家買 3 kg 裝，噴頭沒有明顯磨損。", "aspects": ["print-quality", "strength", "value"], "conditions": "Qidi Q1 Pro", "sentiment": "positive"}
+polymaker-us-70e6e23bbc454b: {"summary": "買家找了很久的深紅色；有機箱的話，比 PETG 還好印。", "aspects": ["print-quality", "color"], "conditions": "有封閉機箱", "sentiment": "positive"}
+american-filament-fb8c030799944c: {"summary": "適合功能件，耐用又好看，似乎也比 PETG 快；價格是買家平常用的 PETG 的兩倍。", "aspects": ["print-quality", "strength", "value", "color"], "conditions": "Bambu Lab", "sentiment": "positive"}
+3djake-51895: {"summary": "買家用過最好的 PETG，不牽絲、不堵頭、非常堅固；以份量來說偏貴。", "aspects": ["print-quality", "stringing", "clogging", "strength", "value"], "conditions": "Creality Ender-5・噴頭 235°C・熱床 85°C", "sentiment": "positive"}
+polymaker-us-b63d12badc674a: {"summary": "附著和層間黏合都好，表面很亮；但對溫度和擠出倍率很敏感，每台機器要分別調整。", "aspects": ["print-quality", "adhesion", "strength", "color"], "conditions": "Creality Ender-5 Pro 223°C、Ender-3 Pro 217°C", "sentiment": "mixed"}
+3djake-12012: {"summary": "硬度較高的 TPU，適合保護殼、輪子，比多數 TPU 好印、附著好；偶爾外層的線會分開。", "aspects": ["print-quality", "strength", "adhesion"], "conditions": "", "sentiment": "mixed"}
+3djake-188628: {"summary": "可直接替代 Bambu PLA Basic，用同一個設定檔就好；補充裝安裝順利。買家用 Orca 內建的 Elegoo 設定反而印不好。", "aspects": ["print-quality", "spool", "value"], "conditions": "Bambu Lab", "sentiment": "positive"}
+filaments-ca-176cef52ccc34b: {"summary": "品質一致、價格好；同一個大件換成別家線材就翹曲失敗，用這款從沒發生。", "aspects": ["print-quality", "consistency", "adhesion", "value"], "conditions": "", "sentiment": "positive"}
+3dfuel-188839268: {"summary": "線盤設計好，看得到剩餘量；不牽絲、懸空好；買家希望耐熱更好，準備測試退火。", "aspects": ["print-quality", "stringing", "spool"], "conditions": "噴頭 220°C", "sentiment": "mixed"}
+american-filament-9e29dcca0bc04d: {"summary": "用廠商的設定檔印得很好，看起來比 PETG 堅固也更耐熱；顏色不多，比 PLA 慢一點。", "aspects": ["print-quality", "strength", "heat"], "conditions": "Bambu Lab P1S", "sentiment": "mixed"}
+3dfuel-835845983: {"summary": "有 PETG 的耐用和耐化學性，但更耐熱，滲料和牽絲也少很多；用 PrusaSlicer 預設就好。", "aspects": ["print-quality", "strength", "heat", "stringing"], "conditions": "Prusa CORE One", "sentiment": "positive"}
+elegoo-us-a9219f1927c341: {"summary": "線材很好，但運送常造成線盤受損，放不進 AMS，要重繞才能用。", "aspects": ["print-quality", "spool"], "conditions": "", "sentiment": "mixed"}
+american-filament-c73b1444fbba42: {"summary": "第一次印 PCTG，花了點時間調整，之後非常好；用在遙控車上很耐操，還有光澤。", "aspects": ["print-quality", "strength"], "conditions": "噴頭 260–265°C・熱床 60°C・40 mm/s", "sentiment": "positive"}
+3djake-178012: {"summary": "非常鮮豔的螢光綠，好印，薄壁也很堅固；氣味不算重，但仍要保持通風。", "aspects": ["color", "print-quality", "strength", "smell"], "conditions": "60°C 烘乾 6 小時", "sentiment": "positive"}
+3dfuel-201193810: {"summary": "兩種擠出機都不卡料，非常穩定；成品光澤適中，只有淡淡甜味。", "aspects": ["print-quality", "consistency", "color", "smell"], "conditions": "Creality Ender-3 V2", "sentiment": "positive"}
+polymaker-us-f042004989f04a: {"summary": "首層非常漂亮，成品紮實不收縮，尺寸準確，顏色也好。", "aspects": ["print-quality", "strength", "diameter", "color"], "conditions": "", "sentiment": "positive"}
+polymaker-us-62b38ebd6fff4c: {"summary": "用在角色扮演道具，印得光滑，不用打磨，堅固耐用。", "aspects": ["print-quality", "strength"], "conditions": "", "sentiment": "positive"}
+3dfuel-797060707: {"summary": "之前用好幾款 PETG 都有問題，這款公差準、表面光滑、不牽絲，支撐很好拆。", "aspects": ["print-quality", "stringing", "strength", "support"], "conditions": "Bambu Lab P1S・噴頭 270°C", "sentiment": "positive"}
+american-filament-22e4611b973940: {"summary": "第一批有問題，每次都堵頭；重新買的一捲很順，廠商也主動補寄。", "aspects": ["print-quality", "clogging", "support"], "conditions": "", "sentiment": "mixed"}
+filamentive-173151: {"summary": "印立體地形圖很適合，層間黏合比買家用過的另一款霧面線材好；顏色略偏灰，放在白牆上看得出來。", "aspects": ["print-quality", "color", "strength"], "conditions": "", "sentiment": "positive"}
+polymaker-us-29ff53a66f9c49: {"summary": "試了幾次才找到設定，之後印了四捲都不堵頭、幾乎不牽絲。", "aspects": ["print-quality", "clogging", "stringing"], "conditions": "Qidi X-Max 3・噴頭 225°C・熱床 55°C・風扇 100%・50 mm/s", "sentiment": "mixed"}
+polymaker-us-aed416133e6b40: {"summary": "一週印了 4 捲，用原廠設定檔就平滑、不牽絲，附著好、支撐好拆。", "aspects": ["print-quality", "stringing", "adhesion"], "conditions": "Bambu Lab P1S", "sentiment": "positive"}
+american-filament-1c326c44cee249: {"summary": "印得比預期好很多；包裹運送出問題，老闆主動重寄。", "aspects": ["print-quality", "support"], "conditions": "", "sentiment": "positive"}
+polymaker-us-a1a74e85c6744f: {"summary": "印螺紋零件非常順，沒退火也很堅固耐衝擊；外徑要修一下模型才準。", "aspects": ["print-quality", "strength"], "conditions": "Creality K1C・碳化鎢噴頭・290°C", "sentiment": "positive"}
+polymaker-us-4bc90d215d9646: {"summary": "用了好幾年，強度和層間黏合非常好，細節也好；但不適合高速，建議測最大流量後再降 10–15%。", "aspects": ["print-quality", "strength", "consistency"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-ae15255367fe48: {"summary": "外觀很棒，退火後放在夏天的車內沒有軟化；不翹曲、尺寸準；要用硬化噴頭。", "aspects": ["print-quality", "color", "heat", "adhesion", "diameter"], "conditions": "硬化噴頭・列印後退火", "sentiment": "positive"}
+polymaker-us-70c9e3e3b5234e: {"summary": "可以大幅彎曲但不太能拉長，比想像中好印；比 PLA 容易滲料，要減少空跑。", "aspects": ["print-quality", "stringing"], "conditions": "Creality Ender-3 Pro（近端擠出）・噴頭 220°C・玻璃平台 60°C・口紅膠", "sentiment": "mixed"}
+3djake-117580: {"summary": "較難調，但調好後很堅固，霧面好看，懸空好；長距離橋接較差、容易滲料，熱床太熱會黏太牢。", "aspects": ["print-quality", "strength", "stringing", "adhesion"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-c499dc08238d4d: {"summary": "非常堅固，品質漂亮，懸空甚至比部分 PLA 好；放久會吸濕，曾造成孔洞變小、品質下降。", "aspects": ["print-quality", "strength", "moisture", "value"], "conditions": "Bambu Lab P1S", "sentiment": "mixed"}
+3djake-23310: {"summary": "像古董金，不是真的金屬感，但反光漂亮、立體感好，適合裝飾和文字。", "aspects": ["print-quality", "color"], "conditions": "", "sentiment": "positive"}
+filamentive-209561: {"summary": "使用回收料，表面不輸一般 PLA；一開始在 PrintBite 平台上會翹曲，降低溫度後解決。", "aspects": ["print-quality", "adhesion"], "conditions": "噴頭 200°C・熱床 60°C", "sentiment": "mixed"}
+polymaker-us-1ce49e73005042: {"summary": "第一次用這個品牌，不用改設定就很平滑，顏色好，包裝也比多數品牌用心。", "aspects": ["print-quality", "color", "spool"], "conditions": "", "sentiment": "positive"}
+polymaker-us-3521a13cdda64a: {"summary": "不打結、線徑符合規格、好印又堅固，紫色帶一點絲綢光澤。", "aspects": ["print-quality", "spool", "diameter", "strength", "color"], "conditions": "", "sentiment": "positive"}
+3dfuel-225859196: {"summary": "半霧面很好看，印大件完全不翹曲，不堵頭、不卡料、不牽絲。", "aspects": ["print-quality", "color", "adhesion", "stringing", "clogging"], "conditions": "", "sentiment": "positive"}
+polymaker-us-9361bc096adf44: {"summary": "像很硬韌的 PETG，或稍有彈性的硬 TPU，很適合手機殼。", "aspects": ["print-quality", "strength"], "conditions": "噴頭 230°C", "sentiment": "positive"}
+polymaker-us-23696d060af54c: {"summary": "堅固又稍有彈性，買家用在戶外和機械零件；不用膠水、底座或裙邊就很乾淨。", "aspects": ["print-quality", "strength", "adhesion"], "conditions": "Bambu Lab P1S・紋理鋼板", "sentiment": "positive"}
+polymaker-us-ba7d06a511164a: {"summary": "高速列印仍然光滑，印遙控車殼省下很多後加工；黑換白時要多清洗一些，不然會變灰。", "aspects": ["print-quality", "color", "value"], "conditions": "Bambu Lab P1P", "sentiment": "positive"}
+polymaker-us-03f2ead3644a4e: {"summary": "買家最喜歡的 PLA，耐熱、質感好，已用在船上；缺點是會牽絲，層間黏合也要靠較高溫度改善。", "aspects": ["print-quality", "heat", "color", "stringing", "strength"], "conditions": "噴頭 250°C", "sentiment": "mixed"}
+polymaker-us-f81de99d722749: {"summary": "印了 4 捲，平滑、氣味小、附著好；需要加熱平台和溫暖的機箱，藍色偏暗、紅色偏淺。", "aspects": ["print-quality", "smell", "adhesion", "color"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-bb4edfea7d744d: {"summary": "比別款貴但值得，非常漂亮又好印，牽絲很少，0.2 到 0.6 mm 噴頭都接近完美。", "aspects": ["print-quality", "stringing", "color", "value"], "conditions": "0.2／0.4／0.6 mm 噴頭", "sentiment": "positive"}
+polymaker-us-e06e644265b245: {"summary": "比買家用的另外兩款軟料硬一點，不會在擠出機裡卡住，品質一致。", "aspects": ["print-quality", "clogging", "consistency"], "conditions": "", "sentiment": "positive"}
+polymaker-us-59a857ab860b4d: {"summary": "沒有機箱也印得很好，不翹、沒什麼氣味；買家印的都是十公分內的小件，大件可能還是需要機箱。", "aspects": ["print-quality", "adhesion", "smell"], "conditions": "Prusa MK4・無機箱", "sentiment": "positive"}
+polymaker-us-8dbbbab623fa45: {"summary": "顏色飽滿，不像一般 PLA 那麼脆，沒有堵頭；在 PEI 上黏得偏弱，貼藍色膠帶則很牢。", "aspects": ["print-quality", "color", "strength", "adhesion", "clogging"], "conditions": "噴頭 200°C・熱床 60°C", "sentiment": "mixed"}
+3djake-152297: {"summary": "超過幾公分的作品就嚴重翹曲，無法使用；只有顏色很準，買家推薦改用別家的耐熱 PLA。", "aspects": ["adhesion", "color"], "conditions": "", "sentiment": "negative"}
+3dfuel-710195980: {"summary": "有韌性、不用費心，也不必先烘乾就印得穩；承重還沒測。", "aspects": ["print-quality", "strength"], "conditions": "", "sentiment": "positive"}
+3dfuel-630358322: {"summary": "高速列印也沒問題，顏色準確，氣味好聞。", "aspects": ["print-quality", "color", "smell"], "conditions": "Voron 2.4", "sentiment": "positive"}
+elegoo-us-3307cb47fc4849: {"summary": "比 PLA 堅固，價格好；但買家超過 150 mm/s 就會失敗，不容易印得更快。", "aspects": ["print-quality", "strength", "value"], "conditions": "Elegoo Neptune 4・150 mm/s", "sentiment": "mixed"}
+polymaker-us-e2a14fa8dc1644: {"summary": "不便宜但值得；好印，硬度比一般 PLA 低，但堅固很多，線材反覆彎折也不易斷。", "aspects": ["print-quality", "strength", "value"], "conditions": "", "sentiment": "positive"}
+3dfuel-216688382: {"summary": "溫度容許範圍大，從來沒有失敗。", "aspects": ["print-quality"], "conditions": "", "sentiment": "positive"}
+3dfuel-816509436: {"summary": "印起來漂亮，沒有附著問題；夏天的耐熱還沒測試。", "aspects": ["print-quality", "adhesion", "color"], "conditions": "", "sentiment": "positive"}
+3dfuel-760240014: {"summary": "新手，第一次印 PLA 以外的材料；首層一開始刮到，重新做 80°C 的平台校正後就很漂亮，買家認為是機器問題。", "aspects": ["print-quality", "color", "adhesion"], "conditions": "Qidi・熱床 80°C", "sentiment": "mixed"}
+3djake-131926: {"summary": "10 捲只卡過一次，用 0.4 mm 噴頭就可以；木粉很細，觸感像細砂紙磨過，想要粗獷木紋的不適合。", "aspects": ["print-quality", "clogging", "color"], "conditions": "0.4 mm 噴頭", "sentiment": "mixed"}
+polymaker-us-e274c6822fb04a: {"summary": "用附的設定檔就很好印，以 PLA 來說很堅固；紙線盤在 AMS 進料順，拆封就是乾的。", "aspects": ["print-quality", "color", "strength", "spool", "moisture"], "conditions": "Bambu Lab・用 AMS", "sentiment": "positive"}
+3dfuel-208936445: {"summary": "很好印，堅固又容易用刀修整；顏色隨機，適合之後要上漆的作品；希望有 4 kg 裝。", "aspects": ["print-quality", "strength", "value", "color"], "conditions": "", "sentiment": "positive"}
+filaments-ca-e6d5dda4314949: {"summary": "霧面效果超乎預期，能遮住層紋；線盤有剩餘長度刻度。", "aspects": ["print-quality", "color", "spool"], "conditions": "", "sentiment": "positive"}
+3dfuel-817701773: {"summary": "印金屬探測用的收納盒，成品乾淨好看，感覺堅固耐用。", "aspects": ["print-quality", "strength"], "conditions": "", "sentiment": "positive"}
+3dfuel-170257259: {"summary": "好印；曾有部分批次混入其他塑膠，廠商主動通知並補寄。", "aspects": ["print-quality", "support"], "conditions": "", "sentiment": "mixed"}
+3dfuel-240575945: {"summary": "顏色接近買家要的藍色；線材看起來霧、摸起來粗，但成品平滑、微亮，牽絲很少。", "aspects": ["print-quality", "color", "stringing"], "conditions": "噴頭 220°C", "sentiment": "positive"}
+polymaker-us-a9d1596751cd44: {"summary": "尺寸準、外觀好、牽絲很少；組裝用的球形接頭沒有裂開，用別家的則會裂。", "aspects": ["print-quality", "stringing", "strength"], "conditions": "", "sentiment": "positive"}
+filamentive-1805: {"summary": "只調了兩次就印得很完美；線徑量到 1.80 mm 而不是 1.75 mm，但整捲都一致。", "aspects": ["print-quality", "diameter"], "conditions": "", "sentiment": "mixed"}
+3dfuel-886226382: {"summary": "印成鎚柄後用真的鐵鎚敲打也沒有損傷，非常堅固，校正後也好印。", "aspects": ["strength", "print-quality"], "conditions": "", "sentiment": "positive"}
+3djake-25780: {"summary": "在玻璃平台上不翹曲、不鬆脫，沒有牽絲，氣味很小。", "aspects": ["print-quality", "adhesion", "stringing", "smell"], "conditions": "Creality Ender-3 V2・噴頭 240°C・熱床 100°C・有封閉機箱", "sentiment": "positive"}
+polymaker-us-07cc2c31f69442: {"summary": "放在戶外整整一年，經歷 -20°C 到 30°C，白色沒有褪，也沒有變脆。", "aspects": ["strength", "color"], "conditions": "", "sentiment": "positive"}
+3djake-24057: {"summary": "外觀好，包裝環保，層高 0.16 mm 時層紋幾乎看不到；好處理、硬度夠。", "aspects": ["print-quality", "color", "strength"], "conditions": "層高 0.16 mm", "sentiment": "positive"}
+3djake-31908: {"summary": "顏色清新，霧面但不暗沉，層紋不明顯；紙線盤厚實、沒有掉屑，有剩餘量刻度。", "aspects": ["print-quality", "color", "spool"], "conditions": "Prusa・噴頭 210°C・熱床 50°C", "sentiment": "positive"}
+cr3d-8151: {"summary": "不便宜但值得：不翹曲、幾乎不收縮，非常堅固；0.3 mm 層高也看不出層紋。", "aspects": ["print-quality", "adhesion", "strength", "value"], "conditions": "RatRig V-Core 3", "sentiment": "positive"}
+polymaker-us-929e1a353d0347: {"summary": "輕而堅固，附著好、很少翹曲，表面粗糙好上膠；單層壁會比設定厚，0.6 mm 噴頭印出約 0.85 mm。", "aspects": ["print-quality", "strength", "adhesion"], "conditions": "噴頭 205°C・平台不加熱・40 mm/s・0.6 mm 噴頭", "sentiment": "positive"}
+3dfuel-330662142: {"summary": "喜歡外觀和手感；新手花了點時間找設定，之後印得很好，已經回購。", "aspects": ["print-quality", "color"], "conditions": "Prusa MK3S", "sentiment": "positive"}
+3djake-34935: {"summary": "買家覺得各方面都勝過 PETG：不黏噴頭、非常耐衝擊、幾乎不翹曲；只有橋接不如 PLA，價格也較高。", "aspects": ["print-quality", "strength", "adhesion"], "conditions": "Prusa・粉末塗層鋼板", "sentiment": "mixed"}
+american-filament-0b7ae7aa928441: {"summary": "用來印無人機護罩，材質紮實；只有在濕度很高的那週出過一點問題。", "aspects": ["print-quality", "strength"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-3950e88b77bb48: {"summary": "深淺粉紅的雙色效果很好看，用一般 PLA 設定就好印。", "aspects": ["print-quality", "color"], "conditions": "", "sentiment": "positive"}
+polymaker-us-b635eb5565bc4e: {"summary": "支撐材很好用；搭配 Palette 接線設備時，要把接合設定改成 6-2-8，用 0-0-0 會失敗。", "aspects": ["print-quality"], "conditions": "搭配 Palette", "sentiment": "positive"}
+3dfuel-824327946: {"summary": "堅固、耐熱、耐衝擊，不牽絲、少翹曲，列印時黏得牢又好取下；比 PETG 貴但買家覺得值得。", "aspects": ["print-quality", "strength", "stringing", "adhesion", "heat", "value"], "conditions": "", "sentiment": "positive"}
+3djake-178015: {"summary": "白色很亮，成品品質高、不打結；但滿捲時線材太多，要先在 AMS 外面印掉一些才放得進去。", "aspects": ["print-quality", "color", "spool"], "conditions": "Bambu Lab AMS 2 Pro", "sentiment": "mixed"}
+3djake-156013: {"summary": "買家用過最好的 ABS 之一，高速下 265°C 也沒問題，但停在高溫太久顏色會稍微燒焦；大捲裝不打結。", "aspects": ["print-quality", "spool"], "conditions": "Voron Trident・噴頭 265°C", "sentiment": "positive"}
+3dfuel-683001989: {"summary": "從 PLA 換過來也很順利，更耐熱耐用，綠色非常鮮明；地下室較冷，熱床調高了 5°C。", "aspects": ["print-quality", "strength", "heat", "color"], "conditions": "", "sentiment": "positive"}
+3dfuel-817569513: {"summary": "調整後可用很高的流量快速列印，支撐很好拆，做的乾燥箱零件也耐得住高溫。", "aspects": ["print-quality", "color", "heat"], "conditions": "流量 26 mm³/s", "sentiment": "positive"}
+3dfuel-247738611: {"summary": "用建議溫度的中間值就印得很完美，價格有競爭力，買家打算當主要線材。", "aspects": ["print-quality", "value"], "conditions": "", "sentiment": "positive"}
+polymaker-us-5531bb0a53e942: {"summary": "粉紅色非常鮮豔，表面平滑、品質穩定，感覺比其他幾款 ASA 堅固，但沒有實測。", "aspects": ["print-quality", "color", "strength"], "conditions": "", "sentiment": "positive"}
+polymaker-us-f8fc9acd95ca42: {"summary": "不用調設定就從頭順到尾，顏色亮、細節乾淨。", "aspects": ["print-quality", "color"], "conditions": "Snapmaker U1", "sentiment": "positive"}
+3dfuel-145394093: {"summary": "紅色非常鮮豔，印起來平滑，成品很耐用。", "aspects": ["print-quality", "color", "strength"], "conditions": "", "sentiment": "positive"}
+3dfuel-918122716: {"summary": "功能件的首選，三台機器都沒有失敗過，零件堅固；缺點是表面偏亮，希望有霧面款。", "aspects": ["print-quality", "strength", "adhesion"], "conditions": "Bambu Lab P1S、H2C、A1 mini", "sentiment": "mixed"}
+filamentive-214495: {"summary": "用 8.5 kg 大捲印 1.6 公尺高的雕塑，每座連續印 27 天，完全不打結。", "aspects": ["print-quality", "spool"], "conditions": "大型印表機・3 m 送料管", "sentiment": "positive"}
+3dfuel-716260760: {"summary": "霧面漂亮又好印，外觀會隨溫度略有變化，建議先印溫度塔；比碳纖維線材便宜。", "aspects": ["print-quality", "color", "value"], "conditions": "", "sentiment": "positive"}
+filamentive-186836: {"summary": "買家認為和頂級品牌一樣好，價格卻只有一半；層紋細、不滲料，也容易打磨。", "aspects": ["print-quality", "color", "value"], "conditions": "0.4 mm 噴頭", "sentiment": "positive"}
+polymaker-us-6aa545f05e8d4d: {"summary": "用一般 PLA 設定就好，連續印了約 70 小時沒有大問題；只有一次因平台久沒清潔而稍微翹起。", "aspects": ["print-quality"], "conditions": "Bambu Lab P1S", "sentiment": "positive"}
+polymaker-us-3ebcbd83684a43: {"summary": "跟一般 PLA 一樣好印，但更耐熱、更堅固；不翹曲、出料穩定、細節清楚。", "aspects": ["print-quality", "heat", "strength"], "conditions": "", "sentiment": "positive"}
+american-filament-a71eb4ccdc8d48: {"summary": "天藍色鮮明一致，層間黏合好、翹曲少，線徑穩定、不堵頭。", "aspects": ["print-quality", "color", "strength", "diameter", "clogging"], "conditions": "", "sentiment": "positive"}
+american-filament-02dd8fa26a2a49: {"summary": "比買家以前用的 PLA+ 貴但值得，表面更好、更耐用，也不必花時間烘乾。", "aspects": ["print-quality", "strength", "color", "value"], "conditions": "噴頭 270°C・熱床 90°C", "sentiment": "positive"}
+3dfuel-834926796: {"summary": "和 PETG 一樣好印但更耐用，彎折也不裂，牽絲很少；藍色鮮豔，沙色能遮層紋。", "aspects": ["print-quality", "strength", "color", "stringing"], "conditions": "", "sentiment": "positive"}
+polymaker-us-71877792cbe14a: {"summary": "難得有紫色的 ASA，印得很好；長期會不會褪色買家還無法確定。", "aspects": ["print-quality", "color"], "conditions": "", "sentiment": "positive"}
+polymaker-us-7df15f4735c942: {"summary": "第一次印 ASA，用通用 ABS 設定就成功，零件非常堅固，也沒聞到臭味。", "aspects": ["print-quality", "strength", "smell"], "conditions": "Prusa MK4・帳篷式機箱・紋理 PEI", "sentiment": "positive"}
+filamentive-284337: {"summary": "外觀、氣味、手感都像木頭，也好打磨；但溫度要調高，首層噴頭要貼得很近才黏得住。", "aspects": ["print-quality", "color", "adhesion"], "conditions": "0.8 mm 噴頭・噴頭 200–230°C・熱床 50–60°C", "sentiment": "mixed"}
+polymaker-us-7d31b1e15e464f: {"summary": "像亮面不鏽鋼，層間黏合比多數絲綢 PLA 好；想要更亮，外壁速度要放慢。", "aspects": ["print-quality", "color", "strength"], "conditions": "", "sentiment": "positive"}
+polymaker-us-c0b2739fded54a: {"summary": "當支撐介面印得很順，表面比用一般 PLA 支撐好很多；但不會自動完全脫落，還要手動清一下。", "aspects": ["print-quality"], "conditions": "Prusa MK3S+・MMU3", "sentiment": "mixed"}
+american-filament-21c117c146434d: {"summary": "第一次印 PCTG，沒烘乾也沒問題，黃色在暗處也很顯眼。", "aspects": ["print-quality", "color"], "conditions": "噴頭 230°C・熱床 80°C・加裙邊", "sentiment": "positive"}
+filamentive-174400: {"summary": "霧面能把層紋遮到幾乎看不見，適合展示模型；用一般 PLA 設定就好。", "aspects": ["print-quality", "color"], "conditions": "Creality Ender-3・噴頭 210°C・熱床 60°C", "sentiment": "positive"}
+polymaker-us-63aa8a2624484f: {"summary": "裝上就能印，不用調整；銀色光澤有質感，層紋不明顯，不堵頭、牽絲不多。", "aspects": ["print-quality", "color", "clogging", "stringing"], "conditions": "", "sentiment": "positive"}
+cubictech-56032419: {"summary": "從 PLA 換過來的新手，印了幾件重複的零件，目前都沒有問題。", "aspects": ["print-quality"], "conditions": "", "sentiment": "positive"}
+polymaker-us-b7cd1218ebde48: {"summary": "用一般 PLA 設定就好印，雙色漂亮；但大片平面的作品幾乎看不出變色。", "aspects": ["print-quality", "color"], "conditions": "Sovol SV08", "sentiment": "mixed"}
+polymaker-us-ae1b894e18cf41: {"summary": "帶一點透明感，很好看；成品稍有彈性，也很耐熱。", "aspects": ["print-quality", "color", "strength", "heat"], "conditions": "Creality Ender-3 Pro・噴頭 240°C・熱床 95°C・玻璃平台噴髮膠", "sentiment": "positive"}
+elegoo-us-47438f623aaa40: {"summary": "為了找缺貨線材的替代品，買家測試六個品牌後選了這款，直接用原本的設定檔就好，後來買了 90 捲。", "aspects": ["print-quality", "value"], "conditions": "用 Bambu PETG-HF 設定檔", "sentiment": "positive"}
+elegoo-us-2f681ab5a55c4c: {"summary": "用預設設定就印得很漂亮，開袋幾乎沒有氣味；列印時間比 PETG Rapid 多約 15%。", "aspects": ["print-quality", "smell"], "conditions": "Elegoo Centauri Carbon", "sentiment": "mixed"}
+elegoo-us-7e97415f1d6c4e: {"summary": "買家用過最好印的碳纖維線材之一，不堵頭、不打結、牽絲少，霧面能遮層紋，零件硬挺；先烘乾再印。", "aspects": ["print-quality", "strength", "color", "clogging", "stringing", "spool", "value"], "conditions": "Flashforge Creator 5 Pro・0.4 mm 硬化噴頭・列印前烘乾", "sentiment": "positive"}
+polymaker-us-2397f96d67d647: {"summary": "拆封不必烘乾，調好設定後印得很好，也不像多數 PETG 那麼亮，價格划算。", "aspects": ["print-quality", "color", "value", "moisture"], "conditions": "", "sentiment": "positive"}
+3dfuel-69321033: {"summary": "從建議溫度的低標開始印就很順，氣味好聞，但沒有想像中的麥香。", "aspects": ["print-quality", "smell"], "conditions": "噴頭 180°C・熱床 45°C・口紅膠", "sentiment": "positive"}
+filaments-ca-ac31093e04244d: {"summary": "買家試過 11 款銀色 PLA，這款並列最好印；顏色不會太暗，帶細緻亮粉，又很便宜。", "aspects": ["print-quality", "color", "value"], "conditions": "", "sentiment": "positive"}
+polymaker-us-fac77e5e269743: {"summary": "校正後很好印，附著好，沒有機箱也不翹；但買家在同一空間長時間列印後身體不適，提醒要隔離和通風。", "aspects": ["print-quality", "adhesion", "smell"], "conditions": "Creality CR-10S Pro（改裝）・0.6 mm 噴頭・口紅膠", "sentiment": "mixed"}
+polymaker-us-794ca56177f346: {"summary": "綠色和紫色會隨角度變化，帶閃光但不像絲綢，是買家看過最驚艷的顏色；拆封就乾燥，牽絲少。", "aspects": ["print-quality", "color", "stringing", "moisture"], "conditions": "", "sentiment": "positive"}
+polymaker-us-6e531f90b77f4b: {"summary": "印了 3 捲都很順，品質比便宜品牌好；玻璃平台要塗膠才黏得住，換成 PEI 鋼板後就沒問題。", "aspects": ["print-quality", "adhesion", "consistency"], "conditions": "Creality Ender-3 V2・PEI 鋼板・熱床首層 110°C、之後 100°C", "sentiment": "positive"}
+3djake-78464: {"summary": "橘色鮮豔、印得平滑，適合道具和角色扮演；用一般 PLA 設定，溫度調到 210°C 即可。", "aspects": ["print-quality", "color"], "conditions": "噴頭 210°C", "sentiment": "positive"}
+3dfuel-778640675: {"summary": "調好後零件堅固，受力會彎而不是斷；溫度太低（260°C 以下）容易滲料，270°C 改善很多；平台要乾淨。", "aspects": ["print-quality", "strength"], "conditions": "Prusa CORE One・噴頭 270°C", "sentiment": "mixed"}
+3dfuel-877037714: {"summary": "買家的日常線材，覺得甚至比 PLA 好印，各方面都勝過 PETG。", "aspects": ["print-quality"], "conditions": "", "sentiment": "positive"}
+polymaker-us-5142841f264e48: {"summary": "橋接比買家用的 PC 好，沒有牽絲和翹曲；但約 5 公分的橋接稍微下垂，印太快時底層會被撞掉。", "aspects": ["print-quality", "stringing"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-b277cc242c4940: {"summary": "出料穩定、層間黏合好、表面漂亮，每次列印都可靠。", "aspects": ["print-quality", "consistency", "strength"], "conditions": "", "sentiment": "positive"}
+polymaker-us-0db5e1efebf244: {"summary": "適合印輪胎，抓地力比多數 TPU 好，印得也比多數快；更軟的材料抓地更好，但慢很多倍。", "aspects": ["print-quality", "strength"], "conditions": "", "sentiment": "positive"}
+filaments-ca-8b91424ad5164f: {"summary": "顏色漂亮、價格合理；紅色那捲列印時有輕微爆裂聲，可能受潮，但沒影響品質。", "aspects": ["print-quality", "color", "moisture", "value"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-98358e569c054c: {"summary": "非常堅固又好印；彎折時只會泛白，不會斷，買家印的鎚子真的能把釘子敲進牆。", "aspects": ["strength", "print-quality"], "conditions": "", "sentiment": "positive"}
+polymaker-us-5f6843623ed84e: {"summary": "買家用過最好的抗靜電 PETG，價格也好；但只有 0.5 kg 裝要常換，線尾用膠帶黏在盤上，會影響斷料偵測。", "aspects": ["print-quality", "value", "spool"], "conditions": "Prusa", "sentiment": "mixed"}
+american-filament-08ec5bf5d65a4a: {"summary": "試用樣品，顏色非常漂亮；高溫慢速較好看，低溫高速較霧面，速度太快時會出現小孔。", "aspects": ["print-quality", "color"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-43f6bea6cf5f4e: {"summary": "四種顏色印了好幾次超過 24 小時的長工作都沒失敗，牽絲很少；買家提醒列印前一定要烘乾。", "aspects": ["print-quality", "stringing", "color"], "conditions": "Bambu Lab H2S・列印前烘乾", "sentiment": "positive"}
+polymaker-us-7e3b17673faa40: {"summary": "已預先發泡，用一般 PLA 設定就能印，堅固平滑、不牽絲，比一般輕量 PLA 好用；重量比 eSUN 的稍重。", "aspects": ["print-quality", "strength", "stringing"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-483b1845f71848: {"summary": "印得非常好，附著佳、裙邊好拆，不堵頭；線材在送料管裡有點粗澀，價格偏高。", "aspects": ["print-quality", "color", "adhesion", "clogging", "value"], "conditions": "Creality K1 Max", "sentiment": "mixed"}
+3djake-45849: {"summary": "很難印：溫度低會推不動、線材被磨成粉，溫度高則嚴重牽絲；線盤中心孔也太小，部分線架放不下。", "aspects": ["print-quality", "clogging", "stringing", "spool"], "conditions": "Prusa MINI", "sentiment": "negative"}
+3dfuel-786347052: {"summary": "印戶外鐵道模型，基本設定就好用，支撐容易拆，層間黏合很好；耐候性還要再測試。", "aspects": ["print-quality", "strength"], "conditions": "", "sentiment": "positive"}
+polymaker-us-d10a9a2b6c9440: {"summary": "尺寸非常準，高速也穩定，硬挺耐熱，適合治具；但層與層之間的強度明顯較弱，設計時要避開。", "aspects": ["print-quality", "strength", "heat"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-358f95fe77104c: {"summary": "用一般 PLA 設定印不好；烘乾、把溫度調到 245°C、回抽加到 1.2 mm 後就很好，牽絲比一般 PLA 多。", "aspects": ["print-quality", "stringing", "moisture"], "conditions": "噴頭 245°C・熱床 60°C・列印前烘乾", "sentiment": "mixed"}
+polymaker-us-c05fa506771542: {"summary": "用標準 PLA 設定就能印，牽絲少，比一般 PLA 輕約 20%；線材粗糙，會卡斷料偵測器，也比其他輕量 PLA 重。", "aspects": ["print-quality", "strength", "stringing"], "conditions": "Creality Ender-3", "sentiment": "mixed"}
+polymaker-us-c7971dc8a8b049: {"summary": "用了近一年，翹曲最少、氣味也最淡；在 P1S 上很順，P2S 一開始不順，更新韌體後改善。", "aspects": ["print-quality", "adhesion", "strength", "smell"], "conditions": "Bambu Lab P1S、P2S・噴頭 270°C・熱床 95–105°C", "sentiment": "mixed"}
+polymaker-us-0df4208678494e: {"summary": "用原廠設定檔就非常好印，建議先印溫度塔；拆封時濕度只有 8%。", "aspects": ["print-quality", "moisture"], "conditions": "Bambu Lab P2S・用 AMS HT", "sentiment": "positive"}
+polymaker-us-03dc5a2e280a4a: {"summary": "好印、快速，非常堅固耐熱，可放在汽車引擎蓋下；要注意丙酮會侵蝕。", "aspects": ["print-quality", "strength", "heat"], "conditions": "0.6 mm 噴頭・層高 0.4 mm", "sentiment": "mixed"}
+polymaker-us-0147f7d6bcc74b: {"summary": "接近霧面、稍有彈性，成品很棒；但氣味比一般 PLA 重，紋理 PEI 上要塗口紅膠才黏得牢；先烘乾 2–3 小時較好印。", "aspects": ["print-quality", "color", "adhesion", "smell"], "conditions": "列印前烘乾・口紅膠", "sentiment": "mixed"}
+polymaker-us-5809498bb6464b: {"summary": "印得非常乾淨、不打結；但金色比 Bambu 的亮粉金暗，幾乎沒有閃光，不適合當替代品。", "aspects": ["print-quality", "color", "spool"], "conditions": "Bambu Lab", "sentiment": "mixed"}
+3dfuel-831266835: {"summary": "要把溫度調高，用原廠設定檔後就很好印，尺寸準；長牆面比一般 PLA 稍易翹曲，附著也要多注意。", "aspects": ["print-quality", "adhesion", "diameter"], "conditions": "Bambu Lab", "sentiment": "mixed"}
+filaments-ca-bb121db7d24940: {"summary": "不必特別設定，層間黏合和強度就很好，拆支撐也不會弄壞零件；買家原本要用 PETG-CF，後來決定用這款。", "aspects": ["print-quality", "strength"], "conditions": "層高 0.2 mm・2 層外壁・15% 填充", "sentiment": "positive"}
+3djake-20740: {"summary": "顏色像金屬漆，非常漂亮，牽絲很少；關風扇印層間黏合更好。但出料稍不足就會有色差，層高 0.08 mm 時更明顯。", "aspects": ["print-quality", "strength", "color", "stringing"], "conditions": "噴頭 240°C・無風扇・烘乾", "sentiment": "mixed"}
+polymaker-us-657896ee6a5441: {"summary": "線材非常脆，要把線盤架高、放鬆擠出機壓力才印得成；調好後零件漂亮又堅固，客服幫了很多忙。", "aspects": ["print-quality", "strength", "color", "support"], "conditions": "Prusa CORE One", "sentiment": "mixed"}
+3dfuel-685963454: {"summary": "耐熱、耐反覆彎折、非常耐用；高大的模型印太快會脫離平台，4 kg 線盤放不進多數線架和烘乾機。", "aspects": ["print-quality", "strength", "heat", "adhesion", "spool"], "conditions": "", "sentiment": "mixed"}
+filaments-ca-70a174c1a09a48: {"summary": "品質中等，但以這個價格很值得，0.1 和 0.2 mm 層高都很快就印得漂亮。", "aspects": ["print-quality", "value"], "conditions": "0.4 mm 噴頭", "sentiment": "positive"}
+elegoo-us-53ed1a803cc443: {"summary": "是霧面玻璃的效果，不是清澈透明；很適合柔化燈光，也堅固；烘乾後好印，流量比較難校正。", "aspects": ["print-quality", "color", "strength", "adhesion", "moisture"], "conditions": "列印前烘乾", "sentiment": "mixed"}
+polymaker-us-56a90f2c9f3449: {"summary": "高速也印得很好，附著佳，耐衝擊比一般 PLA 強很多；價格偏高，而且不能放在戶外曬太陽。", "aspects": ["print-quality", "strength", "adhesion", "value"], "conditions": "噴頭 220°C・熱床 60°C", "sentiment": "mixed"}
+american-filament-8c9aa6f590294d: {"summary": "用來印工具收納，和 PLA 差不多好印但更堅固，原廠設定檔匯入就能用。", "aspects": ["print-quality", "strength"], "conditions": "", "sentiment": "positive"}
+3djake-51244: {"summary": "以碳纖維尼龍來說非常好印，跟 PLA 一樣，不翹曲；表面略粗糙，細節不夠銳利，但層紋不明顯。", "aspects": ["print-quality", "color", "adhesion"], "conditions": "Qidi X-Plus 3・噴頭 265°C・熱床 80°C・Magigoo PA", "sentiment": "mixed"}
+3dfuel-799922602: {"summary": "幾乎不收縮、不翹曲，成品像霧面閃光；買家用高流量噴頭時堵過，改用 0.6 mm 硬化噴頭後兩捲都沒問題。", "aspects": ["print-quality", "color", "strength", "clogging"], "conditions": "0.6 mm 硬化噴頭", "sentiment": "mixed"}
+polymaker-us-42ab12c6bb714f: {"summary": "黑色的亮粉效果不如其他顏色明顯，也比較容易翹曲；平台整平並塗膠就沒問題，感覺比其他 ASA 堅固。", "aspects": ["print-quality", "color", "strength", "adhesion", "consistency"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-132b965e791e40: {"summary": "第一次印 TPU，比預期順利；一次印多個小零件時有牽絲，但很容易清掉。", "aspects": ["print-quality", "stringing"], "conditions": "Prusa MK3・噴頭 220°C・50 mm/s 以下", "sentiment": "positive"}
+3dfuel-245070134: {"summary": "用了 8 個月，出料比 Pro 款更順，表面光滑又有細節，首層附著沒問題，也沒堵過頭。", "aspects": ["print-quality", "color", "adhesion", "consistency", "clogging"], "conditions": "Creality Ender-3 Pro、CR-10 V2、Prusa MK3S+・噴頭 212°C・熱床 60°C", "sentiment": "positive"}
+3dfuel-326042289: {"summary": "跟 PLA 一樣好印，溫度調到 225°C 即可；用力彎折沒有斷，耐熱和耐久還沒測。", "aspects": ["print-quality", "strength"], "conditions": "噴頭 225°C", "sentiment": "positive"}
+3dfuel-444255938: {"summary": "用來高速印遙控飛機的單層壁零件，表現很好；買家希望夏天戶外也不變形，還沒驗證。", "aspects": ["print-quality", "value"], "conditions": "FLSUN V400", "sentiment": "positive"}
+filamentive-302971: {"summary": "木質效果很棒，幾乎不牽絲；用 0.6 mm 硬化噴頭減少堵頭，並先烘乾，首層要塗口紅膠。", "aspects": ["print-quality", "color", "clogging", "stringing", "adhesion"], "conditions": "Creality K1 Max・0.6 mm 硬化噴頭・190°C・熱床 60°C・90 mm/s・烘乾", "sentiment": "mixed"}
+polymaker-us-fbf22cbb91b147: {"summary": "印機架非常可靠，層間黏合好、牽絲少，尺寸準，孔位不用再加工。", "aspects": ["print-quality", "strength", "stringing", "diameter"], "conditions": "Bambu Lab P1P", "sentiment": "positive"}
+3dfuel-273269485: {"summary": "非常堅固、尺寸準、層間黏合好；用滾水退火變形很少，也能同時染色。", "aspects": ["print-quality", "strength", "diameter"], "conditions": "熱床 45°C・噴頭首層 225°C、之後 220°C・風扇 50%", "sentiment": "positive"}
+polymaker-us-1ddc67ff8d7743: {"summary": "第一次嘗試特殊材料就成功，成品乾淨，支撐很容易拆。", "aspects": ["print-quality"], "conditions": "Creality K1 Max", "sentiment": "positive"}
+polymaker-us-2ce67348037f40: {"summary": "完全霧面，黑白混合有陰影感，適合特殊需求；買家只用在少數作品。", "aspects": ["print-quality", "color"], "conditions": "", "sentiment": "positive"}
+polymaker-us-559157734c474d: {"summary": "比 ABS 不易翹曲、氣味較淡、附著好，價格只比 ABS 高一點，買家已幾乎全改用這款。", "aspects": ["print-quality", "value", "adhesion", "smell"], "conditions": "機箱加熱至 60°C", "sentiment": "positive"}
+3djake-38588: {"summary": "第一次印碳纖維尼龍就很完美，不翹曲，零件非常堅固。", "aspects": ["print-quality", "strength", "adhesion"], "conditions": "有封閉機箱・噴頭 260°C・熱床首層 90°C、之後 80°C・裙邊 8 mm・口紅膠", "sentiment": "positive"}
+american-filament-f6abf0e367ef4a: {"summary": "深綠色自然、偏霧面，拆封就是乾的，塑膠線盤放進 AMS 剛好，用通用 PLA 設定就好。", "aspects": ["print-quality", "color", "spool", "moisture", "value"], "conditions": "Bambu Lab P1S・用 AMS", "sentiment": "positive"}
+filamentive-6948: {"summary": "很好印，做的一體成形鉸鏈杯蓋能正常使用；黑色非常亮，牽絲很少，零件堅固。", "aspects": ["print-quality", "color", "strength", "stringing"], "conditions": "", "sentiment": "positive"}
+3dfuel-800100968: {"summary": "線徑一致、繞線可靠，不堵頭，層間黏合好、翹曲少，長時間列印也穩定。", "aspects": ["print-quality", "strength", "diameter", "adhesion", "clogging", "consistency", "spool"], "conditions": "", "sentiment": "positive"}
+polymaker-us-1e8d995790bc43: {"summary": "用平常的設定就能印，輕又非常堅固，做火箭用鐵鎚敲也不破；表面略粗糙，想要光滑需要打磨，但很好磨。", "aspects": ["print-quality", "strength", "color"], "conditions": "0.6 mm 噴頭・花瓶模式", "sentiment": "mixed"}
+3dfuel-219754974: {"summary": "特價時很划算，品質一直很好；顏色隨機，多是紫色和棕色；偶有附著問題，買家認為是自己的機器。", "aspects": ["print-quality", "value", "color"], "conditions": "", "sentiment": "positive"}
+filamentive-13864: {"summary": "一開始不順，後來發現是印表機零件壞了，修好後印得非常好；金色有點透，不如絲綢金亮。", "aspects": ["print-quality", "color", "strength"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-3d983ec1d6cf40: {"summary": "成品乾淨、層間黏合好，戶外零件很耐用，每捲品質一致，不必一直調設定。", "aspects": ["print-quality", "strength", "consistency", "color"], "conditions": "", "sentiment": "positive"}
+filamentive-1663: {"summary": "第一次用回收 PETG 就很平滑好印，價格好；買家塗少量口紅膠，方便之後取下。", "aspects": ["print-quality", "color", "value", "adhesion"], "conditions": "Prusa・噴頭 235–240°C・熱床 55–65°C・PEI", "sentiment": "positive"}
+polymaker-us-0264b857d28b49: {"summary": "印得又快又好，層間黏合比多數 PETG 好，也沒那麼亮；最大缺點是常常缺貨。", "aspects": ["print-quality", "strength", "color", "availability"], "conditions": "Bambu Lab", "sentiment": "mixed"}
+3dfuel-69321070: {"summary": "不牽絲、穩定好印，強度與耐衝擊更好；買家試過退火同品牌的一般款，容易變形，也沒有達到想要的強度。", "aspects": ["print-quality", "strength", "color", "stringing"], "conditions": "", "sentiment": "positive"}
+polymaker-us-43a1f8044f4e42: {"summary": "沒有真的木粉，看起來卻很像木頭，跟一般 PLA 一樣好印，也沒有堵頭風險；還沒試打磨和染色。", "aspects": ["print-quality", "color", "clogging"], "conditions": "", "sentiment": "positive"}
+3dfuel-585581613: {"summary": "和買家用過的 PETG 一樣好印，甚至比多數更好，不必塗膠；價格較高，是否值得看用途。", "aspects": ["print-quality", "value"], "conditions": "Bambu Lab X1C・噴頭 265–270°C・熱床 70–75°C・流量 9 mm³/s", "sentiment": "mixed"}
+polymaker-us-d41edcd59aaa41: {"summary": "第一次就印得很完美，完全不牽絲，透明線盤有重量刻度；價格約是其他常見品牌的兩倍。", "aspects": ["print-quality", "stringing", "spool", "value"], "conditions": "Prusa MINI", "sentiment": "mixed"}
+cubictech-69403534: {"summary": "木質感非常漂亮，但顏色對速度和溫度很敏感，要快速、低溫、固定速度；滲料嚴重，多件要拉開距離或逐件列印。", "aspects": ["print-quality", "color", "stringing"], "conditions": "噴頭 190–195°C・60 mm/s・0.5 mm 噴頭", "sentiment": "mixed"}
+3dfuel-861921533: {"summary": "和同品牌的一般 PCTG 一樣好印，價格更低；顏色隨機，有些捲會慢慢變色，適合印看不到的零件。", "aspects": ["print-quality", "color", "value"], "conditions": "", "sentiment": "mixed"}
+3djake-3833: {"summary": "第一次印軟料就很完美，線材乾燥、層間黏合好；但買家的機器原本會擠成一團，要加裝自印的送料導件。", "aspects": ["print-quality", "strength", "moisture"], "conditions": "CTC・噴頭 225°C・40 mm/s", "sentiment": "mixed"}
+polymaker-us-c22d1c162cd140: {"summary": "比一般 PLA 透，印 HueForge 色彩更豐富，也沒那麼脆；層間黏合中等，要蓋住底色時得多印幾層。", "aspects": ["print-quality", "color", "strength"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-c44c9f3bb54d46: {"summary": "花時間調好後印得很好，附著佳、不用裙邊，氣味很淡；擠出倍率要調低，流量太高表面會變差。", "aspects": ["print-quality", "adhesion", "smell", "color"], "conditions": "Voron 2.4・紋理 PEI・流量 12 mm³/s", "sentiment": "mixed"}
+polymaker-us-c0cd29cadd334d: null
+polymaker-us-36d2ce51ad9641: {"summary": "花約 30 分鐘調好後就很順；要關掉或減少回抽，否則會纏在送料齒輪上，速度也要放慢。", "aspects": ["print-quality", "adhesion", "clogging"], "conditions": "噴頭 235°C・熱床首層 80°C・30–40 mm/s", "sentiment": "mixed"}
+polymaker-us-543c800948c248: {"summary": "用一般 ASA 設定就印得很好，幾乎不收縮，附著好；有刺鼻的煙，要保持通風。", "aspects": ["print-quality", "adhesion", "strength", "smell", "value"], "conditions": "Prusa MK3S・有封閉機箱・口紅膠", "sentiment": "positive"}
+polymaker-us-c019e709b4d44f: {"summary": "很好印，速度和 PLA 差不多，外觀漂亮又堅固；氣味很淡但仍有排放，有氣喘的買家提醒不要在室內印。", "aspects": ["print-quality", "color", "strength", "smell"], "conditions": "Qidi Q1 Pro", "sentiment": "mixed"}
+polymaker-us-f2341ac9f4404b: {"summary": "一開始聽人建議關掉風扇，結果垂料又牽絲；照官網開啟冷卻後就跟 PLA 一樣順，附著和層間黏合都好。", "aspects": ["print-quality", "adhesion", "strength"], "conditions": "RatRig V-Core 3.1・開啟風扇", "sentiment": "positive"}
+polymaker-us-4545784a7bfd44: {"summary": "比 PLA+ 更耐用，受力會變形而不是碎裂，層間黏合很好；缺點是和一般 PLA 一樣不耐熱。", "aspects": ["print-quality", "strength", "heat"], "conditions": "Creality Ender-3（改裝）・噴頭 220–225°C", "sentiment": "mixed"}
+polymaker-us-7626b17a8efc46: {"summary": "用了一年多品質穩定，沒有附著問題，價格比同級品牌便宜很多，品質感覺不出差別。", "aspects": ["print-quality", "adhesion", "value", "consistency", "color"], "conditions": "", "sentiment": "positive"}
+3djake-123261: {"summary": "非常耐用、耐化學品，做一體鉸鏈特別好；但容易翹曲，最好有加熱機箱，或加 10 mm 裙邊。", "aspects": ["print-quality", "strength", "adhesion"], "conditions": "Bambu Lab X1C・噴頭 255°C、首層 270°C・腔溫 60°C・G10 平台 90°C", "sentiment": "mixed"}
+3dfuel-581655176: {"summary": "好調，零件非常耐用；放在戶外一天沒有軟化變形，買家覺得多花錢值得。", "aspects": ["print-quality", "strength", "heat", "value"], "conditions": "", "sentiment": "positive"}
+polymaker-us-1fecc78df5f14c: {"summary": "印 HueForge 人像很適合，能讓底下的深色透出來，過渡更平順；列印乾淨。", "aspects": ["print-quality", "color"], "conditions": "", "sentiment": "positive"}
+3dfuel-217345874: {"summary": "在不同印表機上都順，出料和附著都好，價格合理。", "aspects": ["print-quality", "adhesion", "value"], "conditions": "", "sentiment": "positive"}
+3dfuel-916613091: {"summary": "用在戶外農用支架，堅固、醒目，也耐油氣；螢光橘較容易在噴頭積料，印大件時要暫停清理。", "aspects": ["print-quality", "color", "strength", "adhesion"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-317533c311934c: {"summary": "210°C 印起來漂亮，附著好，沒有失敗；光澤會隨溫度改變；還沒測強度。", "aspects": ["print-quality", "color", "adhesion"], "conditions": "噴頭 210°C・熱床 60°C", "sentiment": "positive"}
+polymaker-us-83774eed4a5642: {"summary": "線材好用，包裝袋可重複密封，線盤有剩餘量刻度；只是繞線不夠整齊，但不影響進料。", "aspects": ["print-quality", "spool"], "conditions": "", "sentiment": "mixed"}
+3dfuel-296256495: {"summary": "用較低溫時首層黏不住，清潔平台並把首層調到 230°C 後就好；放在熱車裡也沒變形，蓋子用別家 PLA 印的則變形。", "aspects": ["print-quality", "adhesion", "heat", "strength"], "conditions": "噴頭首層 230°C、之後 225°C・100 mm/s", "sentiment": "mixed"}
+polymaker-us-90d8b5e2d9f641: {"summary": "顏色非常鮮豔，表面平滑，品質穩定；要印得比較慢，買家有先烘乾。", "aspects": ["print-quality", "color", "consistency"], "conditions": "列印前烘乾", "sentiment": "positive"}
+filaments-ca-be0344084a114b: {"summary": "絲綢金光澤漂亮，也相當堅固，在絲綢 PLA 中非常便宜。", "aspects": ["print-quality", "color", "strength", "value"], "conditions": "Anet A8・層高 0.24 mm", "sentiment": "positive"}
+filaments-ca-10553c7a691443: {"summary": "拆封後要先烘乾，之後成品有光澤、堅固、牽絲少；不同批次的顏色完全一致，適合大型作品。", "aspects": ["print-quality", "color", "consistency", "moisture", "strength", "value"], "conditions": "Prusa・噴頭 250°C・少量風扇・回抽 0.2–0.3 mm", "sentiment": "mixed"}
+polymaker-us-49cfc1dda22845: {"summary": "溫度要比平常高 5–10°C，並調整回抽，之後附著很好；紅色鮮豔但有點透，要多加外壁；價格稍高。", "aspects": ["print-quality", "adhesion", "color", "value"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-0da25a2a1e954a: {"summary": "霧面能遮層紋，成品看起來很專業；進料順、尺寸準、牽絲少，附著也好。", "aspects": ["print-quality", "color", "adhesion", "diameter", "stringing"], "conditions": "", "sentiment": "positive"}
+polymaker-us-a5e7f245858448: {"summary": "支撐很容易拆，省下很多清理時間；但螢光綠碎屑會卡在黑色零件的縫裡，希望有黑色款。", "aspects": ["print-quality", "color"], "conditions": "雙噴頭・支撐 PA12-CF", "sentiment": "mixed"}
+american-filament-cb84c08257004b: {"summary": "用建議溫度就很好印，附著好；線盤裝得很滿，剛好放得進 AMS。", "aspects": ["print-quality", "spool"], "conditions": "Bambu Lab・噴頭 265°C・平台 70°C・PEX 平台・用 AMS", "sentiment": "positive"}
+polymaker-us-d01c48366a7e46: {"summary": "品質很好，包裝袋可重複密封，線盤上就印有列印設定；比買家公司用的牌子便宜又好用。", "aspects": ["print-quality", "value", "spool"], "conditions": "", "sentiment": "positive"}
+filaments-ca-f37bf7e2c23544: {"summary": "第一次用前要先烘乾；比一般 PETG 硬、不翹曲、霧面好看，小零件也能印；層間黏合稍差，舊款的設定要重調。", "aspects": ["print-quality", "strength", "adhesion", "moisture"], "conditions": "列印前烘乾", "sentiment": "mixed"}
+3dfuel-820029916: {"summary": "用了 11 捲，霧面漂亮又堅固；但一次印多件容易失敗，要改成逐件列印，支撐要加強，也不能用 PLA 當支撐介面。", "aspects": ["print-quality", "strength", "color"], "conditions": "Bambu Lab P1S・層高 0.12 mm", "sentiment": "mixed"}
+3djake-121269: {"summary": "霧面粗糙質感像碳纖維，能遮瑕疵；層間黏合是買家用過的 PETG 中最強的，拆封就乾燥；但廠商沒有提供安全資料表。", "aspects": ["print-quality", "color", "strength", "moisture", "adhesion", "stringing"], "conditions": "", "sentiment": "mixed"}
+3djake-13159: {"summary": "像清水混凝土的質感，整捲顏色一致，不堵頭、不牽絲、不翹曲；速度超過 85 mm/s 細節會變差。", "aspects": ["print-quality", "color", "consistency", "adhesion", "clogging", "stringing"], "conditions": "Creality Ender-5 Plus・噴頭 220°C・熱床 60°C・80 mm/s", "sentiment": "positive"}
+polymaker-us-0d3a33b1bcf944: {"summary": "買家原本以為是會發泡的款式而給低分；和賣家溝通後重試，效果很好，重量輕、看不出層紋。", "aspects": ["print-quality", "support"], "conditions": "", "sentiment": "mixed"}
+3dfuel-818423118: {"summary": "功能件、細緻人偶、玩具都適合，扣具可反覆彎折；只有彈跳球彈太高會裂。", "aspects": ["print-quality", "strength", "color", "consistency"], "conditions": "Bambu Lab H2C", "sentiment": "positive"}
+3dfuel-814530263: {"summary": "想要更耐用又不想變難印，這款正好；用廠商設定檔再微調，表面亮、層間黏合極佳。", "aspects": ["print-quality", "strength", "color"], "conditions": "Bambu Lab A1 mini・噴頭 270°C・外壁 50 mm/s", "sentiment": "positive"}
+3djake-35614: {"summary": "用紫外線燈照過後很亮，也比買家用過的其他夜光線材持久；堅固，65°C 放一週也沒事；實心列印效果最好。", "aspects": ["print-quality", "color", "strength", "heat"], "conditions": "", "sentiment": "positive"}
+3djake-12119: {"summary": "比買家常用的 PETG 硬約五成，也更堅固；未處理時 55–60°C 就變軟，用 70–80°C 熱水退火後可耐到約 110°C，會略為收縮。", "aspects": ["print-quality", "strength", "heat", "adhesion"], "conditions": "噴頭 240°C・熱床 60°C・0.6 mm 噴頭", "sentiment": "mixed"}
+3dfuel-884965374: {"summary": "少見的半透明四色 PCTG 組，層高 0.08 mm 也好印，比 PLA 耐熱耐曬；缺點是支撐黏得太牢，很難拆。", "aspects": ["print-quality", "color", "heat", "strength"], "conditions": "Snapmaker U1・0.4 mm 噴頭", "sentiment": "mixed"}
+3dfuel-78857144: {"summary": "用了超過 15 kg，非常穩定，印 9 小時也放心；退火後能承受夏天的車內高溫，幾乎沒有氣味。", "aspects": ["print-quality", "consistency", "heat", "smell"], "conditions": "約 93°C 烤箱退火 30 分鐘", "sentiment": "positive"}
+3djake-54171: {"summary": "前四捲都很堅固，但最近兩捲外觀不同，烘乾後層間仍完全黏不住；買家建議收到後就先開封試印。", "aspects": ["strength", "consistency", "color"], "conditions": "", "sentiment": "negative"}
+polymaker-us-1bbed20fa7394f: {"summary": "跟 PLA 一樣好印，退火後更耐熱，用來做乾燥劑盒可以直接進烤箱；但會收縮一點，也稍微變脆。", "aspects": ["print-quality", "heat", "strength", "diameter"], "conditions": "XY 收縮補償 99.29%、Z 100.1%", "sentiment": "mixed"}
+polymaker-us-ebbab63b358e4a: {"summary": "有機箱時不翹曲，外觀好；不小心開了風扇，靠風扇那側就翹起來。", "aspects": ["print-quality", "adhesion", "color"], "conditions": "Creality Ender-3 V2 Neo・噴頭 255°C・熱床 105°C・帳篷式機箱・不開風扇", "sentiment": "mixed"}
+polymaker-us-4a2d1d9b27b141: {"summary": "調整後很好印，層間完全黏合、非常耐用；最大困難是出料不足，流量要加到約 120%，回抽要很小。", "aspects": ["print-quality", "strength", "clogging", "stringing"], "conditions": "Prusa MK3S・流量 120%・回抽 0.1 mm", "sentiment": "mixed"}
+polymaker-us-092c3a7203ab47: {"summary": "印熱蠟機的蓋子，用了幾天沒有變形；支撐能整塊拆下，內面仍然平滑。", "aspects": ["print-quality", "heat"], "conditions": "Bambu Lab A1 mini", "sentiment": "positive"}
+polymaker-us-da82b2af2a4d43: {"summary": "很輕又硬挺，適合印飛機；要印得慢、溫度高，並校正壓力提前；中空處牽絲多，線材本身也脆。", "aspects": ["print-quality", "strength", "stringing"], "conditions": "噴頭 225°C・熱床 60°C・75–100 mm/s", "sentiment": "mixed"}
+3djake-124185: {"summary": "列印品質好、粉紅色漂亮，但說明寫「高透明」，實際完全不透光；廠商說只有透明色款才透，買家認為會誤導。", "aspects": ["print-quality", "color"], "conditions": "", "sentiment": "negative"}
+american-filament-e70ad9a3df7641: {"summary": "用原本的設定直接印 10 小時的作品，前三小時非常順，是買家看過最漂亮的成品之一。", "aspects": ["print-quality"], "conditions": "Creality CR-10S V2（改裝）", "sentiment": "positive"}
+polymaker-us-ac4dab7de77d49: {"summary": "紅色偏橘、不太亮；一開始有翹起和分層，換 PEI 平台、提高溫度並先讓機箱變熱後就解決。", "aspects": ["print-quality", "color", "strength", "adhesion"], "conditions": "Creality Ender-3 V2・噴頭 255–260°C・熱床 95–100°C・有封閉機箱", "sentiment": "mixed"}
+polymaker-us-1846a3523af64f: {"summary": "烘乾後印出的零件非常漂亮，質感和其他線材不同；價格高，每捲只有 0.5 kg。", "aspects": ["print-quality", "color", "value"], "conditions": "Prusa MK3・熱床 50°C・列印前烘乾", "sentiment": "mixed"}
+polymaker-us-3cc847a36a1240: {"summary": "原廠設定檔很準，沒有開裂，裝熱熔螺母也不易裂；有些翹曲，而且價格很高，買家認為原價不划算。", "aspects": ["print-quality", "adhesion", "heat", "value"], "conditions": "Bambu Lab X1C、P1S", "sentiment": "mixed"}
+3dfuel-348601427: {"summary": "買家因為成品太脆、黏不住而停了三年多，換成這款後零件堅固，在玻璃平台上附著很好。", "aspects": ["print-quality", "strength", "adhesion"], "conditions": "玻璃平台", "sentiment": "positive"}
+polymaker-us-f84b423bd9764d: {"summary": "邊緣細節非常銳利，像射出成型，比 PETG 好印；一定要有封閉機箱，熱床至少 100°C。", "aspects": ["print-quality", "adhesion"], "conditions": "Bambu Lab X1C・熱床 100°C・有封閉機箱", "sentiment": "positive"}
+3dfuel-860866204: {"summary": "藍灰色和 Bosch 工具的顏色幾乎一樣，很好印，表面漂亮又堅固。", "aspects": ["print-quality", "color", "strength"], "conditions": "", "sentiment": "positive"}
+polymaker-us-fe22f01ba74b45: {"summary": "出料順、翹曲少、層間黏合好，大件也可以；用在戶外的支架很耐用，氣味很淡。", "aspects": ["print-quality", "strength", "consistency", "smell", "color"], "conditions": "", "sentiment": "positive"}
+elegoo-us-01b8d3e5fe9643: {"summary": "和買家用過的 Overture PETG 相比，牽絲少、溫度較低、可以印得更快；橘色較淺，光澤也沒那麼亮。", "aspects": ["print-quality", "stringing", "color"], "conditions": "噴頭 230°C", "sentiment": "positive"}
+3dfuel-69321054: {"summary": "新手第 7 件作品就印大型胸像，細節好、表面平滑，支撐比一般 PLA 好拆；210°C 會有焦糖色。", "aspects": ["print-quality", "color"], "conditions": "噴頭 200°C", "sentiment": "positive"}
+polymaker-us-6d56542aa4f741: {"summary": "迷彩雙色很漂亮，霧面遮層紋；繞線整齊、附著好，高速也穩定，沒有受潮或線徑問題。", "aspects": ["print-quality", "color", "spool", "adhesion", "diameter", "moisture"], "conditions": "Bambu Lab P2S・SuperTack 低溫平台", "sentiment": "positive"}
+3djake-27541: {"summary": "非常堅固，附著好，冷卻後容易取下；顏色和商品圖不同，也不太均勻；買家認為原廠噴頭可能無法承受這個溫度。", "aspects": ["print-quality", "strength", "adhesion", "color"], "conditions": "Creality CR-10S Pro V2（改裝）・噴頭 260°C、首層 270°C・熱床 80°C", "sentiment": "mixed"}
+polymaker-us-b946b74582464f: {"summary": "木質感自然，只有少許細絲要清，支撐好拆，也很好上色；成品堅固。", "aspects": ["print-quality", "color", "strength"], "conditions": "Raise3D E2", "sentiment": "positive"}
+3djake-102016: {"summary": "高速也乾淨可靠，細節清楚、牽絲少、附著好；因為有加顏色，夜光比原色夜光線材弱一些。", "aspects": ["print-quality", "color", "stringing", "adhesion"], "conditions": "流量 16–18 mm³/s", "sentiment": "mixed"}
+3dfuel-220000538: {"summary": "第二版比第一版好很多，用 0.4 mm 噴頭也能印，比較不脆；但 MK3S 原廠喉管仍容易堵，繞線也可以更整齊。", "aspects": ["print-quality", "strength", "color", "clogging", "spool"], "conditions": "Prusa MK3S・0.4 mm 噴頭", "sentiment": "mixed"}
+cr3d-17164: {"summary": "非常好印，表面漂亮，堅固硬挺，放幾天沒烘乾也沒差；不抗紫外線，也不適合需要彎曲的零件。", "aspects": ["print-quality", "strength", "moisture"], "conditions": "噴頭 270°C・熱床 100°C・腔溫 60°C・流量 0.84", "sentiment": "mixed"}
+polymaker-us-ba27e4f245c44a: {"summary": "表面霧、幾乎看不到層紋，也好打磨；比一般 ASA 硬，但重壓會斷而不是彎，層間黏合稍弱。", "aspects": ["print-quality", "color", "strength"], "conditions": "Bambu Lab H2S・噴頭 265°C・腔溫 55–60°C・碳化鎢噴頭", "sentiment": "mixed"}
+3dfuel-670123344: {"summary": "買家試別牌 PCTG 時嚴重堵頭和翹曲，這款則很漂亮；附著比 PETG 好，牽絲也較少；耐用度還沒測。", "aspects": ["print-quality", "stringing", "adhesion"], "conditions": "Prusa MK3S+・噴頭 260°C・熱床 70°C・紋理鋼板", "sentiment": "positive"}
+phaserfpv-012cbc9086714c: {"summary": "很好印又快，大平面不易翹曲，層紋不明顯，適合車內零件；但層與層之間較脆，不適合受力件。", "aspects": ["print-quality", "strength", "heat", "adhesion", "value"], "conditions": "Bambu Lab H2S、Elegoo Centauri Carbon", "sentiment": "mixed"}
+polymaker-us-c1d36b5a24d740: {"summary": "用過很多顏色，每色都一樣好印；顏色選擇多，並提供透光數值，印 HueForge 很方便。", "aspects": ["print-quality", "consistency", "color"], "conditions": "", "sentiment": "positive"}
+polymaker-us-12ef382bf17747: {"summary": "第一次 3D 列印就整捲沒失敗，附著完美、支撐好拆；客服回覆很詳細。買家提醒不要和同品牌的 PLA Pro 混用。", "aspects": ["print-quality", "adhesion", "support"], "conditions": "Prusa MINI", "sentiment": "positive"}
+polymaker-us-1f8dd75e7e8643: {"summary": "不打結，橋接很好、牽絲很少，成品亮又堅固；底部有弧度的小零件一開始黏不住，加支撐後解決。", "aspects": ["print-quality", "strength", "stringing", "adhesion", "spool"], "conditions": "Creality Ender-3 S1 Pro・噴頭 205°C", "sentiment": "positive"}
+polymaker-us-eca5eceaefef42: {"summary": "沒有機箱、但室內溫暖無風，印了 15 小時沒聞到氣味，層間黏合好，只有很小的地方稍微翹起。", "aspects": ["print-quality", "strength", "adhesion", "smell"], "conditions": "Creality Ender-3・無機箱・PEI", "sentiment": "positive"}
+american-filament-5dc58506ae8444: {"summary": "買家用過最亮的粉紅色，附著好、不牽絲；但線材偏脆，拉直時容易斷，也希望有紙線盤或補充裝。", "aspects": ["print-quality", "color", "adhesion", "stringing", "spool", "strength"], "conditions": "", "sentiment": "mixed"}
+polymaker-us-140acfccaaea49: {"summary": "買家用過上百捲，認為這款最好：非常堅固、不翹曲、漂亮；但價格約是一般線材的五倍以上。", "aspects": ["print-quality", "strength", "adhesion", "value"], "conditions": "Prusa MK3S+・噴頭首層 260°C、之後 280°C・熱床 50°C・不開風扇・有封閉機箱・口紅膠", "sentiment": "mixed"}
+polymaker-us-2ad7ed0fbc6c4b: {"summary": "印桌遊小人偶比買家用過的三個品牌都堅固，細節更清楚、牽絲更少；稍貴但失敗少，算起來划算。", "aspects": ["print-quality", "strength", "stringing", "value"], "conditions": "Creality Ender-5", "sentiment": "positive"}
+cr3d-3961: {"summary": "很好印，耐熱明顯提高，買家用來取代 PETG 印模型飛機零件；但比較挑平台，在 Prusa 紋理鋼板上黏不好。", "aspects": ["print-quality", "heat", "adhesion"], "conditions": "Caribou MK3S・噴頭 225°C・熱床 50°C・PEI", "sentiment": "mixed"}
+3dfuel-69321072: {"summary": "線材品質穩定，新手排除問題時不必懷疑材料；一開始堵頭失敗，把溫度調到 218°C 後就很順。", "aspects": ["print-quality", "consistency", "clogging"], "conditions": "LulzBot TAZ 5・噴頭 218°C", "sentiment": "positive"}
+polymaker-us-e99ec6a8c6e74c: {"summary": "不牽絲、不堵頭、不打結，顏色漂亮、線徑一致；稍貴，但買家換別家劣質線材後反而出問題。", "aspects": ["print-quality", "color", "consistency", "clogging", "stringing", "spool", "value"], "conditions": "", "sentiment": "positive"}
+3dfuel-770565244: {"summary": "非常堅固，買家不打算再買 PETG；但一定要先校正，熱床從 70°C 調到 80°C 才黏得住，也稍微容易滲料。", "aspects": ["print-quality", "strength", "adhesion", "stringing"], "conditions": "Bambu Lab X1C、A1・熱床 80°C", "sentiment": "mixed"}
+elegoo-us-1a8f3012649c44: {"summary": "線徑一致、不堵頭不打結，紅、白、黑三色都飽滿，附著好、氣味很淡。", "aspects": ["print-quality", "color", "consistency", "diameter", "adhesion", "spool", "smell"], "conditions": "", "sentiment": "positive"}
+3dfuel-251626962: {"summary": "便宜，品質接近同品牌的一般款；要先印溫度塔調整，調好後幾乎沒有牽絲；測試時薄壁曾出現極小的孔。", "aspects": ["print-quality", "value", "stringing", "color"], "conditions": "Prusa MK3・噴頭 190–195°C・風扇 70%・回抽 1.0 mm", "sentiment": "mixed"}
+polymaker-us-69bde403a2e740: {"summary": "不翹曲、附著好，支撐好拆，層紋幾乎看不到，結構件也堅固；但遇過一批不良品，偶爾會堵 0.4 mm 噴頭。", "aspects": ["print-quality", "strength", "adhesion", "clogging"], "conditions": "0.4 mm 噴頭", "sentiment": "mixed"}
+polymaker-us-0407df92feef46: {"summary": "層間黏合和硬度極佳，比 PLA 輕，適合印飛機；但牽絲和滲料嚴重，花了約 10 小時才調好設定。", "aspects": ["print-quality", "strength", "stringing"], "conditions": "Artillery Sidewinder X2・噴頭 190°C・熱床 60°C・40 mm/s・回抽 3.5 mm", "sentiment": "mixed"}
+polymaker-us-6e797398f2094b: {"summary": "價格合理，有預熱機箱就好印；沒有主動加熱時有幾件翹曲，偶爾線材會卡住，買家建議先烘乾。", "aspects": ["print-quality", "value", "adhesion", "spool"], "conditions": "有封閉機箱・列印前烘乾", "sentiment": "mixed"}
+polymaker-us-779db297905a44: {"summary": "綠色非常鮮豔，附著好、不翹曲，出料穩定、牽絲很少，新手也適合。", "aspects": ["print-quality", "color", "adhesion", "stringing", "consistency"], "conditions": "", "sentiment": "positive"}
+polymaker-us-a454cbb54bbd47: {"summary": "第一次印 ASA，氣味比 ABS 淡很多，包裝防潮好；要花時間調整，平台要整平並塗口紅膠，才能避免翹曲。", "aspects": ["print-quality", "smell", "adhesion", "moisture"], "conditions": "Tevo Tornado・噴頭 250°C・熱床 90°C・口紅膠", "sentiment": "mixed"}
+american-filament-2361daa73a4742: {"summary": "受力彎折遠超過買家之前用的 PETG，在熱車內也沒軟化，高速列印品質不變；沒有明顯氣味，服務也很好。", "aspects": ["print-quality", "strength", "heat", "support", "value"], "conditions": "Bambu Lab A1・噴頭 270°C", "sentiment": "positive"}

@@ -48,7 +48,8 @@ for (const file of (await readdir('.cache/reviews').catch(() => [])).filter((f) 
     // Everything below five stars, and any five-star text with a reservation or a drawback the rules cannot read, needs a person.
     const words = `${r.head ?? ''}. ${r.text}`; const unread = !note && !checked.has(id) && (r.rating <= 4 || x.unsure || x.problems.length > 0 || hasReservation(words)); if (unread) { x.aspects = []; queue.push({ id, why: x.unsure ? 'unsure' : x.problems.length ? 'problem' : 'reservation', product: r.product, rating: r.rating, summary: sentence(x), conditions: x.conditions, text: words.replace(/\s+/g, ' ').trim() }); }
     const thin = unread || !note && r.rating >= 4 && x.points < 2 && !x.problems.length && !x.conditions && !x.use.length;
-    fresh.push({ e: { thin: thin || undefined, id, p: person, brand_id, product, material: materialOf(`${r.product}`) ?? undefined, url: r.url, source_id: s.id, rating: r.rating, verified_buyer: r.verified || undefined, posted: r.date, sentiment: note?.sentiment ?? x.sentiment, aspects: note?.aspects ?? x.aspects, conditions: note?.conditions ?? x.conditions, summary: note?.summary ?? sentence(x), written: note ? true : undefined, quote: x.quote, accessed: r.fetched } });
+    fresh.push({ e: { thin: thin || undefined, id, p: person, brand_id, product, material: materialOf(`${r.product}`) ?? undefined, url: r.url, source_id: s.id, rating: r.rating, verified_buyer: r.verified || undefined, posted: r.date, sentiment: note?.sentiment ?? x.sentiment, aspects: note?.aspects ?? x.aspects, conditions: (note?.conditions ?? x.conditions) || undefined, // "" in a note: the automatic conditions were wrong
+      summary: note?.summary ?? sentence(x), written: note ? true : undefined, quote: x.quote, accessed: r.fetched } });
   }
 }
 for (const { e } of fresh) entries.set(e.id, e);

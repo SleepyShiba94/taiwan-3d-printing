@@ -135,6 +135,10 @@ export const reviewAspects = {
 } as const;
 export const reviewAspectKeys = Object.keys(reviewAspects) as [keyof typeof reviewAspects, ...(keyof typeof reviewAspects)[]];
 
+/** Printer makers named in the print conditions of a review, for the filter on /reviews/. */
+export const reviewPrinters = { bambu: 'Bambu Lab', prusa: 'Prusa', creality: 'Creality', elegoo: 'ELEGOO', voron: 'Voron', qidi: 'QIDI', anycubic: 'Anycubic', snapmaker: 'Snapmaker', flashforge: 'Flashforge' } as const;
+export const printersOf = (conditions = '') => Object.keys(reviewPrinters).filter((k) => conditions.toLowerCase().includes(k));
+
 export const reviewSourceTypes = {
   customer: { label: '使用者經驗', note: '個人在自己的機器與環境下的經驗。' },
   'independent-test': { label: '獨立測試', note: '同條件比較或實測，樣本通常只有一捲。' },

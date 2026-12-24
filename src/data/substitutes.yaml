@@ -1441,3 +1441,180 @@
           publisher: Hackaday
           accessed: 2026-12-22
           quote: tightly wind some 3D printer filament around a steel rod
+- id: enclosure
+  item: 印表機專用保溫箱
+  group: process
+  options:
+    - name: 兩張 IKEA LACK 邊桌疊起來，四周加透明板
+      fit: 印 ABS、ASA 時擋風保溫，也能減少噪音；桌面大小適合平台約 20–25 cm 的開放式印表機。
+      limits: 先量印表機的寬度和高度；桌腳通常要加高。電源供應器最好放在箱外，印 PLA 時要打開。
+      where: 居家賣場、壓克力行
+      sources:
+        - url: https://blog.prusa3d.com/cheap-simple-3d-printer-enclosure_7785/
+          title: How to build a simple, cheap enclosure for your 3D printer
+          publisher: Prusa Research
+          accessed: 2026-12-24
+          quote: The table can be bought for under $10 and has almost the perfect size for Prusa printers.
+- id: enclosure-heater
+  item: 保溫箱加熱器
+  group: process
+  options:
+    - name: 不買加熱器，用印表機自己的熱
+      fit: 把箱子關好就能維持穩定溫度，約 35°C 就能明顯減少 ABS 翹曲。
+      limits: 大件 ABS、PC 仍可能需要主動加熱；印表機的電源不要長時間處在 40–50°C 以上。
+      sources:
+        - url: https://blog.prusa3d.com/cheap-simple-3d-printer-enclosure_7785/
+          title: How to build a simple, cheap enclosure for your 3D printer
+          publisher: Prusa Research
+          accessed: 2026-12-24
+          quote: You don’t need an extra heater. The printer itself produces a lot of heat and all you have to do is to not let it escape.
+- id: vibration-feet
+  item: 印表機專用避震腳墊
+  group: motion
+  options:
+    - name: 水泥地磚加一層泡棉
+      fit: 放在印表機下面，能減少傳到桌面的震動和噪音，列印品質也有小幅改善。
+      limits: 很重，桌子要夠穩；泡棉放在地磚下方，不要直接墊在印表機下面。
+      where: 建材行、五金行、園藝店
+      sources:
+        - url: https://hackaday.com/2020/05/20/bricking-your-3d-printer-in-a-good-way/
+          title: Bricking Your 3D Printer, In A Good Way
+          publisher: Hackaday
+          accessed: 2026-12-24
+          quote: it makes the inclusion of a paver and some scraps of foam into your printing setup a no-brainer
+- id: octoprint-host
+  item: 控制印表機用的樹莓派
+  group: electronics
+  options:
+    - name: 舊 Android 手機
+      fit: 裝 octo4a 就能執行 OctoPrint，從電腦或手機遠端看進度、送檔案。
+      limits: 需要 USB OTG 轉接線；有些手機不能一邊充電一邊接 USB，長時間列印前要先試。
+      where: 家裡的舊手機、二手手機行
+      sources:
+        - url: https://hackaday.com/2021/11/27/want-octoprint-but-lack-a-raspberry-pi-use-an-old-android-phone/
+          title: Want Octoprint But Lack A Raspberry Pi? Use An Old Android Phone
+          publisher: Hackaday
+          accessed: 2026-12-24
+          quote: older Android phones … are readily available at low cost
+    - name: 舊電腦（Windows 或 Linux）
+      fit: OctoPrint 有 Windows 安裝程式，也能裝在一般 Linux 電腦上。
+      limits: 列印期間電腦不能睡眠，耗電比樹莓派高。
+      where: 家裡的舊電腦、二手電腦店
+      sources:
+        - url: https://octoprint.org/download/
+          title: Download & Setup OctoPrint
+          publisher: OctoPrint
+          accessed: 2026-12-24
+          quote: OctoPrint-WindowsInstaller is a Windows installation wizard for OctoPrint.
+- id: monitor-camera
+  item: 列印監看鏡頭
+  group: electronics
+  options:
+    - name: 舊手機的內建相機
+      fit: 用舊手機執行 OctoPrint 時，可以直接用它的鏡頭看列印狀況。
+      limits: 手機要固定在看得到平台的位置；放在高溫機箱內可能會過熱。
+      where: 家裡的舊手機
+      sources:
+        - url: https://hackaday.com/2021/11/27/want-octoprint-but-lack-a-raspberry-pi-use-an-old-android-phone/
+          title: Want Octoprint But Lack A Raspberry Pi? Use An Old Android Phone
+          publisher: Hackaday
+          accessed: 2026-12-24
+          quote: There is a built-in touchscreen, easy power management, a built-in camera
+- id: scanner-3d
+  item: 3D 掃描器
+  group: tool
+  options:
+    - name: 手機拍照，再用攝影測量軟體建模
+      fit: 圍著物體拍一圈照片就能重建模型，適合表面粗糙、有紋理的東西，大型物體也可以。
+      limits: 計算很吃電腦效能；光滑、透明或純色的物體效果差，尺寸要自己校正。
+      where: 手機加免費軟體（如 COLMAP）
+      sources:
+        - url: https://blog.prusa3d.com/photogrammetry-3d-scanning-just-phone-camera_7811/
+          title: Photogrammetry - 3D scanning with just your phone/camera
+          publisher: Prusa Research
+          accessed: 2026-12-24
+          quote: A smartphone camera will work just fine, but if you have a DSLR, it’s even better.
+- id: scan-spray
+  item: 3D 掃描用消光噴霧
+  group: tool
+  options:
+    - name: 薄薄撒一層麵粉，或貼紙膠帶
+      fit: 減少光滑或透明物體的反光，讓照片建模比較容易成功。
+      limits: 先確認物品可以沾粉、可以清潔；不要用在電子產品或精密機件。
+      where: 超市、五金行
+      sources:
+        - url: https://blog.prusa3d.com/photogrammetry-3d-scanning-just-phone-camera_7811/
+          title: Photogrammetry - 3D scanning with just your phone/camera
+          publisher: Prusa Research
+          accessed: 2026-12-24
+          quote: you can cover glossy or transparent objects with powder (flour) to avoid reflections. Or cover the glossy surface with a painters tape.
+- id: glass-adhesive
+  item: 玻璃平台專用附著劑
+  group: bed
+  options:
+    - name: 無香味髮膠噴霧
+      fit: 適合在玻璃平台上印 PLA、PETG 和小件 ABS，冷卻後容易取下。
+      limits: 髮膠易燃：先關掉加熱，把玻璃拿下來噴，乾了再裝回；要定期清掉舊的膠層。
+      where: 藥妝店、超市
+      sources:
+        - url: https://wiki.polymaker.com/printing-tips/common-printing-issues/print-not-sticking-to-build-plate
+          title: Print Not Sticking to Build Plate
+          publisher: Polymaker
+          accessed: 2026-12-24
+          quote: If you are using glass, you will want to add extra adhesion, such as Aquanet unscented hairspray for PLA, PETG, and small ABS parts.
+- id: glass-plate
+  item: 印表機專用玻璃平台
+  group: bed
+  options:
+    - name: 請玻璃行裁一片約 3 mm 厚的玻璃
+      fit: 便宜、平整，可以照平台尺寸裁切。
+      limits: 一般玻璃受熱不均可能破裂，不建議超過 80–100°C；邊緣要請店家磨過，並重新校正高度。
+      where: 玻璃行、裱框店
+      sources:
+        - url: https://reprap.org/wiki/Heated_Bed
+          title: Heated Bed
+          publisher: RepRap Wiki
+          accessed: 2026-12-24
+          quote: Many of these stores will cut the glass to size with little or no additional cost.
+- id: string-heatgun
+  item: 清除牽絲用的熱風槍
+  group: finishing
+  options:
+    - name: 打火機，快速掃過
+      fit: 少量細絲一兩秒就會縮掉。
+      limits: 很容易燻黑或讓零件變形，先用廢件練習；遠離易燃物，保持通風。
+      where: 超商
+      sources:
+        - url: https://help.prusa3d.com/article/stringing-and-oozing_1805
+          title: Stringing and oozing
+          publisher: Prusa Research
+          accessed: 2026-12-24
+          quote: You can get rid of the strings with a heat gun (or often with a lighter – but be very careful).
+- id: leveling-gauge
+  item: 校正平台用的厚薄規
+  group: tool
+  options:
+    - name: 一張影印紙
+      fit: 放在噴頭和平台之間，來回拉動時有輕微摩擦就是合適的高度。
+      limits: 每個人手感不同，完成後還是要試印第一層確認；噴頭和平台要先清乾淨。
+      where: 文具店、超商
+      sources:
+        - url: https://www.klipper3d.org/Bed_Level.html
+          title: Bed leveling
+          publisher: Klipper
+          accessed: 2026-12-24
+          quote: placing a regular piece of "copy machine paper" between the printer's bed and nozzle
+- id: desiccant-mix
+  item: 整包變色乾燥劑
+  group: storage
+  options:
+    - name: 少量變色矽膠，混進鞋盒裡的白色矽膠
+      fit: 只要幾顆變色珠子就能看出是否吸飽水氣，不必全部買變色的。
+      limits: 只混同樣是矽膠的乾燥劑；一起烘乾時，用變色款標示的較低溫度。
+      where: 鞋盒、食品包裝附的乾燥包（要先確認是矽膠）
+      sources:
+        - url: https://hackaday.com/2026/01/22/silica-gel-makes-for-better-3d-prints/
+          title: Silica Gel Makes For Better 3D Prints
+          publisher: Hackaday
+          accessed: 2026-12-24
+          quote: You can even combine some of the color changing beads with the more common plain white beads recycled from your shoe boxes

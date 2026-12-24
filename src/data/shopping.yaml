@@ -8,7 +8,7 @@
 - { id: magnet, name: 強力磁鐵, words: 釹鐵硼 磁石 吸鐵 magnet, types: [magnets, electronics, craft, hardware, variety], ask: 問直徑×厚度；磁鐵遇熱會退磁, part: magnet-6x3 }
 - { id: bearing, name: 軸承, words: 培林 608 線性軸承 bearing, types: [motion, hardware], ask: 報型號，例如 608ZZ, part: bearing-608zz }
 - { id: belt, name: 同步皮帶、皮帶輪, words: GT2 齒輪 belt, types: [motion, electronics, printing], ask: 量寬度和齒距, part: gt2-belt-6mm }
-- { id: rod, name: 光軸、導螺桿、滑軌, words: 線軌 T8 rod, types: [motion, metal, printing], ask: 量直徑和長度，問能不能代切 }
+- { id: rod, name: 光軸、導螺桿、滑軌, words: 線軌 線性滑軌 導軌 MGN12 MGN9 T8 rod, types: [motion, metal, printing], ask: 量直徑和長度，問能不能代切 }
 - { id: spring, name: 彈簧, words: 壓簧 拉簧 扭簧 spring, types: [springs, hardware, fasteners], ask: 量線徑、外徑、長度，或帶樣品 }
 - { id: nozzle, name: 噴頭, words: 噴嘴 nozzle MK8 V6, types: [printing, electronics], ask: 帶舊噴頭或說印表機型號, part: nozzle-brass-04, also: [nozzle-hardened-04] }
 - { id: ptfe, name: 鐵氟龍管, words: PTFE 特氟龍 導管 氣動接頭, types: [printing, electronics, plastics, motion], ask: 量內徑和外徑, part: ptfe-tube-2x4 }
@@ -43,7 +43,7 @@
 - { id: desiccant, name: 乾燥劑, words: 矽膠 分子篩 除濕, types: [chemical, packaging, variety, homecenter], ask: 問能不能烘乾再用, part: desiccant }
 - { id: drybox, name: 密封箱、真空袋, words: 防潮箱 收納 夾鏈袋, types: [variety, homecenter, packaging], ask: 先量料捲：約直徑 20 公分、寬 7 公分 }
 - { id: hygrometer, name: 溫濕度計, words: 濕度, types: [variety, electronics, homecenter, hardware], ask: 選小型電子款，可放進乾燥箱 }
-- { id: aluminium, name: 鋁擠型、鋁板, words: 2020 機架 鋁材 extrusion, types: [metal, motion, hardware], ask: 準備裁切長度表，問裁切費和最低金額 }
+- { id: aluminium, name: 鋁擠型、鋁板, words: 2020 機架 鋁材 T型螺帽 T螺帽 滑塊螺帽 extrusion, types: [metal, motion, hardware], ask: 準備裁切長度表，問裁切費和最低金額 }
 - { id: acrylic, name: 壓克力板、塑膠板, words: 透明板 PC 板 壓克力, types: [plastics, laser, art, homecenter], ask: 問能不能代切或雷射切割 }
 - { id: wood, name: 木板、夾板, words: 層板 木材 密集板, types: [homecenter, hardware, laser], ask: 賣場常可代裁直線 }
 - { id: foam, name: 保麗龍、泡棉、EVA, words: 道具 緩衝 cosplay, types: [plastics, art, packaging, craft], ask: 問厚度和是否能裁切 }

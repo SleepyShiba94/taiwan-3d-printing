@@ -141,7 +141,24 @@ Local branch only: not pushed, not deployed.
 | 5.7 | Unread reviews: a narrow rule for "but" that adds praise freed about 20 (every one read against the original); 230 short ones read by hand | unread 853 → 603; cards 1,799 → 2,033 |
 | 5.8 | Updater: monthly steps places, register, logos; run for real on 2026-12-23 with raw files cached the same day | 4 of 4 steps done |
 
-Open: shops with both address and phone are still a minority; 603 reviews wait for a person; substitutes 90.
+Open after V2.3: shops with both address and phone are still a minority. (Reviews and substitutes: see V2.3.1.)
+
+## V2.3.1 (2026-12-24) — rest of the V2.3 brief, done while the owner is away
+
+Local branch only: not pushed, not deployed.
+
+| # | Item | Result |
+|---|---|---|
+| 5.9 | The last 603 unread reviews read by Claude, one by one | 592 summaries, 11 left out (not tried yet, not about the filament, or another product); unread 0; cards 2,033 → 2,625; total 3,677 → 3,666 |
+| 5.10 | Checks: every number in the 592 summaries is in the original (10 exceptions looked at: unit conversions or ".12" written as 0.12); a random sample of 29 compared again by the same reader, no error found. No second reader has checked them | |
+| 5.11 | Substitutes, each with a machine-checked quote | 90 → 102 |
+| 5.12 | Walkthrough as an experienced user (25 technical searches, filters, desktop and 390 px). Fixed: no filter by printer; PETG-CF and PLA-CF missing from the material buttons; site search never mentioned reviews; "MGN12" and "T型螺帽" found nothing useful; "warping" became 「翹曲ing」; unknown Latin words listed unrelated pages | `/data/review-words.json`, 102 kB compressed, loaded only on the search page |
+| 5.13 | Test results | types 0 errors, 157 unit tests, 11,646 internal links, 131 browser steps, information-only build: all passed |
+
+Decisions made without the owner: no more shops are added just to pass 5,000 (207 short), because the remaining free source is the tax register, which does not prove a shop front.
+A note with `conditions: ""` in `review-notes.yaml` means the automatic conditions were wrong; none are shown then.
+
+Waiting for the owner: hands-on acceptance; going live (back up the live D1 and R2 first); is `model-commons` really STLFormosa; reading `/policies/`.
 
 ## Log
 - 2026-12-02 — Codex configured model `gpt-6.2-astra` unavailable on account; using `gpt-5.6-sol`.
