@@ -1,5 +1,57 @@
 [
  {
+  "date": "2026-12-24",
+  "mode": "weekly",
+  "steps": [
+   {
+    "label": "政府課程",
+    "ok": true
+   },
+   {
+    "label": "線材價格",
+    "ok": true
+   },
+   {
+    "label": "公司登記",
+    "ok": true
+   },
+   {
+    "label": "NCC 印表機審驗",
+    "ok": true
+   },
+   {
+    "label": "商店買家評價",
+    "ok": true
+   },
+   {
+    "label": "實體店",
+    "ok": true
+   }
+  ],
+  "changes": [
+   {
+    "label": "買家評價",
+    "total": 3673,
+    "added": 7,
+    "removed": 0,
+    "examples": [
+     "3d-fuel Tough Pro PLA+（5 星）",
+     "elegoo PLA Basic（5 星）",
+     "elegoo PLA Silk（4 星）",
+     "polymaker PETG（5 星）",
+     "polymaker Panchroma Metallic PLA（5 星）"
+    ]
+   },
+   {
+    "label": "實體店",
+    "total": 11573,
+    "added": 0,
+    "removed": 4,
+    "examples": []
+   }
+  ]
+ },
+ {
   "date": "2026-12-23",
   "mode": "monthly",
   "steps": [
