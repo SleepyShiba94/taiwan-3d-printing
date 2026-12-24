@@ -33,6 +33,8 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -66,6 +68,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add src/data/generated public/logos
           git diff --cached --quiet || git commit -m "chore(data): $MODE update $(TZ=Asia/Taipei date +%F)"
+          git pull --rebase origin main # somebody may have pushed during the long run
           git push
           if [ "$MODE" = monthly ]; then tag="data-$(TZ=Asia/Taipei date +%Y-%m)"; git tag -f "$tag" && git push -f origin "$tag"; fi
       - name: Report

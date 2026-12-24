@@ -95,8 +95,10 @@ const examples = ['PETG 牽絲', '熱熔螺母', '手機架', '霧面 PLA', '新
     const next = async () => { const batch = await Promise.all((found ?? []).slice(shown, shown + 8).map(render)); if (mine !== ticket) return; list.append(...batch); shown += batch.length; more.hidden = shown >= (found?.length ?? 0); };
     list.replaceChildren(); if (found?.length) { await next(); pages.hidden = false; } more.onclick = () => void next();
     const total = (found?.length ?? 0) + (cards?.total ?? 0);
+    const counted = total ? `找到 ${found?.length ?? 0} 個頁面${cards?.total ? `、${cards.total} 個模型` : ''}` : '';
+    if (counted && found) status.textContent = counted; // the shop and review lists below are larger downloads; do not make visitors wait for them
     const [named, reviewed] = await Promise.all([findShops(q, mine), findReviews(tries, mine)]); if (mine !== ticket) return;
-    status.textContent = found === null ? '站內搜尋暫時無法載入，請重新整理頁面。' : total ? `找到 ${found.length} 個頁面${cards?.total ? `、${cards.total} 個模型` : ''}`   : shops || named ? '沒有其他頁面，請看上面的實體店。' : reviewed ? '沒有其他頁面，請看上面的評價。' : `找不到「${q}」。試試較短的詞，或從上方選單瀏覽。`;
+    status.textContent = found === null ? '站內搜尋暫時無法載入，請重新整理頁面。' : total ? counted : shops || named ? '沒有其他頁面，請看上面的實體店。' : reviewed ? '沒有其他頁面，請看上面的評價。' : `找不到「${q}」。試試較短的詞，或從上方選單瀏覽。`;
     if (!total && !shops && !named && !reviewed) start.hidden = false;
   }
   const read = () => { const q = new URLSearchParams(location.search).get('q')?.trim() ?? ''; input.value = q; void search(q); };
