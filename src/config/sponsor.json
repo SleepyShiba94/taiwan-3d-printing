@@ -1,0 +1,6 @@
+{
+  "_說明": "「支持開發者」設定。enabled 改成 true 並填入收款碼圖片檔名才會顯示；三種都沒有設定時，贊助頁面與入口完全不會出現。圖片放在 public/qr/。設定步驟見 docs/SPONSOR.md。",
+  "twqr": { "enabled": false, "image": "", "payee": "", "expires": "" },
+  "jkopay": { "enabled": false, "image": "", "payee": "", "expires": "" },
+  "linepay": { "enabled": false, "image": "", "payee": "", "expires": "" }
+}

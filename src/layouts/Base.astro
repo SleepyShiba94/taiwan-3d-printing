@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { modelsEnabled, navGroups, SITE_NAME as siteName } from '../lib/site';
+import { configuredMethods } from '../lib/sponsor.mjs';
 import { href } from '../lib/url';
 
 interface Props {
@@ -14,6 +15,7 @@ interface Props {
 const { title, description, canonicalPath, ogType = 'website', noindex = false } = Astro.props;
 const fullTitle = title === siteName ? title : `${title}｜${siteName}`;
 const canonical = canonicalPath ? new URL(href(canonicalPath), Astro.site) : new URL(Astro.url.pathname, Astro.site);
+const canSupport = configuredMethods().length > 0;
 const buildDate = new Intl.DateTimeFormat('zh-TW', { dateStyle: 'long', timeZone: 'Asia/Taipei' }).format(new Date());
 const here = Astro.url.pathname.replace(/\/?$/, '/');
 const current = (path: string) => (here === href(path) ? 'page' as const : undefined);
@@ -93,6 +95,7 @@ const current = (path: string) => (here === href(path) ? 'page' as const : undef
           <a href={href('/feed.xml')}>RSS／Atom 訂閱</a>
           <a href={href('/about/')}>資料方法與免責聲明</a>
           {modelsEnabled && <a href={href('/policies/')}>使用條款、隱私與社群規範</a>}
+          {canSupport && <a href={href('/support/')}>支持開發者</a>}
           <a href="https://github.com/SleepyShiba94/taiwan-3d-printing/issues/new/choose" rel="noopener noreferrer">錯誤回報</a>
         </nav>
         <p class="disclaimer">本站資料僅供資訊整理與查找，不構成購買、法律或專業建議。價格是特定日期的快照，實際價格、庫存、課程與活動狀態請以來源網站為準。本站最後建置日期：{buildDate}。</p>

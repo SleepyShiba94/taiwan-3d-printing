@@ -5,11 +5,12 @@
 - 資訊頁：Astro 靜態網站，資料放在版本控制的 YAML，每筆都有來源與查證日期。
 - 模型分享：一個 Cloudflare Worker（`worker/`）加 D1 資料庫與 R2 檔案，頁面在 `src/models-app/`。
 - 可以只部署資訊頁（GitHub Pages），也可以部署完整網站（Cloudflare 免費方案）。見 [部署指南](docs/DEPLOY.md)。
+- 贊助收款碼：見 [支持開發者](docs/SPONSOR.md)。
 - 日常更新、匯入評價、備份：見 [內容維護](docs/CONTENT.md)。
 
 ## 本機開發
 
-需要 Node.js 22.23.4 以上版本（Astro 7 的最低版本要求）。
+需要 Node.js 22.23.4 以上版本。較舊的版本（例如 22.18）會讓資料庫那組測試失敗；本機可用專案內的 `.tools/node`。
 
 ```bash
 npm ci

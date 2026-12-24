@@ -1,0 +1,38 @@
+---
+// Injected as /support/ by astro.config.mjs only when a receiving code is configured.
+import Base from '../layouts/Base.astro';
+import { configuredMethods } from '../lib/sponsor.mjs';
+import { href } from '../lib/url';
+const methods = configuredMethods();
+---
+<Base title="支持開發者" description="台灣 3D 列印資訊網由個人開發與維護，所有功能免費。贊助完全自願。" canonicalPath="/support/">
+  <div class="container page-shell prose">
+    <header class="page-head"><h1>支持開發者</h1></header>
+    <p>本站由個人開發與維護，所有功能免費。如果它幫你省下時間或材料，歡迎用一杯飲料的價格支持我繼續更新資料與改善功能。</p>
+    <p class="notice">贊助完全自願，不影響會員權限與任何網站功能。款項由個人開發者收取，不是慈善捐款，沒有回饋，也不提供抵稅收據。</p>
+    <p class="notice" id="support-off" hidden>目前沒有可用的贊助方式。網站所有功能都免費使用。</p>
+    <div class="support-list">
+      {methods.map((m) => <article class="card support-code" data-expires={m.expires}>
+        <h2>{m.name}</h2>
+        {m.ids.length > 1 && <p class="meta">這幾種方式是同一個收款碼，只列一次。</p>}
+        <a href={href(`/qr/${m.image}`)} target="_blank" rel="noopener" aria-label={`放大${m.name}收款碼（開新分頁）`}><img src={href(`/qr/${m.image}`)} alt={`${m.name} 收款碼`} width="240" loading="lazy" /></a>
+        <p><a class="button compact" href={href(`/qr/${m.image}`)} download>儲存收款碼圖片</a></p>
+        {m.payee && <p class="notice">掃描後應顯示收款人「<strong>{m.payee}</strong>」。如果不同，請不要付款。</p>}
+        <ol><li>手機：先儲存圖片。電腦：直接用手機掃描螢幕。</li><li>{m.how}。</li><li>輸入你想贊助的金額，確認收款人後付款。</li></ol>
+      </article>)}
+    </div>
+    <p class="meta">付款在你的支付 App 裡完成。本站不經手款項，不會知道誰付了款，也不會收到你的付款資料。</p>
+  </div>
+</Base>
+<style>
+  .support-list { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); margin-block: 1.5rem; }
+  .support-code h2 { margin-top: 0; font-size: 1.3rem; }
+  .support-code img { display: block; height: auto; max-width: 100%; margin: 0 auto 1rem; background: #fff; border-radius: 8px; }
+</style>
+<script>
+  // Many bank codes stop working after a while. The page may be older than the code, so check the date again here.
+  const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-expires]')];
+  cards.forEach((c) => { if (c.dataset.expires && c.dataset.expires < today) c.hidden = true; });
+  if (cards.every((c) => c.hidden)) document.querySelector<HTMLElement>('#support-off')!.hidden = false;
+</script>
