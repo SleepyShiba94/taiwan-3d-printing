@@ -1,6 +1,93 @@
 [
  {
   "date": "2026-12-24",
+  "mode": "monthly",
+  "steps": [
+   {
+    "label": "政府課程",
+    "ok": true
+   },
+   {
+    "label": "線材價格",
+    "ok": true
+   },
+   {
+    "label": "公司登記",
+    "ok": true
+   },
+   {
+    "label": "NCC 印表機審驗",
+    "ok": true
+   },
+   {
+    "label": "商店買家評價",
+    "ok": true
+   },
+   {
+    "label": "線材品牌與產品線",
+    "ok": true
+   },
+   {
+    "label": "地圖店家",
+    "ok": true
+   },
+   {
+    "label": "開放地圖店家（Overture）",
+    "ok": true
+   },
+   {
+    "label": "營業登記店家（財政部）",
+    "ok": true
+   },
+   {
+    "label": "實體店",
+    "ok": true
+   },
+   {
+    "label": "官方標誌",
+    "ok": true
+   },
+   {
+    "label": "新的疑難排解說明頁",
+    "ok": true
+   },
+   {
+    "label": "疑難排解來源複查",
+    "ok": true
+   },
+   {
+    "label": "替代方案來源複查",
+    "ok": true
+   },
+   {
+    "label": "失效連結與過期資料",
+    "ok": true
+   }
+  ],
+  "changes": [
+   {
+    "label": "買家評價",
+    "total": 3672,
+    "added": 0,
+    "removed": 1,
+    "examples": []
+   },
+   {
+    "label": "實體店",
+    "total": 11575,
+    "added": 4,
+    "removed": 2,
+    "examples": [
+     "臺中市 玖泰五金有限公司",
+     "臺中市 有成五金行",
+     "臺北市 玩具e哥",
+     "臺南市 信竑五金行"
+    ]
+   }
+  ]
+ },
+ {
+  "date": "2026-12-24",
   "mode": "weekly",
   "steps": [
    {
