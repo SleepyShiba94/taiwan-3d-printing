@@ -160,6 +160,22 @@ A note with `conditions: ""` in `review-notes.yaml` means the automatic conditio
 
 Waiting for the owner: hands-on acceptance; going live (back up the live D1 and R2 first); is `model-commons` really STLFormosa; reading `/policies/`.
 
+## V2.4 (2026-12-24) — launch, authorised by the owner after accepting V2.3.1
+
+| # | Item | Status |
+|---|---|---|
+| 6.1 | Donation page (TWQR, 街口支付, LINE Pay), ported from the Women's Safety Map: `src/config/sponsor.json`, `src/lib/sponsor.mjs`, `docs/SPONSOR.md`. Hidden until a code is set | ✅ tested with placeholder images; owner's codes not set |
+| 6.2 | Identity of STLFormosa: `model-commons` is the only model-sharing project in the owner's GitHub account and PC index, and no session or file names another one. The new Worker uses its database and files; the old Worker is left as it is | ✅ strong but indirect evidence |
+| 6.3 | `/policies/`: personal-data notice, reviews, donations, liability, dates | ✅ written, not reviewed by a lawyer |
+| 6.4 | Old database upgrade rehearsed with made-up data: back up, restore, 5 migrations, row and file kept | ✅ not yet done with the live data |
+| 6.5 | Information site on GitHub Pages, V2 (old version: tag `v1-final`) | ✅ live 2026-12-24: 19 pages at 1280 and 390 px, no broken images or script errors |
+| 6.6 | Site search on the live site kept saying 「搜尋中」 for 6 s although pages were found; now the count appears first | ✅ fixed |
+| 6.7 | Full site on Cloudflare: `deploy.yml` job `full-site`, starts when the repository variable `SITE_URL` exists; GitHub Pages then forwards to it (`scripts/redirects.mjs`) | ⏳ waits for the owner's Cloudflare sign-in |
+| 6.8 | Weekly and monthly updates on GitHub Actions with the new steps | ⏳ first real runs |
+
+Needed from the owner: Cloudflare sign-in, a Cloudflare API token as a GitHub secret, a Google and/or GitHub sign-in app, receiving codes (optional).
+Next steps once signed in: docs/DEPLOY.md, "第一次部署完整網站", from step 3. `wrangler.production.jsonc` is already filled in on this PC.
+
 ## Log
 - 2026-12-02 — Codex configured model `gpt-6.2-astra` unavailable on account; using `gpt-5.6-sol`.
 - 2026-12-02 — Milestone 3 scaffold completed: Astro 7 static site, validated content collections, all specified routes, Pagefind, tests, link checker, and GitHub Pages workflow. `npm run verify` passed using Node 22.23.4.
