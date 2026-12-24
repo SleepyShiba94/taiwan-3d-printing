@@ -80,8 +80,9 @@ for (const [keep, drop] of block.same) {
 // Websites that no longer belong to the shop: found by scripts/fetch_logos.py (taken over, parked, gone) or by a person (src/data/logo-sites.yaml).
 const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
 const gone = new Set([...YAML.parse(await readFile('src/data/logo-sites.yaml', 'utf8')).wrong_site, ...Object.entries((await load('src/data/generated/logos.json'))?.missing ?? {}).filter(([, m]) => /無關網站|網域/.test(m.why)).map(([h]) => h)]);
-let dropped = 0; for (const r of rows) if (r.website && gone.has(hostOf(r.website))) { delete r.website; dropped += 1; } log.push(`websites dropped (gone or taken over): ${dropped}`);
-const { rows: unique, removed } = dedupe(rows.filter((r) => r.city));
+const CLOSED = /(?:^|\.)(?:myblog\.yahoo\.com|blog\.xuite\.net|class\.ruten\.com\.tw|myweb\.hinet\.net|business\.site)$/; // free hosting that has shut down
+let dropped = 0; for (const r of rows) if (r.website && (gone.has(hostOf(r.website)) || CLOSED.test(hostOf(r.website)))) { delete r.website; dropped += 1; } log.push(`websites dropped (gone or taken over): ${dropped}`);
+const { rows: unique, removed } = dedupe(rows.filter((r) => r.city && !(!r.chain && ['osm', 'overture', 'registry'].includes(r.origin) && isBlocked(r.name)))); // also rows kept from an earlier run
 const known = new Map(previous.stores.filter((s) => s.origin !== 'registry').map((s) => [s.source.url + (s.branch ?? '') + s.name, s.id])); const used = new Set();
 const stores = unique.map((s) => {
   let id = known.get(s.source.url + (s.branch ?? '') + s.name) ?? s.id ?? (s.origin === 'overture' ? `ov-${s.source.url.split('#')[1].replaceAll('-', '').slice(0, 14)}` : s.origin === 'registry' ? `tax-${s.tax_id}` : s.origin === 'osm' ? `osm-${s.source.url.split('/').slice(-2).join('-').replace('node', 'n').replace('way', 'w')}` : `${s.chain ?? 'shop'}-${[...`${s.branch ?? s.name}${s.address}`].reduce((h, c) => (h * 31 + c.codePointAt(0)) >>> 0, 7).toString(36)}`);

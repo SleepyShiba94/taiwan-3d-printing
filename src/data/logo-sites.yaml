@@ -21,7 +21,10 @@ reject: [ataraxiaart.com/cdn]
 # none: websites whose pictures are never used.
 none: [3dpbase.com, tfb-bearing.com, wefunrack.com, xia-laser.com, jioujiang.com, dongshicommercialdistrict.com, dongshicommercialdistrict.com.tw, shinshaw.com.tw, brusat.tech, artstation.com, love.shop2000.com.tw, shop2000.com.tw, xn--estu1hs8yy8k92cht6a.tw]
 # wrong_site: the address in the open data belongs to somebody else (seen by a person), so the shop is listed without a website.
-wrong_site: [msttour.com.tw, vincentartist.com, supermarket.com.tw, t.me, streetvoice.com, archi.net.tw, tw.ttnet.net, ttnet.net, ysfbone.com]
+wrong_site: [msttour.com.tw, vincentartist.com, supermarket.com.tw, t.me, streetvoice.com, archi.net.tw, tw.ttnet.net, ttnet.net, ysfbone.com,
+  # gone: no answer, 404 or 410 on 2026-12-24, both from GitHub and from Taiwan
+  0933194423.com, goods.ruten.com.tw, search.ruten.com.tw, caparol1895.com.tw, csalu.com.tw, lj-technology-hardware.com.tw, ml.com.tw, syntecclub.com, tc99.com.tw, shimate1989.weebly.com, jhn.com.tw,
+  dadung.weebly.com, fc-mechanical-hardware-store.weebly.com, hktcl.webnode.tw, jenta-bbqkdcnkwa-an.a.run.app, lionel-modeldesign.webnode.tw, hw7352529.diytrade.com, dayu-remote-control-world.webnode.tw]
 # image: [picture, page it stands on] chosen by a person for one entry (looked at on 2026-12-23), when the automatic search finds none.
 image:
   brand:esun: ["https://raw.githubusercontent.com/SimplyPrint/open-filament-database/main/data/esun_3d/logo.png", "https://github.com/SimplyPrint/open-filament-database"]

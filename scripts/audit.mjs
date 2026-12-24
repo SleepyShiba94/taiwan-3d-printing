@@ -158,6 +158,8 @@ async function main() {
     '',
     '## 需要處理的連結（4xx 或連線失敗）',
     '',
+    '這份檢查在國外主機執行，有些台灣網站會擋。2026-12-24 抽查，約一半其實從台灣打得開，移除前請先自己開一次。確認失效的店家網站，把網域加進 `src/data/logo-sites.yaml` 的 `wrong_site`。',
+    '',
     ...(problems.length
       ? problems.map((r) => `- [ ] ${r.url} — ${r.error ?? `HTTP ${r.status}`}（${byUrl.get(r.url).slice(0, 3).join('、')}）`)
       : ['無']),

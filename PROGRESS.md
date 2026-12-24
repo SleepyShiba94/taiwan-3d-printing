@@ -171,7 +171,8 @@ Waiting for the owner: hands-on acceptance; going live (back up the live D1 and 
 | 6.5 | Information site on GitHub Pages, V2 (old version: tag `v1-final`) | ✅ live 2026-12-24: 19 pages at 1280 and 390 px, no broken images or script errors |
 | 6.6 | Site search on the live site kept saying 「搜尋中」 for 6 s although pages were found; now the count appears first | ✅ fixed |
 | 6.7 | Full site on Cloudflare: `deploy.yml` job `full-site`, starts when the repository variable `SITE_URL` exists; GitHub Pages then forwards to it (`scripts/redirects.mjs`) | ⏳ waits for the owner's Cloudflare sign-in |
-| 6.8 | Weekly and monthly updates on GitHub Actions with the new steps | ⏳ first real runs |
+| 6.8 | Weekly (34 min) and monthly (77 min, all 15 steps) updates run for real on GitHub on 2026-12-24, no PC, no AI. The two 經濟部 investment lists and two 露天 prices refuse GitHub: old data kept | ✅ |
+| 6.9 | Found by reading the monthly report: 19 map entries were no suppliers (adult doll shops, a church, a cram school, camper-van beds). Removed, blocked by rule, guarded by `tests/store-names.test.ts`. 4 duplicates merged. Dead websites taken off the cards (shops kept) only when they failed from GitHub and from Taiwan: about half of the "dead" links in the report open fine in Taiwan | ✅ 4,772 mapped + 6,780 registration-only |
 
 Needed from the owner: Cloudflare sign-in, a Cloudflare API token as a GitHub secret, a Google and/or GitHub sign-in app, receiving codes (optional).
 Next steps once signed in: docs/DEPLOY.md, "第一次部署完整網站", from step 3. `wrangler.production.jsonc` is already filled in on this PC.
