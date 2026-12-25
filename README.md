@@ -1,5 +1,7 @@
 # 台灣 3D 列印資訊網
 
+正式網站：https://taiwan-3d-printing.trail-lion1275.workers.dev
+
 台灣 3D 列印入口網站：線材評價與價格、零件採購、疑難排解、課程與自造空間，加上 STLFormosa 模型分享（由原本的 Model Commons 整併而來）。
 
 - 資訊頁：Astro 靜態網站，資料放在版本控制的 YAML，每筆都有來源與查證日期。

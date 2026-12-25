@@ -2,6 +2,9 @@
   // Copy to wrangler.production.jsonc (git-ignored) and fill in. See docs/DEPLOY.md.
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "taiwan-3d-printing",
+  "account_id": "<account id>",
+  "workers_dev": true,
+  "preview_urls": false,
   "main": "worker/index.ts",
   "compatibility_date": "2026-05-20",
   "assets": {

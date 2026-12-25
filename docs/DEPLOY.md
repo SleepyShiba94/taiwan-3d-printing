@@ -1,5 +1,7 @@
 # 部署指南
 
+完整網站已在 2026-12-25 上線：https://taiwan-3d-printing.trail-lion1275.workers.dev 。之後推送到 `main` 就會自動部署，每週與每月的資料更新也一樣。更改正式設定時，修改 `wrangler.production.jsonc` 後執行 `gh secret set WRANGLER_PRODUCTION < wrangler.production.jsonc`。
+
 | | 資訊網站 | 完整網站（資訊＋模型分享） |
 |---|---|---|
 | 平台 | GitHub Pages | Cloudflare Workers 免費方案 |

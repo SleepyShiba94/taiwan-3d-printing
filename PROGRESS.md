@@ -170,12 +170,13 @@ Waiting for the owner: hands-on acceptance; going live (back up the live D1 and 
 | 6.4 | Old database upgrade rehearsed with made-up data: back up, restore, 5 migrations, row and file kept | ✅ not yet done with the live data |
 | 6.5 | Information site on GitHub Pages, V2 (old version: tag `v1-final`) | ✅ live 2026-12-24: 19 pages at 1280 and 390 px, no broken images or script errors |
 | 6.6 | Site search on the live site kept saying 「搜尋中」 for 6 s although pages were found; now the count appears first | ✅ fixed |
-| 6.7 | Full site on Cloudflare: `deploy.yml` job `full-site`, starts when the repository variable `SITE_URL` exists; GitHub Pages then forwards to it (`scripts/redirects.mjs`) | ⏳ waits for the owner's Cloudflare sign-in |
+| 6.7 | Full site live on Cloudflare 2026-12-25: https://taiwan-3d-printing.trail-lion1275.workers.dev . Live data backed up (`backups/20261225-144841-remote`, copy in `S:/Backup/3d-portal`), restore and upgrade rehearsed with it, then 5 migrations applied; the owner's model and member kept. GitHub Pages forwards every page. Later pushes and data updates deploy by themselves (tested) | ✅ |
+| 6.7a | Live checks with a temporary member (removed afterwards): upload, 3D preview, 48 MB file in 11 s, download identical, favourite, stars-only review, account deletion, limits, cross-site and admin refusals, development sign-in off, 11 pages at 1280 and 390 px | ✅ |
+| 6.7b | Google sign-in: Google answers `redirect_uri_mismatch` | ❌ owner must correct the redirect address in Google Cloud; then test sign-in and approval in `/admin/` |
 | 6.8 | Weekly (34 min) and monthly (77 min, all 15 steps) updates run for real on GitHub on 2026-12-24, no PC, no AI. The two 經濟部 investment lists and two 露天 prices refuse GitHub: old data kept | ✅ |
 | 6.9 | Found by reading the monthly report: 19 map entries were no suppliers (adult doll shops, a church, a cram school, camper-van beds). Removed, blocked by rule, guarded by `tests/store-names.test.ts`. 4 duplicates merged. Dead websites taken off the cards (shops kept) only when they failed from GitHub and from Taiwan: about half of the "dead" links in the report open fine in Taiwan | ✅ 4,772 mapped + 6,780 registration-only |
 
-Needed from the owner: Cloudflare sign-in, a Cloudflare API token as a GitHub secret, a Google and/or GitHub sign-in app, receiving codes (optional).
-Next steps once signed in: docs/DEPLOY.md, "第一次部署完整網站", from step 3. `wrangler.production.jsonc` is already filled in on this PC.
+Needed from the owner: the Google redirect address (6.7b), then a first sign-in and one approval in `/admin/`; receiving codes (optional).
 
 ## Log
 - 2026-12-02 — Codex configured model `gpt-6.2-astra` unavailable on account; using `gpt-5.6-sol`.
