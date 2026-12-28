@@ -1,26 +1,5 @@
 [
   {
-    "id": "mol-b174597",
-    "name": "9005 Blender 3D基礎入門A班",
-    "provider": "勞動力發展署中彰投分署",
-    "program": "分署自辦在職訓練",
-    "city": "臺中市",
-    "course_code": "174597",
-    "hours": 64,
-    "fee_twd": 5912,
-    "student_fee_twd": 1550,
-    "start": "2027-01-06",
-    "end": "2027-04-28",
-    "topic": "modeling",
-    "url": "https://course.taiwanjobs.gov.tw/course/search-map",
-    "source": {
-      "url": "https://data.gov.tw/dataset/6614",
-      "title": "勞動部勞動力發展署所屬分署自辦在職訓練課程資訊（開放資料）",
-      "publisher": "勞動部勞動力發展署",
-      "accessed": "2026-12-21"
-    }
-  },
-  {
     "id": "mol-171470",
     "name": "SolidWorks智慧組件機器人CAE驗證班",
     "provider": "社團法人新竹市職訓教育協會",
@@ -37,7 +16,7 @@
       "url": "https://data.gov.tw/dataset/59296",
       "title": "產業人才投資方案課程（勞動部勞動力發展署開放資料）",
       "publisher": "勞動部勞動力發展署",
-      "accessed": "2026-12-21"
+      "accessed": "2026-12-28"
     }
   },
   {
@@ -58,7 +37,7 @@
       "url": "https://data.gov.tw/dataset/6614",
       "title": "勞動部勞動力發展署所屬分署自辦在職訓練課程資訊（開放資料）",
       "publisher": "勞動部勞動力發展署",
-      "accessed": "2026-12-21"
+      "accessed": "2026-12-28"
     }
   },
   {
@@ -78,7 +57,7 @@
       "url": "https://data.gov.tw/dataset/59296",
       "title": "產業人才投資方案課程（勞動部勞動力發展署開放資料）",
       "publisher": "勞動部勞動力發展署",
-      "accessed": "2026-12-21"
+      "accessed": "2026-12-28"
     }
   },
   {
@@ -99,7 +78,7 @@
       "url": "https://data.gov.tw/dataset/6614",
       "title": "勞動部勞動力發展署所屬分署自辦在職訓練課程資訊（開放資料）",
       "publisher": "勞動部勞動力發展署",
-      "accessed": "2026-12-21"
+      "accessed": "2026-12-28"
     }
   },
   {
@@ -120,7 +99,28 @@
       "url": "https://data.gov.tw/dataset/6614",
       "title": "勞動部勞動力發展署所屬分署自辦在職訓練課程資訊（開放資料）",
       "publisher": "勞動部勞動力發展署",
-      "accessed": "2026-12-21"
+      "accessed": "2026-12-28"
+    }
+  },
+  {
+    "id": "mol-b174764",
+    "name": "電腦輔助繪圖Solidworks",
+    "provider": "勞動力發展署高屏澎東分署",
+    "program": "分署自辦在職訓練",
+    "city": "高雄市",
+    "course_code": "174764",
+    "hours": 120,
+    "fee_twd": 6528,
+    "student_fee_twd": 2220,
+    "start": "2027-02-17",
+    "end": "2027-05-26",
+    "topic": "modeling",
+    "url": "https://course.taiwanjobs.gov.tw/course/search-map",
+    "source": {
+      "url": "https://data.gov.tw/dataset/6614",
+      "title": "勞動部勞動力發展署所屬分署自辦在職訓練課程資訊（開放資料）",
+      "publisher": "勞動部勞動力發展署",
+      "accessed": "2026-12-28"
     }
   },
   {
@@ -141,7 +141,7 @@
       "url": "https://data.gov.tw/dataset/6614",
       "title": "勞動部勞動力發展署所屬分署自辦在職訓練課程資訊（開放資料）",
       "publisher": "勞動部勞動力發展署",
-      "accessed": "2026-12-21"
+      "accessed": "2026-12-28"
     }
   },
   {
@@ -162,7 +162,70 @@
       "url": "https://data.gov.tw/dataset/6614",
       "title": "勞動部勞動力發展署所屬分署自辦在職訓練課程資訊（開放資料）",
       "publisher": "勞動部勞動力發展署",
-      "accessed": "2026-12-21"
+      "accessed": "2026-12-28"
+    }
+  },
+  {
+    "id": "mol-b174965",
+    "name": "7213 電腦輔助機械製圖基礎班(SolidWorks)",
+    "provider": "勞動力發展署中彰投分署",
+    "program": "分署自辦在職訓練",
+    "city": "彰化縣",
+    "course_code": "174965",
+    "hours": 72,
+    "fee_twd": 5179,
+    "student_fee_twd": 1590,
+    "start": "2027-03-20",
+    "end": "2027-06-26",
+    "topic": "modeling",
+    "url": "https://course.taiwanjobs.gov.tw/course/search-map",
+    "source": {
+      "url": "https://data.gov.tw/dataset/6614",
+      "title": "勞動部勞動力發展署所屬分署自辦在職訓練課程資訊（開放資料）",
+      "publisher": "勞動部勞動力發展署",
+      "accessed": "2026-12-28"
+    }
+  },
+  {
+    "id": "mol-b174886",
+    "name": "9043 Rhino珠寶3D繪圖班",
+    "provider": "勞動力發展署中彰投分署",
+    "program": "分署自辦在職訓練",
+    "city": "臺中市",
+    "course_code": "174886",
+    "hours": 48,
+    "fee_twd": 2658,
+    "student_fee_twd": 1160,
+    "start": "2027-04-12",
+    "end": "2027-05-19",
+    "topic": "modeling",
+    "url": "https://course.taiwanjobs.gov.tw/course/search-map",
+    "source": {
+      "url": "https://data.gov.tw/dataset/6614",
+      "title": "勞動部勞動力發展署所屬分署自辦在職訓練課程資訊（開放資料）",
+      "publisher": "勞動部勞動力發展署",
+      "accessed": "2026-12-28"
+    }
+  },
+  {
+    "id": "mol-b174703",
+    "name": "Solidworks立體製圖(假日班)(泰山)",
+    "provider": "勞動力發展署北基宜花金馬分署",
+    "program": "分署自辦在職訓練",
+    "city": "新北市",
+    "course_code": "174703",
+    "hours": 144,
+    "fee_twd": 8063,
+    "student_fee_twd": 3050,
+    "start": "2027-05-08",
+    "end": "2027-08-21",
+    "topic": "modeling",
+    "url": "https://course.taiwanjobs.gov.tw/course/search-map",
+    "source": {
+      "url": "https://data.gov.tw/dataset/6614",
+      "title": "勞動部勞動力發展署所屬分署自辦在職訓練課程資訊（開放資料）",
+      "publisher": "勞動部勞動力發展署",
+      "accessed": "2026-12-28"
     }
   }
 ]

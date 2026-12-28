@@ -1,5 +1,5 @@
 {
-  "run_date": "2026-12-24",
+  "run_date": "2026-12-28",
   "results": [
     {
       "id": "qts-pla-1kg",
@@ -128,27 +128,23 @@
     },
     {
       "id": "bambu-pla-glow-3dpbase",
-      "status": "ok",
-      "price_twd": 600,
-      "detail": "woocommerce"
+      "status": "failed",
+      "reason": "Unexpected token '<', \"<html><hea\"... is not valid JSON"
     },
     {
       "id": "prusament-pla-1kg-realfun",
-      "status": "ok",
-      "price_twd": 1500,
-      "detail": "woocommerce"
+      "status": "failed",
+      "reason": "Unexpected token '<', \"<html><hea\"... is not valid JSON"
     },
     {
       "id": "prusament-asa-850g-realfun",
-      "status": "ok",
-      "price_twd": 1500,
-      "detail": "woocommerce"
+      "status": "failed",
+      "reason": "Unexpected token '<', \"<html><hea\"... is not valid JSON"
     },
     {
       "id": "raise3d-premium-pla-1kg-kiden",
-      "status": "ok",
-      "price_twd": 990,
-      "detail": "offer"
+      "status": "failed",
+      "reason": "fetch failed"
     },
     {
       "id": "sunlu-pla-1kg-ruten-fulai",

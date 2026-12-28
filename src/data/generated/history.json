@@ -1,5 +1,62 @@
 [
  {
+  "date": "2026-12-28",
+  "mode": "weekly",
+  "steps": [
+   {
+    "label": "政府課程",
+    "ok": true
+   },
+   {
+    "label": "線材價格",
+    "ok": true
+   },
+   {
+    "label": "公司登記",
+    "ok": true
+   },
+   {
+    "label": "NCC 印表機審驗",
+    "ok": true
+   },
+   {
+    "label": "商店買家評價",
+    "ok": true
+   },
+   {
+    "label": "實體店",
+    "ok": true
+   }
+  ],
+  "changes": [
+   {
+    "label": "買家評價",
+    "total": 3692,
+    "added": 20,
+    "removed": 0,
+    "examples": [
+     "3d-fuel ReFuel Pro PCTG（3 星）",
+     "3d-fuel Pro PETG（2 星）",
+     "elegoo TPU 72D（5 星）",
+     "elegoo Rapid PLA Plus（4 星）",
+     "elegoo PLA（5 星）"
+    ]
+   },
+   {
+    "label": "實體店",
+    "total": 11556,
+    "added": 4,
+    "removed": 0,
+    "examples": [
+     "臺中市 玖泰五金有限公司",
+     "臺中市 有成五金行",
+     "臺北市 玩具e哥",
+     "臺南市 信竑五金行"
+    ]
+   }
+  ]
+ },
+ {
   "date": "2026-12-24",
   "mode": "monthly",
   "steps": [
