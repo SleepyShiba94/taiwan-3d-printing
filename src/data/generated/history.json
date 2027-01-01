@@ -1,5 +1,121 @@
 [
  {
+  "date": "2027-01-01",
+  "mode": "monthly",
+  "steps": [
+   {
+    "label": "政府課程",
+    "ok": false
+   },
+   {
+    "label": "線材價格",
+    "ok": true
+   },
+   {
+    "label": "公司登記",
+    "ok": true
+   },
+   {
+    "label": "NCC 印表機審驗",
+    "ok": true
+   },
+   {
+    "label": "商店買家評價",
+    "ok": true
+   },
+   {
+    "label": "線材品牌與產品線",
+    "ok": true
+   },
+   {
+    "label": "地圖店家",
+    "ok": true
+   },
+   {
+    "label": "開放地圖店家（Overture）",
+    "ok": true
+   },
+   {
+    "label": "營業登記店家（財政部）",
+    "ok": true
+   },
+   {
+    "label": "實體店",
+    "ok": true
+   },
+   {
+    "label": "官方標誌",
+    "ok": true
+   },
+   {
+    "label": "新的疑難排解說明頁",
+    "ok": true
+   },
+   {
+    "label": "疑難排解來源複查",
+    "ok": true
+   },
+   {
+    "label": "替代方案來源複查",
+    "ok": true
+   },
+   {
+    "label": "失效連結與過期資料",
+    "ok": true
+   }
+  ],
+  "changes": [
+   {
+    "label": "買家評價",
+    "total": 3705,
+    "added": 13,
+    "removed": 0,
+    "examples": [
+     "3d-fuel Pro PCTG（5 星）",
+     "3d-fuel Pro PCTG（5 星）",
+     "econofil PLA（5 星）",
+     "polymaker G-Flex PETG（5 星）",
+     "polymaker G-Flex PETG（5 星）"
+    ]
+   },
+   {
+    "label": "線材品牌與產品線",
+    "total": 2252,
+    "added": 12,
+    "removed": 2,
+    "examples": [
+     "REDLINE Filament",
+     "bambu-lab TPU 75A",
+     "elegoo ASA-CF",
+     "elegoo PETG HF",
+     "esun ePLA-Silk"
+    ]
+   },
+   {
+    "label": "實體店",
+    "total": 11559,
+    "added": 8,
+    "removed": 5,
+    "examples": [
+     "南投縣 富頂五金行",
+     "南投縣 鴻順五金行",
+     "南投縣 鹿谷五金百貨大賣場",
+     "彰化縣 維福鋁材行",
+     "新北市 大創百貨"
+    ]
+   },
+   {
+    "label": "官方標誌",
+    "total": 467,
+    "added": 1,
+    "removed": 1,
+    "examples": [
+     "brand:redline-filament（redline-filament.com）"
+    ]
+   }
+  ]
+ },
+ {
   "date": "2026-12-28",
   "mode": "weekly",
   "steps": [

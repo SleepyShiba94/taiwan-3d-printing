@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-24",
+"updated": "2027-01-01",
 "note": "標誌的商標權屬各品牌與店家所有，只用於辨識，不代表合作或背書；權利人要求時移除。",
 "items": {
 "088892897.com": {
@@ -2051,15 +2051,6 @@
 "method": "header logo",
 "accessed": "2026-12-23"
 },
-"kd-doll.com": {
-"file": "2defdbe86708.webp",
-"w": 109,
-"h": 59,
-"source": "https://kd-doll.com/wp-content/uploads/2024/10/112X112.png",
-"page": "https://kd-doll.com/",
-"method": "schema.org logo",
-"accessed": "2026-12-23"
-},
 "keim.com.tw": {
 "file": "af636213cec4.webp",
 "w": 78,
@@ -2877,6 +2868,15 @@
 "page": "https://github.com/SimplyPrint/open-filament-database",
 "method": "Open Filament Database",
 "accessed": "2026-12-23"
+},
+"redline-filament.com": {
+"file": "95e228cabd77.webp",
+"w": 96,
+"h": 96,
+"source": "https://raw.githubusercontent.com/SimplyPrint/open-filament-database/main/data/redline_filament/logo.png",
+"page": "https://github.com/SimplyPrint/open-filament-database",
+"method": "Open Filament Database",
+"accessed": "2027-01-01"
 },
 "rentai.com.tw": {
 "file": "53d5fc61bc63.webp",
@@ -3928,10 +3928,6 @@
 "why": "只有平台頁面，沒有自己的網站",
 "tried": "2026-12-23"
 },
-"0933194423.com": {
-"why": "官網沒有可用的標誌圖檔",
-"tried": "2026-12-23"
-},
 "101sp.com.tw": {
 "why": "網站無法開啟（連線失敗）",
 "tried": "2026-12-23"
@@ -4004,10 +4000,6 @@
 "why": "網域不存在",
 "tried": "2026-12-23"
 },
-"a7555555.myweb.hinet.net": {
-"why": "只有平台頁面，沒有自己的網站",
-"tried": "2026-12-23"
-},
 "accountpage.line.me": {
 "why": "只有平台頁面，沒有自己的網站",
 "tried": "2026-12-23"
@@ -4022,10 +4014,6 @@
 },
 "ah420412.pixnet.net": {
 "why": "只有平台頁面，沒有自己的網站",
-"tried": "2026-12-23"
-},
-"ai-dollshop.com.tw": {
-"why": "網站無法開啟（523）",
 "tried": "2026-12-23"
 },
 "aiourdream.uk": {
@@ -4068,12 +4056,12 @@
 "why": "人工檢查後不採用",
 "tried": "2026-12-23"
 },
+"asiajlhw.com": {
+"why": "robots.txt 不允許",
+"tried": "2027-01-01"
+},
 "atom3dp.com": {
 "why": "網站無法開啟（404）",
-"tried": "2026-12-23"
-},
-"avboys.myweb.hinet.net": {
-"why": "只有平台頁面，沒有自己的網站",
 "tried": "2026-12-23"
 },
 "baboo.com.tw": {
@@ -4084,15 +4072,7 @@
 "why": "只有平台頁面，沒有自己的網站",
 "tried": "2026-12-23"
 },
-"bedincar.tw": {
-"why": "多家不同的店共用這個網址（經銷名單或平台）",
-"tried": "2026-12-23"
-},
 "bit.ly": {
-"why": "多家不同的店共用這個網址（經銷名單或平台）",
-"tried": "2026-12-23"
-},
-"blog.xuite.net": {
 "why": "多家不同的店共用這個網址（經銷名單或平台）",
 "tried": "2026-12-23"
 },
@@ -4106,10 +4086,6 @@
 },
 "business.com.tw": {
 "why": "網站無法開啟（404）",
-"tried": "2026-12-23"
-},
-"caparol1895.com.tw": {
-"why": "網站無法開啟（連線失敗）",
 "tried": "2026-12-23"
 },
 "catdiy.me": {
@@ -4220,10 +4196,6 @@
 "why": "網站無法開啟（406）",
 "tried": "2026-12-23"
 },
-"class.ruten.com.tw": {
-"why": "多家不同的店共用這個網址（經銷名單或平台）",
-"tried": "2026-12-23"
-},
 "classic-blog.udn.com": {
 "why": "官網沒有可用的標誌圖檔",
 "tried": "2026-12-23"
@@ -4250,10 +4222,6 @@
 },
 "crystalstone.mystrikingly.com": {
 "why": "網站無法開啟（403）",
-"tried": "2026-12-23"
-},
-"csalu.com.tw": {
-"why": "網站無法開啟（連線失敗）",
 "tried": "2026-12-23"
 },
 "ctt-pro.com": {
@@ -4284,10 +4252,6 @@
 "why": "網站無法開啟（406）",
 "tried": "2026-12-23"
 },
-"dadung.weebly.com": {
-"why": "只有平台頁面，沒有自己的網站",
-"tried": "2026-12-23"
-},
 "dagang.cyberbiz.co": {
 "why": "只有平台頁面，沒有自己的網站",
 "tried": "2026-12-23"
@@ -4298,10 +4262,6 @@
 },
 "danrong.com.tw": {
 "why": "網站無法開啟（406）",
-"tried": "2026-12-23"
-},
-"dayu-remote-control-world.webnode.tw": {
-"why": "只有平台頁面，沒有自己的網站",
 "tried": "2026-12-23"
 },
 "dayuan23717098.com": {
@@ -4404,20 +4364,12 @@
 "why": "多家不同的店共用這個網址（經銷名單或平台）",
 "tried": "2026-12-23"
 },
-"facebook.com.tw": {
-"why": "只有平台頁面，沒有自己的網站",
-"tried": "2026-12-23"
-},
 "fashengwujinxing.webnode.tw": {
 "why": "只有平台頁面，沒有自己的網站",
 "tried": "2026-12-23"
 },
 "fastnbolt.com": {
 "why": "網址轉到別的網站 fastnbolt.wixsite.com",
-"tried": "2026-12-23"
-},
-"fc-mechanical-hardware-store.weebly.com": {
-"why": "只有平台頁面，沒有自己的網站",
 "tried": "2026-12-23"
 },
 "feng-lin.com.tw": {
@@ -4488,16 +4440,8 @@
 "why": "只有平台頁面，沒有自己的網站",
 "tried": "2026-12-23"
 },
-"goods.ruten.com.tw": {
-"why": "只有平台頁面，沒有自己的網站",
-"tried": "2026-12-23"
-},
 "goodtop.tw": {
 "why": "robots.txt 不允許",
-"tried": "2026-12-23"
-},
-"grace.org.tw": {
-"why": "網站無法開啟（連線失敗）",
 "tried": "2026-12-23"
 },
 "gtbs.com.tw": {
@@ -4525,10 +4469,6 @@
 "tried": "2026-12-23"
 },
 "hardware-business.blogspot.tw": {
-"why": "只有平台頁面，沒有自己的網站",
-"tried": "2026-12-23"
-},
-"hardwaretaipei74.business.site": {
 "why": "只有平台頁面，沒有自己的網站",
 "tried": "2026-12-23"
 },
@@ -4590,10 +4530,6 @@
 },
 "hkgod.com.tw": {
 "why": "網站無法開啟（406）",
-"tried": "2026-12-23"
-},
-"hktcl.webnode.tw": {
-"why": "只有平台頁面，沒有自己的網站",
 "tried": "2026-12-23"
 },
 "ho-fong.com": {
@@ -4686,10 +4622,6 @@
 },
 "hung-yui.com.tw": {
 "why": "官網沒有可用的標誌圖檔",
-"tried": "2026-12-23"
-},
-"hw7352529.diytrade.com": {
-"why": "網站無法開啟（410）",
 "tried": "2026-12-23"
 },
 "hx-casting.com.tw": {
@@ -4792,16 +4724,8 @@
 "why": "只有平台頁面，沒有自己的網站",
 "tried": "2026-12-23"
 },
-"jenta-bbqkdcnkwa-an.a.run.app": {
-"why": "網站無法開啟（404）",
-"tried": "2026-12-23"
-},
 "jh555888.com": {
 "why": "官網沒有可用的標誌圖檔",
-"tried": "2026-12-23"
-},
-"jhn.com.tw": {
-"why": "網站無法開啟（404）",
 "tried": "2026-12-23"
 },
 "jhongdong.com.tw": {
@@ -5008,16 +4932,8 @@
 "why": "只有平台頁面，沒有自己的網站",
 "tried": "2026-12-23"
 },
-"lionel-modeldesign.webnode.tw": {
-"why": "只有平台頁面，沒有自己的網站",
-"tried": "2026-12-23"
-},
 "liping.com.tw": {
 "why": "官網沒有可用的標誌圖檔",
-"tried": "2026-12-23"
-},
-"lj-technology-hardware.com.tw": {
-"why": "多家不同的店共用這個網址（經銷名單或平台）",
 "tried": "2026-12-23"
 },
 "lk.world": {
@@ -5126,10 +5042,6 @@
 },
 "mjmodelrailroad.com": {
 "why": "網站無法開啟（403）",
-"tried": "2026-12-23"
-},
-"ml.com.tw": {
-"why": "網站無法開啟（404）",
 "tried": "2026-12-23"
 },
 "mockup.com.tw": {
@@ -5340,10 +5252,6 @@
 "why": "robots.txt 不允許",
 "tried": "2026-12-23"
 },
-"reachen.myweb.hinet.net": {
-"why": "只有平台頁面，沒有自己的網站",
-"tried": "2026-12-23"
-},
 "realfun-3d.com": {
 "why": "網站無法開啟（404）",
 "tried": "2026-12-23"
@@ -5398,10 +5306,6 @@
 },
 "sanmarcotw.com": {
 "why": "robots.txt 不允許",
-"tried": "2026-12-23"
-},
-"search.ruten.com.tw": {
-"why": "只有平台頁面，沒有自己的網站",
 "tried": "2026-12-23"
 },
 "seller.shopee.tw": {
@@ -5462,10 +5366,6 @@
 },
 "shihoscrew.com": {
 "why": "robots.txt 不允許",
-"tried": "2026-12-23"
-},
-"shimate1989.weebly.com": {
-"why": "只有平台頁面，沒有自己的網站",
 "tried": "2026-12-23"
 },
 "shin-harn.com.tw": {
@@ -5604,10 +5504,6 @@
 "why": "robots.txt 不允許",
 "tried": "2026-12-23"
 },
-"syntecclub.com": {
-"why": "網站無法開啟（連線失敗）",
-"tried": "2026-12-23"
-},
 "ta-long.com.tw": {
 "why": "網站無法開啟（406）",
 "tried": "2026-12-23"
@@ -5646,10 +5542,6 @@
 },
 "tc-building.com.tw": {
 "why": "網站無法開啟（406）",
-"tried": "2026-12-23"
-},
-"tc99.com.tw": {
-"why": "官網沒有可用的標誌圖檔",
 "tried": "2026-12-23"
 },
 "tfb-bearing.com": {
@@ -5734,10 +5626,6 @@
 },
 "tw.misumi-ec.com": {
 "why": "官網沒有可用的標誌圖檔",
-"tried": "2026-12-23"
-},
-"tw.myblog.yahoo.com": {
-"why": "多家不同的店共用這個網址（經銷名單或平台）",
 "tried": "2026-12-23"
 },
 "tw.search.bid.yahoo.com": {
@@ -6137,6 +6025,7 @@
 "brand:raise3d": "raise3d.com",
 "brand:recreus": "recreus.com",
 "brand:recycling-fabrik": "recyclingfabrik.com",
+"brand:redline-filament": "redline-filament.com",
 "brand:rosa3d": "rosa3d.pl",
 "brand:sainsmart": "sainsmart.com",
 "brand:sakata-3d": "sakata3d.com",
@@ -6450,7 +6339,6 @@
 "shop:ov-eb95067476bb4b": "888jingxin.com.tw",
 "shop:ov-ec2bd358d3ab4c": "nine9tool.com",
 "shop:ov-ec73855929844a": "3535.com.tw",
-"shop:ov-ed9b77d169a949": "kd-doll.com",
 "shop:ov-ef8c552cf33e44": "taku.com.tw",
 "shop:ov-f121074fd7c344": "swpak.com",
 "shop:ov-f35868f235a74f": "jinhong.com.tw",
