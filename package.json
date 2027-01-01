@@ -31,20 +31,20 @@
     "db:local": "wrangler d1 migrations apply model-commons-db --local"
   },
   "dependencies": {
-    "@astrojs/sitemap": "3.7.7",
-    "astro": "7.4.14",
+    "@astrojs/sitemap": "3.7.8",
+    "astro": "7.5.4",
     "jose": "^6.3.1",
     "three": "^0.188.0"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
-    "@cloudflare/workers-types": "^5.20261217.1",
+    "@cloudflare/workers-types": "^5.20261225.1",
     "@types/three": "^0.188.0",
     "pagefind": "1.6.0",
     "playwright-core": "^1.66.1",
     "typescript": "^5.9.3",
     "vitest": "5.1.2",
-    "wrangler": "^4.176.2",
+    "wrangler": "^4.177.0",
     "yaml": "^2.9.1"
   }
 }
